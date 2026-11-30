@@ -75,6 +75,7 @@ app.add_middleware(
         "X-Request-ID",
         "X-ShelfPick-Personalisation",
         "X-ShelfPick-Personalisation-Signals",
+        "X-ShelfPick-Locked-Results",
     ],
     )
 

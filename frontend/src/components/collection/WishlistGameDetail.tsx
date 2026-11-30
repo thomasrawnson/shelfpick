@@ -40,6 +40,7 @@ function WishlistGameDetail({
       const converted =
         await moveWishlistGameToCollection(game.bgg_id)
       Analytics.track("game_added", { source: "wishlist_move" })
+      Analytics.track("collection_import_completed", { source: "manual", result_count: 1 })
       onConverted(converted)
     } catch (err) {
       setError(

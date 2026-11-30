@@ -84,7 +84,7 @@ function SetupView({
 
       setSyncResult(result)
       rememberBggSync()
-      Analytics.track("collection_import_completed", { source: "settings_bgg", result_count: result.games_synced })
+      Analytics.track("collection_import_completed", { source: "bgg", result_count: result.games_synced })
       
       onUsernameChange?.(
         result.username,
@@ -119,7 +119,7 @@ function SetupView({
         await importBGStatsPlays(file)
 
       setImportResult(result)
-      Analytics.track("collection_import_completed", { source: "settings_bgstats", result_count: result.imported })
+      Analytics.track("collection_import_completed", { source: "bgstats", result_count: result.imported })
     } catch (err) {
       console.error(err)
 

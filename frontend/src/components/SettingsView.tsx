@@ -161,11 +161,11 @@ function SettingsView({ user, purchases: injected }: Props) {
       </Link>
       {isPro
         ? <span className="settings-plan-pill settings-plan-pro" role="img" aria-label="Plan: ShelfPick Pro">PRO</span>
-        : <Link {...remember("pro")} className="settings-plan-pill" to={APP_PATHS.settingsPro}
+        : <Link {...remember("pro")} className="settings-plan-pill" to={APP_PATHS.settingsPro} state={{ paywallEntry: "settings" }}
           aria-label="Plan: Free. Compare plans">FREE</Link>}
     </div>
 
-    {!isPro && <Link {...remember("upsell")} className="settings-upsell" to={APP_PATHS.settingsPro}>
+    {!isPro && <Link {...remember("upsell")} className="settings-upsell" to={APP_PATHS.settingsPro} state={{ paywallEntry: "settings" }}>
       <SettingsIcon name="crown" tint="gold" />
       <span className="settings-profile-copy">
         <span className="settings-row-label">Unlock ShelfPick Pro</span>

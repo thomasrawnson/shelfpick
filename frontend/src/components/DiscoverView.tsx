@@ -11,6 +11,7 @@ import {
   type DiscoverPersonalisationStatus,
   type DiscoverRecommendation,
 } from "../api/client"
+import BggAttribution from "./ui/BggAttribution"
 import ChoiceGroup from "./ui/ChoiceGroup"
 import OverflowMenu from "./ui/OverflowMenu"
 import UndoToast from "./ui/UndoToast"
@@ -29,9 +30,13 @@ type Props = {
   onPersonalize: () => void
 }
 
+// Off until an authorised rankings source is validated; the server has the same switch.
+const TOP_100_ENABLED = false
+
 const tabs: Array<{ mode: DiscoverMode; label: string }> = [
   { mode: "hot", label: "Hot" },
   { mode: "for_you", label: "For You" },
+  ...(TOP_100_ENABLED ? [{ mode: "top100" as const, label: "Top 100" }] : []),
 ]
 
 function recommendationLabel(
@@ -79,6 +84,7 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
   const [actionError, setActionError] = useState("")
   const [reloadKey, setReloadKey] = useState(0)
   const [dismissedCount, setDismissedCount] = useState(0)
+  const [lockedCount, setLockedCount] = useState(0)
   const [hidden, setHidden] = useState<{ recommendation: DiscoverRecommendation; index: number } | null>(null)
   const [openReasons, setOpenReasons] = useState<Set<number>>(new Set())
   const [personalisationStatus, setPersonalisationStatus] =
@@ -97,17 +103,12 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
   }, [mode])
 
   useEffect(() => {
-    if (mode === "top100") {
-      return
-    }
-
-    if (mode === "for_you" && !personalized) return
-
     let cancelled = false
     getDiscoverRecommendations(mode)
       .then((result) => {
         if (!cancelled) {
           setRecommendations(result.recommendations)
+          setLockedCount(result.lockedCount)
           setPersonalisationStatus(result.personalisation.status)
           setPersonalisationSignals(result.personalisation.signals)
           setDismissedCount(0)
@@ -136,7 +137,8 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
     setDismissedCount(0)
     setPersonalisationStatus("unknown")
     setPersonalisationSignals([])
-    setLoading(nextMode !== "for_you" || personalized)
+    setLockedCount(0)
+    setLoading(true)
   }
 
   function retry() {
@@ -311,25 +313,7 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
         Want to Play <span aria-hidden="true">›</span>
       </button>
 
-      {mode === "for_you" && !personalized ? (
-        <div className="discover-locked">
-          <h2>For You is a Pro feature</h2>
-          <p>
-            For You can use your Owned shelf, saved play preferences and recorded
-            plays to surface games that fit how you play.
-          </p>
-          <button type="button" className="primary-button" onClick={onUnlockPro}>
-            Compare Free and Pro
-          </button>
-        </div>
-      ) : mode === "top100" ? (
-        <div className="discover-empty" role="status">
-          <h2>Top 100 is temporarily unavailable</h2>
-          <p>We’ll restore it when an authorised official rankings source is available and validated.</p>
-          <button type="button" className="secondary-button" onClick={() => selectMode("hot")}>Browse Hot games</button>
-        </div>
-      ) : (
-        <>
+      <>
           {loading && <Skeleton rows={4} label="Finding games" />}
           {error && <RetryNotice message={error} busy={loading} onRetry={retry} />}
           {actionError && <p className="error-message" role="alert">{actionError}</p>}
@@ -399,8 +383,19 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
               {recommendations.map((game, index) => renderCard(game, index))}
             </div>
           )}
-        </>
-      )}
+          {mode === "for_you" && !loading && !error && lockedCount > 0 && (
+            <section className="discover-locked" aria-labelledby="discover-locked-heading">
+              <h2 id="discover-locked-heading">
+                {lockedCount} more {lockedCount === 1 ? "pick is" : "picks are"} locked
+              </h2>
+              <p>Free accounts see the first {recommendations.length + dismissedCount}. ShelfPick Pro shows them all.</p>
+              <button type="button" className="primary-button" onClick={onUnlockPro}>
+                See what Pro includes
+              </button>
+            </section>
+          )}
+      </>
+      <BggAttribution />
       {hidden && (
         <UndoToast
           message={`Hidden ${hidden.recommendation.game.name}`}

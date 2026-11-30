@@ -4,6 +4,7 @@ import { addGameToCollection, completeOnboarding, searchBGGGames, syncBGGCollect
 import type { AuthUser } from "../auth"
 import BrandLogo from "./ui/BrandLogo"
 import AvatarPicker from "./ui/AvatarPicker"
+import BggAttribution from "./ui/BggAttribution"
 import type { AvatarId } from "../avatar-catalog"
 import { Analytics, timeBand } from "../analytics"
 import { APP_PATHS } from "../routes"
@@ -54,7 +55,7 @@ function OnboardingView({ displayName, onComplete, hidden = false, restoreAccoun
     setSyncing(true); setError("")
     try {
       const result = await syncBGGCollection(username.trim())
-      Analytics.track("collection_import_completed", { source: "onboarding_bgg", result_count: result.games_synced })
+      Analytics.track("collection_import_completed", { source: "bgg", result_count: result.games_synced })
       setStep(2)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not import your shelf.")
@@ -72,6 +73,7 @@ function OnboardingView({ displayName, onComplete, hidden = false, restoreAccoun
     try {
       await addGameToCollection(id)
       Analytics.track("game_added", { source: "onboarding_search" })
+      Analytics.track("collection_import_completed", { source: "manual", result_count: 1 })
       setAdded((current) => [...current, id])
     }
     catch (err) { setError(err instanceof Error ? err.message : "Could not add this game.") }
@@ -152,6 +154,7 @@ function OnboardingView({ displayName, onComplete, hidden = false, restoreAccoun
       <p className="onboarding-import-note">Have plays in BG Stats? After setup, import your BG Stats JSON in Settings → Collection &amp; Data. You can do both imports later.</p>
       <button type="button" className="secondary-button onboarding-next" onClick={() => { setError(""); setStep(2) }}>Continue</button>
       <button type="button" className="onboarding-skip" onClick={() => { setError(""); setStep(2) }}>Skip for now</button>
+      <BggAttribution />
     </div>}
     {step === 2 && <div className="onboarding-card">
       <h2>Your usual table</h2>

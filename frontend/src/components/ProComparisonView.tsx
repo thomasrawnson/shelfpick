@@ -1,4 +1,7 @@
-import { Link } from "react-router-dom"
+import { useEffect } from "react"
+import { Link, useLocation } from "react-router-dom"
+
+import { Analytics, type PaywallEntry } from "../analytics"
 
 import type { AuthUser } from "../auth"
 import { APP_PATHS } from "../routes"
@@ -17,11 +20,13 @@ type FeatureGroup = { activity: string; features: ComparisonFeature[] }
 
 const included = { label: "Included", tone: "included" } as const
 const proOnly = { label: "Not included", tone: "pro" } as const
+const preview = { label: "First 3 picks", tone: "included" } as const
 const guestAccess = { label: "No account needed", tone: "guest" } as const
 
 const freeBenefits = [
   "Manage your Owned and Want to Play shelves",
   "Use the core Picker and keep personal rankings",
+  "See your first 3 For You picks in Discover",
   "Log duration and location, then share branded play cards",
   "Plan a basic Game Night shortlist",
 ]
@@ -44,7 +49,7 @@ const proBenefits = [
   },
   {
     title: "More personal recommendations",
-    summary: "For You suggests games shaped by how you collect, play and rank.",
+    summary: "Every For You pick, shaped by how you collect, play and rank. Free shows the first 3.",
     detail: "Personal-ranking influence in Picker applies to count-based sessions, not named-player groups.",
   },
   {
@@ -69,7 +74,7 @@ const featureGroups: FeatureGroup[] = [
       { name: "Picker ranking influence", detail: "Count-based sessions only", free: proOnly, pro: included },
       { name: "Discover Hot", detail: "Current popular games", free: included, pro: included },
       { name: "Help my H-index", detail: "Picker favours games that raise it", free: proOnly, pro: included },
-      { name: "Discover For You", detail: "Personalised recommendations", free: proOnly, pro: included },
+      { name: "Discover For You", detail: "Personalised recommendations", free: preview, pro: included },
     ],
   },
   {
@@ -121,6 +126,12 @@ function BenefitList({ items }: { items: string[] }) {
 
 function ProComparisonView({ user, onUserChange }: { user: AuthUser; onUserChange: (user: AuthUser) => void }) {
   const isPro = user.tier === "PRO"
+  const entry = (useLocation().state as { paywallEntry?: PaywallEntry } | null)?.paywallEntry ?? "direct"
+
+  // A Pro account is looking at its own plan, not a paywall.
+  useEffect(() => {
+    if (!isPro) Analytics.track("paywall_viewed", { entry })
+  }, [isPro, entry])
 
   return <section className="screen pro-comparison-screen" aria-labelledby="pro-comparison-heading">
     <Link className="settings-back-link" to={APP_PATHS.settings} state={{ focusEntry: "pro" }}

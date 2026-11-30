@@ -11,7 +11,7 @@ Paste, then replace the two bracketed lines with a real reviewer account. Delete
 >
 > Sign in: [reviewer email] / [reviewer password]. [This account is on the Free plan with sample games and plays.] A ShelfPick account is required because a purchase is attached to the account. Public registration is open (13+, email verification) if you prefer to create your own.
 >
-> To reach the paywall: open the Discover tab and tap "Compare Free and Pro" (the same link is on the Game Night screen). The Pro page lists what Pro unlocks and shows Pro Yearly and Pro Lifetime with the price from the App Store, a "Restore purchases" button, and links to the Terms of Use and Privacy Policy. In Settings, a Free account also shows an "Unlock ShelfPick Pro" card at the top.
+> To reach the paywall: open the Discover tab, choose "For You" and tap "See what Pro includes" below the three free picks. The Pro page lists what Pro unlocks and shows Pro Yearly and Pro Lifetime with the price from the App Store, a "Restore purchases" button, and links to the Terms of Use and Privacy Policy. In Settings, a Free account also shows an "Unlock ShelfPick Pro" card at the top.
 >
 > To buy: choose a plan on the Pro page and confirm in the App Store sheet with a sandbox Apple Account. After the purchase, Settings > Profile shows PRO and "Plan: ShelfPick Pro". Once Pro, Settings has a "ShelfPick Pro" group with "Your Pro plan", which opens the same page for Restore purchases and managing the subscription.
 >

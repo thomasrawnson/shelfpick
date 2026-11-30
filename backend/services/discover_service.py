@@ -12,6 +12,10 @@ from services.picker_service import PickerCriteria, PickerService
 
 
 DISCOVER_MODES = {"hot", "top100", "for_you"}
+# Off until an authorised rankings source is validated. The app has no tab for it while off.
+TOP_100_ENABLED = False
+# How many For You results an account without Pro receives; the rest are only counted.
+FREE_FOR_YOU_RESULTS = 3
 TOP_RANKED_POSITION = 100
 MIN_RANKED_GAMES_FOR_AFFINITY = 4
 RANKING_CONFIDENCE_COMPARISONS = 3

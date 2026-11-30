@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { login, register, resendVerification } from "../api/client"
 import { FieldValidationError } from "../api/request"
 import { saveToken, type AuthUser } from "../auth"
+import { Analytics } from "../analytics"
 import { registrationErrors } from "../auth-validation"
 import PasswordField from "./ui/PasswordField"
 import BrandLogo from "./ui/BrandLogo"
@@ -46,6 +47,7 @@ export default function AuthView({ onAuthenticated, sessionExpired }: Props) {
     setSubmitting(true)
     try {
       const result = mode === "login" ? await login(email.trim(), password) : await register(email.trim(), displayName, password, age13OrOver)
+      if (mode === "register") Analytics.track("account_created")
       if ("access_token" in result) {
         await saveToken(result.access_token)
         onAuthenticated(result.user)

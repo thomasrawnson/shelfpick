@@ -615,7 +615,7 @@ function App() {
                   votingEnabled={user.entitlements.includes("game_night_enhanced")}
                   onViewGame={openOwnedCollectionGame}
                   onViewShelf={() => navigate(APP_PATHS.shelfOwned)}
-                  onUnlockPro={() => navigate(APP_PATHS.settingsPro)}
+                  onUnlockPro={() => navigate(APP_PATHS.settingsPro, { state: { paywallEntry: "group_vote" } })}
                 />
                 </NeedsConnection>
               }
@@ -652,7 +652,7 @@ function App() {
                   onViewWishlist={() => {
                     navigate(APP_PATHS.shelfWishlist);
                   }}
-                  onUnlockPro={() => navigate(APP_PATHS.settingsPro)}
+                  onUnlockPro={() => navigate(APP_PATHS.settingsPro, { state: { paywallEntry: "discover" } })}
                   onPersonalize={() => navigate(APP_PATHS.settingsProfile)}
                 />
                 </NeedsConnection>

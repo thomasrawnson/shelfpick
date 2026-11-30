@@ -375,6 +375,8 @@ button.settings-row {
 .bgg-attribution { display: inline-flex; min-height: 44px; align-items: center; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-brand-artwork-surface); }
 .bgg-attribution:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
 .bgg-attribution img { width: 171px; height: auto; display: block; }
+/* On product screens the credit sits centred under the BoardGameGeek data it belongs to. */
+:is(.collection-screen, .discover-screen, .onboarding-card) > .bgg-attribution { display: flex; width: fit-content; margin: var(--space-5) auto 0; }
 
 .settings-back-link {
   display: inline-flex;

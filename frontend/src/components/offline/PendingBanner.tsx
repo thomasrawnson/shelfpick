@@ -27,7 +27,8 @@ function PendingBanner() {
       {failed.length > 0 && (
         <div className="sync-banner-row sync-banner-failed">
           <span>{failed.length} {failed.length === 1 ? "play" : "plays"} couldn't be saved</span>
-          <button type="button" className="sync-banner-button" onClick={() => navigate(APP_PATHS.plays)}>Review</button>
+          <button type="button" className="sync-banner-button" aria-label="Review plays that couldn't be saved"
+            onClick={() => navigate(APP_PATHS.plays)}>Review</button>
         </div>
       )}
     </div>

@@ -147,6 +147,74 @@ test("time bands avoid exact duration payloads", () => {
   assert.equal(core.timeBand(121), "over_120")
 })
 
+const names = calls => captured(calls).map(c => c[1])
+
+test("each funnel step is sent once per device, even across launches", () => {
+  const steps = [
+    ["account_created", undefined], ["collection_import_completed", { source: "manual", result_count: 1 }],
+    ["first_pick_shown", undefined], ["paywall_viewed", { entry: "discover" }],
+    ["purchase_completed", { product: "com.plutonightlabs.shelfpick.pro.yearly" }],
+  ]
+  const first = harness(optedIn())
+  first.analytics.start()
+  for (const [name, properties] of steps) { first.analytics.track(name, properties); first.analytics.track(name, properties) }
+  const next = harness(Object.fromEntries(first.store))
+  next.analytics.start()
+  for (const [name, properties] of steps) {
+    next.analytics.track(name, properties)
+    assert.equal(names(first.calls).filter(sent => sent === name).length, 1, name)
+    assert.ok(!names(next.calls).includes(name), `${name} sent again after relaunch`)
+  }
+})
+
+test("every collection source and paywall entry is accepted; anything else is not", () => {
+  for (const source of ["bgg", "bgstats", "manual"]) {
+    const { analytics, calls } = harness(optedIn())
+    analytics.start()
+    analytics.track("collection_import_completed", { source, result_count: 2 })
+    assert.deepEqual(captured(calls).at(-1)[2], { source, result_count: 2 })
+  }
+  for (const entry of core.PAYWALL_ENTRIES) {
+    assert.ok(core.guardProperties("paywall_viewed", { entry }), entry)
+  }
+  const { analytics, calls, store } = harness(optedIn())
+  analytics.start()
+  analytics.track("purchase_completed", { product: "tip.coffee" })
+  assert.ok(!names(calls).includes("purchase_completed"))
+  assert.equal(store.get(`${core.SENT_KEY_PREFIX}purchase_completed`), undefined, "a rejected event is not marked sent")
+})
+
+test("a funnel step taken without consent is neither sent nor marked as sent", () => {
+  const { analytics, calls, store } = harness({ [core.ANALYTICS_PREF_KEY]: "off" })
+  analytics.start()
+  analytics.track("first_pick_shown")
+  analytics.opened()
+  analytics.backgrounded()
+  assert.deepEqual(calls, [])
+  assert.deepEqual([...store.keys()], [core.ANALYTICS_PREF_KEY])
+  analytics.setEnabled(true)
+  analytics.track("first_pick_shown")
+  assert.equal(names(calls).filter(name => name === "first_pick_shown").length, 1)
+})
+
+test("second_session needs half an hour away, and is sent once", () => {
+  let clock = 1_000_000
+  const store = new Map(Object.entries(optedIn()))
+  const sent = []
+  const analytics = core.createAnalytics({
+    sdk: { init() {}, capture: name => sent.push(name), optIn() {}, optOut() {} },
+    storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+    appVersion: "abc1234", common: { environment: "dev", platform: "web" }, now: () => clock,
+  })
+  const away = ms => { analytics.backgrounded(); clock += ms; analytics.opened() }
+  analytics.start()
+  away(core.SESSION_GAP_MS - 1)
+  assert.ok(!sent.includes("second_session"))
+  away(core.SESSION_GAP_MS)
+  away(core.SESSION_GAP_MS * 5)
+  assert.equal(sent.filter(name => name === "second_session").length, 1)
+})
+
 function sourceFiles(dir) {
   return readdirSync(dir).flatMap(entry => {
     const path = join(dir, entry)
@@ -167,7 +235,7 @@ test("every event the code sends is in the catalogue, and no code bypasses the w
   for (const name of used) assert.ok(catalogue.includes(name), `${name} is sent but not in EVENT_SPECS`)
   // Lifecycle events are emitted inside the wrapper/bootstrap rather than by feature code.
   for (const name of catalogue) {
-    assert.ok(used.has(name) || /^app_/.test(name), `${name} is in EVENT_SPECS but never sent`)
+    assert.ok(used.has(name) || /^app_|^second_session$/.test(name), `${name} is in EVENT_SPECS but never sent`)
   }
 })
 

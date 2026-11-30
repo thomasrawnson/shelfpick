@@ -346,12 +346,9 @@ new pattern. The rules below apply to it now and are the reference when other sc
 - **Dynamic Type.** Sizes are rem and em. The choice grids reflow by container width in em: six across, then two rows of
   three (and complexity two by two, then one per row) at the accessibility sizes. The avatar is a 44pt target.
 - **Recently played** fades its right edge (a mask), so a cut-off title reads as "more", not as a fault.
-- **Typefaces (Tonight only).** `--font-tonight-display` is Fraunces (weight 600, the headline "What should we play?") and
-  `--font-tonight-body` is DM Sans (everything else on the screen). Both are variable Latin woff2 files in
-  `src/assets/fonts/`, bundled and precached, `font-display: swap`, with a system-font fallback stack, and no request
-  goes to a font host for them. The SIL OFL licence texts sit beside the files. The rest of the app still uses Lora and
-  Nunito Sans (loaded from Google Fonts); rolling the pair out repoints `--font-display` and `--font-ui` at these values
-  and removes the two Tonight tokens, and is an owner decision.
+- **Typefaces (SP-NEXT).** Tonight uses the same two voices as the rest of the app: Lora (`--font-display`) for the
+  headline and game names, Nunito Sans (`--font-ui`) for everything else. The earlier Fraunces and DM Sans pair and its
+  bundled files are removed.
 
 ## Five-tab shell — SP-UI-01 (17 November 2026)
 
@@ -394,7 +391,7 @@ and entitlement review. It does not change Black's current Free-and-Pro access.
 
 ## Typography
 
-**The Two-Voice Type Rule.** (Tonight alone uses Fraunces and DM Sans through `--font-tonight-display` and `--font-tonight-body`; see SP-UI-03.) Lora provides a considered editorial voice for page headings, section titles, game names and meaningful numeric highlights; Nunito Sans carries controls, body copy, metadata and navigation.
+**The Two-Voice Type Rule.** Lora provides a considered editorial voice for page headings, section titles, game names and meaningful numeric highlights; Nunito Sans carries controls, body copy, metadata and navigation.
 
 Keep the scale compact. The default page heading is 31px, screen headings commonly settle between 24px and 28px, and card titles sit near 18px. Body text is 16px; supporting text is 14px; metadata is 12px; overlines are 11px with generous tracking. Use weight and spacing before introducing a new size. Keep long titles to readable line lengths and allow wrapping instead of shrinking them into illegibility.
 

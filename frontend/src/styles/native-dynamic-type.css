@@ -21,7 +21,12 @@
   :root[data-native-ios] :is(.primary-button, .secondary-button, .ghost-button) {
     font-size: var(--text-support);
   }
-  
+  /* Buttons inside the For You note and lock: capped so "preferences" stays whole on a narrow screen. */
+  :root[data-native-ios] :is(.discover-personalisation-note, .discover-locked) :is(.primary-button, .secondary-button) {
+    padding-inline: var(--space-2);
+    font-size: min(var(--text-support), 9vw);
+  }
+
   :root[data-native-ios] .time-option strong { font-size: 1rem; }
   :root[data-native-ios] :is(.wishlist-card-body strong, .collection-game-info strong) {
     font-size: 1.058824rem;
@@ -56,15 +61,17 @@
     flex-wrap: wrap;
     overflow-x: hidden;
   }
+  /* Tab labels grow with the text size up to a share of the screen width (iOS caps its own tab bar),
+     so at the largest sizes the bar wraps to two rows and never hides the page above it. */
   :root[data-native-ios] .nav-button {
     flex: 1 0 max-content;
-    min-width: 3.5rem;
+    min-width: min(3.5rem, 18vw);
     max-width: 100%;
-    font-size: 0.764706rem;
+    font-size: min(0.764706rem, 5vw);
   }
   :root[data-native-ios] .nav-label {
     max-width: 100%;
-    font-size: 0.764706rem;
+    font-size: min(0.764706rem, 5vw);
     white-space: normal;
     overflow-wrap: anywhere;
     word-break: normal;

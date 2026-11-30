@@ -49,7 +49,7 @@ for (const scheme of ["dark", "light"] as const) {
 
     await page.getByRole("button", { name: "Tip jar" }).click()
     const tipJar = page.getByRole("dialog", { name: "Tip jar" })
-    await expect(tipJar.getByRole("button", { name: "Tip Coffee, £1.99" })).toBeVisible()
+    await expect(tipJar.getByRole("button", { name: "Tip Coffee, [tip price]" })).toBeVisible()
     await page.screenshot({ path: `${SHOTS}/tip-jar-390x844-${scheme}.png` })
     await tipJar.getByRole("button", { name: "Done" }).click()
 
@@ -77,7 +77,7 @@ test("A tip shows thanks, then the Supporter badge on the profile card", async (
   await openSettings(page, "dark")
   await page.getByRole("button", { name: "Tip jar" }).click()
   const tipJar = page.getByRole("dialog", { name: "Tip jar" })
-  await tipJar.getByRole("button", { name: "Tip Pint, £4.99" }).click()
+  await tipJar.getByRole("button", { name: "Tip Pint, [tip price]" }).click()
   await expect(tipJar.getByRole("status")).toContainText("Thank you!")
   await tipJar.getByRole("button", { name: "Done" }).click()
   await expect(page.getByRole("link", { name: /^Account, plan and log out: .+, Supporter$/ })).toBeVisible()

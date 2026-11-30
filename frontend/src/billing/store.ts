@@ -205,27 +205,20 @@ async function loadRevenueCat(): Promise<Sdk> {
   return sdkFromPlugin(Purchases as unknown as Sdk)
 }
 
-// Local development only: fixed prices so the paywall can be built and tested
-// in a browser. A "purchase" here still has to be confirmed by the server,
+// Local development only: placeholder price labels so the paywall can be built and tested
+// in a browser. Real prices always come from the App Store. A "purchase" here still has to be confirmed by the server,
 // which only trusts RevenueCat, so it never unlocks Pro by itself.
-const DEV_TIP_PRICES: Record<(typeof TIP_PRODUCT_IDS)[number], string> = {
-  "tip.coffee": "£1.99",
-  "tip.pint": "£4.99",
-  "tip.gamenight": "£9.99",
-}
-
 const developmentStore: ProStore = {
   bind: async () => {},
   loadOffers: async () => [
-    { id: "yearly", price: "£3.99", handle: null },
-    { id: "lifetime", price: "£9.99", handle: null },
+    { id: "yearly", price: "[yearly price]", handle: null },
+    { id: "lifetime", price: "[lifetime price]", handle: null },
   ],
   purchase: async () => "purchased",
   restore: async () => {},
-  // The tip prices are the only hard-coded ones; the real store returns its own localised strings.
   loadTipProducts: async ids => TIP_PRODUCT_IDS
     .filter(id => ids.includes(id))
-    .map(id => ({ id, priceString: DEV_TIP_PRICES[id], handle: null })),
+    .map(id => ({ id, priceString: "[tip price]", handle: null })),
   purchaseTip: () => new Promise(resolve => setTimeout(() => resolve("purchased"), 600)),
   managementUrl: async () => null,
 }

@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 
+import pytest
 from fastapi.testclient import TestClient
 
 from api.current_user import get_current_user
@@ -27,18 +28,63 @@ class FakeDiscoverService:
         )
 
 
-def test_free_user_sees_for_you_as_locked_by_central_entitlement():
-    service = FakeDiscoverService()
-    app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(tier="FREE")
-    app.dependency_overrides[get_discover_service] = lambda: service
+class FullDiscoverService(FakeDiscoverService):
+    def __init__(self, total=10):
+        super().__init__()
+        self.total = total
 
+    def get_recommendation_result(self, mode="hot", limit=10):
+        self.calls.append((mode, limit))
+        return DiscoverRecommendationResult(
+            recommendations=[{"rank": rank} for rank in range(min(self.total, limit))],
+            personalisation="personalised",
+            signals=("collection",),
+        )
+
+
+def get_for_you(tier, service, **params):
+    app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(tier=tier)
+    app.dependency_overrides[get_discover_service] = lambda: service
     try:
-        response = client.get("/discover", params={"mode": "for_you"})
+        return client.get(
+            "/discover",
+            params={"mode": "for_you", **params},
+            headers={"Origin": "http://localhost:5173"},
+        )
     finally:
         app.dependency_overrides.clear()
 
-    assert response.status_code == 403
-    assert service.calls == []
+
+@pytest.mark.parametrize("limit", [4, 10, 20])
+def test_free_user_receives_only_the_first_three_for_you_results(limit):
+    response = get_for_you("FREE", FullDiscoverService(total=20), limit=limit)
+
+    assert response.status_code == 200
+    assert response.json() == [{"rank": 0}, {"rank": 1}, {"rank": 2}]
+    assert response.headers["x-shelfpick-locked-results"] == str(limit - 3)
+    exposed = response.headers["access-control-expose-headers"].lower()
+    assert "x-shelfpick-locked-results" in exposed
+
+
+def test_free_user_cannot_widen_or_page_past_the_preview():
+    response = get_for_you("FREE", FullDiscoverService(), limit=20, offset=3)
+
+    assert response.json() == [{"rank": 0}, {"rank": 1}, {"rank": 2}]
+
+
+@pytest.mark.parametrize("total", [0, 2, 3])
+def test_free_user_with_three_or_fewer_results_has_nothing_locked(total):
+    response = get_for_you("FREE", FullDiscoverService(total=total))
+
+    assert len(response.json()) == total
+    assert response.headers["x-shelfpick-locked-results"] == "0"
+
+
+def test_pro_user_receives_every_for_you_result():
+    response = get_for_you("PRO", FullDiscoverService())
+
+    assert len(response.json()) == 10
+    assert response.headers["x-shelfpick-locked-results"] == "0"
 
 
 def test_pro_user_can_load_personalized_discover():
@@ -117,7 +163,4 @@ def test_top100_is_unavailable_without_calling_discover_service():
     finally:
         app.dependency_overrides.clear()
 
-    assert response.status_code == 503
-    assert response.json() == {
-        "detail": "Top 100 is temporarily unavailable during private beta."
-    }
+    assert response.status_code == 404
