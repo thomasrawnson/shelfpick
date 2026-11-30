@@ -7,6 +7,7 @@ import type { PlayPayload } from "../offline/play-queue"
 import { resetConfirmationBody } from "../reset-link"
 import {
   clearToken,
+  saveToken,
   getToken,
   type AuthResult,
   type AuthUser,
@@ -736,6 +737,18 @@ Promise<AuthUser> {
   }
 
   return response.json()
+}
+
+// A new token with a full lifetime. Called while the app is in use, so a session in use does not expire.
+export async function refreshSession(): Promise<void> {
+  const token = getToken()
+  const response = await apiFetch("/auth/refresh", { method: "POST" })
+  if (!response.ok) {
+    throw new Error(await readError(response, "Couldn't renew your session."))
+  }
+  const result: AuthResult = await response.json()
+  // Signed out, or signed in again, while the request was out: keep that.
+  if (getToken() === token) await saveToken(result.access_token)
 }
 
 export async function getPlayerStats(

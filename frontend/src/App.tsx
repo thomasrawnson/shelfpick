@@ -20,7 +20,7 @@ import {
 import { SessionExpiredError } from "./api/request";
 import RetryNotice from "./components/ui/RetryNotice";
 import BrandLogo from "./components/ui/BrandLogo";
-import { getMe, sendFeedback } from "./api/client";
+import { getMe, refreshSession, sendFeedback } from "./api/client";
 import { isUnreachableError } from "./offline/connectivity";
 import { clearAllSavedCopies } from "./offline/cache";
 import { clearPlayQueue } from "./offline/play-queue";
@@ -353,8 +353,25 @@ function App() {
     if (user) saveSessionUser(user);
   }, [user]);
 
-  // Feedback written offline is sent once this account is signed in and online.
   const userId = user?.id;
+
+  // Renew the session on opening the app and on each return to it. A failed renewal changes nothing:
+  // the next one tries again, and an expired or revoked session is handled like any other 401.
+  useEffect(() => {
+    if (userId === undefined) return;
+    const renew = () => {
+      if (document.visibilityState === "visible") void refreshSession().catch(() => {});
+    };
+    renew();
+    window.addEventListener("online", renew);
+    document.addEventListener("visibilitychange", renew);
+    return () => {
+      window.removeEventListener("online", renew);
+      document.removeEventListener("visibilitychange", renew);
+    };
+  }, [userId]);
+
+  // Feedback written offline is sent once this account is signed in and online.
   useEffect(() => {
     if (userId === undefined) return;
     const flush = () => { void flushFeedbackOutbox(userId, sendFeedback); };
