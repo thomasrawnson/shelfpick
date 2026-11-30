@@ -52,6 +52,7 @@ import { useOnline } from "../offline/connectivity"
 import { usePlaySync } from "../offline/play-sync-context"
 import NotSavedYet from "./offline/NotSavedYet"
 import SavedCopyNotice from "./offline/SavedCopyNotice"
+import BggAttribution from "./ui/BggAttribution"
 import { readShelfLayout, saveShelfLayout } from "../shelf-layout"
 
 export type CollectionSection =
@@ -1103,6 +1104,7 @@ function CollectionView({
           )
         }
       />
+      <BggAttribution />
     </section>
   )
 }

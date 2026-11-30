@@ -11,6 +11,7 @@ import {
   type DiscoverPersonalisationStatus,
   type DiscoverRecommendation,
 } from "../api/client"
+import BggAttribution from "./ui/BggAttribution"
 import ChoiceGroup from "./ui/ChoiceGroup"
 import OverflowMenu from "./ui/OverflowMenu"
 import UndoToast from "./ui/UndoToast"
@@ -394,6 +395,7 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
             </section>
           )}
       </>
+      <BggAttribution />
       {hidden && (
         <UndoToast
           message={`Hidden ${hidden.recommendation.game.name}`}

@@ -4,6 +4,7 @@ import { addGameToCollection, completeOnboarding, searchBGGGames, syncBGGCollect
 import type { AuthUser } from "../auth"
 import BrandLogo from "./ui/BrandLogo"
 import AvatarPicker from "./ui/AvatarPicker"
+import BggAttribution from "./ui/BggAttribution"
 import type { AvatarId } from "../avatar-catalog"
 import { Analytics, timeBand } from "../analytics"
 import { APP_PATHS } from "../routes"
@@ -153,6 +154,7 @@ function OnboardingView({ displayName, onComplete, hidden = false, restoreAccoun
       <p className="onboarding-import-note">Have plays in BG Stats? After setup, import your BG Stats JSON in Settings → Collection &amp; Data. You can do both imports later.</p>
       <button type="button" className="secondary-button onboarding-next" onClick={() => { setError(""); setStep(2) }}>Continue</button>
       <button type="button" className="onboarding-skip" onClick={() => { setError(""); setStep(2) }}>Skip for now</button>
+      <BggAttribution />
     </div>}
     {step === 2 && <div className="onboarding-card">
       <h2>Your usual table</h2>
