@@ -1,7 +1,3 @@
-import { existsSync } from "node:fs"
-import path from "node:path"
-import { fileURLToPath } from "node:url"
-
 import { expect, test, type Page } from "@playwright/test"
 
 import { ANALYTICS_ANSWERED, logIn } from "./support"
@@ -56,7 +52,6 @@ for (const scheme of ["light", "dark"] as const) {
   })
 }
 
-const FONT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/assets/fonts")
 
 async function openTonight(page: Page, scheme: "light" | "dark") {
   await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" })
@@ -209,42 +204,27 @@ for (const scheme of ["light", "dark"] as const) {
   })
 }
 
-test("Fraunces on the headline and DM Sans elsewhere, loaded from the bundle with no external font request", async ({ page }) => {
-  const requests: Array<{ url: string; type: string }> = []
-  page.on("request", (request) => requests.push({ url: request.url(), type: request.resourceType() }))
-  await openTonight(page, "light")
-  await page.evaluate(() => document.fonts.ready)
+for (const scheme of ["light", "dark"] as const) {
+  test(`${scheme}: Tonight uses only Lora (headline, game names) and Nunito Sans`, async ({ page }) => {
+    await openTonight(page, scheme)
+    await expect(page.getByText("Recently played")).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
 
-  const fonts = await page.evaluate(() => [...document.fonts].filter((face) => /Fraunces|DM Sans/.test(face.family)).map((face) => `${face.family}:${face.status}`))
-  expect(fonts.sort()).toEqual(["DM Sans:loaded", "Fraunces:loaded"])
+    // Every element on the screen that draws text, by the first family it asks for.
+    const used = await page.locator(".tonight-screen").evaluate((screen) => [screen, ...screen.querySelectorAll("*")]
+      .filter((element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim()))
+      .map((element) => getComputedStyle(element).fontFamily.split(",")[0].replaceAll('"', "").trim()))
+    expect([...new Set(used)].sort()).toEqual(["Lora", "Nunito Sans"])
 
-  const families = await page.evaluate(() => {
-    const family = (selector: string) => getComputedStyle(document.querySelector(selector)!).fontFamily
-    const weight = getComputedStyle(document.querySelector(".tonight-header h1")!).fontWeight
-    return {
-      headline: family(".tonight-header h1"),
-      weight,
-      label: family(".tonight-label"),
-      chip: family(".tonight-choice strong"),
-      button: family(".tonight-actions .primary-button"),
-      row: family(".tonight-row"),
+    const family = (selector: string) => page.locator(selector).first().evaluate((element) => getComputedStyle(element).fontFamily)
+    for (const display of [".tonight-header h1", ".tonight-recent-name"]) expect(await family(display)).toMatch(/^"?Lora/)
+    for (const ui of [".tonight-label", ".tonight-choice strong", ".tonight-actions .primary-button", ".tonight-row"]) {
+      expect(await family(ui)).toMatch(/^"?Nunito Sans/)
     }
+    expect(await page.evaluate(() => [...document.fonts].filter((face) => /Fraunces|DM Sans/.test(face.family)).length)).toBe(0)
+    await page.screenshot({ path: `../docs/screenshots/sp-next/tonight-fonts-${scheme}.png` })
   })
-  expect(families.headline).toMatch(/^Fraunces/)
-  expect(families.weight).toBe("600")
-  for (const other of [families.label, families.chip, families.button, families.row]) expect(other).toMatch(/^"?DM Sans"?/)
-
-  const fontFiles = requests.filter((request) => request.type === "font").map((request) => new URL(request.url))
-  const mine = fontFiles.filter((url) => /Fraunces|DMSans/i.test(url.pathname))
-  expect(mine.length).toBe(2)
-  for (const url of mine) expect(url.origin).toBe(new URL(page.url()).origin)
-  // Nothing for these two families is asked of Google Fonts (the older Lora and Nunito Sans still are).
-  expect(requests.filter((request) => /fonts\.(googleapis|gstatic)\.com/.test(request.url) && /Fraunces|DM\+Sans|DM%20Sans/i.test(request.url))).toEqual([])
-
-  for (const file of ["Fraunces-latin-wght.woff2", "DMSans-latin-wght.woff2", "Fraunces-OFL.txt", "DMSans-OFL.txt"]) {
-    expect(existsSync(path.join(FONT_DIR, file)), file).toBe(true)
-  }
-})
+}
 
 // Native iOS Dynamic Type at the accessibility sizes: the same emulation dynamic-type.spec.ts uses.
 for (const size of [{ name: "AX1", px: 28 }, { name: "AX3", px: 40 }, { name: "AX5", px: 53 }]) {

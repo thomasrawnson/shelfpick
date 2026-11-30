@@ -3,11 +3,11 @@
    - Selected = primary-soft fill + Forest edge + a drawn check, so the state is not colour-only.
    - Only tappable options (choices, the primary button) keep a filled background; the rest are plain rows.
    - One section-label style (.tonight-label).
-   - Fraunces for the headline and DM Sans for everything else, from the self-hosted files.
+   - The app's two voices: Lora (--font-display) for the headline and game names, Nunito Sans (--font-ui) elsewhere.
    All sizes are rem/em so the screen follows Dynamic Type; the choice grids reflow by container width in em. */
 
 .tonight-screen {
-  font-family: var(--font-tonight-body);
+  font-family: var(--font-ui);
 }
 
 .tonight-screen button,
@@ -19,7 +19,7 @@
 .tonight-screen .tonight-header { margin: 0 0 20px; padding-right: 56px; text-align: left; }
 .tonight-screen .tonight-header h1 {
   margin: 0;
-  font-family: var(--font-tonight-display);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.625rem;
   line-height: 1.15;
@@ -32,7 +32,7 @@
 .tonight-label {
   margin: 0;
   color: var(--color-text-support);
-  font-family: var(--font-tonight-body);
+  font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.3;
@@ -190,7 +190,7 @@
 .tonight-recent-cover { display: block; width: 96px; aspect-ratio: 1; overflow: hidden; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 14px; }
 .tonight-recent-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tonight-recent-cover .game-artwork-placeholder { width: 100%; height: 100%; }
-.tonight-recent-name { font-size: 0.8125rem; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.tonight-recent-name { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; word-break: normal; hyphens: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .tonight-choice,

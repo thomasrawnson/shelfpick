@@ -102,9 +102,7 @@ The existing `--sp-*`, `--shelfpick-*`, `--text-primary/secondary/muted/accent`,
 tokens centrally. They are compatibility names, not separate palettes. Use
 `--color-*` for new work. In particular, `--card` means a surface, not heading text.
 
-Type tokens: `--font-display` (Lora) and `--font-ui` (Nunito Sans) are the app voices. SP-UI-03 adds
-`--font-tonight-display` (Fraunces) and `--font-tonight-body` (DM Sans), self-hosted from `src/assets/fonts/` under the
-SIL OFL (licence texts beside the files), used on Tonight only until the owner decides to roll them out.
+Type tokens: `--font-display` (Lora) and `--font-ui` (Nunito Sans) are the app voices, on every screen.
 
 Spacing: `--space-1` through `--space-6` = 4, 8, 12, 16, 24, 32px.
 Radii: `--radius-sm/md/lg` = 8, 12, 16px. Existing bespoke geometry is retained
