@@ -106,7 +106,7 @@ def get_settings() -> Settings:
     access_token_minutes = int(
         os.getenv(
             "ACCESS_TOKEN_MINUTES",
-            "1440",
+            "129600",
         )
     )
 

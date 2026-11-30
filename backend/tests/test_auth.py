@@ -1181,6 +1181,58 @@ def test_logout_all_revokes_existing_token(client: TestClient):
     ).status_code == 200
 
 
+def bearer(token: str) -> dict[str, str]:
+    return {"Authorization": f"Bearer {token}"}
+
+
+def test_refresh_gives_a_new_ninety_day_token(client: TestClient):
+    login = register_verified_user(client)
+    user_id = login.json()["user"]["id"]
+    now = datetime.now(timezone.utc)
+    nearly_expired = jwt.encode(
+        {
+            "sub": str(user_id),
+            "iat": now - timedelta(days=89),
+            "exp": now + timedelta(minutes=5),
+            "iss": JWT_ISSUER,
+            "ver": 0,
+        },
+        settings.jwt_secret,
+        algorithm=JWT_ALGORITHM,
+    )
+
+    response = client.post("/auth/refresh", headers=bearer(nearly_expired))
+
+    assert response.status_code == 200
+    assert response.json()["user"] == login.json()["user"]
+    renewed = response.json()["access_token"]
+    claims = jwt.decode(renewed, settings.jwt_secret, algorithms=[JWT_ALGORITHM])
+    assert claims["exp"] - claims["iat"] == settings.access_token_minutes * 60
+    assert client.get("/auth/me", headers=bearer(renewed)).status_code == 200
+
+
+def test_refresh_rejects_missing_expired_and_revoked_tokens(client: TestClient):
+    login = register_verified_user(client)
+    now = datetime.now(timezone.utc)
+    expired = jwt.encode(
+        {
+            "sub": str(login.json()["user"]["id"]),
+            "iat": now - timedelta(days=91),
+            "exp": now - timedelta(days=1),
+            "iss": JWT_ISSUER,
+            "ver": 0,
+        },
+        settings.jwt_secret,
+        algorithm=JWT_ALGORITHM,
+    )
+    token = login.json()["access_token"]
+
+    assert client.post("/auth/refresh").status_code == 401
+    assert client.post("/auth/refresh", headers=bearer(expired)).status_code == 401
+    assert client.post("/auth/logout-all", headers=bearer(token)).status_code == 200
+    assert client.post("/auth/refresh", headers=bearer(token)).status_code == 401
+
+
 def test_password_reset_revokes_existing_token(
     client: TestClient,
     monkeypatch: pytest.MonkeyPatch,

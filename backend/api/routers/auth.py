@@ -204,6 +204,16 @@ def user_response(
     )
 
 
+def signed_in_response(user: User) -> AuthResponse:
+    return AuthResponse(
+        access_token=create_access_token(
+            user.id,
+            user.token_version,
+        ),
+        user=user_response(user),
+    )
+
+
 @router.post(
     "/register",
     response_model=AuthResponse | RegistrationResponse,
@@ -389,15 +399,7 @@ def login(
         "login:email", email
     )
 
-    token = create_access_token(
-        user.id,
-        user.token_version,
-    )
-
-    return AuthResponse(
-        access_token=token,
-        user=user_response(user),
-    )
+    return signed_in_response(user)
 
 @router.post(
     "/onboarding/complete",
@@ -734,6 +736,16 @@ def me(
     return user_response(
         current_user
     )
+
+
+@router.post("/refresh", response_model=AuthResponse)
+def refresh_session(
+    current_user: User = Depends(
+        get_current_user
+    ),
+):
+    """A new token with a full lifetime, so a session in use does not expire."""
+    return signed_in_response(current_user)
 
 
 @router.post("/logout-all", response_model=MessageResponse)

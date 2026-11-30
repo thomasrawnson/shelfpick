@@ -22,7 +22,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: ACCESS_TOKEN_MINUTES
-        value: "1440"
+        value: "129600"
       - key: AI_PICKER_ENABLED
         value: "false"
       - key: EXPORT_COVER_ARTWORK_ENABLED

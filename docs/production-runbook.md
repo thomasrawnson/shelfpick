@@ -156,7 +156,11 @@ until the reviewed Blueprint is applied in a later, explicitly authorized step.
    `EMAIL_FROM` and `BGG_API_TOKEN`.
    `APP_ENV` must be `production`; `DATABASE_URL` must link to
    `board-game-picker-db`; `CORS_ORIGINS` and `FRONTEND_URL` must equal the
-   frontend HTTPS origin. Confirm `EMAIL_FROM` uses the verified ShelfPick
+   frontend HTTPS origin. `ACCESS_TOKEN_MINUTES` is `129600` (90 days): the app
+   renews the session through `POST /auth/refresh` each time it is opened, so
+   deploy an API that has that route before releasing the app that calls it.
+   Password reset, **Log out all sessions** and account deletion end every
+   session; changing `JWT_SECRET` ends all sessions for all accounts. Confirm `EMAIL_FROM` uses the verified ShelfPick
    sender domain. A present key with a blank value does not pass this check.
 6. In each service's **Settings > Custom Domains**, record the hostname and
    confirm **Verified** with an active TLS certificate. Check that HTTP
