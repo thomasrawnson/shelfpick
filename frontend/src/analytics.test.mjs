@@ -167,7 +167,7 @@ test("every event the code sends is in the catalogue, and no code bypasses the w
   for (const name of used) assert.ok(catalogue.includes(name), `${name} is sent but not in EVENT_SPECS`)
   // Lifecycle events are emitted inside the wrapper/bootstrap rather than by feature code.
   for (const name of catalogue) {
-    assert.ok(used.has(name) || /^app_/.test(name), `${name} is in EVENT_SPECS but never sent`)
+    assert.ok(used.has(name) || /^app_|^second_session$/.test(name), `${name} is in EVENT_SPECS but never sent`)
   }
 })
 

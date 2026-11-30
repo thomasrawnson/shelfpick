@@ -4,7 +4,7 @@ Draft for the owner. Not legal advice. Checked 2026-11-17 against Apple's App Pr
 
 ## What is collected
 
-Anonymous events listed in `tracking-plan.md`, sent to PostHog EU Cloud (`eu.i.posthog.com`). Each carries a random ID that PostHog generates and stores in the app's local storage (no cookies), the event name, the listed properties, `environment`, `platform`, `app_version`, and standard SDK device context (OS and version, device model, browser/WebView, language, timezone, screen size). No email, name, account ID, typed text, game names, or IDFA. No `identify` call; person profiles are off. PostHog's server may derive approximate location from the IP address: enable **Discard client IP data** in the PostHog project settings (owner action, not done here).
+Anonymous events listed in `tracking-plan.md`, sent to PostHog EU Cloud (`eu.i.posthog.com`). Each carries a random ID that PostHog generates and stores in the app's local storage (no cookies), the event name, the listed properties, `environment`, `platform`, `app_version`, and standard SDK device context (OS and version, device model, browser/WebView, language, timezone, screen size). No email, name, account ID, typed text, game names, or IDFA. The funnel events (SP-NEXT) add that an account was registered, which way into the Pro page was used and, after a Pro purchase, the product bought. No `identify` call; person profiles are off. PostHog's server may derive approximate location from the IP address: enable **Discard client IP data** in the PostHog project settings (owner action, not done here).
 
 ## App Store privacy label
 
@@ -13,6 +13,8 @@ Anonymous events listed in `tracking-plan.md`, sent to PostHog EU Cloud (`eu.i.p
 | Usage Data > Product Interaction ("app launches, taps, clicks ... how the user interacts with the app") | Yes | No (no account or identity is attached) | No | Analytics |
 | Identifiers > Device ID ("advertising identifier, or other device-level ID") | Yes: the random PostHog ID is a device-level ID | See note | No | Analytics |
 | Diagnostics (Other Diagnostic Data) | Arguably: app build and OS/device model sent as event context. Not crash or performance data | No | No | Analytics |
+
+**Owner decision (SP-NEXT):** `purchase_completed` sends the Pro product ID to PostHog. Check whether the label needs Purchases > Purchase History with the purpose Analytics, not linked, before releasing the build that sends it.
 
 Not used for tracking: no data is combined with third-party data for advertising or shared with a data broker, and there is no IDFA or ATT prompt.
 

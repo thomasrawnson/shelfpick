@@ -174,7 +174,8 @@ function LockedPreview() {
         <li><strong>Filters</strong> Narrow every chart by dates, player, place and group size.</li>
         <li><strong>Help my H-index</strong> A Picker option that favours games moving your H-index.</li>
       </ul>
-      <button type="button" className="secondary-button" onClick={() => navigate(APP_PATHS.settingsPro)}>
+      <button type="button" className="secondary-button"
+        onClick={() => navigate(APP_PATHS.settingsPro, { state: { paywallEntry: "stats" } })}>
         See what Pro includes
       </button>
     </section>

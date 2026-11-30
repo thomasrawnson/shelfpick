@@ -203,6 +203,7 @@ function PickerView({
       setNoMatchGuidance(null);
       setMatchIndex(0);
       setStep("reveal");
+      Analytics.track("first_pick_shown");
     } catch (err) {
       console.error(err);
       setError(err instanceof Error ? err.message : "Couldn't find a game. Please try again.");

@@ -4,7 +4,7 @@ export type PlanId = "lifetime" | "yearly"
 
 export type PlanOffer = {
   id: PlanId
-  // Localised price string from the App Store, e.g. "£9.99".
+  // Localised price string from the App Store.
   price: string
   // Opaque handle the purchase layer needs to buy this plan.
   handle: unknown

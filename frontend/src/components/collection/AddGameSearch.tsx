@@ -178,6 +178,7 @@ function AddGameSearch({
       if (destination === "owned") {
         onGameAdded(game)
         Analytics.track("game_added", { source: "collection_search" })
+        Analytics.track("collection_import_completed", { source: "manual", result_count: 1 })
       } else {
         Analytics.track("wishlist_added", { source: "collection_search" })
       }

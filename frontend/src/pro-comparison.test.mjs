@@ -90,7 +90,7 @@ test("comparison distinguishes Pro gates and free phone voting", () => {
   const markup = render(ProComparisonView, { user })
   const row = name => markup.match(new RegExp(`<tr><th scope="row"><span>${name}<\\/span>.*?<\\/th>(.*?)<\\/tr>`))?.[1]
   assert.match(row("Picker ranking influence"), /Not included.*Included/)
-  assert.match(row("Discover For You"), /Not included.*Included/)
+  assert.match(row("Discover For You"), /First 3 picks.*Included/)
   assert.match(row("Live play timer"), /Not included.*Included/)
   assert.match(row("Help my H-index"), /Not included.*Included/)
   assert.match(row("Trends and H-index"), /Included.*Included/)

@@ -13,11 +13,9 @@ test("public registration requires verification without exposing account existen
   assert.match(authSource, /role="status"/)
 })
 
-test("Top 100 implementation remains unavailable while V1 tabs omit it", () => {
-  assert.match(discoverSource, /Top 100 is temporarily unavailable/)
-  assert.match(discoverSource, /authorised official rankings source/)
-  assert.match(discoverSource, /selectMode\("hot"\)/)
-  assert.doesNotMatch(discoverSource.match(/const tabs:[\s\S]*?\]/)?.[0] ?? "", /top100/)
+test("Top 100 has no tab while it is off, and no unavailable notice", () => {
+  assert.match(discoverSource, /const TOP_100_ENABLED = false/)
+  assert.doesNotMatch(discoverSource, /unavailable|authorised official rankings/i)
 })
 
 test("verification failure distinguishes invalid expired or reused links", () => {

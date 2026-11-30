@@ -25,6 +25,8 @@ export type FlowDeps = {
   syncBilling: () => Promise<BillingAccount>
   // Re-reads the signed-in user so the whole app sees the new plan.
   refreshUser: () => Promise<void>
+  // The App Store completed a new purchase. Not called for restores or purchases awaiting approval.
+  onPurchased?: (plan: PlanOffer["id"]) => void
   wait?: (ms: number) => Promise<void>
 }
 
@@ -69,6 +71,7 @@ export async function buyPlan(deps: FlowDeps, plan: PlanOffer): Promise<FlowResu
   }
   if (outcome === "cancelled") return { kind: "cancelled" }
   if (outcome === "pending") return { kind: "pending" }
+  deps.onPurchased?.(plan.id)
   try {
     return confirmed(await confirmWithServer(deps), { kind: "unconfirmed" })
   } catch (error) {

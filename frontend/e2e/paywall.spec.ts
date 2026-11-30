@@ -81,18 +81,18 @@ for (const account of ["free", "pro"] as const) {
           if (account === "free") {
             await expect(page.getByRole("heading", { name: "Get ShelfPick Pro" })).toBeVisible()
             const yearly = paywall.getByRole("article", { name: "Pro Yearly" })
-            await expect(yearly.getByText("£3.99", { exact: true })).toBeVisible()
+            await expect(yearly.getByText("[yearly price]", { exact: true })).toBeVisible()
             await expect(yearly.getByText("per year, renews automatically", { exact: true })).toBeVisible()
-            await expect(yearly.getByRole("button", { name: "Subscribe, £3.99 a year" })).toBeEnabled()
+            await expect(yearly.getByRole("button", { name: "Subscribe, [yearly price] a year" })).toBeEnabled()
             const lifetime = paywall.getByRole("article", { name: "Pro Lifetime" })
-            await expect(lifetime.getByText("£9.99", { exact: true })).toBeVisible()
+            await expect(lifetime.getByText("[lifetime price]", { exact: true })).toBeVisible()
             await expect(lifetime.getByText("one-time purchase", { exact: true })).toBeVisible()
-            await expect(lifetime.getByRole("button", { name: "Buy for £9.99" })).toBeEnabled()
+            await expect(lifetime.getByRole("button", { name: "Buy for [lifetime price]" })).toBeEnabled()
             await expect(paywall.getByRole("button", { name: "Restore purchases" })).toBeVisible()
           } else {
             await expect(page.getByText("Pro Yearly is active", { exact: true })).toBeVisible()
             await expect(paywall.getByRole("link", { name: "Manage subscription" })).toBeVisible()
-            await expect(paywall.getByRole("button", { name: "Subscribe, £3.99 a year" })).toHaveCount(0)
+            await expect(paywall.getByRole("button", { name: "Subscribe, [yearly price] a year" })).toHaveCount(0)
           }
 
           // Required disclosures and legal links are on the screen, not behind a tap.
@@ -127,21 +127,21 @@ test.describe("purchase flow in the browser (development store, mocked server)",
     const proAccount = { ...FREE_ACCOUNT, pro: true, source: "purchase", plan: "LIFETIME" }
     const mock = await mockBilling(page, { syncBody: proAccount, proAfterSync: true })
     await openPaywall(page)
-    await page.getByRole("button", { name: /Buy for £9.99/ }).click()
+    await page.getByRole("button", { name: /Buy for \[lifetime price\]/ }).click()
     await expect(page.getByText("Pro is active on your account. Thank you for supporting ShelfPick.")).toBeVisible()
     expect(mock.syncs).toBeGreaterThanOrEqual(1)
     await expect(page.getByText("Pro is active", { exact: false }).first()).toBeVisible()
-    await expect(page.getByRole("button", { name: /Buy for £9.99/ })).toHaveCount(0)
+    await expect(page.getByRole("button", { name: /Buy for \[lifetime price\]/ })).toHaveCount(0)
   })
 
   test("a purchase the server cannot confirm never turns Pro on", async ({ page }) => {
     const mock = await mockBilling(page)
     await openPaywall(page)
-    await page.getByRole("button", { name: /Subscribe, £3.99 a year/ }).click()
+    await page.getByRole("button", { name: /Subscribe, \[yearly price\] a year/ }).click()
     await expect(page.getByText(/hasn’t confirmed it yet/)).toBeVisible({ timeout: 15_000 })
     expect(mock.syncs).toBe(4)
     await expect(page.getByText("You’re on Free")).toBeVisible()
-    await expect(page.getByRole("button", { name: /Buy for £9.99/ })).toBeEnabled()
+    await expect(page.getByRole("button", { name: /Buy for \[lifetime price\]/ })).toBeEnabled()
   })
 
   test("Restore with nothing to restore says so", async ({ page }) => {
@@ -197,7 +197,7 @@ test.describe("Dynamic Type", () => {
     })
     await mockBilling(page)
     await openPaywall(page)
-    await expect(page.getByRole("button", { name: /Subscribe, £3.99 a year/ })).toBeVisible()
+    await expect(page.getByRole("button", { name: /Subscribe, \[yearly price\] a year/ })).toBeVisible()
     await expect(page.getByRole("button", { name: "Restore purchases" })).toBeVisible()
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow).toBeLessThanOrEqual(0)

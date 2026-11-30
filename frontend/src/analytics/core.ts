@@ -8,6 +8,10 @@ type PropertySpec =
   | { kind: "count" } // whole number 0..999: a count or a bucket, never an ID
   | { kind: "boolean" }
 
+// Where someone was when they opened the Pro page.
+export const PAYWALL_ENTRIES = ["settings", "profile", "discover", "group_vote", "stats", "direct"] as const
+export type PaywallEntry = (typeof PAYWALL_ENTRIES)[number]
+
 const TIME_BANDS = ["any", "up_to_30", "up_to_60", "up_to_90", "up_to_120", "over_120"] as const
 const count: PropertySpec = { kind: "count" }
 const timeBandSpec: PropertySpec = { kind: "enum", values: TIME_BANDS }
@@ -20,10 +24,15 @@ export const EVENT_SPECS = {
   app_updated: {},
   app_opened: {},
   app_backgrounded: {},
-  onboarding_completed: { player_count: count, time_band: timeBandSpec },
-  collection_import_completed: {
-    source: oneOf("onboarding_bgg", "settings_bgg", "settings_bgstats"), result_count: count,
+  second_session: {},
+  account_created: {},
+  first_pick_shown: {},
+  paywall_viewed: { entry: oneOf(...PAYWALL_ENTRIES) },
+  purchase_completed: {
+    product: oneOf("com.plutonightlabs.shelfpick.pro.yearly", "com.plutonightlabs.shelfpick.pro.lifetime"),
   },
+  onboarding_completed: { player_count: count, time_band: timeBandSpec },
+  collection_import_completed: { source: oneOf("bgg", "bgstats", "manual"), result_count: count },
   game_added: { source: oneOf("onboarding_search", "collection_search", "wishlist_move") },
   wishlist_added: { source: oneOf("discover", "collection_search") },
   pick_started: { source: oneOf("pick"), player_count: count, time_band: timeBandSpec },
@@ -35,6 +44,13 @@ export const EVENT_SPECS = {
 } as const satisfies Record<string, Record<string, PropertySpec>>
 
 export type EventName = keyof typeof EVENT_SPECS
+
+// Funnel steps: each is sent the first time it happens on a device with analytics on, then never again.
+// (`app_installed`, the first open, is already sent once by the launch check below.)
+export const ONCE_EVENTS: ReadonlySet<string> = new Set<EventName>([
+  "second_session", "account_created", "collection_import_completed",
+  "first_pick_shown", "paywall_viewed", "purchase_completed",
+])
 
 type Value<S extends PropertySpec> =
   S extends { kind: "enum"; values: readonly (infer V)[] } ? V
@@ -64,6 +80,10 @@ export type KeyValueStore = {
 
 export const ANALYTICS_PREF_KEY = "shelfpick.analytics.enabled"
 const INSTALLED_VERSION_KEY = "shelfpick.analytics.installed-version"
+const LAST_ACTIVE_KEY = "shelfpick.analytics.last-active"
+export const SENT_KEY_PREFIX = "shelfpick.analytics.sent."
+// Coming back after this long away starts a new session.
+export const SESSION_GAP_MS = 30 * 60 * 1000
 
 const EMAIL_LIKE = /\S+@\S+/
 
@@ -90,6 +110,7 @@ export type AnalyticsDeps = {
   appVersion: string
   common: Omit<CommonProperties, "app_version">
   onRejected?: (name: string) => void
+  now?: () => number
 }
 
 export function createAnalytics(deps: AnalyticsDeps) {
@@ -98,17 +119,33 @@ export function createAnalytics(deps: AnalyticsDeps) {
   // Optional analytics need an affirmative stored choice. A missing or unreadable preference is off.
   const isEnabled = () => read(ANALYTICS_PREF_KEY) === "on"
   const hasChoice = () => { const value = read(ANALYTICS_PREF_KEY); return value === "on" || value === "off" }
+  const now = deps.now ?? Date.now
   let started = false
 
   function track<N extends EventName>(name: N, properties?: EventProperties<N>): void {
     try {
       if (!started || !isEnabled()) return
+      const once = ONCE_EVENTS.has(name)
+      if (once && read(SENT_KEY_PREFIX + name) !== null) return
       const safe = guardProperties(name, { ...properties })
       if (!safe) { deps.onRejected?.(name); return }
       deps.sdk.capture(name, safe)
+      if (once) write(SENT_KEY_PREFIX + name, "1")
     } catch {
       // Analytics must never interrupt a product journey.
     }
+  }
+
+  const touch = () => {
+    if (started && isEnabled()) write(LAST_ACTIVE_KEY, String(now()))
+  }
+
+  // The app came to the front: at launch, or back from the background.
+  function opened(): void {
+    track("app_opened")
+    const lastActive = Number(read(LAST_ACTIVE_KEY))
+    if (lastActive > 0 && now() - lastActive >= SESSION_GAP_MS) track("second_session")
+    touch()
   }
 
   // Initializes the SDK and records the launch. Only ever called once the user has opted in.
@@ -122,7 +159,7 @@ export function createAnalytics(deps: AnalyticsDeps) {
     write(INSTALLED_VERSION_KEY, deps.appVersion)
     if (previous === null) track("app_installed")
     else if (previous !== deps.appVersion) track("app_updated")
-    track("app_opened")
+    opened()
   }
 
   return {
@@ -148,6 +185,11 @@ export function createAnalytics(deps: AnalyticsDeps) {
       } catch { /* ignore */ }
     },
     track,
+    opened,
+    backgrounded(): void {
+      track("app_backgrounded")
+      touch()
+    },
   }
 }
 

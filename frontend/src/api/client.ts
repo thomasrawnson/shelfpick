@@ -514,6 +514,8 @@ export type DiscoverPersonalisationSignal =
 
 export interface DiscoverRecommendationResult {
   recommendations: DiscoverRecommendation[]
+  // For You results the server held back because the account is not Pro.
+  lockedCount: number
   personalisation: {
     status: DiscoverPersonalisationStatus
     signals: DiscoverPersonalisationSignal[]
@@ -1722,8 +1724,11 @@ Promise<DiscoverRecommendationResult> {
       allowedSignals.has(signal as DiscoverPersonalisationSignal)
     ))
 
+  const locked = Number(response.headers.get("X-ShelfPick-Locked-Results"))
+
   return {
     recommendations: await response.json(),
+    lockedCount: Number.isInteger(locked) && locked > 0 ? locked : 0,
     personalisation: { status, signals },
   }
 }

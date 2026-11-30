@@ -54,7 +54,7 @@ function OnboardingView({ displayName, onComplete, hidden = false, restoreAccoun
     setSyncing(true); setError("")
     try {
       const result = await syncBGGCollection(username.trim())
-      Analytics.track("collection_import_completed", { source: "onboarding_bgg", result_count: result.games_synced })
+      Analytics.track("collection_import_completed", { source: "bgg", result_count: result.games_synced })
       setStep(2)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not import your shelf.")
@@ -72,6 +72,7 @@ function OnboardingView({ displayName, onComplete, hidden = false, restoreAccoun
     try {
       await addGameToCollection(id)
       Analytics.track("game_added", { source: "onboarding_search" })
+      Analytics.track("collection_import_completed", { source: "manual", result_count: 1 })
       setAdded((current) => [...current, id])
     }
     catch (err) { setError(err instanceof Error ? err.message : "Could not add this game.") }

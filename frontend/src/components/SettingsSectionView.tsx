@@ -35,7 +35,8 @@ function PlanPanel({ user }: { user: AuthUser }) {
   return <div className="settings-info-panel settings-plan-panel">
     <h2>Plan</h2>
     <p>{isPro ? "ShelfPick Pro" : "ShelfPick Free"}</p>
-    {!isPro && <Link className="secondary-button settings-section-action" to={APP_PATHS.settingsPro}>Compare plans</Link>}
+    {!isPro && <Link className="secondary-button settings-section-action" to={APP_PATHS.settingsPro}
+      state={{ paywallEntry: "profile" }}>Compare plans</Link>}
   </div>
 }
 

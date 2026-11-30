@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
+import { Analytics } from "../../analytics"
 import { getBillingAccount, getMe, syncBilling, type BillingAccount } from "../../api/client"
 import type { AuthUser } from "../../auth"
 import { PURCHASES_BUILD_MARKER, PURCHASES_ENABLED } from "../../purchases-flag"
@@ -83,7 +84,11 @@ function ProPurchase({ user, onUserChange, store = defaultStore }: Props) {
   const storeAvailable = store !== null && (account?.billing_available ?? true)
   const restoreReady = account !== null && boundFor === account.app_user_id
   const deps = store && account
-    ? { store, appUserId: account.app_user_id, isCurrent: () => current.current, syncBilling, refreshUser }
+    ? {
+      store, appUserId: account.app_user_id, isCurrent: () => current.current, syncBilling, refreshUser,
+      onPurchased: (plan: PlanOffer["id"]) =>
+        Analytics.track("purchase_completed", { product: `com.plutonightlabs.shelfpick.pro.${plan}` }),
+    }
     : null
 
   return <PaywallPanel
