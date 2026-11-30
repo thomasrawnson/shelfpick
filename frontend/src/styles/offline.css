@@ -9,12 +9,15 @@
   background: var(--color-warning-soft);
   border: 1px solid var(--color-border);
   border-radius: 12px;
-  font-size: 0.875rem;
+  font-size: min(0.875rem, 10vw);
 }
-.sync-banner-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* At large text sizes the button drops under the message instead of squeezing it. */
+.sync-banner-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.sync-banner-row > span { flex: 1 1 9em; min-width: 0; overflow-wrap: break-word; }
 .sync-banner-failed { color: var(--color-danger); }
 .sync-banner-button {
-  flex: none;
+  flex: 0 1 auto;
+  max-width: 100%;
   min-height: var(--target-min);
   padding: 0 12px;
   color: var(--color-brand-primary);
