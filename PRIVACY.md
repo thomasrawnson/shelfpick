@@ -90,6 +90,7 @@ The owner enters these; this repository cannot read them.
 
 | Date | Change | By |
 |------|--------|----|
+| 2026-12-01 | Web email verification and password reset pages no longer show the analytics question (SP-WEB-VERIFY, owner decision). Nothing is collected without a stored choice; it is asked on the next other page loaded | Claude Code, for owner review |
 | 2026-12-01 | react-router-dom 7.18.3 → 7.18.7 for published security advisories; routing only, no change to data collected or sent | Claude Code, for owner review |
 | 2026-11-22 | Offline play queue (`@capacitor/preferences`, UserDefaults CA92.1 declared), saved copies and saved profile on the device, random per-play ID on the server (SP-NATIVE-01c) | Claude Code, for owner review |
 | 2026-11-22 | Tip jar goes live through the existing RevenueCat layer; count stays on the device (SP-SETTINGS-01b) | Claude Code, for owner review |

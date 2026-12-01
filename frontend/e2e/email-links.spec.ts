@@ -73,6 +73,31 @@ test("a connection failure asks the person to open the link again", async ({ pag
   await expectUsableInBothThemes(page, "Failed")
 })
 
+test.describe("a browser that has never answered the analytics question", () => {
+  test.use({ storageState: { cookies: [], origins: [] } })
+
+  test("sees each email page at once, sends nothing, and is asked on web sign-in", async ({ page }) => {
+    const analytics: string[] = []
+    await page.route(/posthog\.com/, (route) => { analytics.push(route.request().url()); return route.abort() })
+    await reply(page, CONFIRM_VERIFICATION, 200, { message: "Email verified" })
+    const question = page.getByRole("dialog", { name: "Help improve ShelfPick?" })
+
+    await page.goto("/reset-password?token=any-token")
+    await expect(page.getByLabel("New password")).toBeVisible()
+    await expect(question).toHaveCount(0)
+
+    await page.goto("/verify-email?token=any-token")
+    await expect(page.getByRole("heading", { name: "Email verified" })).toBeVisible()
+    await expect(question).toHaveCount(0)
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.includes("analytics") || key.startsWith("ph_") || key.includes("posthog")))).toEqual([])
+    expect(analytics).toEqual([])
+
+    await webLink(page).click()
+    await expect(page).toHaveURL(/\/login$/)
+    await expect(question).toBeVisible()
+  })
+})
+
 test("a finished password reset sends the person back to the app", async ({ page }) => {
   await reply(page, `${API_ORIGIN}/auth/password-reset/confirm`, 200, { message: "Password updated" })
   await page.goto("/reset-password?token=any-token")

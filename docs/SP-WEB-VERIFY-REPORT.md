@@ -1,7 +1,7 @@
 # SP-WEB-VERIFY: email-link pages send people back to the app
 
-Date: 1 December 2026 · Branch `claude/beautiful-lamport-9cbd42` from `main` 1375fab · Local only: not pushed,
-merged or deployed. No Render setting touched.
+Date: 1 December 2026 · Branch `claude/beautiful-lamport-9cbd42` (PR #72), with `main` 4302857 (PR #71) merged in ·
+Not deployed. No Render setting touched.
 
 ## Change
 
@@ -23,10 +23,10 @@ the same address does send a new link, and keeps the first password.
 
 | Check | Result |
 | --- | --- |
-| `npm test` | 345/345 |
+| `npm test` | 346/346 |
 | `npm run lint`, `npm run build` (includes `tsc -b`), `check:pwa` | pass |
 | `check:colors` | no finding in the changed files (existing findings elsewhere) |
-| Playwright, local backend, iPhone 15 and SE: `email-links` (new), `onboarding-account`, `session-renewal`, `analytics-choice` | 25 passed, 3 skipped by design |
+| Playwright, local backend, iPhone 15 and SE: `email-links` (new), `onboarding-account`, `session-renewal`, `analytics-choice` | 27 passed, 3 skipped by design |
 | axe on all four states, light and dark | no violations |
 | Production build against the local backend, 375, 390, 393, 430, 768, 1024 and 1440 wide | one confirm request per visit, no horizontal overflow |
 
@@ -41,13 +41,14 @@ Screenshots: [verified light](screenshots/sp-web-verify/verified-light.png),
 [reset light](screenshots/sp-web-verify/reset-light.png),
 [reset dark](screenshots/sp-web-verify/reset-dark.png).
 
-## Open decision: the analytics question covers the result
+## Analytics question skipped on these pages (owner decision, 1 December)
 
-A browser with no stored choice (a new user opening the email link) gets the full-screen "Help improve ShelfPick?"
-sheet over these pages. They see the result only after answering
-([capture](screenshots/sp-web-verify/first-visit.png)). Guest voting links are already exempt in
-`AnalyticsChoice.tsx`. Recommended: exempt `/verify-email` and `/reset-password` the same way; nothing is collected
-without a choice, and it is still asked on the next other page. Not changed, because it alters consent behaviour.
+A browser with no stored choice used to get the full-screen "Help improve ShelfPick?" sheet over both pages, hiding the
+result. `AnalyticsChoice.tsx` now skips it on `/verify-email` and `/reset-password`, as it already did for guest voting
+links. Without a stored choice the analytics library is not loaded and nothing is sent or stored; the question appears
+on the next other page loaded, including web Log in. The `email-links` browser test checks all three
+([first visit](screenshots/sp-web-verify/first-visit.png)). A browser that already chose "Share usage data" behaves as
+before.
 
 ## Website deploy: what would be published
 
@@ -76,8 +77,7 @@ branch.
 
 ### Before deploying
 
-1. Merge PR #71 and this branch into `main`; they share no files. Deploying `main` before that omits these pages or
-   the voting tidy.
+1. Merge PR #72 into `main` (PR #71 is already merged). Deploying `main` before that omits these pages.
 2. No API deploy is needed: neither branch changes `backend/` or `render.yaml`. Notes record the API deployed at
    1375fab on 30 November; `/health` answered 200 on 1 December. A `render.yaml` change on `main` can deploy by itself.
 3. Check the hosted privacy policy covers the browser storage above and the 90-day sign-in.
