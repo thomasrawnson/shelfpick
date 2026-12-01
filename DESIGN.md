@@ -275,6 +275,10 @@ closed links show final results.
   PRO badge, the Supporter badge and the Unlock row's crown.
 - **Year in Review notice.** One row between hairlines under the Tonight title row, so it never meets the avatar: the
   sentence, a Forest "View" text action and a cross named "Dismiss". No card and no boxed buttons.
+- **Group vote.** Shortlist and results are flat hairline rows with one compact "Choose" action (named "Choose <game>");
+  results list the most-voted game first, and a single winner's action is the filled pill. The invite screen shows a
+  QR tile only as large as it needs, the join link as one row with "Copy", and plain status text. No gold, and
+  secondary ways out are text.
 - **Tip thank-you.** One centred block in the sheet: the tip's icon, a heading naming the tip, one sentence, then the
   Supporter badge and tip count.
 

@@ -16,6 +16,7 @@ import { Analytics, timeBand } from "../analytics"
 import { PHONE_VOTING_V1_AVAILABLE } from "../game-night-availability"
 import { requestReviewAfter } from "../review-prompt"
 import { useVisibleInterval } from "../use-visible-interval"
+import { voteCount } from "../game-night-candidate"
 
 
 type Props = {
@@ -226,10 +227,9 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
                 <div>
                   <h2>{match.game.name}</h2>
                   <p>{match.reasons[1] ?? match.reasons[0]}</p>
-                  <button type="button" className="secondary-button" onClick={() => chooseMatch(match)}>
-                    Choose this game
-                  </button>
                 </div>
+                <button type="button" className="game-night-choose" aria-label={`Choose ${match.game.name}`}
+                  onClick={() => chooseMatch(match)}>Choose</button>
               </li>
             ))}
           </ol>
@@ -264,6 +264,9 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
   if (step === "voting" && votingSession) {
     const results = votingSession.results
     const counts = new Map(results?.counts.map((item) => [item.bgg_id, item.votes]) ?? [])
+    // Most votes first; equal counts keep the shortlist order.
+    const ranked = [...matches].sort((a, b) => (counts.get(b.game.bgg_id) ?? 0) - (counts.get(a.game.bgg_id) ?? 0))
+    const joined = votingSession.participant_count
     const outcomeHeading = results?.outcome === "no_votes"
       ? "No votes were cast"
       : results?.outcome === "tie"
@@ -282,24 +285,26 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
             <div className="game-night-qr">
               <QRCodeSVG
                 value={votingSession.join_url}
-                size={220}
+                size={200}
                 level="M"
                 marginSize={4}
                 title="Scan to join ShelfPick Game Night voting"
                 role="img"
               />
             </div>
-            <label htmlFor="game-night-join-link">Join link</label>
             <div className="game-night-join-link">
+              <label htmlFor="game-night-join-link">Join link</label>
               <input id="game-night-join-link" readOnly value={votingSession.join_url} />
-              <button type="button" className="secondary-button" onClick={() => {
+              <button type="button" className="game-night-choose" aria-label="Copy link" onClick={() => {
                 void navigator.clipboard.writeText(votingSession.join_url ?? "")
                   .then(() => setError("Join link copied."))
                   .catch(() => setError("Couldn't copy the link. Select and copy it instead."))
-              }}>Copy link</button>
+              }}>Copy</button>
             </div>
             <p className="game-night-participation" role="status">
-              {votingSession.ballots_submitted} of {votingSession.participant_count} joined guests have voted
+              {joined === 0
+                ? "Waiting for guests to join"
+                : `${votingSession.ballots_submitted} of ${joined} ${joined === 1 ? "guest has" : "guests have"} voted`}
             </p>
             {votingSession.participant_names.length > 0 && (
               <p className="form-help">Joined: {votingSession.participant_names.join(", ")}</p>
@@ -314,25 +319,25 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
         {votingSession.status === "closed" && results && (
           <>
             <ol className="game-night-vote-results">
-              {matches.map((match) => (
-                <li key={match.game.bgg_id}>
+              {ranked.map((match) => {
+                const leads = results.winner_bgg_ids.includes(match.game.bgg_id)
+                return <li key={match.game.bgg_id}>
                   <div>
                     <strong>{match.game.name}</strong>
-                    <span>{counts.get(match.game.bgg_id) ?? 0} votes</span>
-                    {results.winner_bgg_ids.includes(match.game.bgg_id) && (
-                      <span className="game-night-result-label">
+                    <span>
+                      {voteCount(counts.get(match.game.bgg_id) ?? 0)}
+                      {leads && <> · <span className="game-night-result-label">
                         {results.outcome === "tie" ? "Joint leader" : "Voting winner"}
-                      </span>
-                    )}
+                      </span></>}
+                    </span>
                   </div>
-                  <button type="button" className="secondary-button" onClick={() => chooseMatch(match)}>
-                    Choose this game
-                  </button>
+                  <button type="button" className={leads && results.outcome === "winner" ? "game-night-choose is-winner" : "game-night-choose"}
+                    aria-label={`Choose ${match.game.name}`} onClick={() => chooseMatch(match)}>Choose</button>
                 </li>
-              ))}
+              })}
             </ol>
             {results.abstain_count > 0 && <p>{results.abstain_count} abstained.</p>}
-            <p>The host still confirms the final game.</p>
+            <p className="form-help">The host still confirms the final game.</p>
           </>
         )}
 
