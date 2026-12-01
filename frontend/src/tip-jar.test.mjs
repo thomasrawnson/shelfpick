@@ -77,9 +77,9 @@ test("a completed tip increments the count and shows the Supporter badge", async
   assert.match(markup, />Tip jar<\/span><span class="settings-row-value">2 tips</)
 
   const thanks = renderToStaticMarkup(React.createElement(TipJarContent,
-    { phase: { kind: "thanks", count: 2 }, products: [], onBuy() {}, onRetry() {} }))
-  assert.match(thanks, /Thank you!/)
-  assert.match(thanks, /That&#x27;s 2 tips from you/)
+    { phase: { kind: "thanks", id: "tip.pint", count: 2 }, products: [], onBuy() {}, onRetry() {} }))
+  assert.match(thanks, /Thanks for the pint!/)
+  assert.match(thanks, /2 tips from you/)
   assert.match(thanks, /Supporter/)
 })
 

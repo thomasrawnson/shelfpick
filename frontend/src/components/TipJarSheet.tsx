@@ -10,12 +10,18 @@ export type TipJarPhase =
   | { kind: "ready"; message?: string }
   | { kind: "purchasing"; id: TipProductId }
   | { kind: "pending" }
-  | { kind: "thanks"; count: number }
+  | { kind: "thanks"; id: TipProductId; count: number }
 
 const TIP_ICONS: Record<TipProductId, SettingsIconName> = {
   "tip.coffee": "coffee",
   "tip.pint": "pint",
   "tip.gamenight": "dice",
+}
+
+const TIP_THANKS: Record<TipProductId, string> = {
+  "tip.coffee": "Thanks for the coffee!",
+  "tip.pint": "Thanks for the pint!",
+  "tip.gamenight": "Thanks for game night!",
 }
 
 export function TipJarContent({ phase, products, onBuy, onRetry }: {
@@ -26,9 +32,13 @@ export function TipJarContent({ phase, products, onBuy, onRetry }: {
 }) {
   if (phase.kind === "thanks") {
     return <div className="tip-jar-body tip-jar-thanks" role="status">
-      <strong>Thank you!</strong>
-      <p>{phase.count === 1 ? "That's your first tip." : `That's ${phase.count} tips from you.`} It really helps keep ShelfPick going.</p>
-      <p className="settings-supporter">Supporter</p>
+      <SettingsIcon name={TIP_ICONS[phase.id]} />
+      <strong>{TIP_THANKS[phase.id]}</strong>
+      <p>You're helping pay for ShelfPick's hosting and development.</p>
+      <p className="tip-jar-count">
+        <span className="settings-supporter">Supporter</span>
+        <span>{phase.count === 1 ? "Your first tip" : `${phase.count} tips from you`}</span>
+      </p>
     </div>
   }
   if (phase.kind === "pending") {
@@ -49,7 +59,7 @@ export function TipJarContent({ phase, products, onBuy, onRetry }: {
       {products.map((product) => <li key={product.id}>
         <button type="button" className="tip-jar-option" disabled={busy} onClick={() => onBuy(product.id)}
           aria-label={`Tip ${product.name}, ${product.price}`}>
-          <SettingsIcon name={TIP_ICONS[product.id]} tint="gold" />
+          <SettingsIcon name={TIP_ICONS[product.id]} />
           <span className="tip-jar-name">{product.name}</span>
           <span className="tip-jar-price">{busy && phase.id === product.id ? "Purchasing…" : product.price}</span>
         </button>
@@ -85,7 +95,7 @@ function TipJarSheet({ layer, onClose, onTipped }: {
     if (outcome.kind === "thanks") onTipped(outcome.count)
     if (outcome.kind === "cancelled") setPhase({ kind: "ready" })
     else if (outcome.kind === "failed") setPhase({ kind: "ready", message: outcome.message })
-    else setPhase(outcome)
+    else setPhase(outcome.kind === "thanks" ? { ...outcome, id } : outcome)
   }
 
   const purchasing = phase.kind === "purchasing"

@@ -51,6 +51,33 @@
 }
 .tonight-group { display: grid; gap: 8px; }
 
+/* Year in Review: one row between hairlines, text actions only. */
+.year-recap-banner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-block: 1px solid var(--color-border);
+}
+.year-recap-banner p { flex: 1; min-width: 0; margin: 0; padding-block: 10px; color: var(--color-text-primary); font-weight: 700; }
+.tonight-screen .year-recap-banner button {
+  display: grid;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tonight-screen .year-recap-banner-view { color: var(--color-brand-primary); }
+/* The cross sits on the page edge while keeping its 44pt target. */
+.tonight-screen .year-recap-banner-dismiss { margin-right: -12px; color: var(--color-text-support); }
+.year-recap-banner-dismiss svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
 /* Choices: the player count and complexity share one control. */
 .tonight-count-grid,
 .tonight-segments { display: grid; gap: 6px; }

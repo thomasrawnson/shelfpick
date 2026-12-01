@@ -342,7 +342,6 @@ function PickerView({
 
   return (
     <>
-      {step === "players" && <YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
       {optionsError && <RetryNotice message={optionsError} busy={optionsLoading} onRetry={() => { setOptionsLoading(true); setOptionsAttempt(current => current + 1); }} />}
       {error && <RetryNotice message={error} busy={loading} onRetry={revealGame} />}
       <fieldset className="picker-request-fields" disabled={loading} aria-busy={loading}>
@@ -371,6 +370,7 @@ function PickerView({
           onContinue={() => setStep("time")}
           onGroupVote={onGroupVote}
           footer={playerStepFooter}
+          notice={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
         />
       )}
 
