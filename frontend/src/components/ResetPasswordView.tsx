@@ -9,7 +9,7 @@ import { resetTokenFromSearch } from "../reset-link"
 export default function ResetPasswordView() {
   const token = resetTokenFromSearch(window.location.search)
   const [password, setPassword] = useState("")
-  const [message, setMessage] = useState("")
+  const [updated, setUpdated] = useState(false)
   const [error, setError] = useState("")
   const [fieldError, setFieldError] = useState("")
   const [submitting, setSubmitting] = useState(false)
@@ -21,14 +21,15 @@ export default function ResetPasswordView() {
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (pending.current || message) return
+    if (pending.current || updated) return
     const invalid = passwordError(password)
     showPasswordError(invalid)
     setError("")
     if (invalid) return
     pending.current = true; setSubmitting(true)
     try {
-      setMessage(await confirmPasswordReset(token, password))
+      await confirmPasswordReset(token, password)
+      setUpdated(true)
       setPassword("")
     } catch (err) {
       if (err instanceof FieldValidationError && err.fields.password) showPasswordError(err.fields.password)
@@ -36,9 +37,10 @@ export default function ResetPasswordView() {
     } finally { pending.current = false; setSubmitting(false) }
   }
   return <section className="auth-screen"><div className="auth-card">
-    <header className="auth-header"><BrandLogo /><h1>{token ? "Choose a new password" : "Invalid reset link"}</h1></header>
-    {!token ? <a className="secondary-button" href="/forgot-password">Request a new reset link</a> : message ? <>
-      <p role="status">{message}</p><a className="primary-button" href="/login">Log in</a>
+    <header className="auth-header"><BrandLogo /><h1>{updated ? "Password updated" : token ? "Choose a new password" : "Invalid reset link"}</h1></header>
+    {!token ? <a className="secondary-button" href="/forgot-password">Request a new reset link</a> : updated ? <>
+      <p className="auth-lead" role="status">Open ShelfPick on your phone and sign in with your new password.</p>
+      <a className="auth-web-link" href="/login">Using ShelfPick on the web? Log in</a>
     </> : <form ref={form} className="auth-form" onSubmit={submit} noValidate aria-busy={submitting}>
       <PasswordField value={password} onChange={setPassword} error={fieldError} disabled={submitting} newPassword />
       {fieldError && <p role="alert" className="field-error">Check your new password.</p>}
