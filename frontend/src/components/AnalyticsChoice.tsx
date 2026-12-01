@@ -4,12 +4,16 @@ import { Analytics } from "../analytics"
 import { APP_PATHS } from "../routes"
 import Sheet from "./ui/Sheet"
 
+// Links that open one task: a guest vote, and the sign-up and password reset emails.
+// The question would cover that task, and without a stored choice nothing is collected.
+const isOneTaskLink = (path: string) => path.startsWith(APP_PATHS.gameNightJoin)
+  || path === APP_PATHS.verifyEmail || path === APP_PATHS.resetPassword
+
 // The one-time choice about optional usage analytics. Nothing is collected until the
 // answer is "Share usage data"; either answer is stored and the choice is not asked
 // again. It can be changed in Settings > Help > About.
 function AnalyticsChoice() {
-  // Guests opening a voting link are not asked; without a stored choice nothing is collected for them.
-  const [open, setOpen] = useState(() => !Analytics.hasChoice() && !window.location.pathname.startsWith(APP_PATHS.gameNightJoin))
+  const [open, setOpen] = useState(() => !Analytics.hasChoice() && !isOneTaskLink(window.location.pathname))
   if (!open) return null
 
   const answer = (share: boolean) => {

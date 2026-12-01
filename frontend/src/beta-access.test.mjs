@@ -18,7 +18,13 @@ test("Top 100 has no tab while it is off, and no unavailable notice", () => {
   assert.doesNotMatch(discoverSource, /unavailable|authorised official rankings/i)
 })
 
+test("verification success sends people back to the app", () => {
+  assert.match(verifySource, /Open ShelfPick on your phone and sign in\./)
+  assert.match(verifySource, /href="\/login">Using ShelfPick on the web\? Log in</)
+})
+
 test("verification failure distinguishes invalid expired or reused links", () => {
   assert.match(verifySource, /invalid, expired or already used/)
+  assert.match(verifySource, /sign up again with the same email address/)
   assert.match(verifySource, /role="alert"/)
 })

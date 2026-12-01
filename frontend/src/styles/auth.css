@@ -144,6 +144,47 @@
   margin-top: 4px;
 }
 
+/* Pages opened from an email link: the next step, then a quiet route to web sign-in. */
+.auth-lead {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.error-message + .auth-lead {
+  margin-top: var(--space-4);
+}
+
+.auth-guidance {
+  margin: var(--space-3) 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: var(--text-support);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.auth-card .auth-web-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: var(--target-min);
+  margin-top: var(--space-6);
+
+  color: var(--color-accent-text);
+
+  font-size: var(--text-support);
+  font-weight: 700;
+  text-align: center;
+}
+
 .account-panel {
   display: flex;
   align-items: center;
