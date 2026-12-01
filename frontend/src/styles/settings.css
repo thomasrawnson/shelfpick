@@ -3,9 +3,9 @@
   padding-bottom: var(--space-5);
 }
 
-/* The Settings root is a compact grouped list: 14px between groups. */
+/* The Settings root is flat full-width lists: no boxes, hairlines between rows. */
 .settings-screen:not(.settings-detail-screen) {
-  gap: 14px;
+  gap: var(--space-4);
 }
 
 .settings-detail-screen {
@@ -30,17 +30,22 @@
 }
 
 .settings-section h2 {
-  margin: 0 0 6px var(--space-4);
+  margin: 0 0 6px;
   color: var(--text-secondary);
   font-family: var(--font-ui);
-  font-size: var(--text-overline);
+  font-size: var(--text-support);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
-.settings-list,
-.settings-profile-card {
+.settings-account,
+.settings-section > .settings-list {
+  margin-inline: calc(-1 * var(--page-gutter));
+  border-block: 1px solid var(--line);
+  background: var(--color-surface);
+}
+
+/* Sheet toggles keep their own rounded box. */
+.feedback-form .settings-list {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -61,7 +66,7 @@
   align-items: center;
   gap: var(--space-3);
   /* Room on the right for the plan pill, which sits beside the chevron. */
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--page-gutter);
   text-decoration: none;
 }
 
@@ -90,7 +95,7 @@
   height: 24px;
   min-height: 0;
   align-items: center;
-  margin-right: 36px;
+  margin-right: calc(var(--page-gutter) + 20px);
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -101,7 +106,12 @@
   text-decoration: none;
 }
 
-/* A 44pt hit area around the small pill. */
+/* Stay small despite the global 44pt link size; the ::after below is the 44pt hit area. */
+a.settings-plan-pill[href] {
+  min-width: 0;
+  min-height: 0;
+}
+
 a.settings-plan-pill::after {
   content: "";
   position: absolute;
@@ -116,7 +126,7 @@ a.settings-plan-pill::after {
 
 .settings-profile-link .settings-row-chevron {
   position: absolute;
-  right: var(--space-4);
+  right: var(--page-gutter);
 }
 
 .settings-row {
@@ -125,42 +135,34 @@ a.settings-plan-pill::after {
   width: 100%;
   align-items: center;
   gap: var(--space-3);
-  min-height: 44px;
-  padding-left: var(--space-3);
+  min-height: 48px;
+  padding-left: var(--page-gutter);
   text-decoration: none;
 }
 
 .settings-icon {
   display: inline-flex;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 7px;
-  color: var(--settings-tint);
-  background: color-mix(in srgb, var(--settings-tint) 18%, transparent);
+  color: var(--text-secondary);
 }
 
-.settings-icon svg { width: 18px; height: 18px; }
-.settings-icon-gold { --settings-tint: var(--color-brand-accent); }
-.settings-icon-green { --settings-tint: var(--color-success); }
-.settings-icon-blue { --settings-tint: var(--color-info); }
-.settings-icon-red { --settings-tint: var(--color-danger); }
-.settings-icon-neutral { --settings-tint: var(--color-text-support); }
+.settings-icon svg { width: 22px; height: 22px; }
 
-/* The divider starts at the label, inset past the icon tile. */
+/* The divider starts at the label, inset past the icon. */
 .settings-row-body {
   display: flex;
   flex: 1;
   min-width: 0;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   gap: var(--space-2);
-  padding: 6px var(--space-4) 6px 0;
+  padding: 6px var(--page-gutter) 6px 0;
 }
 
-.settings-row + .settings-row .settings-row-body {
+.settings-row + .settings-row .settings-row-body,
+.settings-profile-card + .settings-row .settings-row-body {
   border-top: 1px solid var(--line);
 }
 
@@ -192,15 +194,6 @@ a.settings-plan-pill::after {
 }
 
 .settings-status-dot.is-on { background: var(--color-success); }
-
-.settings-version-pill {
-  padding: 1px 8px;
-  border-radius: 999px;
-  color: var(--color-brand-accent);
-  background: color-mix(in srgb, var(--color-brand-accent) 16%, transparent);
-  font-size: var(--text-meta);
-  font-weight: 700;
-}
 
 .settings-row-chevron {
   width: 8px;
@@ -282,19 +275,7 @@ button.settings-row {
   letter-spacing: 0.04em;
 }
 
-.settings-upsell {
-  display: flex;
-  min-height: 56px;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
-  border: 1px solid color-mix(in srgb, var(--color-brand-accent) 45%, var(--line));
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-brand-accent) 8%, var(--color-surface));
-  text-decoration: none;
-}
-
-.settings-upsell .settings-row-label { color: var(--color-brand-accent); }
+.settings-upsell .settings-icon { color: var(--color-brand-accent); }
 
 .settings-footer {
   display: flex;
@@ -310,13 +291,11 @@ button.settings-row {
 .settings-footer p { margin: 0; }
 
 .settings-row:hover,
-.settings-upsell:hover,
 .settings-profile-link:hover {
   background: var(--color-surface-raised);
 }
 
 .settings-row:focus-visible,
-.settings-upsell:focus-visible,
 .settings-profile-link:focus-visible,
 .settings-logout:focus-visible {
   outline: 2px solid var(--color-brand-primary);
@@ -448,13 +427,52 @@ button.settings-row {
 .tip-jar-body p,
 .feedback-done p { margin: 0; color: var(--text-secondary); }
 
-.tip-jar-thanks strong,
 .feedback-done strong {
   color: var(--text-primary);
   font-size: 1.25rem;
 }
 
-.tip-jar-thanks .settings-supporter { align-self: flex-start; }
+/* One centred moment: what was given, thanks, and the badge it earns. */
+.tip-jar-thanks {
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-6);
+  padding-bottom: 18vh;
+  text-align: center;
+}
+
+.tip-jar-thanks > .settings-icon {
+  width: 72px;
+  height: 72px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  color: var(--color-brand-primary);
+  background: var(--color-brand-primary-soft);
+}
+
+.tip-jar-thanks > .settings-icon svg { width: 34px; height: 34px; }
+
+.tip-jar-thanks strong {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tip-jar-thanks p { max-width: 20em; text-wrap: balance; }
+
+.tip-jar-thanks .tip-jar-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-support);
+}
 
 .tip-jar-options {
   display: flex;

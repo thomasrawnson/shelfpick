@@ -43,6 +43,8 @@ type Props = {
   onContinue: () => void
   onGroupVote?: () => void
   footer?: ReactNode
+  // A short, dismissible notice shown under the title row.
+  notice?: ReactNode
 }
 
 
@@ -144,6 +146,7 @@ function PlayerStep({
   onContinue,
   onGroupVote,
   footer,
+  notice,
 }: Props) {
   const ids = useId()
   const countLabelId = `${ids}-count`
@@ -171,6 +174,7 @@ function PlayerStep({
       </header>
 
       <div className="tonight-body">
+        {notice}
         <div className="tonight-group">
         <p className="tonight-label" id={countLabelId}>Who is playing?</p>
 

@@ -267,6 +267,21 @@ one ballot but cannot guarantee one real person across multiple browsers or
 devices. Invalid and expired links explain that the session is unavailable;
 closed links show final results.
 
+## SP-UI-06 Flat Settings, compact notice, tip thank-you — 1 December 2026
+
+- **Settings.** Flat full-width lists (`--page-gutter` bleed): no rounded boxes, hairlines inset past the icon, 48px rows,
+  sentence-case section headings. Icons are one monochrome style with no tinted tiles. Groups: the account block (profile,
+  Pro plan or Unlock row), Preferences, Collection, Support ShelfPick, Help and feedback, About. Gold appears only on the
+  PRO badge, the Supporter badge and the Unlock row's crown.
+- **Year in Review notice.** One row between hairlines under the Tonight title row, so it never meets the avatar: the
+  sentence, a Forest "View" text action and a cross named "Dismiss". No card and no boxed buttons.
+- **Group vote.** Shortlist and results are flat hairline rows with one compact "Choose" action (named "Choose <game>");
+  results list the most-voted game first, and a single winner's action is the filled pill. The invite screen shows a
+  QR tile only as large as it needs, the join link as one row with "Copy", and plain status text. No gold, and
+  secondary ways out are text.
+- **Tip thank-you.** One centred block in the sheet: the tip's icon, a heading naming the tip, one sentence, then the
+  Supporter badge and tip count.
+
 ## SP-UI-05 Game detail: calmer layout, safer destructive actions — 23 November 2026
 
 - **First screen.** Back to shelf, a "…" menu and the avatar share one 44px nav row (one centre line). Under it: a capped

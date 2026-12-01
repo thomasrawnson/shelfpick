@@ -9,51 +9,89 @@
   text-align: center;
 }
 
-.game-night-shortlist {
-  display: grid;
-  gap: var(--space-2);
+/* Shortlist and results are flat rows between hairlines: one compact action per game. */
+.game-night-shortlist,
+.game-night-vote-results {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--color-border);
 }
 
-.game-night-shortlist li {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+.game-night-shortlist li,
+.game-night-vote-results li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-/* Games without cover art have no image column; do not squeeze the text into one. */
-.game-night-shortlist li.no-art {
-  grid-template-columns: minmax(0, 1fr);
+  min-height: 60px;
+  padding: var(--space-2) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .game-night-shortlist img {
-  width: 72px;
-  height: 92px;
+  width: 48px;
+  height: 60px;
   object-fit: contain;
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
-.game-night-shortlist h2 {
-  margin: 0 0 var(--space-1);
-  font-size: 18px;
+.game-night-shortlist li > div,
+.game-night-vote-results li > div {
+  display: grid;
+  flex: 1 1 9em;
+  gap: 2px;
+  min-width: 0;
 }
 
-.game-night-shortlist p {
-  margin: 0 0 var(--space-2);
+.game-night-shortlist h2,
+.game-night-vote-results strong {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+}
+
+.game-night-shortlist p,
+.game-night-vote-results li > div > span {
+  margin: 0;
   color: var(--color-text-support);
   font-size: var(--text-support);
 }
 
-.game-night-shortlist .secondary-button {
+.game-night-screen .game-night-choose {
+  flex: none;
   width: auto;
-  margin: 0;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 0 0 auto;
+  padding: 0 4px;
+  color: var(--color-brand-primary);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-night-screen .game-night-choose.is-winner {
+  padding: 0 var(--space-4);
+  color: var(--color-text-inverse);
+  background: var(--color-brand-primary);
+  border-radius: 999px;
+}
+
+.game-night-screen .game-night-choose:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Secondary ways out are quiet text, not outlined boxes. */
+.game-night-screen > .ghost-button {
+  margin-top: 0;
+  color: var(--color-brand-primary);
+  background: transparent;
+  border-color: transparent;
 }
 
 .game-night-empty,
@@ -85,8 +123,7 @@
   margin-top: 0;
 }
 
-.game-night-voting-upsell,
-.game-night-guest-results {
+.game-night-voting-upsell {
   padding: var(--space-3);
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border);
@@ -98,38 +135,55 @@
   margin: 0 0 var(--space-2);
 }
 
+.game-night-guest-results .game-night-vote-results {
+  margin-bottom: var(--space-3);
+}
+
+/* The code sits on its own white tile, only as large as it needs. */
 .game-night-qr {
-  display: flex;
-  justify-content: center;
-  padding: var(--space-3);
+  align-self: center;
+  padding: var(--space-1);
   background: #fff;
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
 
 .game-night-qr svg {
-  width: min(220px, 100%);
+  display: block;
+  width: min(200px, 60vw);
   height: auto;
 }
 
 .game-night-join-link {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+  border-block: 1px solid var(--color-border);
 }
 
-.game-night-join-link input,
-.game-night-join-link .secondary-button {
+.game-night-join-link label {
+  font-weight: 700;
+}
+
+.game-night-screen .game-night-join-link input {
+  flex: 1 1 8em;
+  width: auto;
+  min-width: 0;
+  min-height: 48px;
   margin: 0;
+  padding: 0;
+  color: var(--color-text-support);
+  background: transparent;
+  border: 0;
+  font-size: 16px;
+  text-overflow: ellipsis;
 }
 
 .game-night-participation {
   margin: 0;
-  padding: var(--space-3);
   text-align: center;
   font-weight: 700;
-  background: var(--color-forest-soft);
-  border-radius: var(--radius-md);
 }
 
 .game-night-join-form,
@@ -233,34 +287,8 @@
   min-height: 44px;
 }
 
-.game-night-vote-results {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.game-night-vote-results li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-.game-night-vote-results li > div,
-.game-night-vote-results li > span:first-child {
-  display: grid;
-  gap: var(--space-1);
-}
-
 .game-night-result-label {
-  color: var(--color-gold-text);
-  font-size: var(--text-support);
+  color: var(--color-brand-primary);
   font-weight: 700;
 }
 
@@ -268,29 +296,10 @@
   align-self: center;
 }
 
-@media (max-width: 390px) {
-  .game-night-join-link {
-    grid-template-columns: 1fr;
-  }
-
-  .game-night-vote-results li {
-    align-items: stretch;
-    flex-direction: column;
-  }
-}
-
 @media (max-width: 360px) {
-  .game-night-shortlist li {
-    grid-template-columns: 60px minmax(0, 1fr);
-  }
-
   .game-night-shortlist img {
-    width: 60px;
-    height: 78px;
-  }
-
-  .game-night-shortlist li.no-art {
-    grid-template-columns: minmax(0, 1fr);
+    width: 40px;
+    height: 52px;
   }
 }
 

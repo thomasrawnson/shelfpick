@@ -169,7 +169,7 @@ for (const size of ACCESSIBILITY_BODY_SIZES) test.describe(`Settings at ${size.n
     await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible()
     await page.waitForLoadState("networkidle")
     await expectWordsWhole(page, `Settings at ${size.name}`, "main")
-    const clipped = await page.locator(".settings-row, .settings-upsell, .settings-profile-link").evaluateAll((rows) => rows
+    const clipped = await page.locator(".settings-row, .settings-profile-link").evaluateAll((rows) => rows
       .filter((row) => row.scrollHeight > row.clientHeight + 1 || Array.from(row.querySelectorAll("span")).some((part) => {
         const box = part.getBoundingClientRect()
         const rowBox = row.getBoundingClientRect()

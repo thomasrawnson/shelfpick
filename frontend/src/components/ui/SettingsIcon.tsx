@@ -1,4 +1,4 @@
-// Stroke icons on a 24px grid, shown in 28pt tinted tiles in Settings.
+// Stroke icons on a 24px grid, used by Settings rows and the tip jar.
 const ICON_PATHS = {
   sliders: "M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4",
   moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z",
@@ -21,10 +21,9 @@ const ICON_PATHS = {
 } as const
 
 export type SettingsIconName = keyof typeof ICON_PATHS
-export type SettingsTint = "gold" | "green" | "blue" | "red" | "neutral"
 
-function SettingsIcon({ name, tint }: { name: SettingsIconName; tint: SettingsTint }) {
-  return <span className={`settings-icon settings-icon-${tint}`} aria-hidden="true">
+function SettingsIcon({ name }: { name: SettingsIconName }) {
+  return <span className="settings-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICON_PATHS[name]} /></svg>
   </span>

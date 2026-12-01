@@ -26,7 +26,7 @@ Runtime packages from `frontend/package.json` that ship in the web and iOS build
 | qrcode.react | ^4.2.0 | Draws the Game Night join QR code on-device | None | No | No | None |
 | react | ^19.2.8 | UI | None | No | No | None |
 | react-dom | ^19.2.8 | UI | None | No | No | None |
-| react-router-dom | ^7.18.3 | Routing | None | No | No | None |
+| react-router-dom | ^7.18.7 | Routing | None | No | No | None |
 
 ## Data our own code collects or stores
 
@@ -90,6 +90,7 @@ The owner enters these; this repository cannot read them.
 
 | Date | Change | By |
 |------|--------|----|
+| 2026-12-01 | react-router-dom 7.18.3 → 7.18.7 for published security advisories; routing only, no change to data collected or sent | Claude Code, for owner review |
 | 2026-11-22 | Offline play queue (`@capacitor/preferences`, UserDefaults CA92.1 declared), saved copies and saved profile on the device, random per-play ID on the server (SP-NATIVE-01c) | Claude Code, for owner review |
 | 2026-11-22 | Tip jar goes live through the existing RevenueCat layer; count stays on the device (SP-SETTINGS-01b) | Claude Code, for owner review |
 | 2026-11-18 | In-app feedback (server table, Resend notification, offline outbox) and device-only tip count added (SP-SETTINGS-01) | Claude Code, for owner review |

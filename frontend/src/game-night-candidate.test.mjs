@@ -5,10 +5,11 @@ import { createServer } from "vite"
 let server
 let candidateFacts
 let complexityLabel
+let voteCount
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom" })
-  ;({ candidateFacts, complexityLabel } = await server.ssrLoadModule("/src/game-night-candidate.ts"))
+  ;({ candidateFacts, complexityLabel, voteCount } = await server.ssrLoadModule("/src/game-night-candidate.ts"))
 })
 after(async () => { await server?.close() })
 
@@ -37,4 +38,8 @@ test("complexity bands match the Picker", () => {
   assert.equal(complexityLabel(2.01), "Medium")
   assert.equal(complexityLabel(3.0), "Medium")
   assert.equal(complexityLabel(3.01), "Heavy")
+})
+
+test("a single vote is singular", () => {
+  assert.deepEqual([0, 1, 2].map(voteCount), ["0 votes", "1 vote", "2 votes"])
 })

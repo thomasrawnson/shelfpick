@@ -23,6 +23,10 @@ export function complexityLabel(complexity: number | null | undefined): string |
   return "Heavy"
 }
 
+export function voteCount(votes: number): string {
+  return `${votes} ${votes === 1 ? "vote" : "votes"}`
+}
+
 // One short line such as "2\u20134 players \u00b7 30\u201345 min \u00b7 Medium". Empty when nothing is known.
 export function candidateFacts(candidate: Facts): string {
   const players = range(candidate.min_players, candidate.max_players, "players")
