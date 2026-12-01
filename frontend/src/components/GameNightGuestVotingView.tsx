@@ -1,4 +1,4 @@
-import { candidateFacts } from "../game-night-candidate"
+import { candidateFacts, voteCount } from "../game-night-candidate"
 import { useEffect, useRef, useState } from "react"
 
 import {
@@ -47,6 +47,8 @@ function Results({ state }: { state: GameNightVotingPublicState }) {
   const results = state.results
   if (!results) return null
   const counts = new Map(results.counts.map((item) => [item.bgg_id, item.votes]))
+  // Most votes first, as the host sees them; equal counts keep the shortlist order.
+  const ranked = [...state.candidates].sort((a, b) => (counts.get(b.bgg_id) ?? 0) - (counts.get(a.bgg_id) ?? 0))
   const heading = results.outcome === "no_votes"
     ? "No votes were cast"
     : results.outcome === "tie"
@@ -57,15 +59,17 @@ function Results({ state }: { state: GameNightVotingPublicState }) {
     <section className="game-night-guest-results" aria-labelledby="guest-results-heading">
       <h2 id="guest-results-heading">{heading}</h2>
       <ol className="game-night-vote-results">
-        {state.candidates.map((candidate) => (
+        {ranked.map((candidate) => (
           <li key={candidate.bgg_id}>
-            <span>{candidate.name}</span>
-            <strong>{counts.get(candidate.bgg_id) ?? 0} votes</strong>
-            {results.winner_bgg_ids.includes(candidate.bgg_id) && (
-              <span className="game-night-result-label">
-                {results.outcome === "tie" ? "Joint leader" : "Voting winner"}
+            <div>
+              <strong>{candidate.name}</strong>
+              <span>
+                {voteCount(counts.get(candidate.bgg_id) ?? 0)}
+                {results.winner_bgg_ids.includes(candidate.bgg_id) && <> · <span className="game-night-result-label">
+                  {results.outcome === "tie" ? "Joint leader" : "Voting winner"}
+                </span></>}
               </span>
-            )}
+            </div>
           </li>
         ))}
       </ol>

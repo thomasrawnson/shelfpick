@@ -32,14 +32,11 @@ function YearRecapBanner({ onOpen }: Props) {
 
   return (
     <aside className="year-recap-banner" aria-label={`${year} Year in Review`}>
-      <div>
-        <strong>Your {year} in games is ready</strong>
-        <span>Step through your year and share it.</span>
-      </div>
-      <div className="year-recap-banner-actions">
-        <button type="button" className="primary-button" onClick={onOpen}>View</button>
-        <button type="button" className="ghost-button" onClick={dismiss}>Dismiss</button>
-      </div>
+      <p>Your {year} in games is ready</p>
+      <button type="button" className="year-recap-banner-view" onClick={onOpen}>View</button>
+      <button type="button" className="year-recap-banner-dismiss" aria-label="Dismiss" onClick={dismiss}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17" /></svg>
+      </button>
     </aside>
   )
 }

@@ -6,7 +6,7 @@ import { APP_BUILD, APP_VERSION } from "../src/app-links"
 import { logIn } from "./support"
 import { mockShelf } from "./ui-fixtures"
 
-// SP-SETTINGS-01: compact grouped Settings, tip jar and feedback sheets at
+// SP-SETTINGS-01: compact flat Settings lists, tip jar and feedback sheets at
 // 390x844 in dark and light. /feedback is stubbed here (the dev database may
 // not have the new table); the backend tests cover the real endpoint.
 const SHOTS = "../docs/screenshots/sp-settings-01/after"
@@ -31,7 +31,7 @@ for (const scheme of ["dark", "light"] as const) {
     await page.screenshot({ path: `${SHOTS}/settings-top-390x844-${scheme}.png` })
 
     // Every row is at least 44pt tall.
-    const heights = await page.locator(".settings-row, .settings-upsell, .settings-profile-link")
+    const heights = await page.locator(".settings-row, .settings-profile-link")
       .evaluateAll((rows) => rows.map((row) => Math.round(row.getBoundingClientRect().height)))
     expect(heights.length).toBeGreaterThanOrEqual(13)
     for (const height of heights) expect.soft(height).toBeGreaterThanOrEqual(44)
@@ -63,7 +63,7 @@ for (const scheme of ["dark", "light"] as const) {
 test("Settings root details: upsell, external links and no Log out", async ({ page }) => {
   await openSettings(page, "dark")
   await expect(page.getByRole("link", { name: /^Unlock ShelfPick Pro/ })).toHaveAttribute("href", "/settings/pro")
-  for (const heading of ["Appearance", "Players and picking", "Collection", "Data and backup", "Support ShelfPick", "Feedback", "Follow ShelfPick", "About"]) {
+  for (const heading of ["Preferences", "Collection", "Support ShelfPick", "Help and feedback", "About"]) {
     await expect(page.getByRole("heading", { name: heading, exact: true })).toBeAttached()
   }
   await expect(page.getByRole("link", { name: "Website, plutonightlabs.com (opens outside ShelfPick)" })).toHaveAttribute("target", "_blank")
@@ -78,7 +78,7 @@ test("A tip shows thanks, then the Supporter badge on the profile card", async (
   await page.getByRole("button", { name: "Tip jar" }).click()
   const tipJar = page.getByRole("dialog", { name: "Tip jar" })
   await tipJar.getByRole("button", { name: "Tip Pint, [tip price]" }).click()
-  await expect(tipJar.getByRole("status")).toContainText("Thank you!")
+  await expect(tipJar.getByRole("status")).toContainText("Thanks for the pint!")
   await tipJar.getByRole("button", { name: "Done" }).click()
   await expect(page.getByRole("link", { name: /^Account, plan and log out: .+, Supporter$/ })).toBeVisible()
   await expect(page.getByRole("button", { name: "Tip jar" })).toBeFocused()

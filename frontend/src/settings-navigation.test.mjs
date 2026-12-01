@@ -45,7 +45,7 @@ test("Settings root lists the groups in the agreed order with no avatar header",
   }
   assert.deepEqual(
     [...markup.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map((match) => match[1]),
-    ["Appearance", "Players and picking", "Collection", "Data and backup", "Support ShelfPick", "Feedback", "Follow ShelfPick", "About"],
+    ["Preferences", "Collection", "Support ShelfPick", "Help and feedback", "About"],
   )
   assert.match(markup, /Account, plan and log out/)
   assert.match(markup, /aria-label="Plan: Free. Compare plans"[^>]*>FREE</)
@@ -68,9 +68,9 @@ test("Theme is an inline menu with an accessible name and the current value", ()
   assert.match(markup, /<option value="dark" selected="">/)
 })
 
-test("Free users see the Pro upsell card; Pro users see a plan row, not the upsell or the FREE pill", () => {
+test("Free users see the Pro upsell row; Pro users see a plan row, not the upsell or the FREE pill", () => {
   const free = render(SettingsView, { user, purchases: null })
-  assert.match(free, /class="settings-upsell" href="\/settings\/pro"[^>]*>.*Unlock ShelfPick Pro/)
+  assert.match(free, /class="settings-row settings-upsell" href="\/settings\/pro"[^>]*>.*Unlock ShelfPick Pro/)
   const pro = render(SettingsView, { user: { ...user, tier: "PRO" }, purchases: null })
   assert.match(pro, /aria-label="Plan: ShelfPick Pro">PRO</)
   assert.doesNotMatch(pro, /Unlock ShelfPick Pro|settings-upsell|Compare plans/)

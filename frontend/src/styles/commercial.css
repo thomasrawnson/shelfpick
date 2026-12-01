@@ -13,7 +13,8 @@
   min-height: 100dvh;
   max-height: 100dvh;
   padding-block-start: 0;
-  padding-inline: 20px;
+  --page-gutter: 20px;
+  padding-inline: var(--page-gutter);
   background: var(--sp-bg);
   border: 0;
   border-radius: 0;
@@ -525,7 +526,7 @@ h1 {
 
 @media (min-width: 700px) {
   .phone.app-phone { margin: 0 auto; }
-  .phone.app-phone.app-phone-wide { width: calc(100% - 48px); max-width: 1040px; padding-left: 28px; padding-right: 28px; }
+  .phone.app-phone.app-phone-wide { --page-gutter: 28px; width: calc(100% - 48px); max-width: 1040px; }
   .app-phone-wide .collection-list,
   .app-phone-wide .wishlist-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .app-phone-wide .discover-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -538,8 +539,7 @@ h1 {
   .phone.app-phone {
     width: 100%;
     max-width: none;
-    padding-left: 18px;
-    padding-right: 18px;
+    --page-gutter: 18px;
   }
 
   h1 {
