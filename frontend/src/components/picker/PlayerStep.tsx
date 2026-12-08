@@ -60,15 +60,6 @@ const inlineTimeOptions = [...timeOptions.slice(-1), ...timeOptions.slice(0, -1)
   label: value === 0 ? "Any" : `≤ ${value}`,
 }))
 
-// Selected choices carry a drawn check as well as the fill, so the state is not colour-only.
-function CheckMark() {
-  return (
-    <svg className="tonight-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="m5 12.5 4.5 4.5L19 7.5" />
-    </svg>
-  )
-}
-
 function Chevron() {
   return (
     <svg className="tonight-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -240,7 +231,6 @@ function PlayerStep({
                     aria-pressed={players === option}
                     onClick={() => onSelectCount(option)}
                   >
-                    {players === option && <CheckMark />}
                     <strong>
                       {option === 1 ? "Solo" : option === 6 ? "6+" : option}
                     </strong>
@@ -275,7 +265,6 @@ function PlayerStep({
                   aria-pressed={selected}
                   onClick={() => onComplexityChange(option.value)}
                 >
-                  {selected && <CheckMark />}
                   <strong>{option.label}</strong>
                 </button>
               )

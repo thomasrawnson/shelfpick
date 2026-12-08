@@ -130,18 +130,6 @@
   border-color: var(--color-brand-primary);
   font-weight: 700;
 }
-.tonight-check {
-  position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 /* More filters uses the same chevron as the other Tonight actions. */
 .tonight-fine-tune > summary {

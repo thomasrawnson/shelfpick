@@ -100,7 +100,7 @@ test("group vote has a clearly named card below the sole primary action", () => 
   assert.match(markup, /Invite friends to vote. No app needed./)
 })
 
-test("the chosen count and the chosen complexity show a check and expose their pressed state", () => {
+test("the chosen count and the chosen complexity expose their pressed state and differ in fill", () => {
   const markup = renderPlayerStep({ players: 4, complexityBand: "medium" })
   const chips = [...markup.matchAll(/<button type="button" class="([^"]*tonight-choice[^"]*)"([^>]*)>(.*?)<\/button>/g)]
 
@@ -108,7 +108,7 @@ test("the chosen count and the chosen complexity show a check and expose their p
   assert.equal(selected.length, 2, "one count and one complexity")
   for (const [, , attrs, inner] of selected) {
     assert.match(attrs, /aria-pressed="true"/)
-    assert.match(inner, /<svg class="tonight-check"[^>]*aria-hidden="true"/)
+    assert.doesNotMatch(inner, /tonight-check/)
   }
   assert.match(selected[0][2], /aria-label="4 players"/)
   assert.match(selected[1][3], /<strong>Medium<\/strong>/)

@@ -78,23 +78,20 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(find).not.toHaveAttribute("aria-describedby", /.+/)
     })
 
-    test("the chosen count and complexity show a check and expose their pressed state", async ({ page }) => {
+    test("the chosen count and complexity expose their pressed state and differ in fill", async ({ page }) => {
       await openTonight(page, scheme)
       const three = page.getByRole("button", { name: "3 players" })
       const medium = page.getByRole("button", { name: "Medium" })
       await expect(three).toHaveAttribute("aria-pressed", "false")
-      await expect(three.locator(".tonight-check")).toHaveCount(0)
       await three.click()
       await medium.click()
       for (const chosen of [three, medium]) {
         await expect(chosen).toHaveAttribute("aria-pressed", "true")
-        await expect(chosen.locator(".tonight-check")).toBeVisible()
       }
-      // Only one of each is chosen, and the others have no mark.
+      // Only one of each is chosen.
       await expect(page.getByRole("button", { name: "2 players" })).toHaveAttribute("aria-pressed", "false")
       await expect(page.getByRole("group", { name: "Complexity" }).getByRole("button", { name: "Any" })).toHaveAttribute("aria-pressed", "false")
-      await expect(page.locator(".tonight-screen .tonight-check")).toHaveCount(2)
-      // The fill differs from an unchosen one, so the state is not colour-only (the check is the other signal).
+      // The fill differs from an unchosen one, so the state is not colour-only (the owner chose fill and border over a drawn check).
       expect(await paint(page, ".tonight-choice.selected", "backgroundColor")).not.toEqual(await paint(page, ".tonight-choice:not(.selected)", "backgroundColor"))
     })
 
