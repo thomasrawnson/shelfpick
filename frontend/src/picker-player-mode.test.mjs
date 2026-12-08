@@ -26,6 +26,8 @@ function renderPlayerStep({
     selectedPlayerIds,
     selectedPlayerNames,
     complexityBand,
+    maxPlayTime: null,
+    phoneVotingAvailable: true,
     onGroupVote,
     preferredCategories: [],
     preferredMechanics: [],
@@ -65,9 +67,9 @@ test("count-only mode retains the player-count choices and selected count", () =
 
   assert.match(markup, />What should we play\?</)
   assert.doesNotMatch(markup, /Set the table and any limits/)
-  assert.match(markup, /Choose players by name/)
+  assert.match(markup, /Pick players/)
   assert.match(markup, />Complexity</)
-  assert.match(markup, />Fine-tune</)
+  assert.match(markup, />More filters</)
   assert.match(markup, /class="tonight-count-grid"/)
   assert.match(markup, /aria-label="4 players" aria-pressed="true"/)
   assert.doesNotMatch(markup, /named players/)
@@ -85,16 +87,17 @@ test("a disabled Find a game says why, linked with aria-describedby, and the hin
 
   const chosen = renderPlayerStep({ players: 3, onGroupVote: () => {} })
   assert.doesNotMatch(chosen, /Choose how many are playing/)
-  assert.doesNotMatch(chosen, /aria-describedby/)
+  assert.doesNotMatch(chosen, /class="primary-button"[^>]*aria-describedby/)
   assert.doesNotMatch(chosen, /class="primary-button"[^>]*disabled/)
 })
 
-test("one filled primary button; the group vote is a quiet text action, not a secondary or primary button", () => {
+test("group vote has a clearly named card below the sole primary action", () => {
   const markup = renderPlayerStep({ players: 2, onGroupVote: () => {} })
 
   assert.equal((markup.match(/class="primary-button"/g) ?? []).length, 1)
   assert.doesNotMatch(markup, /secondary-button|ghost-button/)
-  assert.match(markup, /<button type="button" class="tonight-text-action"><span>Start a group vote<\/span>/)
+  assert.match(markup, /class="tonight-vote-card" aria-label="Start a group vote"/)
+  assert.match(markup, /Invite friends to vote. No app needed./)
 })
 
 test("the chosen count and the chosen complexity show a check and expose their pressed state", () => {
@@ -124,5 +127,7 @@ test("the count and complexity controls are labelled groups, and the section lab
   assert.match(markup, /role="group" aria-labelledby="([^"]+)-count"/)
   assert.match(markup, /role="group" aria-labelledby="([^"]+)-complexity"/)
   const labels = [...markup.matchAll(/<p class="(tonight-label)"[^>]*>([^<]+)<\/p>/g)].map(([, , text]) => text)
-  assert.deepEqual(labels, ["Tonight", "Who is playing?", "Complexity"])
+  assert.deepEqual(labels, ["Who is playing?", "Complexity"])
+  assert.match(markup, /aria-label="Maximum playing time in minutes"/)
+  assert.doesNotMatch(markup, />Tonight<|Find the perfect game for tonight/)
 })

@@ -4,12 +4,14 @@ type Props = {
   src: string | null | undefined
   alt: string
   gameName: string
+  loading?: "eager" | "lazy"
 }
 
 function ResilientGameArtwork({
   src,
   alt,
   gameName,
+  loading,
 }: Props) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const artworkFailed = Boolean(src && failedSrc === src)
@@ -39,6 +41,7 @@ function ResilientGameArtwork({
     <img
       src={src}
       alt={alt}
+      loading={loading}
       onError={() => {
         console.warn("Game artwork failed to load", {
           gameName,

@@ -23,7 +23,6 @@ import {
 
 import { PlayerStep } from "./PlayerStep";
 import PlayerSelectionStep from "./PlayerSelectionStep";
-import TimeStep from "./TimeStep";
 import ThemeStep from "./ThemeStep";
 import PlayStyleStep from "./PlayStyleStep";
 import PickerResult from "./PickerResult";
@@ -36,7 +35,6 @@ import { APP_PATHS } from "../../routes";
 type Step =
   | "players"
   | "player_selection"
-  | "time"
   | "theme"
   | "play_style"
   | "no_match"
@@ -46,6 +44,7 @@ type Props = {
   onViewGame: (bggId: number) => void;
   onViewCollection: () => void;
   onGroupVote?: () => void;
+  phoneVotingAvailable?: boolean;
   playerStepFooter?: ReactNode;
   defaultPlayers?: number | null;
   defaultTime?: number | null;
@@ -60,6 +59,7 @@ function PickerView({
   onViewGame,
   onViewCollection,
   onGroupVote,
+  phoneVotingAvailable = false,
   playerStepFooter,
   defaultPlayers = null,
   defaultTime = null,
@@ -350,6 +350,9 @@ function PickerView({
           players={players}
           selectedPlayerIds={selectedPlayerIds}
           selectedPlayerNames={selectedPlayerNames}
+          maxPlayTime={maxPlayTime}
+          onTimeChange={setMaxPlayTime}
+          loading={loading}
           complexityBand={complexityBand}
           preferredCategories={preferredCategories}
           preferredMechanics={preferredMechanics}
@@ -367,8 +370,9 @@ function PickerView({
           onOpenTheme={() => setStep("theme")}
           onOpenMechanics={() => setStep("play_style")}
           onClearFineTune={clearFineTune}
-          onContinue={() => setStep("time")}
+          onContinue={revealGame}
           onGroupVote={onGroupVote}
+          phoneVotingAvailable={phoneVotingAvailable}
           footer={playerStepFooter}
           notice={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
         />
@@ -378,17 +382,6 @@ function PickerView({
         <PlayerSelectionStep
           selectedPlayerIds={selectedPlayerIds}
           onChange={handlePlayerSelection}
-          onBack={() => setStep("players")}
-        />
-      )}
-
-      {step === "time" && (
-        <TimeStep
-          maxPlayTime={maxPlayTime}
-          loading={loading}
-          error=""
-          onSelect={setMaxPlayTime}
-          onFindGame={revealGame}
           onBack={() => setStep("players")}
         />
       )}

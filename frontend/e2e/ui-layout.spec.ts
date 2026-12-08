@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { logIn, ANALYTICS_ANSWERED } from "./support"
-import { avatarCollisions, mockDiscover, mockShelf } from "./ui-fixtures"
+import { settingsCollisions, mockDiscover, mockShelf } from "./ui-fixtures"
 
-// SP-UI-02 shared layout: the avatar never meets a control, and each tab's
+// SP-UI-02 shared layout: the Stats Settings link clears other controls, and each tab's
 // last item scrolls fully above the floating tab bar. 390x844, light and dark.
 const SHOTS = "../docs/screenshots/sp-ui-02/after"
 const AUTH_STATE = "test-results/.ui-layout-auth.json"
@@ -36,7 +36,7 @@ async function settle(page: Page) {
 }
 
 for (const scheme of ["light", "dark"] as const) {
-  test(`avatar clears every control and the last item clears the tab bar (${scheme})`, async ({ page }) => {
+  test(`Settings sits on Stats only and clears every control and the last item clears the tab bar (${scheme})`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" })
     await mockShelf(page)
@@ -51,12 +51,25 @@ for (const scheme of ["light", "dark"] as const) {
       await nav.getByRole("button", { name: tab.name, exact: true }).click()
       await expect(page).toHaveURL(new RegExp(tab.path))
       await settle(page)
-      expect.soft(await avatarCollisions(page), `${tab.name}: avatar overlaps`).toEqual([])
+      const settings = page.getByRole("link", { name: "Settings", exact: true })
+      await expect(settings).toHaveCount(tab.name === "Stats" ? 1 : 0)
+      if (tab.name === "Stats") {
+        const box = (await settings.boundingBox())!
+        const heading = (await page.getByRole("heading", { name: "Stats", exact: true }).boundingBox())!
+        expect(box.width).toBeGreaterThanOrEqual(44)
+        expect(box.height).toBeGreaterThanOrEqual(44)
+        expect(box.x).toBeGreaterThan(heading.x + heading.width)
+        expect(Math.abs(box.y + box.height / 2 - heading.y - heading.height / 2)).toBeLessThanOrEqual(2)
+        await expect(settings).toHaveAttribute("href", "/settings")
+      }
+      expect.soft(await settingsCollisions(page), `${tab.name}: Settings overlaps`).toEqual([])
       if (tab.name === "Discover") {
-        // Compact rows: cover, title, facts, one save button and the overflow menu.
-        const heights = await page.locator(".discover-card").evaluateAll((cards) => cards.slice(0, 3).map((card) => card.getBoundingClientRect().height))
-        for (const height of heights) expect.soft(height, "Discover row height").toBeLessThanOrEqual(150)
-        // Everything beyond the save button sits behind the overflow menu.
+        const covers = page.locator(".discover-media")
+        const first = (await covers.nth(0).boundingBox())!
+        const second = (await covers.nth(1).boundingBox())!
+        expect(second.x).toBeGreaterThan(first.x)
+        expect(second.y).toBeCloseTo(first.y, 0)
+        expect(first.width).toBeCloseTo(first.height, 0)
         expect.soft(await page.locator(".discover-card").first().getByRole("button").count(), "Discover card actions").toBe(2)
         await page.screenshot({ path: `${SHOTS}/discover-top-390-${scheme}.png` })
       }

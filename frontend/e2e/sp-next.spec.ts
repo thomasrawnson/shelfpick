@@ -45,15 +45,15 @@ async function expectBggCredit(page: Page, label: string) {
 }
 
 for (const account of [{ email: FREE, name: "free" }, { email: "local-pro@shelfpick.app", name: "pro" }] as const) {
-  test(`${account.name}: Discover offers Hot and For You only, with no Top 100 or unavailable notice`, async ({ page }) => {
+  test(`${account.name}: Discover offers Trending and For You only, with no Top 100 or unavailable notice`, async ({ page }) => {
     await mockHot(page)
     await mockForYou(page, account.name === "free" ? 3 : 8, account.name === "free" ? 7 : 0)
     await logIn(page, account.email)
     await expect(page).toHaveURL(/\/tonight/)
     await page.goto("/discover")
     const lists = page.getByRole("group", { name: "Discover lists" })
-    await expect(lists.getByRole("button")).toHaveText([/^Hot/, /^For You/])
-    for (const list of [/^Hot/, /^For You/]) {
+    await expect(lists.getByRole("button")).toHaveText([/^Trending/, /^For You/])
+    for (const list of [/^Trending/, /^For You/]) {
       await lists.getByRole("button", { name: list }).click()
       await expect(page.locator(".discover-card").first()).toBeVisible()
       await expect(page.getByText(/top 100|unavailable/i)).toHaveCount(0)
@@ -147,11 +147,6 @@ async function walkFunnel(page: Page, choice: "Share usage data" | "Not now", se
     await page.goto("/tonight")
     await page.getByRole("button", { name: "3 players" }).click()
     await page.getByRole("button", { name: "Find a game" }).click()
-    const time = page.getByRole("heading", { name: /How much time/ })
-    if (await time.waitFor({ timeout: 2_000 }).then(() => true, () => false)) {
-      await page.getByRole("button", { name: /Standard/ }).click()
-      await page.getByRole("button", { name: "Find a game" }).click()
-    }
     await expect(page.locator(".picker-result-card")).toBeVisible()
     await settle()
   }

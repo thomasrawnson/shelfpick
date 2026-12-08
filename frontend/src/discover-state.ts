@@ -21,8 +21,8 @@ export function discoverEmptyCopy(
   if (mode === "for_you") {
     return {
       title: "No personalised matches yet",
-      body: "No unowned games match the signals available right now. Hot may have more ideas.",
-      actionLabel: "Browse Hot",
+      body: "No unowned games match the signals available right now. Trending may have more ideas.",
+      actionLabel: "Browse Trending",
       actionMode: "hot" as const,
     }
   }
@@ -30,9 +30,9 @@ export function discoverEmptyCopy(
   return {
     title: "No new games to show right now",
     body: mode === "hot"
-      ? "No unowned Hot games are available right now. Check again later for new ideas."
-      : "No unowned Top 100 games are available right now. Hot may have something different.",
-    actionLabel: mode === "hot" ? "Reload list" : "Browse Hot",
+      ? "No unowned trending games are available right now. Check again later for new ideas."
+      : "No unowned Top 100 games are available right now. Trending may have something different.",
+    actionLabel: mode === "hot" ? "Reload list" : "Browse Trending",
     actionMode: "hot" as const,
   }
 }

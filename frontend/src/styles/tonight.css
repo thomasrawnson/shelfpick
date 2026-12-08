@@ -1,10 +1,4 @@
-/* SP-UI-03: the Tonight screen. Loaded last.
-   - One accent: Forest. Gold is not used here.
-   - Selected = primary-soft fill + Forest edge + a drawn check, so the state is not colour-only.
-   - Only tappable options (choices, the primary button) keep a filled background; the rest are plain rows.
-   - One section-label style (.tonight-label).
-   - The app's two voices: Lora (--font-display) for the headline and game names, Nunito Sans (--font-ui) elsewhere.
-   All sizes are rem/em so the screen follows Dynamic Type; the choice grids reflow by container width in em. */
+/* Tonight keeps the choice groups and game-night actions on one screen. */
 
 .tonight-screen {
   font-family: var(--font-ui);
@@ -16,12 +10,12 @@
 }
 
 /* Header and the one label style. */
-.tonight-screen .tonight-header { margin: 0 0 20px; padding-right: 56px; text-align: left; }
+.tonight-screen .tonight-header { margin: 0 0 var(--space-3); text-align: left; }
 .tonight-screen .tonight-header h1 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.625rem;
+  font-size: min(clamp(1.625rem, 7vw, 1.875rem), 11vw);
   line-height: 1.15;
   letter-spacing: -0.01em;
   text-align: left;
@@ -31,15 +25,17 @@
 }
 .tonight-label {
   margin: 0;
-  color: var(--color-text-support);
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
+  color: var(--color-text-primary);
+  font-size: 0.9375rem;
   font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 1.35;
 }
-.tonight-header .tonight-label { margin-bottom: 4px; }
+.tonight-label span { color: var(--color-text-support); font-weight: 500; }
+.tonight-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.tonight-group-head .text-action { text-align: right; }
+.tonight-group-head .tonight-chevron { width: 14px; height: 14px; }
+.tonight-time .choice { padding-inline: 10px; }
+.tonight-time { gap: var(--space-1); }
 
 /* Body: groups 16px apart; the choice grids reflow by the width available, measured in em. */
 .tonight-body {
@@ -73,7 +69,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.tonight-screen .year-recap-banner-view { color: var(--color-brand-primary); }
+.tonight-screen .year-recap-banner-view { color: var(--color-accent-text); }
 /* The cross sits on the page edge while keeping its 44pt target. */
 .tonight-screen .year-recap-banner-dismiss { margin-right: -12px; color: var(--color-text-support); }
 .year-recap-banner-dismiss svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -81,11 +77,12 @@
 /* Choices: the player count and complexity share one control. */
 .tonight-count-grid,
 .tonight-segments { display: grid; gap: 6px; }
-.tonight-count-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.tonight-count-grid { grid-template-columns: repeat(6, minmax(44px, 1fr)); }
 .tonight-segments { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container (max-width: 294px) or (max-width: 15em) {
+  .tonight-count-grid { grid-template-columns: repeat(3, minmax(44px, 1fr)); }
+}
 @container (max-width: 15em) {
-  /* Accessibility text sizes: two rows of three, and two by two. */
-  .tonight-count-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tonight-segments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container (max-width: 8.5em) {
@@ -98,17 +95,31 @@
   display: grid;
   place-items: center;
   min-width: 0;
-  min-height: 3.25rem;
-  padding: 0.25rem 0.25rem;
+  min-height: var(--target-min);
+  padding: 0.25rem;
   color: var(--color-text-primary);
   background: var(--color-surface-raised);
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
+.tonight-count-grid .tonight-choice {
+  justify-self: center;
+  width: min(100%, max(44px, 3.5rem));
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.tonight-segments {
+  gap: var(--space-1);
+  padding: 3px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+.tonight-segments .tonight-choice { background: transparent; }
+.tonight-segments .tonight-choice.selected { background: var(--color-brand-primary-soft); }
 .tonight-choice strong { font-size: 1.125rem; font-weight: inherit; line-height: 1.2; overflow-wrap: normal; }
 .tonight-choice.solo strong { font-size: 0.875rem; }
 .tonight-segments .tonight-choice strong { font-size: 1rem; }
@@ -132,15 +143,14 @@
   stroke-linejoin: round;
 }
 
-/* Plain list rows: "Choose players by name" and Fine-tune. Hairlines, the same trailing chevron, no fill. */
-.tonight-row,
+/* More filters uses the same chevron as the other Tonight actions. */
 .tonight-fine-tune > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  min-height: 3.25rem;
+  min-height: var(--target-min);
   margin: 0;
   padding: 0;
   color: var(--color-text-primary);
@@ -185,27 +195,38 @@
   border-radius: 0;
 }
 
-/* One primary action; the group vote is a quiet text action, with the reason Find a game is off under it. */
-.tonight-actions { display: grid; gap: 8px; }
-.tonight-actions .primary-button { min-height: 3.5rem; margin: 0; font-size: 1rem; }
+.tonight-actions { display: grid; gap: var(--space-2); }
+.tonight-actions .primary-button { min-height: 3.25rem; margin: 0; font-size: 1rem; }
 .tonight-hint { margin: 0; color: var(--color-text-support); font-size: 0.875rem; line-height: 1.4; text-align: center; }
-.tonight-text-action {
-  display: inline-flex;
+.tonight-vote-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
+  gap: var(--space-3);
+  padding: var(--space-3);
   min-height: var(--target-min);
-  padding: 0 12px;
-  color: var(--color-brand-primary);
-  background: transparent;
-  border: 0;
-  font: inherit;
-  font-weight: 700;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: left;
   cursor: pointer;
+}
+.tonight-vote-card:hover { background: var(--color-surface-raised); }
+.tonight-vote-card strong, .tonight-vote-card small { display: block; overflow-wrap: anywhere; }
+.tonight-vote-card small { color: var(--color-text-support); font-size: 0.875rem; }
+.tonight-vote-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-brand-primary);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
 
 /* Recently played: the row scrolls sideways and its right edge fades. */
-.tonight-recent h2 { margin: 0 0 12px; }
+.tonight-recent h2 { margin: 0 0 var(--space-3); font-size: 1.25rem; }
 .tonight-recent-scroll {
   -webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
   mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);

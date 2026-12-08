@@ -219,27 +219,6 @@
 
 /* Small personality touches */
 
-/* Subtle settings-dice interaction */
-
-.dice-menu-button {
-  transition:
-    transform 180ms ease,
-    background-color 140ms ease,
-    border-color 140ms ease;
-}
-
-.dice-menu-button:hover .dice-icon {
-  transform: rotate(8deg);
-}
-
-.dice-menu-button:active .dice-icon {
-  transform: rotate(22deg) scale(0.96);
-}
-
-.dice-icon {
-  transition: transform 180ms ease;
-}
-
 /* Shared action row: one quiet pattern for drill-down controls. */
 .action-row {
   width: 100%;
@@ -402,18 +381,6 @@
   margin-top: var(--space-2);
   color: var(--color-text-support) !important;
   font-weight: 700;
-}
-
-/* Pick header: keep Settings clear of centred step copy. */
-.app-top-bar {
-  justify-content: flex-end;
-  min-height: calc(42px + env(safe-area-inset-top));
-  padding-top: calc(10px + env(safe-area-inset-top));
-}
-
-:root[data-native-ios] .dice-menu-button {
-  width: var(--target-min);
-  height: var(--target-min);
 }
 
 :root[data-native-ios] input:not([type="checkbox"]):not([type="radio"]),

@@ -23,6 +23,12 @@ type Props = {
   onClearFilters: () => void
 }
 
+function playCountLabel(playCount: number | undefined) {
+  if (playCount === undefined) return null
+  if (playCount === 0) return "Unplayed"
+  return `${playCount} ${playCount === 1 ? "play" : "plays"}`
+}
+
 function CollectionGameList({
   layout = "list",
   games,
@@ -61,8 +67,7 @@ function CollectionGameList({
     return (
       <ul className="collection-grid" aria-label="Games on your shelf">
         {games.map((game) => {
-          const playCount = statsByGame.get(game.bgg_id)?.play_count ?? 0
-          const playLabel = playCount > 0 ? `${playCount} ${playCount === 1 ? "play" : "plays"}` : null
+          const playLabel = playCountLabel(statsByGame.get(game.bgg_id)?.play_count)
           return (
             <li key={game.bgg_id}>
               <button
@@ -91,10 +96,7 @@ function CollectionGameList({
   return (
     <div className="collection-list">
       {games.map((game) => {
-        const stats =
-          statsByGame.get(game.bgg_id)
-        const playCount =
-          stats?.play_count ?? 0
+        const playLabel = playCountLabel(statsByGame.get(game.bgg_id)?.play_count)
         const gameMeta = [
           game.year_published,
           formatPlayerCount(game.min_players, game.max_players),
@@ -126,15 +128,7 @@ function CollectionGameList({
               )}
             </div>
 
-            {playCount > 0 && (
-              <span className="collection-plays">
-                {`${playCount} ${
-                    playCount === 1
-                      ? "play"
-                      : "plays"
-                  }`}
-              </span>
-            )}
+            {playLabel && <span className="collection-plays">{playLabel}</span>}
           </button>
         )
       })}

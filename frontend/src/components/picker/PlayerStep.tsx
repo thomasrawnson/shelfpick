@@ -5,6 +5,9 @@ import type {
   PickerPlayStyle,
 } from "../../api/client"
 
+import ChoiceGroup from "../ui/ChoiceGroup"
+import { timeOptions } from "./time-options"
+
 import { useEntitlement } from "../../entitlements"
 
 import ActionRow
@@ -18,6 +21,9 @@ type Props = {
   players: number | null
   selectedPlayerIds: number[]
   selectedPlayerNames: string[]
+  maxPlayTime: number | null
+  onTimeChange: (minutes: number) => void
+  loading: boolean
   complexityBand: PickerComplexityBand | null
   preferredCategories: string[]
   preferredMechanics: string[]
@@ -42,13 +48,17 @@ type Props = {
   onClearFineTune: () => void
   onContinue: () => void
   onGroupVote?: () => void
+  phoneVotingAvailable: boolean
   footer?: ReactNode
-  // A short, dismissible notice shown under the title row.
   notice?: ReactNode
 }
 
 
 const playerOptions = [1, 2, 3, 4, 5, 6]
+const inlineTimeOptions = [...timeOptions.slice(-1), ...timeOptions.slice(0, -1)].map(({ value }) => ({
+  value: String(value),
+  label: value === 0 ? "Any" : `≤ ${value}`,
+}))
 
 // Selected choices carry a drawn check as well as the fill, so the state is not colour-only.
 function CheckMark() {
@@ -126,6 +136,9 @@ function PlayerStep({
   players,
   selectedPlayerIds,
   selectedPlayerNames,
+  maxPlayTime,
+  onTimeChange,
+  loading,
   complexityBand,
   preferredCategories,
   preferredMechanics,
@@ -145,6 +158,7 @@ function PlayerStep({
   onClearFineTune,
   onContinue,
   onGroupVote,
+  phoneVotingAvailable,
   footer,
   notice,
 }: Props) {
@@ -169,75 +183,82 @@ function PlayerStep({
   return (
     <section className="screen tab-screen picker-step-screen player-step-screen tonight-screen">
       <header className="tonight-header">
-        <p className="tonight-label">Tonight</p>
         <h1>What should we play?</h1>
       </header>
 
       <div className="tonight-body">
-        {notice}
         <div className="tonight-group">
-        <p className="tonight-label" id={countLabelId}>Who is playing?</p>
-
-        {selectedPlayerIds.length > 0 ? (
-          <div className="picker-named-player-selection">
-            <button
-              type="button"
-              className="picker-navigation-card"
-              onClick={onChoosePlayers}
-            >
-              <span>
-                <strong>
-                  {selectedPlayerIds.length} named {selectedPlayerIds.length === 1 ? "player" : "players"}
-                </strong>
-                <small>{selectedPlayerNames.join(", ")}</small>
-              </span>
-              <span className="picker-navigation-action">Edit players</span>
-            </button>
-            <button
-              type="button"
-              className="picker-count-mode-switch"
-              onClick={() => onSelectCount(null)}
-            >
-              Use group size instead
-            </button>
+          <div className="tonight-group-head">
+            <p className="tonight-label" id={countLabelId}>Who is playing?</p>
+            {selectedPlayerIds.length === 0 && (
+              <button type="button" className="text-action" onClick={onChoosePlayers}>
+                Pick players <Chevron />
+              </button>
+            )}
           </div>
-        ) : (
-          <>
-            <div className="tonight-count-grid" role="group" aria-labelledby={countLabelId}>
-              {playerOptions.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  className={[
-                    "tonight-choice",
-                    option === 1 ? "solo" : "",
-                    players === option ? "selected" : "",
-                  ].filter(Boolean).join(" ")}
-                  aria-label={
-                    option === 1
-                      ? "Solo"
-                      : `${option === 6 ? "6 or more" : option} players`
-                  }
-                  aria-pressed={players === option}
-                  onClick={() => onSelectCount(option)}
-                >
-                  {players === option && <CheckMark />}
+
+          {selectedPlayerIds.length > 0 ? (
+            <div className="picker-named-player-selection">
+              <button
+                type="button"
+                className="picker-navigation-card"
+                onClick={onChoosePlayers}
+              >
+                <span>
                   <strong>
-                    {option === 1 ? "Solo" : option === 6 ? "6+" : option}
+                    {selectedPlayerIds.length} named {selectedPlayerIds.length === 1 ? "player" : "players"}
                   </strong>
-                </button>
-              ))}
+                  <small>{selectedPlayerNames.join(", ")}</small>
+                </span>
+                <span className="picker-navigation-action">Edit players</span>
+              </button>
+              <button
+                type="button"
+                className="picker-count-mode-switch"
+                onClick={() => onSelectCount(null)}
+              >
+                Use group size instead
+              </button>
             </div>
-            <button
-              type="button"
-              className="tonight-row"
-              onClick={onChoosePlayers}
-            >
-              <span>Choose players by name</span>
-              <Chevron />
-            </button>
-          </>
-        )}
+          ) : (
+            <div className="tonight-count-grid" role="group" aria-labelledby={countLabelId}>
+                {playerOptions.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={[
+                      "tonight-choice",
+                      option === 1 ? "solo" : "",
+                      players === option ? "selected" : "",
+                    ].filter(Boolean).join(" ")}
+                    aria-label={
+                      option === 1
+                        ? "Solo"
+                        : `${option === 6 ? "6 or more" : option} players`
+                    }
+                    aria-pressed={players === option}
+                    onClick={() => onSelectCount(option)}
+                  >
+                    {players === option && <CheckMark />}
+                    <strong>
+                      {option === 1 ? "Solo" : option === 6 ? "6+" : option}
+                    </strong>
+                  </button>
+                ))}
+            </div>
+          )}
+        </div>
+
+        <div className="tonight-group">
+          <p className="tonight-label">Playing time <span>(minutes)</span></p>
+          <ChoiceGroup
+            className="tonight-time"
+            variant="chips"
+            ariaLabel="Maximum playing time in minutes"
+            value={String(maxPlayTime ?? 0)}
+            options={inlineTimeOptions}
+            onChange={value => onTimeChange(Number(value))}
+          />
         </div>
 
         <div className="tonight-complexity tonight-group">
@@ -262,7 +283,7 @@ function PlayerStep({
         </div>
 
         <Disclosure
-          label="Fine-tune"
+          label="More filters"
           hint={fineTuneHint}
           className="tonight-fine-tune"
         >
@@ -390,7 +411,7 @@ function PlayerStep({
             aria-describedby={players === null ? findHintId : undefined}
             onClick={onContinue}
           >
-            Find a game
+            {loading ? "Searching the shelf…" : "Find a game"}
           </button>
           {players === null && (
             <p className="tonight-hint" id={findHintId}>Choose how many are playing</p>
@@ -398,16 +419,26 @@ function PlayerStep({
           {onGroupVote && (
             <button
               type="button"
-              className="tonight-text-action"
+              className="tonight-vote-card"
+              aria-label="Start a group vote"
+              aria-describedby={`${ids}-vote-copy`}
               onClick={onGroupVote}
             >
-              <span>Start a group vote</span>
+              <svg className="tonight-vote-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="7" r="3" />
+                <path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2" />
+              </svg>
+              <span id={`${ids}-vote-copy`}>
+                <strong>Can’t agree on a game?</strong>
+                <small>{phoneVotingAvailable ? "Invite friends to vote. No app needed." : "Make a shortlist for your group."}</small>
+              </span>
               <Chevron />
             </button>
           )}
         </div>
 
         {footer}
+        {notice}
       </div>
     </section>
   )

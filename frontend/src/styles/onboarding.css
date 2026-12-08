@@ -273,7 +273,6 @@
 .player-avatar-dice { color: var(--color-text-inverse); background: var(--color-info); }
 .player-avatar-meeple { color: var(--color-text-inverse); background: var(--color-danger); }
 .player-avatar-cards { color: var(--color-text-inverse); background: color-mix(in srgb, var(--color-info) 50%, var(--color-danger)); }
-.dice-menu-button .player-avatar { width: 34px; height: 34px; }
 .picker-selection-person { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .profile-settings { margin-bottom: 20px; }
 .profile-settings .primary-button { margin-top: 20px; }

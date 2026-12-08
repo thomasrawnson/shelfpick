@@ -116,7 +116,7 @@ async function mockStats(page: Page): Promise<Seen> {
 async function openTrends(page: Page) {
   await page.goto("/stats")
   await expect(page.getByRole("heading", { level: 1, name: "Stats" })).toBeVisible()
-  await expect(page.getByRole("region", { name: "Trends" })).toBeVisible()
+  await expect(page.getByRole("region", { name: "Overview" })).toBeVisible()
   await expect(page.getByRole("heading", { name: "Play calendar" })).toBeVisible()
   await expect(page.getByRole("img", { name: /^Calendar of plays in \d{4}\./ })).toBeVisible()
   await page.waitForLoadState("networkidle")
@@ -138,7 +138,7 @@ for (const account of ["free", "pro"] as const) {
           await expect(page.getByText("Week streak", { exact: true })).toBeVisible()
           await expect(page.getByText("Play this week to keep it going · Best 9")).toBeVisible()
           await expect(page.locator(".stat-card", { hasText: "H-index" }).getByText("7", { exact: true })).toBeVisible()
-          await expect(page.getByRole("heading", { name: "Play these to reach 8" })).toBeVisible()
+          await expect(page.getByRole("heading", { name: "Your next milestone" })).toBeVisible()
           await expect(page.getByRole("button", { name: /Clockwork Market.*1 more play/ })).toBeVisible()
           await expect(page.getByRole("img", { name: /^Plays per month\. .*plays in the last 12 months/ })).toBeVisible()
 
@@ -209,7 +209,7 @@ test.describe("Picker: Help my H-index", () => {
 
   async function openFineTune(page: Page) {
     await page.goto("/tonight")
-    await page.locator("summary", { hasText: "Fine-tune" }).click()
+    await page.locator("summary", { hasText: "More filters" }).click()
   }
 
   test("Free account does not see the option", async ({ browser }) => {

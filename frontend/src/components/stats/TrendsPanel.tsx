@@ -1,6 +1,7 @@
 import { useState } from "react"
 
 import {
+  getGames,
   getHIndex,
   getPlayHeatmap,
   getPlaysPerMonth,
@@ -13,11 +14,14 @@ import {
   hIndexSummary,
   monthLabel,
   monthsChartSummary,
+  plural,
   raiseHIndexHeading,
   raiseHIndexNeed,
   streakCopy,
 } from "../../stats-model"
 import ChoiceGroup from "../ui/ChoiceGroup"
+import ResilientGameArtwork from "../ResilientGameArtwork"
+import SettingsIcon from "../ui/SettingsIcon"
 import RetryNotice from "../ui/RetryNotice"
 import Skeleton from "../ui/Skeleton"
 import BarChart from "./BarChart"
@@ -36,17 +40,20 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
   const key = filterKey(filters)
   const streak = useStats(`streak:${key}`, signal => getPlayStreak(filters, signal))
   const hIndex = useStats(`h-index:${key}`, signal => getHIndex(filters, signal))
+  const shelf = useStats("milestone-artwork", () => getGames())
+  const artworkById = new Map(shelf.data?.map(game => [game.bgg_id, game.thumbnail_url ?? game.image_url]))
+  const milestone = hIndex.data
   const streakText = streak.data ? streakCopy(streak.data) : null
 
   return (
     <>
       <div className="insights-stat-grid">
-        <article className="stat-card" aria-busy={streak.loading}>
+        <article className="stat-card stat-card-streak" aria-busy={streak.loading}>
           {streak.loading ? <Skeleton rows={1} variant="tile" label="Loading streak" /> : streak.error ? (
             <RetryNotice message="Couldn't load your streak." onRetry={streak.retry} />
           ) : (
             <>
-              <strong>{streakText!.value}</strong>
+              <div className="stat-card-number"><strong>{streakText!.value}</strong><SettingsIcon name="flame" /></div>
               <span>Week streak</span>
               <small>{streakText!.note}</small>
             </>
@@ -57,7 +64,7 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
             <RetryNotice message="Couldn't load your H-index." onRetry={hIndex.retry} />
           ) : (
             <>
-              <strong>{hIndex.data!.h_index}</strong>
+              <div className="stat-card-number"><strong>{hIndex.data!.h_index}</strong><SettingsIcon name="chart" /></div>
               <span>H-index</span>
               <small>{hIndexSummary(hIndex.data!)}</small>
             </>
@@ -65,26 +72,35 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
         </article>
       </div>
 
-      {hIndex.data && hIndex.data.raise_list.length > 0 && (
+      {milestone && milestone.raise_list.length > 0 && (
         <section className="stats-card" aria-labelledby="stats-raise-title">
-          <h3 id="stats-raise-title">{raiseHIndexHeading(hIndex.data)}</h3>
+          <h3 id="stats-raise-title" className="stats-milestone-title">
+            <SettingsIcon name="target" /> {milestone.reachable ? "Your next milestone" : raiseHIndexHeading(milestone)}
+          </h3>
           <p className="stats-note">
-            {hIndex.data.reachable
-              ? `${hIndex.data.games_needed} ${hIndex.data.games_needed === 1 ? "game needs" : "games need"} ${hIndex.data.next_target} plays each. These are the closest.`
+            {milestone.reachable
+              ? `${plural(milestone.plays_needed_total, "more play")} to reach H-index ${milestone.next_target}.`
               : "Not enough games on your shelf to go higher yet. These are the closest."}
           </p>
           <ol className="stats-raise-list">
-            {hIndex.data.raise_list.map(game => (
-              <li key={game.bgg_id}>
-                <button type="button" className="stats-raise-game" onClick={() => onOpenGame(game.bgg_id)}>
-                  <span className="stats-raise-text">
-                    <span>{game.name}</span>
-                    <small>{game.plays === 1 ? "1 play" : `${game.plays} plays`} · {raiseHIndexNeed(game)}</small>
-                  </span>
-                  <svg className="stats-row-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" /></svg>
-                </button>
-              </li>
-            ))}
+            {milestone.raise_list.map(game => {
+              const artwork = artworkById.get(game.bgg_id)
+              return (
+                <li key={game.bgg_id}>
+                  <button type="button" className="stats-raise-game" onClick={() => onOpenGame(game.bgg_id)}>
+                    {artwork && <span className="stats-raise-cover">
+                      <ResilientGameArtwork src={artwork} alt="" gameName={game.name} loading="lazy" />
+                    </span>}
+                    <span className="stats-raise-text">
+                      <span>{game.name}</span>
+                      <progress value={game.plays} max={milestone.next_target} aria-hidden="true" />
+                      <small>{game.plays} of {milestone.next_target} plays · {raiseHIndexNeed(game)}</small>
+                    </span>
+                    <svg className="stats-row-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" /></svg>
+                  </button>
+                </li>
+              )
+            })}
           </ol>
         </section>
       )}
@@ -96,6 +112,12 @@ function MonthsChart({ filters }: { filters: StatsFilterValues }) {
   const [range, setRange] = useState<Range>("12")
   const key = filterKey(filters)
   const months = useStats(`months:${range}:${key}`, signal => getPlaysPerMonth(Number(range) as 12 | 24, filters, signal))
+  const monthData = months.data?.months ?? []
+  const busiest = monthData.reduce<(typeof monthData)[number] | undefined>(
+    (best, month) => month.plays > (best?.plays ?? 0) ? month : best,
+    undefined,
+  )
+
   return (
     <section className="stats-card" aria-labelledby="stats-months-title" aria-busy={months.loading}>
       <div className="stats-card-head">
@@ -111,7 +133,12 @@ function MonthsChart({ filters }: { filters: StatsFilterValues }) {
         <RetryNotice message="Couldn't load plays per month." onRetry={months.retry} />
       ) : (
         <>
-          <p className="stats-note">{monthsChartSummary(months.data!)}</p>
+          <p className="stats-month-total">
+            <strong>{months.data!.total_plays}</strong> {months.data!.total_plays === 1 ? "play" : "plays"} in the last {range} months
+          </p>
+          {busiest && <p className="stats-note">
+            Busiest month {monthLabel(busiest.month, true)} · {plural(busiest.plays, "play")}
+          </p>}
           <BarChart
             title="Plays per month"
             summary={monthsChartSummary(months.data!)}
@@ -122,6 +149,7 @@ function MonthsChart({ filters }: { filters: StatsFilterValues }) {
               label: monthLabel(month.month),
               fullLabel: monthLabel(month.month, true),
               value: month.plays,
+              highlighted: month.plays === busiest?.plays,
             }))}
           />
         </>
@@ -161,7 +189,7 @@ type Props = {
   onOpenGame: (bggId: number) => void
 }
 
-// The Stats "Trends" tab: a streak, an H-index you can raise, a month chart and
+// The Stats Overview tab: a streak, an H-index you can raise, a month chart and
 // a calendar for everyone; score records, head-to-head and filters for Pro.
 export default function TrendsPanel({ onOpenGame }: Props) {
   const isPro = useEntitlement("advanced_stats")
@@ -170,7 +198,7 @@ export default function TrendsPanel({ onOpenGame }: Props) {
   const active = isPro ? filters : {}
 
   return (
-    <div className="stats-section-content trends-panel" role="region" aria-label="Trends">
+    <div className="stats-section-content trends-panel" role="region" aria-label="Overview">
       {isPro && <StatsFilters filters={filters} onChange={setFilters} />}
       <StreakAndHIndex filters={active} onOpenGame={onOpenGame} />
       <MonthsChart filters={active} />

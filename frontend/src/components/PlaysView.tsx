@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useId, useMemo, useState } from "react"
 
 import {
   getGames,
@@ -11,7 +11,9 @@ import {
   filterFeed,
   groupFeedByMonth,
   NO_FILTERS,
+  playSummary,
   playRowMeta,
+  winnersLabel,
   feedEntries,
   sortFeed,
   type DateRange,
@@ -27,6 +29,7 @@ import PendingPlayControls from "./offline/PendingPlayControls"
 import NotSavedYet from "./offline/NotSavedYet"
 import SavedCopyNotice from "./offline/SavedCopyNotice"
 import ResilientGameArtwork from "./ResilientGameArtwork"
+import SettingsIcon from "./ui/SettingsIcon"
 import ChoiceGroup from "./ui/ChoiceGroup"
 import PullIndicator from "./ui/PullIndicator"
 import Skeleton from "./ui/Skeleton"
@@ -63,6 +66,8 @@ function PlaysView({ onOpenGame }: Props) {
   const { items: queued, syncedVersion } = usePlaySync()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
+  const filterPanelId = useId()
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [filters, setFilters] = useState<FeedFilters>(NO_FILTERS)
   const [search, setSearch] = useState("")
 
@@ -140,6 +145,12 @@ function PlaysView({ onOpenGame }: Props) {
     )
   }
 
+  const activeGame = filters.bggId === null
+    ? null
+    : entries.find(entry => entry.game.bgg_id === filters.bggId)?.game.name ?? "Selected game"
+  const activeFilters = [activeGame, filters.player].filter(Boolean).join(" · ")
+  const hasFilters = Boolean(activeFilters) || filters.range !== "all"
+
   return (
     <section className="screen tab-screen plays-screen">
       <PullIndicator {...pull} />
@@ -164,15 +175,14 @@ function PlaysView({ onOpenGame }: Props) {
           onSaved={afterSave}
         />
       )}
-      <header>
+      <header className="tab-action-header">
         <h1>Plays</h1>
+        <button type="button" className="primary-button tab-header-action" onClick={() => { setSearch(""); setScreen({ kind: "choose" }) }}>
+          <SettingsIcon name="plus" /> Log play
+        </button>
       </header>
 
       <SavedCopyNotice names={["games", "plays"]} what="your plays" />
-
-      <button type="button" className="primary-button plays-log-button" onClick={() => { setSearch(""); setScreen({ kind: "choose" }) }}>
-        Log play
-      </button>
 
       {loading && <Skeleton rows={4} label="Loading your plays" />}
 
@@ -192,7 +202,22 @@ function PlaysView({ onOpenGame }: Props) {
 
       {!loading && !error && entries.length > 0 && (
         <>
-          <div className="plays-filters" role="group" aria-label="Filter plays">
+          <div className="plays-filter-row">
+            <p className="plays-count" aria-live="polite">
+              <strong>{visible.length}</strong> {visible.length === 1 ? "play" : "plays"}
+              {visible.length !== entries.length && ` of ${entries.length}`}
+            </p>
+            <button
+              type="button"
+              className="plays-filter-button"
+              aria-expanded={filtersOpen}
+              aria-controls={filterPanelId}
+              onClick={() => setFiltersOpen(open => !open)}
+            >
+              <SettingsIcon name="sliders" /> Filters
+            </button>
+          </div>
+          <div id={filterPanelId} className="plays-filters" role="group" aria-label="Filter plays" hidden={!filtersOpen}>
             <div className="select-field">
               <select
                 aria-label="Game"
@@ -214,6 +239,12 @@ function PlaysView({ onOpenGame }: Props) {
               </select>
             </div>
           </div>
+          {hasFilters && (
+            <div className="plays-filter-state">
+              {activeFilters && <span>{activeFilters}</span>}
+              <button type="button" className="text-action" onClick={() => setFilters(NO_FILTERS)}>Clear filters</button>
+            </div>
+          )}
           <div className="plays-range-row">
             <ChoiceGroup
               variant="chips"
@@ -222,15 +253,11 @@ function PlaysView({ onOpenGame }: Props) {
               options={RANGES}
               onChange={range => setFilters(current => ({ ...current, range }))}
             />
-            <p className="plays-count">
-              {visible.length === entries.length ? "" : `${visible.length} of `}{entries.length} {entries.length === 1 ? "play" : "plays"}
-            </p>
           </div>
 
           {visible.length === 0 && (
             <div className="plays-state">
               <strong>No plays match</strong>
-              <button type="button" className="secondary-button" onClick={() => setFilters(NO_FILTERS)}>Clear filters</button>
             </div>
           )}
 
@@ -241,6 +268,15 @@ function PlaysView({ onOpenGame }: Props) {
                 {group.entries.map(entry => {
                   const { game, play } = entry
                   const date = new Date(play.played_at).toLocaleDateString(undefined, { day: "numeric", month: "short" })
+                  const outcome = winnersLabel(play)
+                  const won = outcome?.startsWith("Won")
+                  const facts = `${date} · ${playSummary(play)}`
+                  const result = (
+                    <span className={won ? "plays-result is-win" : "plays-result"}>
+                      {won && <SettingsIcon name="trophy" />}
+                      {outcome ?? "No result logged"}
+                    </span>
+                  )
                   return (
                     <li key={play.id} className={`${entry.onShelf ? "plays-card" : "plays-card off-shelf"}${play.pending ? " has-pending" : ""}`}>
                       {entry.onShelf ? (
@@ -248,12 +284,13 @@ function PlaysView({ onOpenGame }: Props) {
                           <button type="button" className="plays-cover" onClick={() => onOpenGame(game.bgg_id)} aria-label={`Open ${game.name}`}>
                             <ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} />
                           </button>
-                          <button type="button" className="plays-card-main" onClick={() => setScreen({ kind: "edit", entry })} aria-label={`${game.name}, ${date}. Edit play`}>
+                          <button type="button" className="plays-card-main" onClick={() => setScreen({ kind: "edit", entry })} aria-label={`${game.name}. ${playRowMeta(play, date)}. Edit play`}>
                             <strong>{game.name}</strong>
-                            <span>{playRowMeta(play, date)}</span>
+                            <span className="plays-facts">{facts}</span>
+                            {result}
                           </button>
                           <button type="button" className="plays-rematch" onClick={() => setScreen({ kind: "log", game, prefill: rematchPrefill(play), key: Date.now() })} aria-label={`Rematch ${game.name}`}>
-                            Rematch
+                            <SettingsIcon name="sync" />
                           </button>
                           <PendingPlayControls play={play} withDelete onChanged={() => setReloadKey(current => current + 1)} />
                         </>
@@ -262,7 +299,8 @@ function PlaysView({ onOpenGame }: Props) {
                           <span className="plays-cover"><ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} /></span>
                           <span className="plays-card-main">
                             <strong>{game.name}</strong>
-                            <span>{playRowMeta(play, date)}</span>
+                            <span className="plays-facts">{facts}</span>
+                            {result}
                           </span>
                           <span className="plays-off-shelf">Not on shelf</span>
                         </>

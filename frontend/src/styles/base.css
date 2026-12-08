@@ -425,7 +425,7 @@ textarea:focus-visible {
 :root {
 
   /* Floating tab bar (SP-UI-02): compact, sitting just above the home indicator. */
-  --shelfpick-nav-height: 62px;
+  --shelfpick-nav-height: 58px;
   --shelfpick-nav-bottom: max(8px, calc(env(safe-area-inset-bottom) - 12px));
   --shelfpick-nav-clearance: calc(var(--shelfpick-nav-height) + var(--shelfpick-nav-bottom) + 24px);
 }
@@ -439,78 +439,11 @@ textarea:focus-visible {
 
   padding-bottom: var(--shelfpick-nav-clearance);
 
-  background: radial-gradient(
-      circle at 50% -5%,
-      var(--color-surface-raised),
-      transparent 32%
-    ),
-    var(--shelfpick-bg);
+  background: var(--shelfpick-bg);
 }
 
 /* Main content below header */
 
 .app-content {
   width: 100%;
-}
-
-/* =========================================
-   TOP HEADER
-========================================= */
-
-.app-top-bar {
-  position: relative;
-  z-index: 90;
-
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  margin: 0;
-  padding: 10px 0 2px;
-
-  background: transparent;
-  border: 0;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.app-wordmark {
-  display: none;
-}
-
-.top-bar-spacer {
-  display: none;
-}
-
-/* Dice / settings button */
-
-.dice-menu-button {
-  width: var(--target-min);
-  height: var(--target-min);
-
-  display: grid;
-  place-items: center;
-  padding: 0;
-
-  color: var(--sp-green);
-  background: transparent;
-  border: 0;
-  border-radius: 7px;
-
-  cursor: pointer;
-}
-
-.dice-menu-button:hover {
-  background: var(--color-surface-raised);
-}
-
-.dice-menu-button:active {
-  transform: scale(0.95);
-}
-
-.dice-icon {
-  display: block;
-  width: 17px;
-  height: 17px;
 }

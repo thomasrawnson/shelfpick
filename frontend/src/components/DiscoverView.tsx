@@ -12,6 +12,7 @@ import {
   type DiscoverRecommendation,
 } from "../api/client"
 import BggAttribution from "./ui/BggAttribution"
+import ResilientGameArtwork from "./ResilientGameArtwork"
 import ChoiceGroup from "./ui/ChoiceGroup"
 import OverflowMenu from "./ui/OverflowMenu"
 import UndoToast from "./ui/UndoToast"
@@ -34,7 +35,7 @@ type Props = {
 const TOP_100_ENABLED = false
 
 const tabs: Array<{ mode: DiscoverMode; label: string }> = [
-  { mode: "hot", label: "Hot" },
+  { mode: "hot", label: "Trending" },
   { mode: "for_you", label: "For You" },
   ...(TOP_100_ENABLED ? [{ mode: "top100" as const, label: "Top 100" }] : []),
 ]
@@ -229,62 +230,60 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
     const meta = [
       recommendationLabel(mode, recommendation, index),
       formatPlayerCount(game.min_players, game.max_players),
-      game.max_play_time ? `${game.max_play_time} min` : null,
+      game.max_play_time ? `${game.max_play_time}\u00a0min` : null,
       complexityLabel(game.complexity),
-    ].filter(Boolean).join(" · ")
+    ].filter(Boolean).join("\u00a0· ")
     const reasonsOpen = openReasons.has(game.bgg_id)
     const reasonsLabel = mode === "hot" ? "Why it’s trending" : "Why this match?"
 
     return (
       <article key={game.bgg_id} className="discover-card">
         <div className="discover-media">
-          {game.image_url ? (
-            <img className="discover-image" src={game.image_url} alt="" />
-          ) : (
-            <div className="discover-image-placeholder" aria-hidden="true">?</div>
-          )}
+          <ResilientGameArtwork src={game.image_url ?? game.thumbnail_url} alt="" gameName={game.name} loading="lazy" />
         </div>
 
         <div className="discover-copy">
-          <h2>{game.name}</h2>
-          {meta && <p className="discover-meta">{meta}</p>}
-          <button
-            type="button"
-            className={wishlisted ? "choice pill selected" : "choice pill"}
-            aria-label={wishlisted
-              ? `Remove ${game.name} from Want to Play`
-              : `Save ${game.name} to Want to Play`}
-            aria-pressed={wishlisted}
-            disabled={updatingIds.has(game.bgg_id)}
-            onClick={() => { void toggleWishlist(recommendation) }}
-          >
-            <BookmarkIcon filled={wishlisted} />
-            <span>{wishlisted ? "Saved" : "Want to Play"}</span>
-          </button>
+          <div className="discover-title">
+            <h2>{game.name}</h2>
+            <button
+              type="button"
+              className="discover-bookmark"
+              aria-label={wishlisted
+                ? `Remove ${game.name} from Want to Play`
+                : `Save ${game.name} to Want to Play`}
+              aria-pressed={wishlisted}
+              disabled={updatingIds.has(game.bgg_id)}
+              onClick={() => { void toggleWishlist(recommendation) }}
+            >
+              <BookmarkIcon filled={wishlisted} />
+            </button>
+          </div>
+          <div className="discover-card-actions">
+            {meta && <p className="discover-meta">{meta}</p>}
+            <OverflowMenu
+              label={`More options for ${game.name}`}
+              items={[
+                ...(reasons.length > 0 ? [{
+                  key: "reasons",
+                  label: reasonsOpen ? "Close explanation" : reasonsLabel,
+                  onSelect: () => setOpenReasons((current) => {
+                    const next = new Set(current)
+                    if (next.has(game.bgg_id)) next.delete(game.bgg_id)
+                    else next.add(game.bgg_id)
+                    return next
+                  }),
+                }] : []),
+                { key: "bgg", label: "View on BGG", href: `https://boardgamegeek.com/boardgame/${game.bgg_id}` },
+                { key: "hide", label: "Hide", destructive: true, onSelect: () => dismissRecommendation(recommendation) },
+              ]}
+            />
+          </div>
           {reasons.length > 0 && reasonsOpen && (
             <ul className="discover-reasons" id={`discover-reasons-${game.bgg_id}`}>
               {reasons.map((reason) => <li key={reason}>{reason}</li>)}
             </ul>
           )}
         </div>
-
-        <OverflowMenu
-          label={`More options for ${game.name}`}
-          items={[
-            ...(reasons.length > 0 ? [{
-              key: "reasons",
-              label: reasonsOpen ? "Close explanation" : reasonsLabel,
-              onSelect: () => setOpenReasons((current) => {
-                const next = new Set(current)
-                if (next.has(game.bgg_id)) next.delete(game.bgg_id)
-                else next.add(game.bgg_id)
-                return next
-              }),
-            }] : []),
-            { key: "bgg", label: "View on BGG", href: `https://boardgamegeek.com/boardgame/${game.bgg_id}` },
-            { key: "hide", label: "Hide", destructive: true, onSelect: () => dismissRecommendation(recommendation) },
-          ]}
-        />
       </article>
     )
   }
