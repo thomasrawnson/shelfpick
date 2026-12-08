@@ -42,6 +42,7 @@ function ResilientGameArtwork({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
       onError={() => {
         console.warn("Game artwork failed to load", {
           gameName,

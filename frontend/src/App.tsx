@@ -56,6 +56,7 @@ import SettingsSectionView from "./components/SettingsSectionView";
 import { logoutAllSessions } from "./api/client";
 import ProComparisonView from "./components/ProComparisonView";
 import StatsTitle from "./components/stats/StatsTitle";
+import { clearRememberedStats } from "./components/stats/useStats";
 import LiveTimerIndicator from "./components/LiveTimerIndicator";
 import LiveTimerView from "./components/LiveTimerView";
 import { LiveTimerProvider } from "./live-timer";
@@ -414,6 +415,7 @@ function App() {
     resetCollectionUiState();
     clearSessionUser();
     clearAllSavedCopies();
+    clearRememberedStats();
     setUser(null);
     navigate(APP_PATHS.login, { replace: true });
   }

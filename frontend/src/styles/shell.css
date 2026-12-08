@@ -129,8 +129,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .pull-spinner.is-spinning { animation: pull-spin 700ms linear infinite; }
   @keyframes pull-spin { to { transform: rotate(360deg); } }
-  .page-transition { animation: page-in 220ms ease-out both; }
-  @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .page-transition { animation: page-in 110ms ease-out both; }
+  @keyframes page-in { from { opacity: 0.55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 
 /* Dynamic Type: keep my compact controls from splitting words at the AX sizes. */
