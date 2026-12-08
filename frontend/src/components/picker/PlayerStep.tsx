@@ -187,6 +187,7 @@ function PlayerStep({
       </header>
 
       <div className="tonight-body">
+        {notice}
         <div className="tonight-group">
           <div className="tonight-group-head">
             <p className="tonight-label" id={countLabelId}>Who is playing?</p>
@@ -438,7 +439,6 @@ function PlayerStep({
         </div>
 
         {footer}
-        {notice}
       </div>
     </section>
   )
