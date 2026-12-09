@@ -22,10 +22,12 @@ import AnalyticsChoice from "./components/AnalyticsChoice.tsx"
 import AppErrorBoundary from "./components/AppErrorBoundary.tsx"
 
 import { startAnalytics } from "./analytics"
+import { startNativeBack } from "./native-back.ts"
 
 import "./index.css"
 
 startAnalytics()
+startNativeBack()
 
 if (Capacitor.isNativePlatform()) {
   if (Capacitor.getPlatform() === "ios") document.documentElement.dataset.nativeIos = "true"
