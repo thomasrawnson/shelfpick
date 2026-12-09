@@ -1,7 +1,7 @@
 const value = process.env.VITE_API_BASE_URL?.trim()
 
 if (!value) {
-  console.error("Set VITE_API_BASE_URL to the approved HTTPS Render API origin before building iOS.")
+  console.error("Set VITE_API_BASE_URL to the approved HTTPS Render API origin before building a native app.")
   process.exit(1)
 }
 

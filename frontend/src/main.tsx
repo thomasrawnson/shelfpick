@@ -27,8 +27,8 @@ import "./index.css"
 
 startAnalytics()
 
-if (Capacitor.getPlatform() === "ios") {
-  document.documentElement.dataset.nativeIos = "true"
+if (Capacitor.isNativePlatform()) {
+  if (Capacitor.getPlatform() === "ios") document.documentElement.dataset.nativeIos = "true"
   document.querySelector('meta[name="viewport"]')?.setAttribute(
     "content",
     "width=device-width, initial-scale=1.0, viewport-fit=cover",

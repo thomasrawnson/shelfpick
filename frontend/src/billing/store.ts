@@ -224,8 +224,8 @@ const developmentStore: ProStore = {
 }
 
 // Purchases exist only in the iOS app and only when its build has a RevenueCat
-// public SDK key. Release builds without one (the PWA) have no store.
+// public SDK key. Release builds without one (the PWA, the Android app) have no store.
 export const proStore: ProStore | null =
-  apiKey && Capacitor.isNativePlatform()
+  apiKey && Capacitor.getPlatform() === "ios"
     ? createProStore({ apiKey, loadSdk: loadRevenueCat })
     : import.meta.env.DEV ? developmentStore : null

@@ -1,5 +1,5 @@
 import type { AvatarId } from "./avatar-catalog"
-import { clearCredential, getCredential, isNativeIos, saveCredential } from "./native-secure-storage.ts"
+import { clearCredential, getCredential, isNativeApp, saveCredential } from "./native-secure-storage.ts"
 
 export interface AuthUser {
   id: number
@@ -31,7 +31,7 @@ const TOKEN_KEY =
 let nativeToken: string | null = null
 
 export async function restoreToken(): Promise<string | null> {
-  if (!isNativeIos) return getToken()
+  if (!isNativeApp) return getToken()
   nativeToken = await getCredential(TOKEN_KEY)
   return nativeToken
 }
@@ -39,7 +39,7 @@ export async function restoreToken(): Promise<string | null> {
 
 export function getToken():
 string | null {
-  return isNativeIos ? nativeToken : localStorage.getItem(TOKEN_KEY)
+  return isNativeApp ? nativeToken : localStorage.getItem(TOKEN_KEY)
 }
 
 
@@ -47,7 +47,7 @@ export async function saveToken(
   token: string,
 ): Promise<void> {
   await saveCredential(TOKEN_KEY, token)
-  if (isNativeIos) nativeToken = token
+  if (isNativeApp) nativeToken = token
 }
 
 

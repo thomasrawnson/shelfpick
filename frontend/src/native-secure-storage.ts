@@ -1,7 +1,7 @@
 import { Capacitor } from "@capacitor/core"
 import { KeychainAccess, SecureStorage } from "@aparajita/capacitor-secure-storage"
 
-export const isNativeIos = Capacitor.isNativePlatform() && Capacitor.getPlatform() === "ios"
+export const isNativeApp = Capacitor.isNativePlatform()
 
 const INSTALL_MARKER = "shelfpick-native-install-v1"
 const ACCOUNT_TOKEN_KEY = "boardgamepicker_access_token"
@@ -9,10 +9,10 @@ const GUEST_KEY_PREFIX = "shelfpick-game-night-guest:"
 let installationCheck: Promise<void> | null = null
 
 async function ensureNativeInstallation(): Promise<void> {
-  if (!isNativeIos || localStorage.getItem(INSTALL_MARKER) === "1") return
+  if (!isNativeApp || localStorage.getItem(INSTALL_MARKER) === "1") return
   if (!installationCheck) {
     installationCheck = (async () => {
-      // The app container is removed on uninstall, while Keychain items may
+      // The app container is removed on uninstall, while iOS Keychain items may
       // remain. Clear only credentials owned by this app before restoration.
       const keys = await SecureStorage.keys(false)
       for (const key of keys) {
@@ -30,7 +30,7 @@ async function ensureNativeInstallation(): Promise<void> {
 }
 
 export async function getCredential(key: string): Promise<string | null> {
-  if (!isNativeIos) return localStorage.getItem(key)
+  if (!isNativeApp) return localStorage.getItem(key)
   await ensureNativeInstallation()
   // Do not migrate credentials from a company-ID WebView development build.
   localStorage.removeItem(key)
@@ -39,7 +39,7 @@ export async function getCredential(key: string): Promise<string | null> {
 }
 
 export async function saveCredential(key: string, value: string): Promise<void> {
-  if (!isNativeIos) {
+  if (!isNativeApp) {
     localStorage.setItem(key, value)
     return
   }
@@ -49,7 +49,7 @@ export async function saveCredential(key: string, value: string): Promise<void> 
 }
 
 export async function clearCredential(key: string): Promise<void> {
-  if (!isNativeIos) {
+  if (!isNativeApp) {
     localStorage.removeItem(key)
     return
   }
