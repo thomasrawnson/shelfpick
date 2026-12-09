@@ -7,8 +7,9 @@ android {
         applicationId "com.plutonightlabs.shelfpick"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // fastlane's android build lane passes the real values; plain debug builds use these.
+        versionCode((findProperty("shelfpickVersionCode") ?: "1") as Integer)
+        versionName(findProperty("shelfpickVersionName") ?: "1.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +17,22 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Upload-key signing for Play. The keystore and its passwords live outside the repository;
+    // fastlane's android_build lane reads ~/.config/pluto/android/shelfpick-upload.env and exports these.
+    signingConfigs {
+        release {
+            def storeFilePath = System.getenv("SHELFPICK_UPLOAD_STORE_FILE")
+            if (storeFilePath) {
+                storeFile file(storeFilePath)
+                storePassword System.getenv("SHELFPICK_UPLOAD_STORE_PASSWORD")
+                keyAlias System.getenv("SHELFPICK_UPLOAD_KEY_ALIAS")
+                keyPassword System.getenv("SHELFPICK_UPLOAD_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

@@ -7,6 +7,9 @@
 #              Never submits for review, never distributes externally.
 # The App Store Connect API key comes from ~/.config/pluto/asc/shelfpick.env (ASC_KEY_ID,
 # ASC_ISSUER_ID, ASC_KEY_PATH). Values are never printed, copied or committed.
+# The Android lane (SP-ANDROID-01) builds a signed Play bundle with the upload key from
+# ~/.config/pluto/android/shelfpick-upload.env (keystore path and passwords, never printed).
+# It never uploads: the first Play upload is made by hand in the Play Console.
 # Always run through bundler: bundle exec fastlane <lane> ...
 require "digest"
 require "json"
@@ -27,6 +30,10 @@ NODE_VERSION = "22.23.3"
 SCHEME = "App"
 ENV_FILE = ENV.fetch("SHELFPICK_ASC_ENV", File.expand_path("~/.config/pluto/asc/shelfpick.env"))
 REQUIRED = %w[ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_PATH].freeze
+ANDROID_DIR = File.join(FRONTEND, "android")
+ANDROID_RECORD = File.join(BUILD_DIR, "shelfpick-android-build-record.json")
+ANDROID_ENV_FILE = ENV.fetch("SHELFPICK_ANDROID_ENV", File.expand_path("~/.config/pluto/android/shelfpick-upload.env"))
+ANDROID_REQUIRED = %w[SHELFPICK_UPLOAD_STORE_FILE SHELFPICK_UPLOAD_STORE_PASSWORD SHELFPICK_UPLOAD_KEY_ALIAS SHELFPICK_UPLOAD_KEY_PASSWORD].freeze
 
 def asc_settings
   UI.user_error!("Missing #{ENV_FILE}. Create it with ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH.") unless File.file?(ENV_FILE)
@@ -61,12 +68,12 @@ APP_LINKS = File.join(FRONTEND, "src", "app-links.ts")
 # The app reports APP_VERSION and APP_BUILD in Settings, About and feedback. They once
 # stayed at 1.1 (11) through several builds, so a build only proceeds when they match
 # the version and build being archived.
-def in_app_version_matches!(version, build)
+def in_app_version_matches!(version, build = nil)
   source = File.read(APP_LINKS)
   in_app_version = source[/export const APP_VERSION = "([^"]+)"/, 1]
   in_app_build = source[/export const APP_BUILD = "([^"]+)"/, 1]
   UI.user_error!("Could not read APP_VERSION and APP_BUILD from #{APP_LINKS}") if in_app_version.nil? || in_app_build.nil?
-  return if in_app_version == version && in_app_build == build.to_s
+  return if in_app_version == version && (build.nil? || in_app_build == build.to_s)
   UI.user_error!("frontend/src/app-links.ts says #{in_app_version} (#{in_app_build}) but this build is #{version} (#{build}). " \
                  "Set APP_VERSION and APP_BUILD, commit, then run the lane again.")
 end
@@ -204,5 +211,95 @@ platform :ios do
       skip_waiting_for_build_processing: true
     )
     UI.success("Uploaded #{record['version']} (#{record['build']}) sha #{actual[0, 8]}. Processing continues in App Store Connect.")
+  end
+end
+
+# Reads the upload-key settings. Values are returned for the Gradle process only; they are never printed.
+def android_signing_settings
+  UI.user_error!("Missing #{ANDROID_ENV_FILE}. It holds #{ANDROID_REQUIRED.join(', ')}.") unless File.file?(ANDROID_ENV_FILE)
+  values = {}
+  File.readlines(ANDROID_ENV_FILE, chomp: true).each do |line|
+    next if line.strip.empty? || line.start_with?("#")
+    name, value = line.split("=", 2)
+    values[name.strip] = value.to_s.strip
+  end
+  missing = ANDROID_REQUIRED.reject { |name| values[name] && !values[name].empty? }
+  UI.user_error!("#{File.basename(ANDROID_ENV_FILE)} is missing: #{missing.join(', ')}") unless missing.empty?
+  UI.user_error!("SHELFPICK_UPLOAD_STORE_FILE does not point to a file") unless File.file?(File.expand_path(values["SHELFPICK_UPLOAD_STORE_FILE"]))
+  values
+end
+
+def android_toolchain_env
+  java = ENV["JAVA_HOME"].to_s.empty? ? "/opt/homebrew/opt/openjdk@21" : ENV["JAVA_HOME"]
+  sdk = ENV["ANDROID_HOME"].to_s.empty? ? "/opt/homebrew/share/android-commandlinetools" : ENV["ANDROID_HOME"]
+  UI.user_error!("No JDK at #{java}. Set JAVA_HOME.") unless File.directory?(java)
+  UI.user_error!("No Android SDK at #{sdk}. Set ANDROID_HOME.") unless File.directory?(sdk)
+  { "JAVA_HOME" => java, "ANDROID_HOME" => sdk, "PATH" => "#{File.join(java, 'bin')}:#{ENV['PATH']}" }
+end
+
+# Reads the signed bundle back: it must carry the upload certificate, the web bundle must have
+# purchases OFF (Play Billing is not built yet) and the Privacy Policy and Terms links.
+def verify_aab!(aab, settings, env)
+  keytool = File.join(env["JAVA_HOME"], "bin", "keytool")
+  fingerprint = ->(out) { out[/SHA256: ([0-9A-F:]{95})/, 1] }
+  store = { "SHELFPICK_UPLOAD_STORE_PASSWORD" => settings["SHELFPICK_UPLOAD_STORE_PASSWORD"] }
+  expected = fingerprint.call(IO.popen(store, [keytool, "-list", "-v", "-keystore", File.expand_path(settings["SHELFPICK_UPLOAD_STORE_FILE"]),
+                                                 "-alias", settings["SHELFPICK_UPLOAD_KEY_ALIAS"], "-storepass:env", "SHELFPICK_UPLOAD_STORE_PASSWORD", err: %i[child out]], &:read))
+  actual = fingerprint.call(IO.popen([keytool, "-printcert", "-jarfile", aab, err: %i[child out]], &:read))
+  UI.user_error!("Could not read the upload certificate from the keystore") if expected.nil?
+  UI.user_error!("The bundle is not signed with the upload key (#{actual.inspect})") unless actual == expected
+  Dir.mktmpdir("shelfpick-aab") do |dir|
+    sh("unzip", "-q", aab, "base/assets/public/*", "-d", dir, log: false)
+    problems = BundleFlags.problems(BundleFlags.web_js(File.join(dir, "base/assets/public")), purchases: false)
+    UI.user_error!("AAB web bundle check failed: #{problems.join('; ')}") unless problems.empty?
+  end
+  UI.success("AAB checks passed: signed with the upload key, purchases OFF, Privacy Policy and Terms links present")
+end
+
+platform :android do
+  desc "Read-only: key settings (names only), toolchain and repo state"
+  lane :preflight do
+    android_signing_settings
+    UI.message("#{File.basename(ANDROID_ENV_FILE)} provides: #{ANDROID_REQUIRED.join(', ')} (values not shown)")
+    android_toolchain_env
+    sha, branch, dirty = git_state
+    UI.success("Android toolchain found. Source: #{branch} #{sha[0, 10]}#{dirty ? ' (working tree has uncommitted changes)' : ''}")
+  end
+
+  desc "Tests, web bundle and a signed Play bundle (.aab) in build/. No upload. " \
+       "Options: version:1.2 build:<versionCode, higher than the last Play upload> [allow_dirty:true]"
+  lane :build do |options|
+    version = valid_version!(options[:version])
+    code = options[:build].to_s
+    UI.user_error!("build: is required, the Play versionCode (a whole number higher than the last upload)") unless code.match?(/\A[1-9]\d*\z/)
+    sha, branch, dirty = git_state
+    UI.user_error!("Working tree has uncommitted changes. Commit them, or pass allow_dirty:true for a throwaway build.") if dirty && options[:allow_dirty].to_s != "true"
+    in_app_version_matches!(version)
+
+    settings = android_signing_settings
+    env = android_toolchain_env.merge(settings)
+
+    node_sh("npm", "test")
+    node_sh("npm", "run", "lint")
+    ENV.delete("VITE_PURCHASES_ENABLED")
+    node_sh("npm", "run", "build:android")
+
+    Dir.chdir(ANDROID_DIR) do
+      sh(env, "./gradlew", "clean", "bundleRelease", "--no-daemon", "-q",
+         "-PshelfpickVersionCode=#{code}", "-PshelfpickVersionName=#{version}", log: false)
+    end
+    built = File.join(ANDROID_DIR, "app/build/outputs/bundle/release/app-release.aab")
+    UI.user_error!("Gradle did not produce #{built}") unless File.file?(built)
+
+    verify_aab!(built, settings, env)
+    FileUtils.mkdir_p(BUILD_DIR)
+    aab = File.join(BUILD_DIR, "ShelfPick-#{version}-android-#{code}.aab")
+    FileUtils.cp(built, aab)
+    digest = Digest::SHA256.file(aab).hexdigest
+    File.write(ANDROID_RECORD, JSON.pretty_generate(
+      app: APP_ID, version: version, version_code: code.to_i, aab: aab, sha256: digest, purchases: false,
+      source_commit: sha, source_branch: branch, source_dirty: dirty, built_at: Time.now.utc.iso8601
+    ))
+    UI.success("AAB #{aab}\nSHA-256 #{digest}\nRecord #{ANDROID_RECORD}\nUpload it by hand in Play Console. The lane never uploads.")
   end
 end
