@@ -3,16 +3,25 @@ import { expect, test, type Page } from "@playwright/test"
 import { ANALYTICS_ANSWERED, API_ORIGIN, logIn } from "./support"
 import { mockDiscover, mockGameDetail, mockShelf, mockStatsFeed } from "./ui-fixtures"
 
-// App Store product-page screenshots (iPhone 6.3" slot, 1206x2622). Run on demand:
+// Store product-page screenshots. Run on demand:
 //   APP_STORE_SHOTS=1 npx playwright test e2e/app-store-screenshots.spec.ts --project="iPhone 15"
+//     App Store, iPhone 6.3" slot, 1206x2622, WebKit.
+//   APP_STORE_SHOTS=1 STORE_SHOTS_TARGET=android npx playwright test e2e/app-store-screenshots.spec.ts --project="Pixel 7"
+//     Google Play, 1080x2400 (a 360x800 viewport at 3x), Chromium.
 // Browser captures of the web build against the real local backend sign-in, with mocked synthetic data
-// (generated illustrated SVG covers, fictional games; no BoardGameGeek artwork). They are NOT Simulator or device captures.
-const OUT = process.env.APP_STORE_SHOTS_DIR ?? "../docs/screenshots/app-store-1.3"
+// (generated illustrated SVG covers, fictional games; no BoardGameGeek artwork). They are NOT Simulator, emulator
+// or device captures.
+const TARGETS = {
+  ios: { project: "iPhone 15", browser: "webkit", viewport: { width: 402, height: 874 }, out: "../docs/screenshots/app-store-1.3" },
+  android: { project: "Pixel 7", browser: "chromium", viewport: { width: 360, height: 800 }, out: "../docs/screenshots/play-store-1.3.2" },
+} as const
+const TARGET = TARGETS[process.env.STORE_SHOTS_TARGET === "android" ? "android" : "ios"]
+const OUT = process.env.APP_STORE_SHOTS_DIR ?? TARGET.out
 const AUTH_STATE = "test-results/.app-store-auth.json"
-test.use({ storageState: AUTH_STATE, viewport: { width: 402, height: 874 }, deviceScaleFactor: 3 })
+test.use({ storageState: AUTH_STATE, viewport: TARGET.viewport, deviceScaleFactor: 3 })
 
 test.beforeAll(async ({ browser }, testInfo) => {
-  if (testInfo.project.name !== "iPhone 15") return
+  if (testInfo.project.name !== TARGET.project) return
   const context = await browser.newContext({ storageState: ANALYTICS_ANSWERED })
   const page = await context.newPage()
   await logIn(page, "local-pro@shelfpick.app")
@@ -23,7 +32,7 @@ test.beforeAll(async ({ browser }, testInfo) => {
 
 test.beforeEach(({ browserName }, testInfo) => {
   test.skip(process.env.APP_STORE_SHOTS !== "1", "On-demand capture: set APP_STORE_SHOTS=1")
-  test.skip(browserName !== "webkit" || testInfo.project.name !== "iPhone 15")
+  test.skip(browserName !== TARGET.browser || testInfo.project.name !== TARGET.project)
 })
 
 async function settle(page: Page) {

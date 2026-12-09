@@ -94,10 +94,12 @@ Notes to keep the form honest:
 
 | Asset | Spec | Status |
 | --- | --- | --- |
-| App icon | 512 x 512 PNG, 32-bit, up to 1 MB | **To make.** The brand icon is in `docs/branding`; export a 512 px PNG. |
-| Feature graphic | 1024 x 500 PNG or JPEG, no alpha | **To make.** Not a screenshot; uses the logo on the brand colour. |
-| Phone screenshots | 2 to 8, 16:9 or 9:16, each side 320 to 3840 px | **To capture on Android.** The iOS sets (`docs/screenshots/app-store-1.3`, six light and six dark) are iPhone frames. Capture the same screens from the Android emulator at 1080 x 2400 so the status bar and navigation bar look native. They must show real use and no BoardGameGeek artwork until the cover-rights decision is made. |
+| App icon | 512 x 512 PNG, up to 1 MB | **Done:** `docs/android/graphics/play-icon-512.png`, the approved icon export (`frontend/public/branding/pwa-512.png`), uncropped. |
+| Feature graphic | 1024 x 500 PNG, no alpha | **Done, needs your approval:** `docs/android/graphics/play-feature-graphic-1024x500.png`. It is the simplified dark-surface logo and the tagline on the forest-green brand colour, a new composition rather than a crop of the approved icon. |
+| Phone screenshots | 2 to 8, 16:9 or 9:16, each side 320 to 3840 px | **Done (12 files):** `docs/screenshots/play-store-1.3.2/`, six screens in light and dark at 1080 x 2400 RGB: Tonight, Shelf, Game detail, Plays, Stats, Discover. They are **browser captures** of the web build in Chromium (a 360 x 800 viewport at 3x) with synthetic data and illustrated fictional covers, so no BoardGameGeek artwork. They are not emulator or device captures and have no Android status bar. Pick up to 8 for Play; the light set in that order is the suggested one. |
 | Tablet screenshots | Optional for the first release | Skip. |
+
+Regenerate with `APP_STORE_SHOTS=1 STORE_SHOTS_TARGET=android npx playwright test e2e/app-store-screenshots.spec.ts --project="Pixel 7"` (needs the local backend and Postgres; `docker start boardgamepicker-commercial-postgres`).
 
 ## 6. Release path
 
