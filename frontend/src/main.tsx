@@ -22,13 +22,15 @@ import AnalyticsChoice from "./components/AnalyticsChoice.tsx"
 import AppErrorBoundary from "./components/AppErrorBoundary.tsx"
 
 import { startAnalytics } from "./analytics"
+import { startNativeBack } from "./native-back.ts"
 
 import "./index.css"
 
 startAnalytics()
+startNativeBack()
 
-if (Capacitor.getPlatform() === "ios") {
-  document.documentElement.dataset.nativeIos = "true"
+if (Capacitor.isNativePlatform()) {
+  if (Capacitor.getPlatform() === "ios") document.documentElement.dataset.nativeIos = "true"
   document.querySelector('meta[name="viewport"]')?.setAttribute(
     "content",
     "width=device-width, initial-scale=1.0, viewport-fit=cover",

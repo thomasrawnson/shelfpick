@@ -17,7 +17,9 @@ Runtime packages from `frontend/package.json` that ship in the web and iOS build
 |------|---------|---------|----------------|-----------------|--------------------|----------------------|
 | @capacitor/core | 8.6.0 | Native bridge | None | No | No | None declared by its own manifest |
 | @capacitor/ios | 8.6.0 | iOS runtime (ships its own `PrivacyInfo.xcprivacy`) | None | No | No | None declared by its own manifest |
-| @aparajita/capacitor-secure-storage | 8.0.1 | Keeps the sign-in token in the iOS Keychain | None sent off-device | n/a | No | None expected (Keychain); confirm |
+| @capacitor/android | 8.6.0 | Android runtime (SP-ANDROID-01) | None | No | No | n/a |
+| @capacitor/app | 8.1.2 | Android Back button handling (SP-ANDROID-01); the app reads nothing from it | None | No | No | n/a |
+| @aparajita/capacitor-secure-storage | 8.0.1 | Keeps the sign-in token in the iOS Keychain, or on Android in encrypted storage backed by the Android Keystore | None sent off-device | n/a | No | None expected (Keychain); confirm |
 | @capacitor/haptics | 8.0.2 | Light haptic feedback | None | No | No | None |
 | @capacitor/preferences | 8.0.1 | Keeps plays logged without a connection on the device until they sync (SP-NATIVE-01c); iOS UserDefaults | None sent off-device | n/a | No | UserDefaults, reason CA92.1, declared in the app's own manifest because the plugin ships none |
 | @capacitor-community/in-app-review | 8.0.0 | Asks iOS to show the system review prompt (throttled locally) | None; Apple controls the prompt and any rating | No | No | None |
@@ -73,7 +75,10 @@ The owner enters these; this repository cannot read them.
 
 ## Google Play Data safety (when shipping to Android)
 
-- Not yet applicable.
+- Draft answers, the permission list and the listing are in `docs/android/PLAY-STORE-DRAFT.md` (SP-ANDROID-01, owner to review; nothing entered in Play Console yet).
+- The first Android build has purchases off, so RevenueCat is not configured and no purchase data is collected there. Update the form before billing is enabled.
+- Android release builds have automatic app backup off (`allowBackup="false"`), so the sign-in token and offline queue are not copied to Google Drive backups.
+- Merged release manifest permissions: INTERNET, ACCESS_NETWORK_STATE, VIBRATE (haptics) and `com.android.vending.BILLING` (added by the RevenueCat plugin). No location, camera, contacts, storage or notification permissions.
 
 ## Open items
 
@@ -90,6 +95,7 @@ The owner enters these; this repository cannot read them.
 
 | Date | Change | By |
 |------|--------|----|
+| 2026-12-09 | Android port: `@capacitor/android` and `@capacitor/app` added, secure storage and Preferences now also run on Android, Play Data safety draft written (SP-ANDROID-01). No new processor or data type | Claude Code, for owner review |
 | 2026-12-01 | Web email verification and password reset pages no longer show the analytics question (SP-WEB-VERIFY, owner decision). Nothing is collected without a stored choice; it is asked on the next other page loaded | Claude Code, for owner review |
 | 2026-12-01 | react-router-dom 7.18.3 → 7.18.7 for published security advisories; routing only, no change to data collected or sent | Claude Code, for owner review |
 | 2026-11-22 | Offline play queue (`@capacitor/preferences`, UserDefaults CA92.1 declared), saved copies and saved profile on the device, random per-play ID on the server (SP-NATIVE-01c) | Claude Code, for owner review |
