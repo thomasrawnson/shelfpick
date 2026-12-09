@@ -1,42 +1,51 @@
-// Pro plans and the wording App Review requires beside a price.
+// Pro plans and the wording the stores require beside a price.
+
+import { STORE_BRAND, type StoreBrand } from "./store-brand"
 
 export type PlanId = "lifetime" | "yearly"
 
 export type PlanOffer = {
   id: PlanId
-  // Localised price string from the App Store.
+  // Localised price string from the store.
   price: string
   // Opaque handle the purchase layer needs to buy this plan.
   handle: unknown
 }
 
-export const PLAN_COPY: Record<PlanId, { name: string; period: string; renews: boolean; summary: string }> = {
-  lifetime: {
-    name: "Pro Lifetime",
-    period: "one-time purchase",
-    renews: false,
-    summary: "Pay once and keep Pro on your account. No subscription.",
-  },
-  yearly: {
-    name: "Pro Yearly",
-    period: "per year, renews automatically",
-    renews: true,
-    summary: "Billed every year until you cancel. Cancel any time in your Apple Account.",
-  },
+export type PlanCopy = { name: string; period: string; renews: boolean; summary: string }
+
+export function planCopy(brand: StoreBrand): Record<PlanId, PlanCopy> {
+  return {
+    lifetime: {
+      name: "Pro Lifetime",
+      period: "one-time purchase",
+      renews: false,
+      summary: "Pay once and keep Pro on your account. No subscription.",
+    },
+    yearly: {
+      name: "Pro Yearly",
+      period: "per year, renews automatically",
+      renews: true,
+      summary: `Billed every year until you cancel. Cancel any time in your ${brand.account}.`,
+    },
+  }
 }
 
-export const SUBSCRIPTION_TERMS =
-  "Pro Yearly is an auto-renewing subscription. Payment is charged to your Apple Account when you confirm the purchase. " +
-  "It renews every year at the price shown unless you cancel at least 24 hours before the end of the current period, " +
-  "and your account is charged for renewal within 24 hours before that period ends. " +
-  "Manage or cancel it in Settings > Apple Account > Subscriptions. " +
-  "Pro Lifetime is a one-time purchase and does not renew."
+export function subscriptionTerms(brand: StoreBrand): string {
+  return "Pro Yearly is an auto-renewing subscription. " +
+    `Payment is charged to your ${brand.account} when you confirm the purchase. ` +
+    brand.renewalNotice +
+    `Manage or cancel it in ${brand.manage}. ` +
+    "Pro Lifetime is a one-time purchase and does not renew."
+}
+
+export const PLAN_COPY = planCopy(STORE_BRAND)
+
+export const SUBSCRIPTION_TERMS = subscriptionTerms(STORE_BRAND)
 
 export const LAPSE_NOTE =
   "If Pro ends, nothing you made with it is deleted: your custom scoresheets, rankings and plays stay readable. " +
   "The Pro tools lock until you buy Pro again."
-
-export const APPLE_SUBSCRIPTIONS_URL = "https://apps.apple.com/account/subscriptions"
 
 export type ProStatus = {
   pro: boolean

@@ -7,6 +7,7 @@ import { PURCHASES_BUILD_MARKER, PURCHASES_ENABLED } from "../../purchases-flag"
 import { loadPaywall } from "../../billing/paywall-load"
 import { buyPlan, flowMessage, restorePurchases, type FlowResult } from "../../billing/purchase-flow"
 import type { PlanOffer, ProStatus } from "../../billing/plans"
+import { STORE_BRAND } from "../../billing/store-brand"
 import { describeStoreError, proStore as defaultStore, type ProStore } from "../../billing/store"
 import PaywallPanel, { type PaywallMessage } from "./PaywallPanel"
 
@@ -56,7 +57,7 @@ function ProPurchase({ user, onUserChange, store = defaultStore }: Props) {
         if (update.error !== undefined) {
           setMessage({
             tone: "error",
-            text: `Couldn’t load plans from the App Store. Check your connection and try again. (${describeStoreError(update.error)})`,
+            text: `Couldn’t load plans from ${STORE_BRAND.store}. Check your connection and try again. (${describeStoreError(update.error)})`,
           })
         }
       },

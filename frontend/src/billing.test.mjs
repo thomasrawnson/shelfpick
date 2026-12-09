@@ -10,6 +10,7 @@ let flow
 let storeModule
 let PaywallPanel
 let paywallLoad
+let brand
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom" })
@@ -17,6 +18,7 @@ before(async () => {
   flow = await server.ssrLoadModule("/src/billing/purchase-flow.ts")
   storeModule = await server.ssrLoadModule("/src/billing/store.ts")
   paywallLoad = await server.ssrLoadModule("/src/billing/paywall-load.ts")
+  brand = await server.ssrLoadModule("/src/billing/store-brand.ts")
   PaywallPanel = (await server.ssrLoadModule("/src/components/pro/PaywallPanel.tsx")).default
 })
 
@@ -554,4 +556,35 @@ test("describeProStatus covers Free, lifetime, yearly and grants", () => {
   assert.equal(plans.describeProStatus({ pro: true, source: "purchase", plan: "LIFETIME", expiresAt: null }).headline, "Pro Lifetime is active")
   assert.equal(plans.describeProStatus({ pro: true, source: "purchase", plan: "YEARLY", expiresAt: "not a date" }).detail.includes("the end of the current period"), true)
   assert.equal(plans.describeProStatus({ pro: true, source: "grant", plan: null, expiresAt: null }).headline, "Pro is active")
+})
+
+test("Android shows Google Play wording beside the price, never Apple's", () => {
+  const google = brand.storeBrandFor("android")
+  const terms = plans.subscriptionTerms(google)
+  assert.match(terms, /charged to your Google Account/)
+  assert.match(terms, /Google Play > Payments & subscriptions > Subscriptions/)
+  assert.doesNotMatch(terms, /Apple/)
+  assert.doesNotMatch(terms, /24 hours/)
+  assert.match(terms, /Pro Lifetime is a one-time purchase and does not renew/)
+  assert.match(plans.planCopy(google).yearly.summary, /your Google Account/)
+  assert.equal(google.subscriptionsUrl, "https://play.google.com/store/account/subscriptions")
+})
+
+test("iOS and the browser keep Apple's wording", () => {
+  for (const platform of ["ios", "web"]) {
+    const apple = brand.storeBrandFor(platform)
+    const terms = plans.subscriptionTerms(apple)
+    assert.match(terms, /charged to your Apple Account/)
+    assert.match(terms, /at least 24 hours before the end of the current period/)
+    assert.doesNotMatch(terms, /Google/)
+  }
+})
+
+test("each platform uses only its own RevenueCat public key", () => {
+  const keys = { ios: " appl_ios_key ", android: "goog_android_key" }
+  assert.equal(storeModule.revenueCatKeyFor("ios", keys), "appl_ios_key")
+  assert.equal(storeModule.revenueCatKeyFor("android", keys), "goog_android_key")
+  assert.equal(storeModule.revenueCatKeyFor("web", keys), "")
+  assert.equal(storeModule.revenueCatKeyFor("android", { ios: "appl_ios_key" }), "")
+  assert.equal(storeModule.revenueCatKeyFor("ios", { android: "goog_android_key" }), "")
 })

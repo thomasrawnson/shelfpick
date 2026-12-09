@@ -237,9 +237,10 @@ def android_toolchain_env
   { "JAVA_HOME" => java, "ANDROID_HOME" => sdk, "PATH" => "#{File.join(java, 'bin')}:#{ENV['PATH']}" }
 end
 
-# Reads the signed bundle back: it must carry the upload certificate, the web bundle must have
-# purchases OFF (Play Billing is not built yet) and the Privacy Policy and Terms links.
-def verify_aab!(aab, settings, env)
+# Reads the signed bundle back: it must carry the upload certificate, and the web bundle must have the
+# requested purchase state, the Privacy Policy and Terms links, and the Play public SDK key only when
+# purchases are on.
+def verify_aab!(aab, settings, env, purchases:)
   keytool = File.join(env["JAVA_HOME"], "bin", "keytool")
   fingerprint = ->(out) { out[/SHA256: ([0-9A-F:]{95})/, 1] }
   store = { "SHELFPICK_UPLOAD_STORE_PASSWORD" => settings["SHELFPICK_UPLOAD_STORE_PASSWORD"] }
@@ -250,10 +251,14 @@ def verify_aab!(aab, settings, env)
   UI.user_error!("The bundle is not signed with the upload key (#{actual.inspect})") unless actual == expected
   Dir.mktmpdir("shelfpick-aab") do |dir|
     sh("unzip", "-q", aab, "base/assets/public/*", "-d", dir, log: false)
-    problems = BundleFlags.problems(BundleFlags.web_js(File.join(dir, "base/assets/public")), purchases: false)
+    web = BundleFlags.web_js(File.join(dir, "base/assets/public"))
+    keys = web.scan(/goog_[A-Za-z0-9]{20,}/).uniq.size
+    expected_keys = purchases ? 1 : 0
+    UI.user_error!("expected #{expected_keys} public RevenueCat Android key(s) in the bundle, found #{keys}") unless keys == expected_keys
+    problems = BundleFlags.problems(web, purchases: purchases)
     UI.user_error!("AAB web bundle check failed: #{problems.join('; ')}") unless problems.empty?
   end
-  UI.success("AAB checks passed: signed with the upload key, purchases OFF, Privacy Policy and Terms links present")
+  UI.success("AAB checks passed: signed with the upload key, purchases #{purchases ? 'ON' : 'OFF'}, Privacy Policy and Terms links present")
 end
 
 platform :android do
@@ -267,7 +272,7 @@ platform :android do
   end
 
   desc "Tests, web bundle and a signed Play bundle (.aab) in build/. No upload. " \
-       "Options: version:1.2 build:<versionCode, higher than the last Play upload> [allow_dirty:true]"
+       "Options: version:1.2 build:<versionCode, higher than the last Play upload> [purchases:true] [allow_dirty:true]"
   lane :build do |options|
     version = valid_version!(options[:version])
     code = options[:build].to_s
@@ -275,13 +280,21 @@ platform :android do
     sha, branch, dirty = git_state
     UI.user_error!("Working tree has uncommitted changes. Commit them, or pass allow_dirty:true for a throwaway build.") if dirty && options[:allow_dirty].to_s != "true"
     in_app_version_matches!(version)
+    purchases = options[:purchases].to_s == "true"
 
     settings = android_signing_settings
     env = android_toolchain_env.merge(settings)
 
     node_sh("npm", "test")
     node_sh("npm", "run", "lint")
-    ENV.delete("VITE_PURCHASES_ENABLED")
+    if purchases
+      key_line = File.readlines(File.join(FRONTEND, ".env.android")).grep(/\AVITE_REVENUECAT_ANDROID_API_KEY=goog_\S+/)
+      UI.user_error!("purchases:true needs VITE_REVENUECAT_ANDROID_API_KEY (goog_...) set in frontend/.env.android") if key_line.empty?
+      ENV["VITE_PURCHASES_ENABLED"] = "true"
+      UI.important("Purchases are ON: the paywall will offer Pro beside the live Privacy and Terms links. Play products, the RevenueCat Android app and the Terms wording must be ready before this goes to testers.")
+    else
+      ENV.delete("VITE_PURCHASES_ENABLED")
+    end
     node_sh("npm", "run", "build:android")
 
     Dir.chdir(ANDROID_DIR) do
@@ -291,13 +304,13 @@ platform :android do
     built = File.join(ANDROID_DIR, "app/build/outputs/bundle/release/app-release.aab")
     UI.user_error!("Gradle did not produce #{built}") unless File.file?(built)
 
-    verify_aab!(built, settings, env)
+    verify_aab!(built, settings, env, purchases: purchases)
     FileUtils.mkdir_p(BUILD_DIR)
     aab = File.join(BUILD_DIR, "ShelfPick-#{version}-android-#{code}.aab")
     FileUtils.cp(built, aab)
     digest = Digest::SHA256.file(aab).hexdigest
     File.write(ANDROID_RECORD, JSON.pretty_generate(
-      app: APP_ID, version: version, version_code: code.to_i, aab: aab, sha256: digest, purchases: false,
+      app: APP_ID, version: version, version_code: code.to_i, aab: aab, sha256: digest, purchases: purchases,
       source_commit: sha, source_branch: branch, source_dirty: dirty, built_at: Time.now.utc.iso8601
     ))
     UI.success("AAB #{aab}\nSHA-256 #{digest}\nRecord #{ANDROID_RECORD}\nUpload it by hand in Play Console. The lane never uploads.")

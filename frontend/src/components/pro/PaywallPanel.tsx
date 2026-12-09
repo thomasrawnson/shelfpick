@@ -1,6 +1,6 @@
 import { PRIVACY_POLICY_URL, TERMS_URL } from "../../public-legal-links"
+import { STORE_BRAND } from "../../billing/store-brand"
 import {
-  APPLE_SUBSCRIPTIONS_URL,
   LAPSE_NOTE,
   PLAN_COPY,
   SUBSCRIPTION_TERMS,
@@ -77,7 +77,7 @@ function PaywallPanel(props: PaywallProps) {
       role={message.tone === "error" ? "alert" : "status"}>{message.text}</p>}
 
     {!status.pro && purchasable && (offers === null
-      ? <p className="paywall-loading" role="status">Loading plans from the App Store…</p>
+      ? <p className="paywall-loading" role="status">Loading plans from {STORE_BRAND.store}…</p>
       : sortedOffers.length === 0
         ? <div className="paywall-actions">
           {!message && <p className="paywall-message paywall-message-info" role="status">
@@ -104,10 +104,10 @@ function PaywallPanel(props: PaywallProps) {
         {busy === "restore" ? "Restoring…" : "Restore purchases"}
       </button>
       {offers !== null && !restoreReady && !retryShown && (
-        <button type="button" className="secondary-button" disabled={!idle} onClick={onReload}>Reconnect to the App Store</button>
+        <button type="button" className="secondary-button" disabled={!idle} onClick={onReload}>Reconnect to {STORE_BRAND.store}</button>
       )}
       {status.pro && status.plan === "YEARLY" && (
-        <a className="paywall-link" href={managementUrl ?? APPLE_SUBSCRIPTIONS_URL}
+        <a className="paywall-link" href={managementUrl ?? STORE_BRAND.subscriptionsUrl}
           target="_blank" rel="noopener noreferrer">Manage subscription</a>
       )}
     </div>}
