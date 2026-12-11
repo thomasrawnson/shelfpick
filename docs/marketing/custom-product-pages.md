@@ -74,6 +74,10 @@ For Year in Review, switch to a monthly recap angle or hide the page in February
 - The images are browser captures of the web build on branch `sp-ui-08-five-tab-polish` (build 37), with invented games. They are not Simulator or iPhone captures. Compare them with the version you submit.
 - The scoresheet image uses a built-in sheet shown under an invented title.
 
+## Google Play
+
+The same 15 screenshots at 1080x1920 are in `docs/screenshots/play-store-next/`, with the same set and file names. For the main listing use `default/` (Play takes 2 to 8 phone screenshots). The other folders can serve Play custom store listings. The promotional text above is longer than Play's 80-character short description, so it does not carry over.
+
 ## Regenerate
 
 From `frontend/`, with the local database running and scoresheets seeded (`python -m scripts.seed_scoresheets` in `backend/`). Needs Google Chrome.

@@ -6,13 +6,15 @@ import { expect, test, type Browser, type Page } from "@playwright/test"
 import { ANALYTICS_ANSWERED, API_ORIGIN, BACKEND_DIR, WEB_ORIGIN, backendEnv, backendPython, logIn } from "./support"
 import { GAMES, cover, mockDiscover, mockShelf, mockStatsFeed } from "./ui-fixtures"
 
-// App Store screenshots with captions (iPhone 6.3" slot, 1206x2622): the default product page and the
+// Store screenshots with captions, for the App Store (iPhone 6.3" slot, 1206x2622) and Google Play
+// (1080x1920): the default product page and the
 // custom product pages in docs/marketing/custom-product-pages.md. Run on demand, with the scoresheets
 // seeded (backend: python -m scripts.seed_scoresheets):
 //   APP_STORE_SHOTS=1 npx playwright test e2e/app-store-screenshots.spec.ts --project="iPhone 15"
 // Browser captures of the web build with mocked synthetic data (illustrated SVG covers, fictional games;
 // no BoardGameGeek artwork). They are NOT Simulator or device captures.
 const OUT = process.env.APP_STORE_SHOTS_DIR ?? "../docs/screenshots/app-store-next"
+const PLAY_OUT = process.env.PLAY_SHOTS_DIR ?? "../docs/screenshots/play-store-next"
 const PRO = "local-pro@shelfpick.app"
 const FREE = "local-free@shelfpick.app"
 const SCREEN = { viewport: { width: 402, height: 874 }, deviceScaleFactor: 3 }
@@ -226,30 +228,45 @@ async function scoreScreens(browser: Browser) {
 
 const dataUrl = (image: Buffer) => `data:image/png;base64,${image.toString("base64")}`
 
+// Each caption is rendered for both stores. Google Play wants 9:16; screens are placed whole, never cropped.
+const STORES = [
+  {
+    dir: OUT, width: 402, height: 874, headlineTop: 56, size: 34,
+    single: "left:36px;top:140px;width:322px",
+    pair: ["left:14px;top:150px;width:268px", "right:14px;top:272px;width:252px"],
+  },
+  {
+    dir: PLAY_OUT, width: 360, height: 640, headlineTop: 34, size: 30,
+    single: "left:58px;top:92px;width:236px",
+    pair: ["left:20px;top:96px;width:200px", "right:20px;top:192px;width:192px"],
+  },
+]
+
 // One headline over the screen. Two screens show the host's phone with a friend's phone in front.
 async function caption(browser: Browser, file: string, headline: string, screens: Buffer[]) {
-  const context = await browser.newContext(SCREEN)
-  const page = await context.newPage()
   const [first, second] = screens
   const phone = (image: Buffer, style: string) => `<img src="${dataUrl(image)}" style="position:absolute;border:4px solid #1D2A24;border-radius:34px;box-shadow:0 18px 40px rgba(0,0,0,.35);${style}">`
-  const phones = second
-    ? phone(first, "left:14px;top:150px;width:268px") + phone(second, "right:14px;top:272px;width:252px")
-    : phone(first, "left:36px;top:140px;width:322px")
-  await page.setContent(`<meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=block" rel="stylesheet">
-    <body style="margin:0;width:402px;height:874px;overflow:hidden;background:#315C48;position:relative">
-    <h1 style="position:absolute;top:56px;left:0;width:402px;margin:0;text-align:center;white-space:nowrap;color:#fff;font:700 34px Lora,serif"><span>${headline}</span></h1>
-    ${phones}</body>`)
-  await page.evaluate(async () => {
-    await document.fonts.load("700 34px Lora")
-    if (!document.fonts.check("700 34px Lora")) throw new Error("Caption font did not load")
-    const heading = document.querySelector("h1")!
-    const text = heading.firstElementChild as HTMLElement
-    let size = 34
-    while (text.offsetWidth > 374 && size > 18) heading.style.fontSize = `${--size}px`
-  })
-  await page.waitForLoadState("networkidle")
-  await page.screenshot({ path: `${OUT}/${file}.png` })
-  await context.close()
+  for (const store of STORES) {
+    const { width, height, size } = store
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 3 })
+    const page = await context.newPage()
+    const phones = second ? phone(first, store.pair[0]) + phone(second, store.pair[1]) : phone(first, store.single)
+    await page.setContent(`<meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=block" rel="stylesheet">
+      <body style="margin:0;width:${width}px;height:${height}px;overflow:hidden;background:#315C48;position:relative">
+      <h1 style="position:absolute;top:${store.headlineTop}px;left:0;width:${width}px;margin:0;text-align:center;white-space:nowrap;color:#fff;font:700 ${size}px Lora,serif"><span>${headline}</span></h1>
+      ${phones}</body>`)
+    await page.evaluate(async ([start, room]) => {
+      await document.fonts.load("700 34px Lora")
+      if (!document.fonts.check("700 34px Lora")) throw new Error("Caption font did not load")
+      const heading = document.querySelector("h1")!
+      const text = heading.firstElementChild as HTMLElement
+      let current = start
+      while (text.offsetWidth > room && current > 16) heading.style.fontSize = `${--current}px`
+    }, [size, width - 28])
+    await page.waitForLoadState("networkidle")
+    await page.screenshot({ path: `${store.dir}/${file}.png` })
+    await context.close()
+  }
 }
 
 // ---- Page sets ----
