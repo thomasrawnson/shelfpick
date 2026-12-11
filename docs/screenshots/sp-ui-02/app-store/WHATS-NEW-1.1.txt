@@ -1,0 +1,7 @@
+A big tidy-up of ShelfPick's main screens.
+
+• Faster play logging: one compact screen with a row per player, recent players one tap away, and the winner worked out from the scores (highest or lowest wins, ties shared). See each player's best score and the game's records as you log.
+• Tonight's pick now shows the game, why it fits and Log a play together, with clearer "Great fit" labels.
+• Plays, Shelf and Discover are more compact, so you see more at a glance.
+• Stats is easier to read, with plays, wins and win rate per player, and play counts that now match across every screen.
+• Sharper text in dark mode and lots of small layout fixes.
