@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ANALYTICS_ANSWERED, logIn } from "./support"
-import { contrast, goldOffenders, paint, surfaceBehind } from "./colour"
-import { avatarCollisions, mockShelf } from "./ui-fixtures"
+import { contrast, paint, surfaceBehind } from "./colour"
+import { settingsCollisions, mockShelf } from "./ui-fixtures"
 
 // SP-UI-03: the Tonight screen at 390x844, light and dark, against the real local backend with the
 // shelf and the account profile mocked so the screen starts with no player count chosen.
@@ -78,27 +78,24 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(find).not.toHaveAttribute("aria-describedby", /.+/)
     })
 
-    test("the chosen count and complexity show a check and expose their pressed state", async ({ page }) => {
+    test("the chosen count and complexity expose their pressed state and differ in fill", async ({ page }) => {
       await openTonight(page, scheme)
       const three = page.getByRole("button", { name: "3 players" })
       const medium = page.getByRole("button", { name: "Medium" })
       await expect(three).toHaveAttribute("aria-pressed", "false")
-      await expect(three.locator(".tonight-check")).toHaveCount(0)
       await three.click()
       await medium.click()
       for (const chosen of [three, medium]) {
         await expect(chosen).toHaveAttribute("aria-pressed", "true")
-        await expect(chosen.locator(".tonight-check")).toBeVisible()
       }
-      // Only one of each is chosen, and the others have no mark.
+      // Only one of each is chosen.
       await expect(page.getByRole("button", { name: "2 players" })).toHaveAttribute("aria-pressed", "false")
-      await expect(page.getByRole("button", { name: "Any" })).toHaveAttribute("aria-pressed", "false")
-      await expect(page.locator(".tonight-screen .tonight-check")).toHaveCount(2)
-      // The fill differs from an unchosen one, so the state is not colour-only (the check is the other signal).
+      await expect(page.getByRole("group", { name: "Complexity" }).getByRole("button", { name: "Any" })).toHaveAttribute("aria-pressed", "false")
+      // The fill differs from an unchosen one, so the state is not colour-only (the owner chose fill and border over a drawn check).
       expect(await paint(page, ".tonight-choice.selected", "backgroundColor")).not.toEqual(await paint(page, ".tonight-choice:not(.selected)", "backgroundColor"))
     })
 
-    test("exactly one filled primary button; the group vote is a quiet text action", async ({ page }) => {
+    test("exactly one filled primary button above the Group Vote card", async ({ page }) => {
       await openTonight(page, scheme)
       await page.getByRole("button", { name: "3 players" }).click()
       await expect(page.locator(".tonight-screen .primary-button")).toHaveCount(1)
@@ -121,15 +118,13 @@ for (const scheme of ["light", "dark"] as const) {
 
       const vote = page.getByRole("button", { name: "Start a group vote" })
       await expect(vote).toBeVisible()
-      expect((await paint(page, ".tonight-text-action", "backgroundColor"))[3]).toBe(0)
-      expect(await vote.evaluate((element) => getComputedStyle(element).borderTopWidth)).toBe("0px")
-      // Only options and the primary button are filled: the two list rows are not.
-      for (const row of [".tonight-row", ".tonight-fine-tune > summary"]) {
-        expect((await paint(page, row, "backgroundColor"))[3]).toBe(0)
-      }
+      await expect(vote).toContainText("Can’t agree on a game?")
+      const findBox = (await page.getByRole("button", { name: "Find a game" }).boundingBox())!
+      const voteBox = (await vote.boundingBox())!
+      expect(voteBox.y).toBeGreaterThanOrEqual(findBox.y + findBox.height)
     })
 
-    test("no gold on Tonight, and accent text meets WCAG AA", async ({ page }, testInfo) => {
+    test("controls on Tonight meet WCAG AA", async ({ page }, testInfo) => {
       await openTonight(page, scheme)
       const report: string[] = []
       // The hint is only there while no count is chosen.
@@ -139,15 +134,12 @@ for (const scheme of ["light", "dark"] as const) {
       await page.getByRole("button", { name: "3 players" }).click()
       await page.getByRole("button", { name: "Medium" }).click()
 
-      const offenders = await goldOffenders(page, [".tonight-screen", ".app-top-bar"])
-      expect(offenders).toEqual([])
-
       // Accent (Forest) text and the label tones, against the surface each sits on.
       const checks: Array<[string, string, number]> = [
         [".tonight-choice.selected strong", "selected choice", 4.5],
-        [".tonight-text-action", "Start a group vote", 4.5],
+        [".tonight-vote-card", "Start a group vote", 4.5],
         [".tonight-label", "section label", 4.5],
-        [".tonight-row span", "Choose players by name", 4.5],
+        [".tonight-group-head .text-action", "Pick players", 4.5],
         [".tonight-recent-name", "recent title", 4.5],
       ]
       for (const [selector, name, minimum] of checks) {
@@ -158,32 +150,16 @@ for (const scheme of ["light", "dark"] as const) {
       testInfo.annotations.push({ type: "contrast", description: `${scheme}: ${report.join("; ")}` })
     })
 
-    test("the avatar is at least 44x44, neutral, and covers no control", async ({ page }) => {
+    test("Tonight opens directly at its heading without a Settings control", async ({ page }) => {
       await openTonight(page, scheme)
-      const avatar = page.getByRole("button", { name: /Open profile and settings for Tom Wales/ })
-      const box = await avatar.boundingBox()
-      expect(box!.width).toBeGreaterThanOrEqual(44)
-      expect(box!.height).toBeGreaterThanOrEqual(44)
-      expect(await avatarCollisions(page)).toEqual([])
-
-      const raised = await page.evaluate(() => {
-        const probe = document.createElement("i")
-        probe.style.backgroundColor = "var(--color-surface-raised)"
-        document.body.append(probe)
-        const value = getComputedStyle(probe).backgroundColor
-        probe.remove()
-        return value
-      })
-      const fill = await paint(page, ".app-top-bar .player-avatar", "backgroundColor")
-      expect(`rgb(${fill[0]}, ${fill[1]}, ${fill[2]})`).toBe(raised)
-      await page.screenshot({ path: `${SHOTS}/tonight-avatar-${scheme}.png`, clip: { x: 230, y: 0, width: 160, height: 90 } })
+      await expect(page.getByRole("link", { name: "Settings", exact: true })).toHaveCount(0)
     })
 
-    test("the four section labels share one style", async ({ page }) => {
+    test("choice groups have consistent labels and the title stands alone", async ({ page }) => {
       await openTonight(page, scheme)
       await expect(page.getByText("Recently played")).toBeVisible()
       const styles = await page.evaluate(() => {
-        const labels = ["Tonight", "Who is playing?", "Complexity", "Recently played"]
+        const labels = ["Who is playing?", "Playing time (minutes)", "Complexity"]
         return labels.map((text) => {
           const element = [...document.querySelectorAll(".tonight-screen .tonight-label, .tonight-recent .tonight-label")]
             .find((candidate) => candidate.textContent?.trim() === text)!
@@ -192,7 +168,7 @@ for (const scheme of ["light", "dark"] as const) {
         })
       })
       expect(new Set(styles).size).toBe(1)
-      expect(styles[0]).toContain("uppercase")
+      await expect(page.locator(".tonight-header")).toHaveText("What should we play?")
     })
 
     test("the right edge of Recently played fades", async ({ page }) => {
@@ -218,7 +194,7 @@ for (const scheme of ["light", "dark"] as const) {
 
     const family = (selector: string) => page.locator(selector).first().evaluate((element) => getComputedStyle(element).fontFamily)
     for (const display of [".tonight-header h1", ".tonight-recent-name"]) expect(await family(display)).toMatch(/^"?Lora/)
-    for (const ui of [".tonight-label", ".tonight-choice strong", ".tonight-actions .primary-button", ".tonight-row"]) {
+    for (const ui of [".tonight-label", ".tonight-choice strong", ".tonight-actions .primary-button", ".tonight-group-head .text-action"]) {
       expect(await family(ui)).toMatch(/^"?Nunito Sans/)
     }
     expect(await page.evaluate(() => [...document.fonts].filter((face) => /Fraunces|DM Sans/.test(face.family)).length)).toBe(0)
@@ -265,7 +241,7 @@ for (const size of [{ name: "AX1", px: 28 }, { name: "AX3", px: 40 }, { name: "A
         }
       }
       // Text wider than its box (clipped), headline included.
-      for (const element of root.querySelectorAll<HTMLElement>("h1, .tonight-label, .tonight-choice, .tonight-row, .tonight-text-action, .primary-button, .tonight-hint")) {
+      for (const element of root.querySelectorAll<HTMLElement>("h1, .tonight-label, .tonight-choice, .tonight-group-head .text-action, .tonight-vote-card, .primary-button, .tonight-hint")) {
         if (element.scrollWidth > element.clientWidth + 1) found.push(`clipped: ${element.tagName.toLowerCase()}.${element.className} "${element.textContent?.trim().slice(0, 24)}"`)
       }
       if (document.documentElement.scrollWidth > document.documentElement.clientWidth) found.push("horizontal overflow")
@@ -274,7 +250,7 @@ for (const size of [{ name: "AX1", px: 28 }, { name: "AX3", px: 40 }, { name: "A
       return found
     })
     expect(problems).toEqual([])
-    expect(await avatarCollisions(page)).toEqual([])
+    expect(await settingsCollisions(page)).toEqual([])
     await page.screenshot({ path: `${SHOTS}/tonight-${size.name}.png` })
   })
 }

@@ -229,11 +229,11 @@ const PENDING = (seq: number, status: "pending" | "failed") => ({
   },
 })
 
-// Text that is cut off, spills out of its box or sits under the floating avatar.
+// Text that is cut off, spills out of its box or sits under the Stats Settings link.
 async function textFaults(page: Page, rootSelector: string) {
   return page.evaluate((selector) => {
     const faults: string[] = []
-    const avatar = document.querySelector(".app-top-bar .dice-menu-button")?.getBoundingClientRect()
+    const settings = document.querySelector(".stats-settings-link")?.getBoundingClientRect()
     for (const root of document.querySelectorAll(selector)) {
       for (const element of [root, ...root.querySelectorAll<HTMLElement>("*")]) {
         const html = element as HTMLElement
@@ -246,8 +246,8 @@ async function textFaults(page: Page, rootSelector: string) {
           range.selectNodeContents(node)
           for (const box of range.getClientRects()) {
             if (box.right > window.innerWidth + 1 || box.left < -1) faults.push(`off screen: ${label}`)
-            if (avatar && box.left < avatar.right && box.right > avatar.left && box.top < avatar.bottom && box.bottom > avatar.top) {
-              faults.push(`under the avatar: ${label}`)
+            if (settings && box.left < settings.right && box.right > settings.left && box.top < settings.bottom && box.bottom > settings.top) {
+              faults.push(`under Settings: ${label}`)
             }
           }
         }

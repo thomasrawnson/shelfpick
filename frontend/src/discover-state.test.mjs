@@ -7,14 +7,14 @@ import { discoverEmptyCopy, discoverPersonalisationCopy } from "./discover-state
 test("Discover empty copy distinguishes personalised no-match results", () => {
   assert.deepEqual(discoverEmptyCopy("for_you"), {
     title: "No personalised matches yet",
-    body: "No unowned games match the signals available right now. Hot may have more ideas.",
-    actionLabel: "Browse Hot",
+    body: "No unowned games match the signals available right now. Trending may have more ideas.",
+    actionLabel: "Browse Trending",
     actionMode: "hot",
   })
 
   assert.deepEqual(discoverEmptyCopy("hot"), {
     title: "No new games to show right now",
-    body: "No unowned Hot games are available right now. Check again later for new ideas.",
+    body: "No unowned trending games are available right now. Check again later for new ideas.",
     actionLabel: "Reload list",
     actionMode: "hot",
   })

@@ -101,16 +101,16 @@ export async function mockDiscover(page: Page) {
   await page.route(/\/discover\?/, route => route.fulfill({ json: recommendations }))
 }
 
-// Controls and headings whose box meets the avatar's box.
-export function avatarCollisions(page: Page) {
+// Controls and headings whose box meets the Stats Settings link.
+export function settingsCollisions(page: Page) {
   return page.evaluate(() => {
-    const avatar = document.querySelector(".app-top-bar .dice-menu-button")
-    if (!avatar) return ["no avatar"]
-    const a = avatar.getBoundingClientRect()
+    const settings = document.querySelector(".stats-settings-link")
+    if (!settings) return []
+    const a = settings.getBoundingClientRect()
     const meets = (b: DOMRect) => b.width > 0 && b.height > 0 && b.left < a.right && b.right > a.left && b.top < a.bottom && b.bottom > a.top
     return Array.from(document.querySelectorAll<HTMLElement>(".app-content :is(button, a[href], input, select, h1, h2, [role=tab])"))
       .filter((element) => {
-        if (getComputedStyle(element).visibility === "hidden") return false
+        if (element === settings || getComputedStyle(element).visibility === "hidden") return false
         // Headings are measured by their text, not their full-width block.
         if (/^H[12]$/.test(element.tagName)) {
           const range = document.createRange()

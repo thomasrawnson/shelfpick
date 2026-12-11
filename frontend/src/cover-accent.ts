@@ -6,7 +6,7 @@ export type Rgb = [number, number, number]
 
 // Backgrounds the accent text can sit on: the lowest-contrast surface per theme.
 export const LIGHT_SURFACES = ["#EEEAE0", "#FFFFFF", "#F6F3EB"]
-export const DARK_SURFACES = ["#29302B", "#202521", "#151816", "#151A17"]
+export const DARK_SURFACES = ["#1C3C2E", "#163427", "#10291F", "#151A17"]
 
 export const FALLBACK_PALETTE = [
   "#315C48", "#B7463C", "#356A7A", "#6B4E9B", "#A66D16", "#3F7655", "#2F4858", "#8A4F7D",

@@ -18,17 +18,17 @@ colors:
   warning: "#A66D16"
   danger: "#B7463C"
   info: "#356A7A"
-  dark-forest: "#70A889"
-  dark-forest-hover: "#86B99C"
-  dark-forest-soft: "#26382E"
-  dark-gold: "#E3AD55"
+  dark-forest: "#95DCAF"
+  dark-forest-hover: "#ADE7C3"
+  dark-forest-soft: "#29533E"
+  dark-gold: "#D9B675"
   dark-gold-soft: "#403522"
-  dark-canvas: "#151816"
-  dark-surface: "#202521"
-  dark-surface-raised: "#29302B"
-  dark-ink: "#FFFFFF"
-  dark-ink-secondary: "#B8C1BA"
-  dark-line: "#39413B"
+  dark-canvas: "#10291F"
+  dark-surface: "#163427"
+  dark-surface-raised: "#1C3C2E"
+  dark-ink: "#F5F1E7"
+  dark-ink-secondary: "#A9BEB2"
+  dark-line: "#426654"
   black-canvas: "#000000"
   black-surface: "#0B0E0C"
   black-surface-raised: "#151A17"
@@ -323,7 +323,7 @@ section below (for example "Filter tabs use a Forest label and short underline" 
   (Discover's Want to Play) is `.choice.pill`, the same look.
   Used by: Shelf (Owned / Want to Play / Ranking; All / Played / Unplayed), Discover (Hot / For You), Stats (the section row,
   which scrolls sideways at large text, and the 12 / 24 month toggle), Plays (date range) and the Feedback sheet. Tonight's
-  count and complexity buttons (SP-UI-03) share the look and add a check; they are not yet on the component.
+  count and complexity buttons (SP-UI-03) share the look; they are not yet on the component.
 - **Calm lists.** Discover cards: cover, title, facts, one labelled Want to Play button (44pt), and a "…" overflow menu
   (`OverflowMenu`) that holds Why it's trending, View on BGG and Hide. Hide is the danger colour and shows an undo toast
   (`UndoToast`). There is no "Hot now" badge; the header pill is a text link under the lists. Stats "Play these to reach N" is
@@ -348,8 +348,8 @@ new pattern. The rules below apply to it now and are the reference when other sc
 
 - **One accent.** Forest is the only interactive accent on Tonight. Gold is not used for the eyebrow, the avatar or the
   Fine-tune control, and the account avatar takes a neutral fill (`surface-raised`) on this screen only.
-- **Selected-state pattern.** A chosen option is never colour-only: `primary-soft` fill, a 2px Forest edge, Forest text
-  and a drawn check in the top-right corner (`.tonight-choice.selected` plus `.tonight-check`), with `aria-pressed`
+- **Selected-state pattern.** A chosen option is shown by a `primary-soft` fill, a 2px Forest edge and Forest text
+  (`.tonight-choice.selected`; no drawn check, by owner decision 2026-12-08), with `aria-pressed`
   on the button and the options inside a labelled `role="group"`. The player count and complexity use the same control.
 - **One primary action.** "Find a game" is the only filled button. "Start a group vote" is a quiet Forest text action
   with a trailing chevron. When Find a game is off, "Choose how many are playing" sits under it and is linked with

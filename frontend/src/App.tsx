@@ -55,7 +55,8 @@ import SettingsView from "./components/SettingsView";
 import SettingsSectionView from "./components/SettingsSectionView";
 import { logoutAllSessions } from "./api/client";
 import ProComparisonView from "./components/ProComparisonView";
-import PlayerAvatar from "./components/ui/PlayerAvatar";
+import StatsTitle from "./components/stats/StatsTitle";
+import { clearRememberedStats } from "./components/stats/useStats";
 import LiveTimerIndicator from "./components/LiveTimerIndicator";
 import LiveTimerView from "./components/LiveTimerView";
 import { LiveTimerProvider } from "./live-timer";
@@ -103,28 +104,6 @@ type CollectionRouteProps = {
   scrollContainerRef: React.RefObject<HTMLElement | null>;
   scrollPositionsRef: React.RefObject<CollectionScrollPositions>;
 };
-
-type AppHeaderProps = {
-  onOpenSettings: () => void;
-  user: AuthUser;
-};
-
-function AppHeader({ onOpenSettings, user }: AppHeaderProps) {
-  return (
-    <header className="app-top-bar">
-      <button
-        type="button"
-        className="dice-menu-button"
-        onClick={onOpenSettings}
-        aria-label={"Open profile and settings for " + user.player_name}
-        title="Profile and settings"
-      >
-        <PlayerAvatar name={user.player_name} variant={user.avatar_key} />
-      </button>
-
-    </header>
-  );
-}
 
 function pageShell(content: React.ReactNode) {
   return (
@@ -436,6 +415,7 @@ function App() {
     resetCollectionUiState();
     clearSessionUser();
     clearAllSavedCopies();
+    clearRememberedStats();
     setUser(null);
     navigate(APP_PATHS.login, { replace: true });
   }
@@ -592,13 +572,6 @@ function App() {
       <EntitlementsProvider entitlements={user.entitlements}>
       <LiveTimerProvider enabled={user.entitlements.includes("live_play_enhancements")}>
       <section className={`phone app-phone${["shelf", "plays", "discover", "stats"].includes(view) || location.pathname === APP_PATHS.settingsPro ? " app-phone-wide" : ""}`} ref={appScrollRef}>
-        {location.pathname !== APP_PATHS.settings && <AppHeader
-          user={user}
-          onOpenSettings={() => {
-            navigate(APP_PATHS.settings);
-          }}
-        />}
-
         <div className="app-content">
           <PendingBanner />
           <div className="page-transition" key={view}>
@@ -662,7 +635,7 @@ function App() {
             <Route
               path={APP_PATHS.stats}
               element={
-                <NeedsConnection feature="Stats">
+                <NeedsConnection feature="Stats" offlineHeading={<StatsTitle title="Stats needs a connection" />}>
                 <InsightsView
                   onOpenGame={openOwnedCollectionGame}
                   onOpenCollection={() => navigate(APP_PATHS.shelfOwned)}

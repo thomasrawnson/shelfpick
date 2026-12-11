@@ -21,6 +21,14 @@ product work below is the current engineering priority.
 - Update the status in this roadmap when a slice is completed.
 - Do not mark a slice complete until its tests and required validation pass.
 
+## Five-tab UI polish — local implementation, 8 December 2026
+
+Tonight now keeps time limits on the main screen and gives Group Vote a dedicated card. Shelf and Plays have compact headers, Discover leads with cover artwork, and Stats shows progress towards the next H-index. Settings is available from the Stats title row.
+
+The screenshot follow-up made the compact Shelf list the default and paired the Plays count with a dedicated Filters button. The other tabs start at their headings. Discover places each bookmark beside a wrapping title. The dark palette follows the supplied board.
+
+Verified against local fixtures in WebKit at 320, 390, 430, 768, 1024 and 1440 px. Frontend build, lint, PWA checks and 346 unit tests passed. Physical iPhone checks for safe areas, touch, Dynamic Type and VoiceOver remain pending.
+
 ## Current priority — beta on hold (28 September 2026)
 
 **External beta testing is ON HOLD at Tom's request.** The requested pre-beta

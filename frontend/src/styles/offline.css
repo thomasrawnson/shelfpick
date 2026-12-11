@@ -3,8 +3,7 @@
   display: grid;
   gap: 6px;
   margin: 0 0 12px;
-  /* Right side clears the account avatar that floats in the top corner. */
-  padding: 10px 64px 10px 12px;
+  padding: 10px 12px;
   color: var(--color-text-primary);
   background: var(--color-warning-soft);
   border: 1px solid var(--color-border);
@@ -46,8 +45,7 @@
 
 .saved-copy-notice { margin: 0 0 10px; color: var(--color-text-support); font-size: 0.8125rem; }
 
-/* Top padding clears the account avatar that floats in the corner. */
-.needs-connection { display: grid; gap: 12px; justify-items: start; padding-top: 72px; }
+.needs-connection { display: grid; gap: 12px; justify-items: start; padding-top: 4px; }
 .needs-connection h1 { margin: 0; }
 .needs-connection p { margin: 0; color: var(--color-text-support); }
 .needs-connection-actions { display: grid; gap: 8px; width: 100%; max-width: 360px; }
