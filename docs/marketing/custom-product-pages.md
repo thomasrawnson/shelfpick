@@ -13,13 +13,13 @@ Live today: 1.3.3, name "ShelfPick: Board Game Picker", subtitle "Collection, pl
 
 Not doing yet: a Product Page Optimization test (two ratings suggests too little traffic for a result), and the Collection and Family pages (wait for data).
 
-## Keyword field (98 of 100 characters)
+## Keyword field (100 of 100 characters)
 
 ```text
-tracker,score,scoresheet,night,stats,log,library,shelf,tabletop,family,friends,recap,decide,random
+game night,game picker,play tracker,score tracker,scoresheet,stats,recap,decide,random,friends,shelf
 ```
 
-Before replacing the current field, compare the two so no useful term is lost. No competitor or BoardGameGeek names.
+Decided 2026-12-14: keep game night, game picker, play tracker and score tracker, because the live custom pages use them and page keywords come from the latest approved version. Their words already cover night, score, tracker and play, so those are not repeated. Dropped from the earlier draft to fit: tabletop, family, library, log. Compared with the live field, board games, collection, tabletop and wishlist also go. No competitor or BoardGameGeek names.
 
 ## Screenshots
 
@@ -102,6 +102,6 @@ cd ../frontend && STORE_COVERS=real APP_STORE_SHOTS=1 E2E_PHONE_VOTING_ENABLED=t
 ## Status, 2026-12-14
 
 - Custom pages Year in Review, Group vote and Score tracker were submitted to App Review with the real-cover set. Their keywords come from the live field: Group vote has game night and game picker, Score tracker has score tracker and play tracker, Year in Review has none.
-- Live keyword field (1.3.3): `board games,game night,collection,game picker,play tracker,tabletop,wishlist,score tracker`. The new field above drops game night, game picker, play tracker and score tracker. Custom page keywords are chosen from the latest approved version, so the pages above would lose those keywords when the new version is approved. Decide before the next version: keep those four (they are about 47 characters, so about 51 remain) or accept the loss and reassign.
+- Keyword field decision: see the Keyword field section. The four keywords used by the custom pages are kept.
 - Google Play: the six real-cover phone screenshots are saved as a draft on the default listing, not yet sent for review.
 - Upload helper: `fastlane/store_listing.rb` (see `docs/ios-release-fastlane.md`).
