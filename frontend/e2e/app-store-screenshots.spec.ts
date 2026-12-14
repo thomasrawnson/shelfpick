@@ -1,20 +1,28 @@
 import { execFileSync } from "node:child_process"
+import { readFileSync } from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 import { expect, test, type Browser, type Page } from "@playwright/test"
 
 import { ANALYTICS_ANSWERED, API_ORIGIN, BACKEND_DIR, WEB_ORIGIN, backendEnv, backendPython, logIn } from "./support"
-import { GAMES, cover, mockDiscover, mockShelf, mockStatsFeed } from "./ui-fixtures"
+import { GAMES, NAMES, mockDiscover, mockShelf, mockStatsFeed } from "./ui-fixtures"
 
 // Store screenshots with captions, for the App Store (iPhone 6.3" slot, 1206x2622) and Google Play
 // (1080x1920): the default product page and the
 // custom product pages in docs/marketing/custom-product-pages.md. Run on demand, with the scoresheets
 // seeded (backend: python -m scripts.seed_scoresheets):
 //   APP_STORE_SHOTS=1 npx playwright test e2e/app-store-screenshots.spec.ts --project="iPhone 15"
-// Browser captures of the web build with mocked synthetic data (illustrated SVG covers, fictional games;
-// no BoardGameGeek artwork). They are NOT Simulator or device captures.
-const OUT = process.env.APP_STORE_SHOTS_DIR ?? "../docs/screenshots/app-store-next"
-const PLAY_OUT = process.env.PLAY_SHOTS_DIR ?? "../docs/screenshots/play-store-next"
+// Browser captures of the web build with mocked data. They are NOT Simulator or device captures.
+//   Default: fictional games with illustrated covers (no third-party artwork), written to *-next.
+//   STORE_COVERS=real: nine real games with their BoardGameGeek-hosted covers, written to *-covers
+//   (git-ignored; publisher box art is third-party content). Needs e2e/.store-games.json from
+//   e2e/store_games.py, run from backend/.
+const REAL = process.env.STORE_COVERS === "real"
+const SUFFIX = REAL ? "covers" : "next"
+const OUT = process.env.APP_STORE_SHOTS_DIR ?? `../docs/screenshots/app-store-${SUFFIX}`
+const PLAY_OUT = process.env.PLAY_SHOTS_DIR ?? `../docs/screenshots/play-store-${SUFFIX}`
+const catalog: typeof GAMES = REAL ? JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), ".store-games.json"), "utf8")) : GAMES
 const PRO = "local-pro@shelfpick.app"
 const FREE = "local-free@shelfpick.app"
 const SCREEN = { viewport: { width: 402, height: 874 }, deviceScaleFactor: 3 }
@@ -43,7 +51,7 @@ test.beforeAll(() => {
 })
 
 const matches = [2, 5, 0].map((index, position) => ({
-  game: GAMES[index], score: 94 - position * 6,
+  game: catalog[index], score: 94 - position * 6,
   reasons: ["Best at 3 players", "Fits in 60 minutes", "Not played this month"],
 }))
 
@@ -57,13 +65,27 @@ async function signedIn(browser: Browser, email: string) {
     return route.fulfill({ response, json: { ...(await response.json()), preferred_player_count: null, avatar_key: "forest", player_name: "Tom Wales" } })
   })
   await page.route(/\/picker\/options/, (route) => route.fulfill({ json: { categories: [], mechanics: [] } }))
+  if (REAL) {
+    // The shared mocks name fictional games in stats and recap data; show the real titles there too.
+    const swaps = Object.fromEntries(NAMES.map((name, index) => [name, catalog[index].name]))
+    await page.addInitScript((names) => {
+      const original = window.fetch
+      window.fetch = async (...args) => {
+        const response = await original(...args)
+        if (!(response.headers.get("content-type") ?? "").includes("json")) return response
+        let text = await response.clone().text()
+        for (const [from, to] of Object.entries(names)) text = text.split(from).join(to)
+        return new Response(text, { status: response.status, headers: response.headers })
+      }
+    }, swaps)
+  }
   return page
 }
 
 async function mocked(browser: Browser) {
   const page = await signedIn(browser, PRO)
-  await mockShelf(page)
-  await mockDiscover(page)
+  await mockShelf(page, catalog)
+  await mockDiscover(page, catalog)
   await mockStatsFeed(page, API_ORIGIN)
   return page
 }
@@ -71,6 +93,7 @@ async function mocked(browser: Browser) {
 async function snap(page: Page) {
   await page.waitForLoadState("networkidle")
   await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'))
+  await page.waitForFunction(() => Array.from(document.images).every((image) => image.complete))
   await page.waitForTimeout(500)
   return page.screenshot()
 }
@@ -146,6 +169,14 @@ async function tab(browser: Browser, route: string) {
   return snap(page)
 }
 
+async function shelfGrid(browser: Browser) {
+  const page = await mocked(browser)
+  await page.goto("/shelf")
+  await page.getByRole("button", { name: "Show as grid" }).click()
+  await expect(page.getByRole("button", { name: "Show as list" })).toBeVisible()
+  return snap(page)
+}
+
 async function recapStory(browser: Browser) {
   const page = await mocked(browser)
   await page.goto("/stats")
@@ -163,13 +194,14 @@ async function recapStory(browser: Browser) {
 // The scoresheet screens use the seeded sheet, shown under a fictional title and cover.
 async function scoreScreens(browser: Browser) {
   const page = await signedIn(browser, FREE)
-  const fiction: Record<number, number> = { 266192: 3, 204135: 4, 98778: 5 }
+  // The seeded sheets sit on three local games; show them as catalog games 3 to 5.
+  const shown: Record<number, number> = { 266192: 3, 204135: 4, 98778: 5 }
   const disguise = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(disguise)
     if (!value || typeof value !== "object") return value
     const copy = Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, disguise(entry)]))
-    const index = fiction[copy.bgg_id as number]
-    if (index !== undefined && "name" in copy) Object.assign(copy, { name: GAMES[index].name, thumbnail_url: cover(index), image_url: cover(index) })
+    const index = shown[copy.bgg_id as number]
+    if (index !== undefined && "name" in copy) Object.assign(copy, { name: catalog[index].name, thumbnail_url: catalog[index].thumbnail_url, image_url: catalog[index].image_url })
     return copy
   }
   await page.route(/\/games(\?.*)?$/, async (route) => {
@@ -188,12 +220,12 @@ async function scoreScreens(browser: Browser) {
     : route.fallback())
   await page.route(`${API_ORIGIN}/scoresheets**`, async (route) => {
     const response = await route.fetch()
-    return route.fulfill({ response, body: (await response.text()).replaceAll("Wingspan", GAMES[3].name) })
+    return route.fulfill({ response, body: (await response.text()).replaceAll("Wingspan", catalog[3].name) })
   })
   await page.goto("/plays")
   await expect(page.locator(".plays-card").first()).toBeVisible()
   await page.goto("/collection")
-  await page.getByText(GAMES[3].name, { exact: true }).first().click()
+  await page.getByText(catalog[3].name, { exact: true }).first().click()
   await page.getByRole("button", { name: "Log a play" }).click()
   const sheet = page.getByRole("dialog")
   for (const name of ["Ann", "Bob", "Cleo"]) {
@@ -214,6 +246,12 @@ async function scoreScreens(browser: Browser) {
   await expect(sheet.getByText("Calculated: Ann wins.")).toBeVisible()
   await sheet.getByText("Calculated: Ann wins.").scrollIntoViewIfNeeded()
   const scored = await snap(page)
+  // Covers for the earlier plays are cached before the connection goes, as they would be on a phone.
+  await page.evaluate((urls) => Promise.all(urls.map((url) => new Promise((done) => {
+    const image = new Image()
+    image.onload = image.onerror = done
+    image.src = url
+  }))), [3, 4, 5].map((index) => catalog[index].thumbnail_url))
   await page.context().setOffline(true)
   await sheet.getByRole("button", { name: "Save play" }).click()
   await expect(sheet.getByText("Saved on this device")).toBeVisible()
@@ -231,38 +269,40 @@ const dataUrl = (image: Buffer) => `data:image/png;base64,${image.toString("base
 // Each caption is rendered for both stores. Google Play wants 9:16; screens are placed whole, never cropped.
 const STORES = [
   {
-    dir: OUT, width: 402, height: 874, headlineTop: 56, size: 34,
-    single: "left:36px;top:140px;width:322px",
-    pair: ["left:14px;top:150px;width:268px", "right:14px;top:272px;width:252px"],
+    dir: OUT, width: 402, height: 874, headlineTop: 38, size: 38,
+    single: "left:32px;top:138px;width:338px",
+    pair: ["left:6px;top:148px;width:252px;transform:rotate(-3deg)", "right:6px;top:392px;width:244px;transform:rotate(2deg)"],
   },
   {
-    dir: PLAY_OUT, width: 360, height: 640, headlineTop: 34, size: 30,
-    single: "left:58px;top:92px;width:236px",
-    pair: ["left:20px;top:96px;width:200px", "right:20px;top:192px;width:192px"],
+    dir: PLAY_OUT, width: 360, height: 640, headlineTop: 24, size: 32,
+    single: "left:58px;top:106px;width:244px",
+    pair: ["left:6px;top:104px;width:222px;transform:rotate(-3deg)", "right:6px;top:330px;width:214px;transform:rotate(2deg)"],
   },
 ]
 
-// One headline over the screen. Two screens show the host's phone with a friend's phone in front.
+// One Gemini-generated background per page, in docs/marketing/backgrounds (prompts in docs/marketing/custom-product-pages.md).
+const BACKGROUND_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../docs/marketing/backgrounds")
+
+// One headline of up to two lines over the screen. Two screens show the host's phone with a friend's phone in front.
 async function caption(browser: Browser, file: string, headline: string, screens: Buffer[]) {
   const [first, second] = screens
-  const phone = (image: Buffer, style: string) => `<img src="${dataUrl(image)}" style="position:absolute;border:4px solid #1D2A24;border-radius:34px;box-shadow:0 18px 40px rgba(0,0,0,.35);${style}">`
+  const background = `data:image/png;base64,${readFileSync(path.join(BACKGROUND_DIR, `${file.split("/")[0]}.png`)).toString("base64")}`
+  const phone = (image: Buffer, style: string) => `<img src="${dataUrl(image)}" style="position:absolute;border:4px solid #14201A;border-radius:34px;box-shadow:0 20px 44px rgba(0,0,0,.4);${style}">`
   for (const store of STORES) {
     const { width, height, size } = store
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 3 })
     const page = await context.newPage()
     const phones = second ? phone(first, store.pair[0]) + phone(second, store.pair[1]) : phone(first, store.single)
     await page.setContent(`<meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=block" rel="stylesheet">
-      <body style="margin:0;width:${width}px;height:${height}px;overflow:hidden;background:#315C48;position:relative">
-      <h1 style="position:absolute;top:${store.headlineTop}px;left:0;width:${width}px;margin:0;text-align:center;white-space:nowrap;color:#fff;font:700 ${size}px Lora,serif"><span>${headline}</span></h1>
+      <body style="margin:0;width:${width}px;height:${height}px;overflow:hidden;background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.08) 38%,transparent 60%),url(${background}) center/cover;position:relative">
+      <h1 style="position:absolute;top:${store.headlineTop}px;left:20px;width:${width - 40}px;margin:0;text-align:center;text-wrap:balance;color:#fff;font:700 ${size}px/1.1 Lora,serif;text-shadow:0 2px 12px rgba(0,0,0,.25)">${headline}</h1>
       ${phones}</body>`)
-    await page.evaluate(async ([start, room]) => {
-      await document.fonts.load("700 34px Lora")
-      if (!document.fonts.check("700 34px Lora")) throw new Error("Caption font did not load")
+    await page.evaluate(async (fontSize) => {
+      await document.fonts.load("700 38px Lora")
+      if (!document.fonts.check("700 38px Lora")) throw new Error("Caption font did not load")
       const heading = document.querySelector("h1")!
-      const text = heading.firstElementChild as HTMLElement
-      let current = start
-      while (text.offsetWidth > room && current > 16) heading.style.fontSize = `${--current}px`
-    }, [size, width - 28])
+      if (heading.getBoundingClientRect().height > fontSize * 1.1 * 2 + 2) throw new Error(`Caption runs to more than two lines: ${heading.textContent}`)
+    }, size)
     await page.waitForLoadState("networkidle")
     await page.screenshot({ path: `${store.dir}/${file}.png` })
     await context.close()
@@ -278,7 +318,7 @@ test("default product page and group vote page", async ({ browser }) => {
   await caption(browser, "default/01-pick", "Pick tonight’s board game in seconds", [pick])
   await caption(browser, "default/02-group-vote", "Group vote, no app needed", [qr, ballot])
   await caption(browser, "default/03-plays", "Log plays, scores and winners", [await playHistory(browser)])
-  await caption(browser, "default/04-shelf", "Your board game collection, organised", [await tab(browser, "/shelf")])
+  await caption(browser, "default/04-shelf", "Your board game collection", [await shelfGrid(browser)])
   await caption(browser, "default/05-stats", "Your stats, streaks and H-index", [await tab(browser, "/stats")])
   await caption(browser, "default/06-discover", "Find your next board game", [await tab(browser, "/discover")])
 

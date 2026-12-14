@@ -81,20 +81,20 @@ function historyFor(index: number) {
   return { bgg_id: 1000 + index, play_count: count, last_played_at: LAST_PLAYED[index], average_players: 3, average_duration_minutes: 45, recent_plays: recent }
 }
 
-export async function mockShelf(page: Page) {
-  await page.route(/\/games(\?.*)?$/, route => route.fulfill({ json: GAMES }))
+export async function mockShelf(page: Page, games: typeof GAMES = GAMES) {
+  await page.route(/\/games(\?.*)?$/, route => route.fulfill({ json: games }))
   await page.route("**/collection/stats**", route => route.fulfill({
-    json: GAMES.map((game, index) => ({ bgg_id: game.bgg_id, play_count: PLAY_COUNTS[index], last_played_at: LAST_PLAYED[index] })),
+    json: games.map((game, index) => ({ bgg_id: game.bgg_id, play_count: PLAY_COUNTS[index], last_played_at: LAST_PLAYED[index] })),
   }))
   await page.route(/\/plays\?/, route => {
-    const plays = GAMES.flatMap((_, index) => historyFor(index).recent_plays.map(play => ({ ...play, bgg_id: 1000 + index })))
+    const plays = games.flatMap((_, index) => historyFor(index).recent_plays.map(play => ({ ...play, bgg_id: games[index].bgg_id })))
     return route.fulfill({ json: { total: plays.length, plays } })
   })
 }
 
 // Discover feed with enough cards to scroll, for layout checks.
-export async function mockDiscover(page: Page) {
-  const recommendations = GAMES.map((game, index) => ({
+export async function mockDiscover(page: Page, games: typeof GAMES = GAMES) {
+  const recommendations = games.map((game, index) => ({
     game: { ...game, owned: false }, score: 90 - index * 4, reasons: ["Popular this week", "Plays well at 3"],
     wishlisted: index === 1, source_rank: index + 1, section: null,
   }))
