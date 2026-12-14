@@ -98,3 +98,10 @@ For the real-cover set, first write the game details (needs `BGG_API_TOKEN` in `
 cd backend && PYTHONPATH=. .venv/bin/python ../frontend/e2e/store_games.py
 cd ../frontend && STORE_COVERS=real APP_STORE_SHOTS=1 E2E_PHONE_VOTING_ENABLED=true npx playwright test e2e/app-store-screenshots.spec.ts --project="iPhone 15"
 ```
+
+## Status, 2026-12-14
+
+- Custom pages Year in Review, Group vote and Score tracker were submitted to App Review with the real-cover set. Their keywords come from the live field: Group vote has game night and game picker, Score tracker has score tracker and play tracker, Year in Review has none.
+- Live keyword field (1.3.3): `board games,game night,collection,game picker,play tracker,tabletop,wishlist,score tracker`. The new field above drops game night, game picker, play tracker and score tracker. Custom page keywords are chosen from the latest approved version, so the pages above would lose those keywords when the new version is approved. Decide before the next version: keep those four (they are about 47 characters, so about 51 remain) or accept the loss and reassign.
+- Google Play: the six real-cover phone screenshots are saved as a draft on the default listing, not yet sent for review.
+- Upload helper: `fastlane/store_listing.rb` (see `docs/ios-release-fastlane.md`).
