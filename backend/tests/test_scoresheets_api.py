@@ -484,3 +484,16 @@ def test_flip_7_tied_lead_blanks_and_earlier_round_edits(api):
     assert [p["score"] for p in edited["participants"]] == [205, 105, 20]
     assert [p["is_winner"] for p in edited["participants"]] == [True, False, False]
     assert [p["outcome"] for p in edited["participants"]] == ["win", "loss", "loss"]
+
+
+HOT_STREAK = 446497
+
+
+def test_hot_streak_rejects_a_balance_below_zero(api):
+    client, _, _ = api
+    sheet_id = builtin_id(client, HOT_STREAK)
+    bad = log(client, HOT_STREAK, sheet_id, [
+        ("Ana", {"cash": [-7, -5, 2]}), ("Ben", {"cash": [1, 1, 1]}),
+    ])
+    assert bad.status_code == 400
+    assert "below 0" in bad.json()["detail"]

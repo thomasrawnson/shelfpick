@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "bgg_id": 446497,
+  "name": "Hot Streak",
+  "supported_players": [2, 20],
+  "win_condition": "highest",
+  "rounds": 3,
+  "starting_score": 10,
+  "floor": 0,
+  "categories": [
+    {
+      "id": "cash",
+      "label": "Cash change",
+      "help": "After the race is settled, enter how much your cash went up or down. If you couldn't cover a loss, enter only what you paid. In race three, one ticket you chose pays double, win or lose, so include that doubled amount once.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": ["shared"],
+  "source": {
+    "rulebook_title": "Hot Streak rulebook, second printing",
+    "edition_or_year": "Asmodee, 2026",
+    "url": "https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2026/05/Hot_Streak_rulebook_2nd_printing.pdf#page=26",
+    "checked_against_rulebook": true
+  },
+  "notes": "Everyone starts with $10 and plays three races. Each race's entry is the settled change in cash, so the total is the cash in hand. In race three each player doubles one chosen ticket, including a losing one. A loss you can't cover takes you to $0, never below. Most money wins. The rulebook prints no tie rule, so a tie is shared (owner decision, 20 December 2026). The 2-player and 9+ variants change drafting, not scoring. BoardGameGeek lists 2 to 99 players; a ShelfPick play holds up to 20."
+}

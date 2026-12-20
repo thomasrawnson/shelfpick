@@ -295,3 +295,31 @@ def test_modifiers_must_name_another_round_tick_box():
 def test_play_on_must_be_last():
     broken = {**FLIP_7, "tie_breakers": ["play_on", "numbers"]}
     assert '"play_on" must be last in tie_breakers' in template_problems(broken)
+
+
+HOT_STREAK = TEMPLATES[446497]
+
+
+def test_hot_streak_balance_starts_at_ten_and_cannot_go_below_zero():
+    # The brief's +3, −3, +7 is a net +7 on the $10 start: $17 in hand.
+    assert engine.player_total(HOT_STREAK, {"cash": [3, -3, 7]}) == 17
+    # With $3 in hand a loss of 5 costs only 3: enter −3, not −5.
+    assert engine.check_inputs(HOT_STREAK, {"cash": [-7, -3, 0]}) == []
+    assert engine.check_inputs(HOT_STREAK, {"cash": [-7, -5, 5]}) == [
+        "round 2: the total can't go below 0",
+    ]
+    # Race three: a doubled +4 and an ordinary −1 pay +7; a doubled −3 and
+    # an ordinary +2 cost 4.
+    assert engine.player_total(HOT_STREAK, {"cash": [0, 0, 7]}) == 17
+    assert engine.player_total(HOT_STREAK, {"cash": [0, 0, -4]}) == 6
+    working = engine.working(HOT_STREAK, {"cash": [3, -3, 7]})
+    assert working["start"] == 10
+    assert [r["total"] for r in working["rounds"]] == [3, -3, 7]
+
+
+def test_hot_streak_tie_is_shared():
+    result = engine.score_play(
+        HOT_STREAK, [{"cash": [3, -3, 7]}, {"cash": [6, -2, 3]}],
+    )
+    assert result["winners"] == [0, 1]
+    assert result["tied_lead"] is False

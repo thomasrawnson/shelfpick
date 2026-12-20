@@ -143,3 +143,15 @@ test("the builder makes a valid format-1 schema with stable ids", () => {
   const coop = builder.schemaFromDraft({ ...draft, winCondition: "cooperative" }, 42)
   assert.deepEqual(coop.schema.tie_breakers, [])
 })
+
+test("Hot Streak shows the $10 start, refuses a balance below $0 and shares a tie", () => {
+  const hot = templates.get(446497)
+  assert.equal(engine.roundByRound(hot), false)
+  assert.equal(engine.playerTotal(hot, { cash: [3, -3, 7] }), 17)
+  assert.deepEqual(engine.sheetProblems(hot, { cash: [-7, -3, null] }, 2), [])
+  assert.deepEqual(engine.sheetProblems(hot, { cash: [-7, -5, 5] }, 2), [
+    "Round 2 takes the total below 0. Enter what was actually paid: it can't go below 0.",
+  ])
+  const tie = engine.scorePlay(hot, [{ cash: [3, -3, 7] }, { cash: [6, -2, 3] }])
+  assert.deepEqual([tie.winners, tie.tiedLead], [[0, 1], false])
+})
