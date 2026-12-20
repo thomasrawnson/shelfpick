@@ -87,3 +87,7 @@ Plus: wishlist-only title (logging leaves wishlist and shelf unchanged); importe
 ## Risk
 
 No migration, no destructive operation, no change to entitlements or billing. The account boundary is unchanged: every play read and write still filters on the caller's `user_id`. The only widening is that a signed-in account may log plays for any catalogue title rather than only owned ones, which is the feature.
+
+## Owner approval, 20 December 2026
+
+Approved with the recommended answers: (1) b, Undo restores the original membership source; (2) imports stay limited to the importer's shelf; (3) expansions are refused; (4) the live timer stays owned-only.

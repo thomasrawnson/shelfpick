@@ -36,3 +36,7 @@ Flip 7, then Hot Streak, then Skull King, one commit each: template with origina
 1. Approve the six additions above, or ask for a narrower set.
 2. Hot Streak: show the balance including the $10 start ($17 in the brief's example), and treat a tie as shared.
 3. Skull King ties: no automatic winner and a "play a deciding round" prompt with manual result, rather than adding an eleventh round to the sheet.
+
+## Owner approval, 20 December 2026
+
+Approved with the recommended answers: all six additions; Hot Streak shows the balance including the $10 start and treats a tie as shared; a Skull King tie gives no automatic winner and prompts for a deciding round with a manual result.

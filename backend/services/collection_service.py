@@ -1,5 +1,8 @@
 import time
+from dataclasses import asdict
+
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 from bgg.client import BGGClient
 from bgg.collection_parser import (
@@ -270,10 +273,50 @@ class CollectionService:
         ]
 
 
+    def resolve_catalogue_game(
+        self,
+        bgg_id: int,
+    ) -> dict:
+        """Put a BoardGameGeek title in the catalogue so it can be played.
+
+        Never touches the caller's shelf or wishlist. Calls BoardGameGeek
+        only when the title isn't in the catalogue yet.
+        """
+        if self.user_id is None:
+            raise ValueError("User is required")
+
+        game = self.repository.get_by_bgg_id(bgg_id)
+        if game is None:
+            parsed = parse_game_metadata(self.bgg_client.get_game(bgg_id))
+            if parsed.is_expansion:
+                raise ValueError("Expansions can't be logged on their own yet.")
+            try:
+                game = self.repository.create(parsed)
+            except IntegrityError:
+                # Another request added it first.
+                self.repository.db.rollback()
+                game = self.repository.get_by_bgg_id(bgg_id)
+        if game is None:
+            raise ValueError("Unable to find that game.")
+        if game.is_expansion:
+            raise ValueError("Expansions can't be logged on their own yet.")
+
+        game.owned = self.repository.is_owned(self.user_id, bgg_id)
+        return {
+            **asdict(game),
+            "wishlisted": bgg_id in self.repository.get_wishlisted_bgg_ids(
+                self.user_id
+            ),
+        }
+
     def add_game(
         self,
         bgg_id: int,
+        source: str = "manual",
     ):
+        if source not in ("manual", "bgg"):
+            raise ValueError("Unknown collection source.")
+
         if self.user_id is None:
             raise ValueError(
                 "User is required"
@@ -321,7 +364,7 @@ class CollectionService:
             .add_to_user_collection(
                 self.user_id,
                 bgg_id,
-                source="manual",
+                source=source,
             )
         )
 

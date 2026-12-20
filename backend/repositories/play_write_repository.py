@@ -83,19 +83,11 @@ class PlayWriteRepository:
                     location=existing.location,
                 )
 
+        # Any catalogue title can be played: ownership is the shelf's
+        # business, not the play's. Unknown titles are still refused.
         database_game = (
             self.db.query(DatabaseGame)
-            .join(
-                UserGame,
-                UserGame.game_id
-                == DatabaseGame.id,
-            )
-            .filter(
-                DatabaseGame.bgg_id
-                == bgg_id,
-                UserGame.user_id
-                == self.user_id,
-            )
+            .filter(DatabaseGame.bgg_id == bgg_id)
             .first()
         )
 
@@ -281,7 +273,7 @@ class PlayWriteRepository:
         ``source``, ``source_play_id`` and ``timer_session_id`` are never
         touched, so an edited import still matches its BG Stats id.
         Returns the serialised play, or None when it is not found or the
-        new game is not in the caller's collection.
+        new game is not in the catalogue.
         """
         play = self._owned_play(play_id)
         if play is None:
@@ -289,11 +281,7 @@ class PlayWriteRepository:
 
         game = (
             self.db.query(DatabaseGame)
-            .join(UserGame, UserGame.game_id == DatabaseGame.id)
-            .filter(
-                DatabaseGame.bgg_id == state["bgg_id"],
-                UserGame.user_id == self.user_id,
-            )
+            .filter(DatabaseGame.bgg_id == state["bgg_id"])
             .first()
         )
         if game is None:
