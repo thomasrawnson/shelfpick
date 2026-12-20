@@ -145,8 +145,16 @@
 }
 
 /* Shelf grid refinement: whole cover visible, two-line titles that line up, readable plays badge. */
-.plays-off-shelf { flex: none; color: var(--color-text-support); font-size: 0.75rem; font-weight: 700; }
-.plays-card.off-shelf .plays-card-main { cursor: default; }
+.plays-not-owned { color: var(--color-text-support); font-size: 0.75rem; font-weight: 600; }
+.plays-picker-tag { flex: none; margin-left: auto; color: var(--color-text-support); font-size: 0.75rem; font-weight: 700; }
+.plays-bgg { display: grid; gap: 10px; margin-top: 20px; }
+.plays-bgg-search { justify-self: start; max-width: 100%; overflow-wrap: anywhere; }
+.plays-bgg-status { margin: 0; color: var(--color-text-support); font-size: 0.8125rem; }
+.plays-bgg-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.plays-bgg-title { display: grid; gap: 2px; min-width: 0; }
+.plays-bgg-title span { color: var(--color-text-support); font-size: 0.8125rem; }
+.plays-game-picker button:disabled { cursor: default; opacity: 0.6; }
+.plays-game-picker strong { min-width: 0; overflow-wrap: anywhere; }
 /* Missing artwork in a 44px play cover: the mark only, no caption. */
 .plays-cover .game-artwork-placeholder { display: grid; place-items: center; padding: 0; }
 .plays-cover .game-artwork-placeholder-copy { display: none; }

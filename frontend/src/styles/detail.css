@@ -144,3 +144,14 @@
 @media (prefers-reduced-motion: reduce) {
   .entry-toggle svg { transition: none; }
 }
+
+/* Ownership is separate from play history: a played game can be added to Owned here. */
+.detail-ownership { margin-top: 10px; }
+.detail-ownership:focus { outline: none; }
+.detail-ownership:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; border-radius: 8px; }
+.detail-owned { display: inline-flex; gap: 6px; align-items: center; color: var(--cover-accent-text, var(--color-text-support)); font-size: 0.875rem; font-weight: 700; }
+.detail-add-owned { min-height: 44px; }
+.detail-removed { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; margin: 12px 0 0; padding: 10px 12px; color: var(--color-text-primary); background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.detail-removed:focus { outline: none; }
+.detail-removed:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
+.detail-removed .text-action { min-height: 44px; }

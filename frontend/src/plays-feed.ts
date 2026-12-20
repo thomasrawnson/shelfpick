@@ -1,7 +1,7 @@
 import type { Game, GamePlay, ListedPlay } from "./api/client"
 
-// onShelf is false for plays on games no longer on the shelf (or expansions):
-// they still count and show, but cannot be edited or rematched.
+// onShelf is false for plays on games the account doesn't own (a friend's copy,
+// or one since removed): they count, show and can be edited or rematched like any other.
 export type FeedEntry = { game: Game; play: GamePlay; onShelf: boolean }
 export type DateRange = "all" | "30d" | "year"
 export type FeedFilters = {
@@ -95,17 +95,44 @@ export function feedEntries(shelf: Game[], plays: ListedPlay[]): FeedEntry[] {
   return sortFeed(plays.map(play => {
     const owned = byId.get(play.bgg_id)
     if (owned) return { game: owned, play, onShelf: true }
-    const summary = play.game
-    return {
-      game: {
-        bgg_id: play.bgg_id, name: summary?.name ?? "Unknown game", year_published: null,
-        min_players: null, max_players: null, min_play_time: null, max_play_time: null,
-        min_age: null, complexity: null, rating: null, owned: false,
-        image_url: summary?.image_url ?? null, thumbnail_url: summary?.thumbnail_url ?? null,
-        categories: [], mechanics: [],
-      },
-      play,
-      onShelf: false,
-    }
+    return { game: playedGame(play), play, onShelf: false }
   }))
+}
+
+// A game known only from a play: enough to show, log, edit and rematch it.
+export function playedGame(play: ListedPlay): Game {
+  const summary = play.game
+  return {
+    bgg_id: play.bgg_id, name: summary?.name ?? "Unknown game", year_published: null,
+    min_players: null, max_players: null, min_play_time: null, max_play_time: null,
+    min_age: null, complexity: null, rating: null, owned: false,
+    image_url: summary?.image_url ?? null, thumbnail_url: summary?.thumbnail_url ?? null,
+    categories: [], mechanics: [],
+  }
+}
+
+// What Log play can offer without a BoardGameGeek search: every owned game and every
+// game already played, once each, most recently played first, then owned games A to Z.
+export type LoggableGame = { game: Game; owned: boolean; lastPlayedAt: string | null }
+
+export function loggableGames(shelf: Game[], entries: FeedEntry[]): LoggableGame[] {
+  const byId = new Map<number, LoggableGame>()
+  for (const game of shelf) byId.set(game.bgg_id, { game, owned: true, lastPlayedAt: null })
+  for (const { game, play } of entries) {
+    const known = byId.get(game.bgg_id) ?? { game, owned: false, lastPlayedAt: null }
+    if (known.lastPlayedAt === null || Date.parse(play.played_at) > Date.parse(known.lastPlayedAt)) {
+      known.lastPlayedAt = play.played_at
+    }
+    byId.set(game.bgg_id, known)
+  }
+  return [...byId.values()].sort((a, b) => {
+    if (a.lastPlayedAt && b.lastPlayedAt) return Date.parse(b.lastPlayedAt) - Date.parse(a.lastPlayedAt)
+    if (a.lastPlayedAt || b.lastPlayedAt) return a.lastPlayedAt ? -1 : 1
+    return a.game.name.localeCompare(b.game.name)
+  })
+}
+
+export function matchLoggable(games: LoggableGame[], text: string): LoggableGame[] {
+  const needle = text.trim().toLocaleLowerCase()
+  return needle ? games.filter(({ game }) => game.name.toLocaleLowerCase().includes(needle)) : games
 }

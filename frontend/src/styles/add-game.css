@@ -100,7 +100,8 @@
   gap: 8px;
 }
 
-.add-game-result-actions .ghost-button {
+.add-game-result-actions .ghost-button,
+.add-game-result-actions .primary-button {
   width: auto;
   min-height: 44px;
 }
@@ -131,7 +132,8 @@
     grid-template-columns: 1fr;
   }
 
-  .add-game-result-actions .ghost-button {
+  .add-game-result-actions .ghost-button,
+  .add-game-result-actions .primary-button {
     width: 100%;
   }
 }

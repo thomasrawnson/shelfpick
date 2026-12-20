@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useRef,
   useState,
 } from "react"
@@ -8,22 +7,18 @@ import { Link } from "react-router-dom"
 import {
   addGameToCollection,
   addToWishlist,
-  searchBGGGames,
   type BGGSearchResult,
   type Game,
 } from "../../api/client"
 import { Analytics } from "../../analytics"
 import { APP_PATHS } from "../../routes"
 import {
-  IDLE_SEARCH,
   beginAddGameAction,
   describeEdition,
   markSearchResultMembership,
-  searchAfterEdit,
-  searchStatus,
   type AddGameDestination,
-  type SearchSnapshot,
 } from "../../add-game-state"
+import { useBggSearch } from "../../use-bgg-search"
 import RetryNotice from "../ui/RetryNotice"
 
 
@@ -50,12 +45,12 @@ export function AddGameResult({
 }: ResultProps) {
   const edition = describeEdition(result)
   const ownedLabel = result.owned
-    ? "Already Owned"
+    ? "Owned ✓"
     : pendingAction === `owned:${result.bgg_id}`
       ? "Adding to Owned..."
       : "Add to Owned"
   const wishlistLabel = result.wishlisted
-    ? "Already Want to Play"
+    ? "Want to Play ✓"
     : pendingAction === `wishlist:${result.bgg_id}`
       ? "Adding to Want to Play..."
       : "Add to Want to Play"
@@ -78,8 +73,8 @@ export function AddGameResult({
       <div className="add-game-result-actions" role="group" aria-label={edition}>
         <button
           type="button"
-          className="ghost-button"
-          aria-label={`${ownedLabel}: ${edition}`}
+          className={result.owned ? "ghost-button" : "primary-button"}
+          aria-label={`${result.owned ? "Owned" : ownedLabel}: ${edition}`}
           disabled={result.owned || Boolean(pendingAction)}
           onClick={() => onAdd(result, "owned")}
         >
@@ -89,7 +84,7 @@ export function AddGameResult({
         <button
           type="button"
           className="ghost-button"
-          aria-label={`${wishlistLabel}: ${edition}`}
+          aria-label={`${result.wishlisted ? "In Want to Play" : wishlistLabel}: ${edition}`}
           disabled={result.wishlisted || Boolean(pendingAction)}
           onClick={() => onAdd(result, "wishlist")}
         >
@@ -101,69 +96,35 @@ export function AddGameResult({
 }
 
 
-const SEARCH_FALLBACK = "Couldn't search BoardGameGeek."
-
 function AddGameSearch({
   onGameAdded,
   onClose,
 }: Props) {
-  const [query, setQuery] = useState("")
-  const [search, setSearch] = useState<SearchSnapshot>(IDLE_SEARCH)
-  // Each request carries a number; only the latest may change what is shown.
-  const latestRequest = useRef(0)
+  const { query, editQuery: editSearchQuery, search, runSearch, current, updateResults, status } = useBggSearch()
 
   const [pendingAction, setPendingAction] = useState("")
   const pendingActions = useRef(new Set<string>())
   const [addError, setAddError] = useState("")
   const [added, setAdded] = useState("")
 
-  // Replies that land after the panel closes are dropped.
-  useEffect(() => () => { latestRequest.current += 1 }, [])
-
   function editQuery(text: string) {
-    setQuery(text)
-    setSearch((current) => {
-      const next = searchAfterEdit(current, text)
-      if (next !== current) latestRequest.current += 1
-      return next
-    })
+    editSearchQuery(text)
     setAddError("")
     setAdded("")
   }
 
-  async function runSearch(cleaned: string) {
-    if (cleaned.length < 2) {
-      return
-    }
-
-    const request = ++latestRequest.current
-    setSearch({ query: cleaned, phase: "loading", results: [], error: "" })
+  function submitSearch(text: string) {
     setAddError("")
     setAdded("")
-
-    try {
-      const found = await searchBGGGames(cleaned)
-      if (request !== latestRequest.current) return
-      setSearch({ query: cleaned, phase: "done", results: found, error: "" })
-    } catch (err) {
-      if (request !== latestRequest.current) return
-      const detail = err instanceof Error && err.message !== SEARCH_FALLBACK ? ` ${err.message}` : ""
-      setSearch({
-        query: cleaned,
-        phase: "error",
-        results: [],
-        error: `Couldn't search BoardGameGeek for "${cleaned}".${detail}`,
-      })
-    }
+    void runSearch(text)
   }
-
 
   async function addGame(
     result: BGGSearchResult,
     destination: AddGameDestination,
   ) {
     // Only rows from the title currently in the box can be added.
-    if (search.phase !== "done" || search.query !== query.trim()) {
+    if (!current) {
       return
     }
 
@@ -194,9 +155,7 @@ function AddGameSearch({
 
       setAdded(`${game.name} added to ${place}.`)
 
-      setSearch((current) => current.query === search.query
-        ? { ...current, results: markSearchResultMembership(current.results, result.bgg_id, destination) }
-        : current)
+      updateResults((results) => markSearchResultMembership(results, result.bgg_id, destination))
     } catch (err) {
       const year = result.year_published ? ` (${result.year_published})` : ""
       const detail = err instanceof Error ? ` ${err.message}` : ""
@@ -208,7 +167,7 @@ function AddGameSearch({
   }
 
   const searching = search.phase === "loading"
-  const announcement = added || searchStatus(search)
+  const announcement = added || status
 
   return (
     <section className="add-game-panel" id="add-game-panel" aria-labelledby="add-game-heading">
@@ -229,7 +188,7 @@ function AddGameSearch({
       </div>
 
 
-      <form className="add-game-search-row" onSubmit={(event) => { event.preventDefault(); void runSearch(query.trim()) }}>
+      <form className="add-game-search-row" onSubmit={(event) => { event.preventDefault(); submitSearch(query) }}>
         <label className="sr-only" htmlFor="add-game-query">Game title</label>
         <input
           id="add-game-query"
@@ -258,7 +217,7 @@ function AddGameSearch({
 
 
       {search.phase === "error" && (
-        <RetryNotice message={search.error} onRetry={() => void runSearch(search.query)} />
+        <RetryNotice message={search.error} onRetry={() => submitSearch(search.query)} />
       )}
 
       {addError && (

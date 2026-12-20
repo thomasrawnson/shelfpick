@@ -1478,9 +1478,16 @@ Promise<CollectionGameStats[]> {
 }
 
 
+// What a removal leaves behind: the plays kept, and the membership source Undo restores.
+export interface Removal {
+  // "bgg" rows are managed by BoardGameGeek sync; every other source behaves as a manual add.
+  source: string
+  play_count: number
+}
+
 export async function removeFromCollection(
   bggId: number,
-): Promise<void> {
+): Promise<Removal> {
   const response =
     await apiFetch(
       `/collection/${bggId}`,
@@ -1494,6 +1501,9 @@ export async function removeFromCollection(
       `Collection removal failed: ${response.status}`,
     )
   }
+
+  const removal = await response.json() as Removal
+  return { source: removal.source, play_count: removal.play_count }
 }
 
 export async function getPlayers():
@@ -1871,12 +1881,33 @@ export async function searchBGGGames(
 }
 
 
+// A game the account owns or has played, with its current ownership.
+export async function getKnownGame(bggId: number): Promise<Game | null> {
+  return readThrough(`game-${bggId}`, async () => {
+    const response = await apiFetch(`/games/${bggId}`)
+    if (response.status === 404) return null
+    if (!response.ok) throw new Error(`Game request failed: ${response.status}`)
+    return response.json() as Promise<Game>
+  })
+}
+
+// Makes a BoardGameGeek edition playable without adding it to Owned or Want to Play.
+export async function resolveCatalogueGame(bggId: number): Promise<Game> {
+  const response = await apiFetch(`/catalogue/games/${bggId}`, { method: "POST" })
+  if (!response.ok) {
+    throw new Error(await readError(response, "Couldn't open that game."))
+  }
+  return response.json()
+}
+
+// source restores a removed membership exactly (Undo); new adds are manual.
 export async function addGameToCollection(
   bggId: number,
+  source: "manual" | "bgg" = "manual",
 ): Promise<Game> {
   const response =
     await apiFetch(
-      `/collection/games/${bggId}`,
+      source === "manual" ? `/collection/games/${bggId}` : `/collection/games/${bggId}?source=${source}`,
       {
         method: "POST",
       },

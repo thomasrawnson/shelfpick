@@ -15,6 +15,7 @@ import {
   playRowMeta,
   winnersLabel,
   feedEntries,
+  loggableGames,
   sortFeed,
   type DateRange,
   type FeedEntry,
@@ -25,8 +26,8 @@ import { useOnline } from "../offline/connectivity"
 import { usePlaySync } from "../offline/play-sync-context"
 import { queuedGamePlay } from "../offline/queued-plays"
 import PlayLogForm from "./collection/PlayLogForm"
+import LogPlayChooser from "./LogPlayChooser"
 import PendingPlayControls from "./offline/PendingPlayControls"
-import NotSavedYet from "./offline/NotSavedYet"
 import SavedCopyNotice from "./offline/SavedCopyNotice"
 import ResilientGameArtwork from "./ResilientGameArtwork"
 import SettingsIcon from "./ui/SettingsIcon"
@@ -69,7 +70,8 @@ function PlaysView({ onOpenGame }: Props) {
   const filterPanelId = useId()
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [filters, setFilters] = useState<FeedFilters>(NO_FILTERS)
-  const [search, setSearch] = useState("")
+  // Games opened from BoardGameGeek this session, so plays queued offline still have a name.
+  const [opened, setOpened] = useState<Game[]>([])
 
   const [reloadKey, setReloadKey] = useState(0)
 
@@ -90,12 +92,16 @@ function PlaysView({ onOpenGame }: Props) {
 
   // Plays logged on this device count here straight away, labelled pending until they sync.
   const entries = useMemo(() => {
+    const known = new Map<number, Game>()
+    for (const game of opened) known.set(game.bgg_id, game)
+    for (const { game } of serverEntries) known.set(game.bgg_id, game)
+    for (const game of games) known.set(game.bgg_id, game)
     const pending: FeedEntry[] = queued.flatMap(item => {
-      const game = games.find(candidate => candidate.bgg_id === item.payload.bgg_id)
-      return game ? [{ game, play: queuedGamePlay(item), onShelf: true }] : []
+      const game = known.get(item.payload.bgg_id)
+      return game ? [{ game, play: queuedGamePlay(item), onShelf: game.owned }] : []
     })
     return pending.length === 0 ? serverEntries : sortFeed([...pending, ...serverEntries])
-  }, [queued, games, serverEntries])
+  }, [queued, games, serverEntries, opened])
 
   // Reloads in place; the pull indicator stays up briefly so the refresh is visible.
   const refresh = useCallback(() => {
@@ -114,34 +120,19 @@ function PlaysView({ onOpenGame }: Props) {
     setReloadKey(current => current + 1)
   }
 
+  function logGame(game: Game) {
+    if (!game.owned) setOpened(current => [game, ...current.filter(item => item.bgg_id !== game.bgg_id)])
+    setScreen({ kind: "log", game, prefill: null, key: Date.now() })
+  }
+
   if (screen.kind === "choose") {
-    const matches = games.filter(game => game.name.toLowerCase().includes(search.trim().toLowerCase()))
     return (
-      <section className="screen tab-screen plays-screen">
-        <button type="button" className="collection-back" onClick={() => setScreen({ kind: "list" })}>← Back to Plays</button>
-        <header><h1>Log a play</h1><p className="subtitle">Which game did you play?</p></header>
-        <input
-          className="plays-search"
-          type="search"
-          value={search}
-          placeholder="Search your shelf…"
-          aria-label="Search your shelf"
-          onChange={event => setSearch(event.target.value)}
-        />
-        <ul className="plays-game-picker">
-          {matches.map(game => (
-            <li key={game.bgg_id}>
-              <button type="button" onClick={() => setScreen({ kind: "log", game, prefill: null, key: Date.now() })}>
-                <span className="plays-cover"><ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} /></span>
-                <strong>{game.name}</strong>
-              </button>
-            </li>
-          ))}
-          {matches.length === 0 && (games.length === 0 && !online
-            ? <li className="plays-empty-note"><NotSavedYet what="your shelf" /></li>
-            : <li className="plays-empty-note">No games match.</li>)}
-        </ul>
-      </section>
+      <LogPlayChooser
+        known={loggableGames(games, entries)}
+        online={online}
+        onBack={() => setScreen({ kind: "list" })}
+        onChoose={logGame}
+      />
     )
   }
 
@@ -164,6 +155,7 @@ function PlaysView({ onOpenGame }: Props) {
           initialLocation={screen.prefill?.location}
           onClose={() => setScreen({ kind: "list" })}
           onSaved={async () => { setReloadKey(current => current + 1) }}
+          onAddedToOwned={() => setReloadKey(current => current + 1)}
           onDone={() => setScreen({ kind: "list" })}
         />
       )}
@@ -177,7 +169,7 @@ function PlaysView({ onOpenGame }: Props) {
       )}
       <header className="tab-action-header">
         <h1>Plays</h1>
-        <button type="button" className="primary-button tab-header-action" onClick={() => { setSearch(""); setScreen({ kind: "choose" }) }}>
+        <button type="button" className="primary-button tab-header-action" onClick={() => setScreen({ kind: "choose" })}>
           <SettingsIcon name="plus" /> Log play
         </button>
       </header>
@@ -278,33 +270,20 @@ function PlaysView({ onOpenGame }: Props) {
                     </span>
                   )
                   return (
-                    <li key={play.id} className={`${entry.onShelf ? "plays-card" : "plays-card off-shelf"}${play.pending ? " has-pending" : ""}`}>
-                      {entry.onShelf ? (
-                        <>
-                          <button type="button" className="plays-cover" onClick={() => onOpenGame(game.bgg_id)} aria-label={`Open ${game.name}`}>
-                            <ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} />
-                          </button>
-                          <button type="button" className="plays-card-main" onClick={() => setScreen({ kind: "edit", entry })} aria-label={`${game.name}. ${playRowMeta(play, date)}. Edit play`}>
-                            <strong>{game.name}</strong>
-                            <span className="plays-facts">{facts}</span>
-                            {result}
-                          </button>
-                          <button type="button" className="plays-rematch" onClick={() => setScreen({ kind: "log", game, prefill: rematchPrefill(play), key: Date.now() })} aria-label={`Rematch ${game.name}`}>
-                            <SettingsIcon name="sync" />
-                          </button>
-                          <PendingPlayControls play={play} withDelete onChanged={() => setReloadKey(current => current + 1)} />
-                        </>
-                      ) : (
-                        <>
-                          <span className="plays-cover"><ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} /></span>
-                          <span className="plays-card-main">
-                            <strong>{game.name}</strong>
-                            <span className="plays-facts">{facts}</span>
-                            {result}
-                          </span>
-                          <span className="plays-off-shelf">Not on shelf</span>
-                        </>
-                      )}
+                    <li key={play.id} className={`plays-card${play.pending ? " has-pending" : ""}`}>
+                      <button type="button" className="plays-cover" onClick={() => onOpenGame(game.bgg_id)} aria-label={`Open ${game.name}`}>
+                        <ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} />
+                      </button>
+                      <button type="button" className="plays-card-main" onClick={() => setScreen({ kind: "edit", entry })} aria-label={`${game.name}${entry.onShelf ? "" : ", not owned"}. ${playRowMeta(play, date)}. Edit play`}>
+                        <strong>{game.name}</strong>
+                        <span className="plays-facts">{facts}</span>
+                        {result}
+                        {!entry.onShelf && <span className="plays-not-owned" aria-hidden="true">Not owned</span>}
+                      </button>
+                      <button type="button" className="plays-rematch" onClick={() => setScreen({ kind: "log", game, prefill: rematchPrefill(play), key: Date.now() })} aria-label={`Rematch ${game.name}`}>
+                        <SettingsIcon name="sync" />
+                      </button>
+                      <PendingPlayControls play={play} withDelete onChanged={() => setReloadKey(current => current + 1)} />
                     </li>
                   )
                 })}

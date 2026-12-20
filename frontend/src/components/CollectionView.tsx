@@ -16,13 +16,16 @@ import AddGameSearch
   from "./collection/AddGameSearch"
 
 import {
+  addGameToCollection,
   getCollectionStats,
   getGameHistory,
   getGames,
+  getKnownGame,
   removeFromCollection,
   type CollectionGameStats,
   type Game,
   type GameHistory,
+  type Removal,
 } from "../api/client"
 
 import CollectionFilters, {
@@ -189,6 +192,13 @@ function CollectionView({
   const previousWishlistGameBggId =
     useRef(wishlistGameBggId)
 
+  // A game opened from Plays that isn't owned (or was just removed) still has a
+  // detail page: its plays, and Add to Owned.
+  const [
+    offShelfGame,
+    setOffShelfGame,
+  ] = useState<Game | null>(null)
+
   const selectedGame =
     gameBggId === null
       ? null
@@ -196,7 +206,11 @@ function CollectionView({
           (game) =>
             game.bgg_id
             === gameBggId,
-        ) ?? null
+        ) ?? (
+          offShelfGame?.bgg_id === gameBggId
+            ? offShelfGame
+            : null
+        )
 
   const selectedGameHistory =
     selectedGame
@@ -465,7 +479,21 @@ function CollectionView({
       return
     }
 
-    onGameUnavailable()
+    // Not on the shelf: open it if the account has played it, otherwise leave.
+    let active = true
+    getKnownGame(gameBggId)
+      .then((game) => {
+        if (!active) return
+        if (game) setOffShelfGame(game)
+        else onGameUnavailable()
+      })
+      .catch((err) => {
+        if (!active) return
+        console.error(err)
+        onGameUnavailable()
+      })
+
+    return () => { active = false }
   }, [
     gameBggId,
     loading,
@@ -488,7 +516,7 @@ function CollectionView({
         history,
       )
 
-      setCollectionStats(
+      if (game.owned) setCollectionStats(
         (current) => {
           const updated = {
             bgg_id:
@@ -549,7 +577,7 @@ function CollectionView({
 
         setGameHistory(history)
 
-        setCollectionStats(
+        if (selectedGame.owned) setCollectionStats(
           (current) => {
             const updated = {
               bgg_id:
@@ -839,36 +867,39 @@ function CollectionView({
   }
 
 
-  async function removeGame() {
+  // Removal keeps the detail open as a played game, so Undo is one tap away.
+  async function removeGame(): Promise<Removal> {
+    if (!selectedGame) {
+      throw new Error("No game is open.")
+    }
+
+    const game = selectedGame
+    const removal = await removeFromCollection(game.bgg_id)
+
+    setOffShelfGame({ ...game, owned: false })
+    setGames((current) => current.filter((item) => item.bgg_id !== game.bgg_id))
+    setCollectionStats((current) => current.filter((stats) => stats.bgg_id !== game.bgg_id))
+
+    return removal
+  }
+
+
+  async function addSelectedToOwned(source: Removal["source"] = "manual") {
     if (!selectedGame) {
       return
     }
 
-    await removeFromCollection(
-      selectedGame.bgg_id,
-    )
+    const added = await addGameToCollection(selectedGame.bgg_id, source === "bgg" ? "bgg" : "manual")
+    acceptOwnedGame(added)
+  }
 
-    setGames(
-      (current) =>
-        current.filter(
-          (game) =>
-            game.bgg_id
-            !== selectedGame
-              .bgg_id,
-        ),
-    )
 
-    setCollectionStats(
-      (current) =>
-        current.filter(
-          (stats) =>
-            stats.bgg_id
-            !== selectedGame
-              .bgg_id,
-        ),
-    )
-
-    closeGame()
+  function acceptOwnedGame(game: Game) {
+    const owned = { ...game, owned: true }
+    setGames((current) => current.some((item) => item.bgg_id === owned.bgg_id)
+      ? current.map((item) => item.bgg_id === owned.bgg_id ? owned : item)
+      : [...current, owned])
+    setOffShelfGame((current) => current?.bgg_id === owned.bgg_id ? null : current)
   }
 
 
@@ -957,6 +988,16 @@ function CollectionView({
   }
 
 
+  // Waiting to learn whether an off-shelf game was played (see the lookup above).
+  if (gameBggId !== null && !selectedGame && !error) {
+    return (
+      <section className="screen tab-screen collection-screen" aria-busy="true">
+        <Skeleton variant="tile" rows={2} label="Opening this game" />
+      </section>
+    )
+  }
+
+
   if (selectedGame) {
     return (
       <GameDetail
@@ -981,6 +1022,12 @@ function CollectionView({
         }}
         onRemove={
           removeGame
+        }
+        onAddToOwned={
+          addSelectedToOwned
+        }
+        onAddedToOwned={
+          acceptOwnedGame
         }
       />
     )

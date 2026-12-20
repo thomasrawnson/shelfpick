@@ -65,3 +65,34 @@ test("SP-UI-02 counting rule: every play counts, off-shelf plays keep their game
   ])
   assert.equal(feed[1].game.thumbnail_url, "t.png")
 })
+
+test("Log play offers owned and played games once each, most recently played first", async () => {
+  const { loggableGames, matchLoggable } = await import("./plays-feed.ts")
+  const owned = (bgg_id, name) => ({ bgg_id, name, owned: true })
+  const shelf = [owned(1, "Wingspan"), owned(2, "Azul"), owned(3, "Skull King")]
+  const played = [
+    { game: { bgg_id: 9, name: "Flip 7", owned: false }, play: play(10, "2026-12-19T20:00:00Z") },
+    { game: shelf[2], play: play(11, "2026-12-01T20:00:00Z") },
+    { game: shelf[2], play: play(12, "2026-12-18T20:00:00Z") },
+    { game: { bgg_id: 9, name: "Flip 7", owned: false }, play: play(13, "2026-11-01T20:00:00Z") },
+  ]
+  const list = loggableGames(shelf, played)
+  assert.deepEqual(list.map(item => [item.game.name, item.owned, item.lastPlayedAt]), [
+    ["Flip 7", false, "2026-12-19T20:00:00Z"],
+    ["Skull King", true, "2026-12-18T20:00:00Z"],
+    ["Azul", true, null],
+    ["Wingspan", true, null],
+  ])
+  assert.deepEqual(matchLoggable(list, "  FLIP ").map(item => item.game.bgg_id), [9])
+  assert.equal(matchLoggable(list, "").length, 4)
+  assert.deepEqual(matchLoggable(list, "nothing"), [])
+})
+
+test("a game known only from a play keeps its name and covers and is not owned", async () => {
+  const { playedGame } = await import("./plays-feed.ts")
+  const game = playedGame({ ...play(1, "2026-12-19T20:00:00Z"), bgg_id: 9, game: { bgg_id: 9, name: "Flip 7", thumbnail_url: "t.png", image_url: "i.png" } })
+  assert.equal(game.name, "Flip 7")
+  assert.equal(game.owned, false)
+  assert.equal(game.thumbnail_url, "t.png")
+  assert.equal(playedGame({ ...play(2, "2026-12-19T20:00:00Z"), bgg_id: 4, game: null }).name, "Unknown game")
+})

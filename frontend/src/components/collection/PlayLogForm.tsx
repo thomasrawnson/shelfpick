@@ -10,6 +10,7 @@ import { lightImpact } from "../../haptics"
 import { Analytics } from "../../analytics"
 import { requestReviewAfterPlaySaved } from "../../review-prompt"
 import {
+  addGameToCollection,
   getGameHistory,
   getLatestPlay,
   getPlayers,
@@ -86,6 +87,8 @@ type Props = Prefill & {
   onDone?: () => void
   // Edit an already saved play instead of recording a new one.
   editingPlay?: GamePlay | null
+  // Called after the optional Add to Owned on the save confirmation.
+  onAddedToOwned?: (game: Game) => void
 }
 
 const HISTORY_LIMIT = 500
@@ -147,6 +150,7 @@ function PlayLogForm({
   onClose,
   onDone,
   editingPlay = null,
+  onAddedToOwned,
   initialPlayerCount = 0,
   initialPlayerNames = [],
   initialTeams = [],
@@ -206,6 +210,10 @@ function PlayLogForm({
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
   const [saved, setSaved] = useState(false)
+  // Logging never changes ownership; the confirmation offers it separately.
+  const [owned, setOwned] = useState(game.owned)
+  const [addingOwned, setAddingOwned] = useState(false)
+  const [ownedError, setOwnedError] = useState("")
   // Saved on this device only: there was no connection, so the play waits in the sync queue.
   const [savedOffline, setSavedOffline] = useState(false)
   const [bgStatsUrl, setBGStatsUrl] = useState<string | null>(null)
@@ -382,6 +390,20 @@ function PlayLogForm({
     setSaved(false)
     setSavedOffline(false)
     setBGStatsUrl(null)
+  }
+
+  async function addToOwned() {
+    setAddingOwned(true)
+    setOwnedError("")
+    try {
+      const added = await addGameToCollection(game.bgg_id)
+      setOwned(true)
+      onAddedToOwned?.(added)
+    } catch (err) {
+      setOwnedError(err instanceof Error ? `Couldn't add ${game.name} to Owned. ${err.message}` : `Couldn't add ${game.name} to Owned.`)
+    } finally {
+      setAddingOwned(false)
+    }
   }
 
   function applySheet(next: Scoresheet) {
@@ -678,8 +700,15 @@ function PlayLogForm({
           {savedOffline && <p className="play-saved-note">You're offline. It will sync when you're back online.</p>}
           <div className="play-saved-actions">
             <button type="button" className="secondary-button" onClick={() => { void lightImpact(); startRematch() }}>Rematch</button>
+            {!owned && (
+              <button type="button" className="ghost-button" disabled={addingOwned} onClick={() => { void addToOwned() }}>
+                {addingOwned ? "Adding to Owned…" : "Add to Owned"}
+              </button>
+            )}
             {bgStatsUrl && <a className="bgstats-button" href={bgStatsUrl} target="_blank" rel="noopener noreferrer">Send to BG Stats</a>}
           </div>
+          {owned && !game.owned && <p className="play-saved-note">{game.name} is now on your shelf.</p>}
+          {ownedError && <p className="error-message" role="alert">{ownedError}</p>}
         </div>
       ) : (
         <form

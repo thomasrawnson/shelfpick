@@ -1,10 +1,11 @@
-import { useId, useState } from "react"
+import { useId, useRef, useState } from "react"
 import { formatPlayerCount } from "../../player-count"
 
 import type {
   Game,
   GameHistory as GameHistoryData,
   GamePlay,
+  Removal,
 } from "../../api/client"
 import { displayTerms, shownTerms, TERM_LIMIT } from "../../detail-terms"
 import { metaLine, minutesOrDash, scaled } from "../../game-detail-format"
@@ -23,7 +24,15 @@ type Props = {
   historyLoading: boolean
   onBack: () => void
   onPlaySaved: () => Promise<void>
-  onRemove: () => Promise<void>
+  onRemove: () => Promise<Removal>
+  // Adds the game to Owned; Undo passes back the removed membership's source.
+  onAddToOwned: (source?: Removal["source"]) => Promise<void>
+  onAddedToOwned: (game: Game) => void
+}
+
+function removedMessage(playCount: number): string {
+  if (playCount === 0) return "Removed from Owned."
+  return `Removed from Owned. Your ${playCount === 1 ? "play is" : `${playCount} plays are`} saved.`
 }
 
 // Mechanics or categories: plain secondary text, the first six, and Show all when there are more.
@@ -71,24 +80,54 @@ function GameDetail({
   onBack,
   onPlaySaved,
   onRemove,
+  onAddToOwned,
+  onAddedToOwned,
 }: Props) {
   const accentStyle = useCoverAccent(game.image_url ?? game.thumbnail_url, game.name)
   const [confirmingRemove, setConfirmingRemove] = useState(false)
   const [rematch, setRematch] = useState<{ key: number; prefill: PlayPrefill } | null>(null)
   const [removing, setRemoving] = useState(false)
   const [removeError, setRemoveError] = useState("")
+  const [removed, setRemoved] = useState<Removal | null>(null)
+  const [adding, setAdding] = useState(false)
+  const [addError, setAddError] = useState("")
+  const removedNoticeRef = useRef<HTMLDivElement>(null)
+  const ownershipRef = useRef<HTMLDivElement>(null)
 
   async function confirmRemove() {
     setRemoving(true)
     setRemoveError("")
+    setAddError("")
 
     try {
-      await onRemove()
+      setRemoved(await onRemove())
+      requestAnimationFrame(() => removedNoticeRef.current?.focus())
     } catch (err) {
       console.error(err)
-      setRemoveError("Couldn't remove this game from your collection.")
+      setRemoveError(`Couldn't remove ${game.name} from Owned. Nothing changed.`)
+    } finally {
       setRemoving(false)
       setConfirmingRemove(false)
+    }
+  }
+
+  // Add to Owned, or Undo a removal (restoring where the shelf entry came from).
+  async function addToOwned(source?: Removal["source"]) {
+    if (adding) return
+    setAdding(true)
+    setAddError("")
+
+    try {
+      await onAddToOwned(source)
+      setRemoved(null)
+      requestAnimationFrame(() => ownershipRef.current?.focus())
+    } catch (err) {
+      console.error(err)
+      setAddError(source
+        ? `Couldn't put ${game.name} back in Owned. Try Undo again.`
+        : `Couldn't add ${game.name} to Owned. Try again.`)
+    } finally {
+      setAdding(false)
     }
   }
 
@@ -102,15 +141,15 @@ function GameDetail({
         <button type="button" className="text-action detail-back" onClick={onBack}>
           <span aria-hidden="true">←</span> Back to shelf
         </button>
-        <OverflowMenu
+        {game.owned && <OverflowMenu
           label={`More options for ${game.name}`}
           items={[{
             key: "remove",
-            label: "Remove from collection",
+            label: "Remove from Owned",
             destructive: true,
             onSelect: () => setConfirmingRemove(true),
           }]}
-        />
+        />}
       </div>
 
       <article className="game-detail has-cover-accent" style={accentStyle}>
@@ -127,8 +166,28 @@ function GameDetail({
             <p className="detail-year">{game.year_published ?? "Board game"}</p>
             <h1>{game.name}</h1>
             {meta && <p className="detail-meta">{meta}</p>}
+            <div className="detail-ownership" ref={ownershipRef} tabIndex={-1}>
+              {game.owned
+                ? <span className="detail-owned"><span aria-hidden="true">✓</span> Owned</span>
+                : !removed && (
+                  <button type="button" className="secondary-button detail-add-owned" disabled={adding} onClick={() => { void addToOwned() }}>
+                    {adding ? "Adding to Owned…" : "Add to Owned"}
+                  </button>
+                )}
+            </div>
           </div>
         </div>
+
+        {removed && (
+          <div className="detail-removed" role="status" ref={removedNoticeRef} tabIndex={-1}>
+            <span>{removedMessage(removed.play_count)}</span>
+            <button type="button" className="text-action" disabled={adding} onClick={() => { void addToOwned(removed.source) }}>
+              {adding ? "Undoing…" : "Undo"}
+            </button>
+          </div>
+        )}
+        {addError && <p className="error-message" role="alert">{addError}</p>}
+        {removeError && <p className="error-message" role="alert">{removeError}</p>}
 
         <LogPlayButton
           key={rematch?.key ?? 0}
@@ -140,6 +199,7 @@ function GameDetail({
           initialTeams={rematch?.prefill.teams}
           initialOutcomeType={rematch?.prefill.outcomeType}
           initialLocation={rematch?.prefill.location}
+          onAddedToOwned={onAddedToOwned}
         />
 
         <div className="detail-metrics">
@@ -166,13 +226,12 @@ function GameDetail({
           }}
         />
 
-        {removeError && <p className="error-message" role="alert">{removeError}</p>}
       </article>
 
       {confirmingRemove && (
         <ConfirmSheet
-          title={`Remove ${game.name}?`}
-          confirmLabel="Remove from collection"
+          title={`Remove ${game.name} from Owned?`}
+          confirmLabel="Remove from Owned"
           busyLabel="Removing…"
           busy={removing}
           onConfirm={() => { void confirmRemove() }}

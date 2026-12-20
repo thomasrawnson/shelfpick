@@ -98,16 +98,16 @@ test("search results label BGG expansions while retaining their add actions", ()
 
 test("search results accurately show either or both memberships", () => {
   const owned = renderResult({ owned: true })
-  assert.match(owned, /disabled=""[^>]*>Already Owned<\/button>/)
+  assert.match(owned, /disabled=""[^>]*>Owned ✓<\/button>/)
   assert.match(owned, />Add to Want to Play<\/button>/)
 
   const wishlisted = renderResult({ wishlisted: true })
   assert.match(wishlisted, />Add to Owned<\/button>/)
-  assert.match(wishlisted, /disabled=""[^>]*>Already Want to Play<\/button>/)
+  assert.match(wishlisted, /disabled=""[^>]*>Want to Play ✓<\/button>/)
 
   const both = renderResult({ owned: true, wishlisted: true })
-  assert.match(both, />Already Owned<\/button>/)
-  assert.match(both, />Already Want to Play<\/button>/)
+  assert.match(both, />Owned ✓<\/button>/)
+  assert.match(both, />Want to Play ✓<\/button>/)
   assert.equal((both.match(/disabled=""/g) ?? []).length, 2)
 })
 
