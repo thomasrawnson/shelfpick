@@ -22,7 +22,8 @@ const SKULL_KING = 150145
 
 let names: Record<number, string> = {}
 
-test.beforeEach(({ page: _page }, testInfo) => {
+// eslint-disable-next-line no-empty-pattern -- Playwright needs the destructuring form to reach testInfo.
+test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.name !== "iPhone SE", "one phone-size project is enough")
   const output = execFileSync(backendPython(), [path.join(BACKEND_DIR, "../frontend/e2e/ownership_scoresheet_games.py")], {
     cwd: BACKEND_DIR,
