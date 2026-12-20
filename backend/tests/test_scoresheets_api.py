@@ -497,3 +497,35 @@ def test_hot_streak_rejects_a_balance_below_zero(api):
     ])
     assert bad.status_code == 400
     assert "below 0" in bad.json()["detail"]
+
+
+SKULL_KING = 150145
+
+
+def test_skull_king_tie_keeps_the_manual_result(api):
+    client, _, _ = api
+    sheet_id = builtin_id(client, SKULL_KING)
+    blank = [None] * 10
+    tied = {"bid": [1, *blank[1:]], "taken": [1, *blank[1:]], "bonus": blank}
+    players = [("Ana", tied), ("Ben", tied)]
+    automatic = log(client, SKULL_KING, sheet_id, players)
+    assert automatic.status_code == 201, automatic.text
+    play = play_by_id(client, SKULL_KING, automatic.json()["id"])
+    assert not any(p["is_winner"] for p in play["participants"])
+
+    # Ben won the deciding round: the manual result records it.
+    body = {
+        "bgg_id": SKULL_KING,
+        "played_at": "2026-11-01T19:00:00Z",
+        "scoresheet_id": sheet_id,
+        "result_override": True,
+        "participants": [
+            {"name": "Ana", "score_breakdown": tied, "is_winner": False},
+            {"name": "Ben", "score_breakdown": tied, "is_winner": True},
+        ],
+    }
+    manual = client.post("/plays", json=body)
+    assert manual.status_code == 201, manual.text
+    play = play_by_id(client, SKULL_KING, manual.json()["id"])
+    assert [p["is_winner"] for p in play["participants"]] == [False, True]
+    assert [p["score"] for p in play["participants"]] == [20, 20]

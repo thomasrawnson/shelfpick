@@ -323,3 +323,44 @@ def test_hot_streak_tie_is_shared():
     )
     assert result["winners"] == [0, 1]
     assert result["tied_lead"] is False
+
+
+SKULL_KING = TEMPLATES[150145]
+
+
+def skull_round(round_number, bid, taken, bonus=None):
+    blank = [None] * 10
+    scores = {"bid": list(blank), "taken": list(blank), "bonus": list(blank)}
+    scores["bid"][round_number - 1] = bid
+    scores["taken"][round_number - 1] = taken
+    scores["bonus"][round_number - 1] = bonus
+    return scores
+
+
+def test_skull_king_brief_examples():
+    total = engine.player_total
+    assert total(SKULL_KING, skull_round(5, 0, 0), 4) == 50
+    assert total(SKULL_KING, skull_round(5, 0, 2), 4) == -50
+    assert total(SKULL_KING, skull_round(3, 2, 3, 20), 4) == -10
+    assert total(SKULL_KING, skull_round(3, 2, 2, 20), 4) == 60
+    # A zero bid uses cards dealt: with 8 players round 10 deals 8, not 10.
+    assert total(SKULL_KING, skull_round(10, 0, 0), 8) == 80
+    assert total(SKULL_KING, skull_round(10, 0, 0), 4) == 100
+    # A round without both a bid and tricks scores nothing yet.
+    assert total(SKULL_KING, skull_round(3, 2, None, 20), 4) == 0
+    working = engine.working(SKULL_KING, skull_round(3, 2, 2, 20), 4)
+    assert working["rounds"][2]["contract"] == 60
+
+
+def test_skull_king_bids_cannot_exceed_cards_dealt():
+    assert engine.check_inputs(SKULL_KING, skull_round(9, 9, 0), 8) == [
+        "bid: round 9 deals only 8 cards",
+    ]
+    assert engine.check_inputs(SKULL_KING, skull_round(9, 9, 0), 4) == []
+
+
+def test_skull_king_tied_lead_needs_a_deciding_round():
+    tied = skull_round(4, 2, 2)
+    result = engine.score_play(SKULL_KING, [tied, dict(tied), skull_round(1, 0, 1)])
+    assert result["tied_lead"] is True
+    assert result["winners"] == []

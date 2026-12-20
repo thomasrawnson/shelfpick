@@ -155,3 +155,28 @@ test("Hot Streak shows the $10 start, refuses a balance below $0 and shares a ti
   const tie = engine.scorePlay(hot, [{ cash: [3, -3, 7] }, { cash: [6, -2, 3] }])
   assert.deepEqual([tie.winners, tie.tiedLead], [[0, 1], false])
 })
+
+test("Skull King scores bids against cards dealt, shows its working and plays on from a tie", () => {
+  const skull = templates.get(150145)
+  const round = (number, bid, taken, bonus = null) => {
+    const blank = () => Array(10).fill(null)
+    const scores = { bid: blank(), taken: blank(), bonus: blank() }
+    scores.bid[number - 1] = bid
+    scores.taken[number - 1] = taken
+    scores.bonus[number - 1] = bonus
+    return scores
+  }
+  assert.equal(engine.roundByRound(skull), true)
+  assert.equal(engine.playerTotal(skull, round(5, 0, 0), 4), 50)
+  assert.equal(engine.playerTotal(skull, round(5, 0, 2), 4), -50)
+  assert.equal(engine.playerTotal(skull, round(3, 2, 3, 20), 4), -10)
+  assert.equal(engine.playerTotal(skull, round(3, 2, 2, 20), 4), 60)
+  assert.equal(engine.playerTotal(skull, round(10, 0, 0), 8), 80)
+  assert.equal(engine.working(skull, round(3, 2, 2, 20), 4).rounds[2].contract, 60)
+  assert.deepEqual(engine.sheetProblems(skull, round(9, 9, 0), 8), ["Round 9 deals 8 cards, so bid can't be 9."])
+  const rows = engine.sheetRows(skull, {})
+  assert.deepEqual(rows.slice(0, 3).map((row) => row.label), ["Round 1 · Bid", "Round 1 · Tricks won", "Round 1 · Bonus"])
+  assert.equal(rows.length, 30)
+  const tie = engine.scorePlay(skull, [round(4, 2, 2), round(4, 2, 2), round(1, 0, 1)])
+  assert.deepEqual([tie.tiedLead, tie.winners, tie.ranks], [true, [], null])
+})
