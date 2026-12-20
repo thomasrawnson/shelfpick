@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSchema } from './lib/json-schema.mjs';
-import { checkInputs, playerTotal, resultBand, winners } from './score.mjs';
+import { checkInputs, outcome, playerTotal, resultBand } from './score.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -19,17 +19,45 @@ export function templateProblems(t) {
   if (t.win_condition === 'cooperative' && t.target_score !== undefined) problems.push('cooperative games take no target_score');
   if (t.win_condition === 'cooperative' && t.tie_breakers.length) problems.push('cooperative games take no tie_breakers');
   t.tie_breakers.forEach((id, i) => {
-    if (id === 'shared') { if (i !== t.tie_breakers.length - 1) problems.push('"shared" must be last in tie_breakers'); }
+    if (id === 'shared' || id === 'play_on') { if (i !== t.tie_breakers.length - 1) problems.push(`"${id}" must be last in tie_breakers`); }
     else if (!ids.includes(id)) problems.push(`tie_breaker ${id} is not a category id`);
   });
   if (t.categories.some((c) => c.scope === 'per_round') && t.rounds === 0) problems.push('per_round needs rounds');
+  const byId = new Map(t.categories.map((c) => [c.id, c]));
+  const roundTick = (id) => byId.get(id)?.type === 'boolean' && byId.get(id)?.scope === 'per_round';
   for (const c of t.categories) {
     if (c.type === 'boolean' && c.allow_negative) problems.push(`${c.id}: boolean cannot allow_negative`);
-    if (c.type === 'boolean' && c.scope === 'per_round') problems.push(`${c.id}: boolean must be once-scope`);
+    for (const key of ['zeroed_by', 'multiplied_by']) {
+      if (c[key] === undefined) continue;
+      if (c.scope !== 'per_round') problems.push(`${c.id}: ${key} needs a per_round category`);
+      if (c[key] === c.id || !roundTick(c[key])) problems.push(`${c.id}: ${key} must name another per_round tick box`);
+    }
+    if ((c.multiplied_by === undefined) !== (c.factor === undefined)) problems.push(`${c.id}: multiplied_by and factor go together`);
   }
+  if (t.contract) problems.push(...contractProblems(t, byId));
+  if (t.floor !== undefined && t.floor > (t.starting_score ?? 0)) problems.push('floor is above starting_score');
+  if (t.win_condition === 'cooperative' && (t.contract || t.starting_score !== undefined)) problems.push('cooperative games take no contract or starting_score');
   if (t.result_bands) {
     const mins = t.result_bands.map((b) => b.min_total);
     if (new Set(mins).size !== mins.length) problems.push('duplicate result_bands min_total');
+  }
+  return problems;
+}
+
+function contractProblems(t, byId) {
+  const problems = [];
+  const k = t.contract;
+  for (const key of ['bid', 'taken', 'bonus']) {
+    if (k[key] === undefined) continue;
+    const c = byId.get(k[key]);
+    if (!c || c.scope !== 'per_round' || c.type !== 'count') problems.push(`contract ${key} must name a per_round count category`);
+    else if (c.points_per !== 0) problems.push(`contract ${key} category must have points_per 0`);
+  }
+  if (t.rounds === null) problems.push('contract needs a fixed number of rounds');
+  const [min, max] = t.supported_players;
+  for (const [players, dealt] of Object.entries(k.cards_dealt)) {
+    if (players !== 'default' && !(/^\d+$/.test(players) && Number(players) >= min && Number(players) <= max)) problems.push(`contract cards_dealt key ${players} is not a supported player count`);
+    if (t.rounds !== null && dealt.length !== t.rounds) problems.push(`contract cards_dealt ${players} needs ${t.rounds} rounds`);
   }
   return problems;
 }
@@ -44,15 +72,16 @@ export function fixtureProblems(t, f) {
   if (coop && f.players.length !== 1) problems.push('cooperative fixture must have one entry for the team');
   const names = f.players.map((p) => p.name);
   if (new Set(names).size !== names.length) problems.push('duplicate player names');
-  for (const p of f.players) for (const msg of checkInputs(t, p.scores)) problems.push(`${p.name}: ${msg}`);
+  for (const p of f.players) for (const msg of checkInputs(t, p.scores, f.players.length)) problems.push(`${p.name}: ${msg}`);
   if (problems.length) return problems;
   if (!sameSet(Object.keys(f.expected.totals), names)) problems.push('expected.totals must list exactly the players');
   for (const p of f.players) {
-    const total = playerTotal(t, p.scores);
+    const total = playerTotal(t, p.scores, f.players.length);
     if (total !== f.expected.totals[p.name]) problems.push(`${p.name}: computed ${total}, expected ${f.expected.totals[p.name]}`);
   }
-  const won = winners(t, f.players);
-  if (!sameSet(won, f.expected.winner)) problems.push(`winner computed [${won}], expected [${f.expected.winner}]`);
+  const result = outcome(t, f.players);
+  if (!sameSet(result.winners, f.expected.winner)) problems.push(`winner computed [${result.winners}], expected [${f.expected.winner}]`);
+  if (result.tiedLead !== (f.expected.tied_lead ?? false)) problems.push(`tied lead computed ${result.tiedLead}, expected ${f.expected.tied_lead ?? false}`);
   if (t.result_bands) {
     const band = resultBand(t, playerTotal(t, f.players[0].scores));
     if (band !== f.expected.result_band) problems.push(`result band computed ${band}, expected ${f.expected.result_band}`);

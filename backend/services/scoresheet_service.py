@@ -174,7 +174,7 @@ def apply_scoresheet(
             raise ValueError(
                 "Every player needs scoresheet entries, even if empty."
             )
-        problems = engine.check_inputs(schema, breakdown)
+        problems = engine.check_inputs(schema, breakdown, len(participants))
         if problems:
             raise ValueError(
                 f"Player {index}: " + "; ".join(problems[:3])

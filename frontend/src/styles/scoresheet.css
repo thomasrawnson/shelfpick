@@ -135,6 +135,19 @@
   font-weight: 800;
 }
 
+.scoresheet-computed th,
+.scoresheet-computed td {
+  color: var(--color-text-support);
+  font-size: var(--text-meta);
+  font-weight: 700;
+  text-align: center;
+  background: var(--color-surface-raised);
+}
+
+.scoresheet-computed th.scoresheet-category {
+  text-align: left;
+}
+
 .scoresheet-add-round th {
   padding: var(--space-1) var(--space-3);
   text-align: left;

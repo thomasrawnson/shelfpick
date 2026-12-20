@@ -443,3 +443,44 @@ def test_account_deletion_removes_custom_sheets(api, monkeypatch):
             scoresheet_id=sheet["id"]
         ).count() == 0
         assert db.query(Scoresheet).count() == len(TEMPLATES)
+
+
+FLIP_7 = 420087
+
+
+def flip(numbers, modifiers, doubler=False, seven=False, bust=False):
+    return {
+        "numbers": numbers, "modifiers": modifiers, "doubler": doubler,
+        "flip_seven": seven, "bust": bust,
+    }
+
+
+def test_flip_7_tied_lead_blanks_and_earlier_round_edits(api):
+    client, _, _ = api
+    sheet_id = builtin_id(client, FLIP_7)
+    # Ana and Ben both reach 205: a tied lead plays on, so nobody has won.
+    players = [
+        ("Ana", flip([100, 105], [0, 0], [False] * 2, [False] * 2, [False] * 2)),
+        ("Ben", flip([100, 105], [0, 0], [False] * 2, [False] * 2, [False] * 2)),
+        ("Cy", flip([20, None], [None, 3], [False] * 2, [False] * 2, [False, True])),
+    ]
+    response = log(client, FLIP_7, sheet_id, players)
+    assert response.status_code == 201, response.text
+    play_id = response.json()["id"]
+    play = play_by_id(client, FLIP_7, play_id)
+    assert [p["score"] for p in play["participants"]] == [205, 205, 20]
+    assert not any(p["is_winner"] for p in play["participants"])
+    # Blanks stay blank after reopening; they are never saved as 0.
+    assert play["participants"][2]["score_breakdown"]["numbers"] == [20, None]
+
+    # Correcting Ben's first round (a bust) recalculates and breaks the tie.
+    edited = client.patch(f"/plays/{play_id}", json={"participants": [
+        {"name": name, "score_breakdown": scores} for name, scores in [
+            players[0],
+            ("Ben", {**players[1][1], "bust": [True, False]}),
+            players[2],
+        ]
+    ]}).json()
+    assert [p["score"] for p in edited["participants"]] == [205, 105, 20]
+    assert [p["is_winner"] for p in edited["participants"]] == [True, False, False]
+    assert [p["outcome"] for p in edited["participants"]] == ["win", "loss", "loss"]

@@ -36,6 +36,7 @@ test("the preview engine reproduces every SCORE-00 fixture", () => {
     assert.deepEqual(Object.fromEntries(names.map((player, index) => [player, scored.totals[index]])), fixture.expected.totals, name)
     assert.deepEqual(scored.winners.map((index) => names[index]).sort(), [...fixture.expected.winner].sort(), name)
     if (fixture.expected.result_band) assert.equal(scored.resultBand, fixture.expected.result_band, name)
+    assert.equal(scored.tiedLead, fixture.expected.tied_lead ?? false, name)
   }
 })
 
@@ -59,14 +60,39 @@ test("ranks share ties, honour tie-breakers and lowest-wins", () => {
   assert.deepEqual([target.winners, target.ranks], [[], null])
 })
 
-test("per-round cells pad to the round count", () => {
+test("per-round cells pad to the round count with blanks, never 0", () => {
   const rounds = sheet({ rounds: 3, categories: [{ id: "r", label: "R", help: "x", type: "number", points_per: 1, allow_negative: false, scope: "per_round" }] })
   const rows = engine.sheetRows(rounds, {})
   assert.deepEqual(rows.map((row) => row.label), ["R · round 1", "R · round 2", "R · round 3"])
   const filled = engine.withCell(rounds, {}, rows[1], 7, 3)
-  assert.deepEqual(filled, { r: [0, 7, 0] })
-  assert.deepEqual(engine.completeBreakdown(rounds, {}, {}), { r: [0, 0, 0] })
+  assert.deepEqual(filled, { r: [null, 7, null] })
+  assert.equal(engine.cellValue(filled, rows[0]), undefined)
+  assert.equal(engine.playerTotal(rounds, filled), 7)
+  assert.deepEqual(engine.withCell(rounds, filled, rows[1], null, 3), { r: [null, null, null] })
+  assert.deepEqual(engine.completeBreakdown(rounds, {}, {}), { r: [null, null, null] })
   assert.equal(engine.cellProblem(rounds.categories[0], -1), "This category can't be negative.")
+})
+
+test("Flip 7 lays out round by round, applies bust and ×2, and a tied lead plays on", () => {
+  const flip = templates.get(420087)
+  assert.equal(engine.roundByRound(flip), true)
+  const rows = engine.sheetRows(flip, { numbers: 2, modifiers: 1, doubler: 1, flip_seven: 1, bust: 1 })
+  assert.deepEqual(rows.slice(0, 6).map((row) => row.label), [
+    "Round 1 · Number cards", "Round 1 · Bonus cards", "Round 1 · ×2 card", "Round 1 · Seven numbers", "Round 1 · Bust",
+    "Round 2 · Number cards",
+  ])
+  assert.deepEqual(rows.filter((row) => row.endsRound).map((row) => row.key), ["bust:0", "bust:1"])
+  const round = { numbers: [28], modifiers: [4], doubler: [true], flip_seven: [true], bust: [false] }
+  assert.equal(engine.playerTotal(flip, round), 75)
+  assert.equal(engine.playerTotal(flip, { ...round, bust: [true] }), 0)
+  assert.deepEqual(engine.working(flip, round, 3).rounds[0].categories, { numbers: 56, modifiers: 4, doubler: 0, flip_seven: 15, bust: 0 })
+  const high = { numbers: [205], modifiers: [0], doubler: [false], flip_seven: [false], bust: [false] }
+  const tied = engine.scorePlay(flip, [high, high, round])
+  assert.deepEqual([tied.tiedLead, tied.winners, tied.ranks], [true, [], null])
+  // Every per-round list grows together when a round is added.
+  assert.deepEqual(engine.completeBreakdown(flip, { numbers: [3] }, { numbers: 2, modifiers: 1 }), {
+    numbers: [3, null], modifiers: [null, null], doubler: [false, false], flip_seven: [false, false], bust: [false, false],
+  })
 })
 
 test("the maths keyboard evaluates safely with precedence", () => {

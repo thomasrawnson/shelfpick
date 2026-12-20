@@ -16,6 +16,21 @@ export interface ScoresheetCategory {
   allow_negative: boolean
   scope: CategoryScope
   tie_break_direction?: "higher" | "lower"
+  // Per-round only: a ticked per-round tick box zeroes or multiplies this round.
+  zeroed_by?: string
+  multiplied_by?: string
+  factor?: number
+}
+
+// Bid-and-take rounds (Skull King): points depend on bid, tricks taken and cards dealt.
+export interface ScoresheetContract {
+  bid: string
+  taken: string
+  bonus?: string
+  hit_per_trick: number
+  miss_per_trick: number
+  zero_per_card: number
+  cards_dealt: Record<string, number[]>
 }
 
 export interface ScoresheetSchema {
@@ -25,9 +40,12 @@ export interface ScoresheetSchema {
   supported_players: [number, number]
   win_condition: WinCondition
   target_score?: number
+  starting_score?: number
+  floor?: number
   rounds: number | null
   categories: ScoresheetCategory[]
   tie_breakers: string[]
+  contract?: ScoresheetContract
   result_bands?: { min_total: number; label: string }[]
   source: {
     rulebook_title: string
@@ -38,7 +56,9 @@ export interface ScoresheetSchema {
   notes: string
 }
 
-export type Entry = number | boolean | number[]
+// A per-round list holds one entry per round; null is a round not entered yet.
+export type RoundItem = number | boolean | null
+export type Entry = number | boolean | RoundItem[]
 export type Breakdown = Record<string, Entry>
 
 export interface ScoredPlay {
@@ -47,20 +67,136 @@ export interface ScoredPlay {
   ranks: number[] | null
   winners: number[]
   resultBand: string | null
+  // Tied for the lead on a sheet that plays on: no winner yet.
+  tiedLead: boolean
+}
+
+function rawItem(category: ScoresheetCategory, item: RoundItem | undefined): number {
+  if (item === null || item === undefined) return 0
+  if (category.type === "boolean") return item ? 1 : 0
+  return item as number
 }
 
 export function rawTotal(category: ScoresheetCategory, value: Entry | undefined): number {
   if (value === undefined) return 0
-  if (category.type === "boolean") return value ? 1 : 0
-  if (Array.isArray(value)) return value.reduce((sum, item) => sum + item, 0)
-  return value as number
+  if (Array.isArray(value)) return value.reduce<number>((sum, item) => sum + rawItem(category, item), 0)
+  return rawItem(category, value)
 }
 
-export function playerTotal(sheet: ScoresheetSchema, scores: Breakdown): number {
-  return sheet.categories.reduce(
-    (sum, category) => sum + rawTotal(category, scores[category.id]) * category.points_per,
-    0,
-  )
+function ticked(scores: Breakdown, id: string | undefined, round: number): boolean {
+  if (id === undefined) return false
+  const flags = scores[id]
+  return Array.isArray(flags) && flags[round] === true
+}
+
+// Points one per-round category scores in each round, after a bust or a multiplier.
+export function roundCategoryPoints(category: ScoresheetCategory, scores: Breakdown): number[] {
+  const items = scores[category.id]
+  if (!Array.isArray(items)) return []
+  return items.map((item, round) => {
+    if (ticked(scores, category.zeroed_by, round)) return 0
+    const points = rawItem(category, item) * category.points_per
+    return ticked(scores, category.multiplied_by, round) ? points * (category.factor ?? 1) : points
+  })
+}
+
+export function cardsDealt(sheet: ScoresheetSchema, playerCount: number): number[] {
+  const dealt = sheet.contract?.cards_dealt ?? {}
+  return dealt[String(playerCount)] ?? dealt.default ?? []
+}
+
+// Bid-and-take points per round; a round with a blank bid or take scores 0.
+export function contractPoints(sheet: ScoresheetSchema, scores: Breakdown, playerCount: number): number[] | null {
+  const contract = sheet.contract
+  if (!contract) return null
+  const at = (id: string | undefined, round: number) => {
+    const values = id === undefined ? undefined : scores[id]
+    return Array.isArray(values) ? values[round] : undefined
+  }
+  return cardsDealt(sheet, playerCount).map((cards, round) => {
+    const bid = at(contract.bid, round)
+    const taken = at(contract.taken, round)
+    if (typeof bid !== "number" || typeof taken !== "number") return 0
+    const bonusValue = at(contract.bonus, round)
+    const bonus = typeof bonusValue === "number" ? bonusValue : 0
+    if (bid === 0) return taken === 0 ? contract.zero_per_card * cards + bonus : -contract.zero_per_card * cards
+    return taken === bid ? contract.hit_per_trick * bid + bonus : contract.miss_per_trick * Math.abs(bid - taken)
+  })
+}
+
+export interface RoundWorking {
+  categories: Record<string, number>
+  contract: number | null
+  total: number
+}
+
+export interface Working {
+  start: number
+  once: Record<string, number>
+  rounds: RoundWorking[]
+}
+
+function roundLength(sheet: ScoresheetSchema, scores: Breakdown): number {
+  if (sheet.rounds !== null) return sheet.rounds
+  const lengths = sheet.categories
+    .filter((category) => category.scope === "per_round")
+    .map((category) => {
+      const value = scores[category.id]
+      return Array.isArray(value) ? value.length : 0
+    })
+  return Math.max(0, ...lengths)
+}
+
+// The calculation behind a total: the starting amount, once-category points and each round's points.
+export function working(sheet: ScoresheetSchema, scores: Breakdown, playerCount: number): Working {
+  const contract = contractPoints(sheet, scores, playerCount)
+  const perRound = sheet.categories.filter((category) => category.scope === "per_round")
+  const points = new Map(perRound.map((category) => [category.id, roundCategoryPoints(category, scores)]))
+  const rounds = Array.from({ length: roundLength(sheet, scores) }, (_, round): RoundWorking => {
+    const categories = Object.fromEntries(perRound.map((category) => [category.id, points.get(category.id)?.[round] ?? 0]))
+    const contractRound = contract ? contract[round] ?? 0 : null
+    const total = Object.values(categories).reduce((sum, value) => sum + value, 0) + (contractRound ?? 0)
+    return { categories, contract: contractRound, total }
+  })
+  const once = Object.fromEntries(sheet.categories
+    .filter((category) => category.scope === "once")
+    .map((category) => [category.id, rawTotal(category, scores[category.id]) * category.points_per]))
+  return { start: sheet.starting_score ?? 0, once, rounds }
+}
+
+export function playerTotal(sheet: ScoresheetSchema, scores: Breakdown, playerCount = 1): number {
+  const result = working(sheet, scores, playerCount)
+  return result.start
+    + Object.values(result.once).reduce((sum, value) => sum + value, 0)
+    + result.rounds.reduce((sum, round) => sum + round.total, 0)
+}
+
+// Problems the grid can't catch cell by cell: a balance below the floor, or a bid above the cards dealt.
+export function sheetProblems(sheet: ScoresheetSchema, scores: Breakdown, playerCount: number): string[] {
+  const problems: string[] = []
+  if (sheet.contract) {
+    const dealt = cardsDealt(sheet, playerCount)
+    for (const id of [sheet.contract.bid, sheet.contract.taken]) {
+      const values = scores[id]
+      if (!Array.isArray(values)) continue
+      const label = sheet.categories.find((category) => category.id === id)?.label ?? id
+      values.forEach((item, round) => {
+        if (typeof item === "number" && dealt[round] !== undefined && item > dealt[round]) {
+          problems.push(`Round ${round + 1} deals ${dealt[round]} ${dealt[round] === 1 ? "card" : "cards"}, so ${label.toLowerCase()} can't be ${item}.`)
+        }
+      })
+    }
+  }
+  if (sheet.floor !== undefined) {
+    let balance = sheet.starting_score ?? 0
+    working(sheet, scores, playerCount).rounds.forEach((round, index) => {
+      balance += round.total
+      if (balance < sheet.floor!) {
+        problems.push(`Round ${index + 1} takes the total below ${sheet.floor}. Enter what was actually paid: it can't go below ${sheet.floor}.`)
+      }
+    })
+  }
+  return problems
 }
 
 export function resultBand(sheet: ScoresheetSchema, total: number): string | null {
@@ -72,7 +208,7 @@ export function resultBand(sheet: ScoresheetSchema, total: number): string | nul
 function orderingKey(sheet: ScoresheetSchema, scores: Breakdown, total: number, reached: boolean): number[] {
   const key = [reached ? 0 : 1, sheet.win_condition === "lowest" ? total : -total]
   for (const id of sheet.tie_breakers) {
-    if (id === "shared") break
+    if (id === "shared" || id === "play_on") break
     const category = sheet.categories.find((item) => item.id === id)
     if (!category) break
     const raw = rawTotal(category, scores[id])
@@ -90,22 +226,21 @@ function compareKeys(a: number[], b: number[]): number {
 }
 
 export function scorePlay(sheet: ScoresheetSchema, players: Breakdown[]): ScoredPlay {
-  const totals = players.map((scores) => playerTotal(sheet, scores))
+  const totals = players.map((scores) => playerTotal(sheet, scores, players.length))
   if (sheet.win_condition === "cooperative") {
-    return { totals, ranks: null, winners: [], resultBand: totals.length ? resultBand(sheet, totals[0]) : null }
+    return { totals, ranks: null, winners: [], resultBand: totals.length ? resultBand(sheet, totals[0]) : null, tiedLead: false }
   }
   const reached = totals.map((total) => sheet.win_condition !== "target" || total >= (sheet.target_score ?? 0))
   if (players.length < 2 || !reached.some(Boolean)) {
-    return { totals, ranks: null, winners: [], resultBand: null }
+    return { totals, ranks: null, winners: [], resultBand: null, tiedLead: false }
   }
   const keys = players.map((scores, index) => orderingKey(sheet, scores, totals[index], reached[index]))
   const ranks = keys.map((key) => 1 + keys.filter((other) => compareKeys(other, key) < 0).length)
-  return {
-    totals,
-    ranks,
-    winners: ranks.flatMap((rank, index) => (rank === 1 ? [index] : [])),
-    resultBand: null,
+  const leaders = ranks.flatMap((rank, index) => (rank === 1 ? [index] : []))
+  if (leaders.length > 1 && sheet.tie_breakers.includes("play_on")) {
+    return { totals, ranks: null, winners: [], resultBand: null, tiedLead: true }
   }
+  return { totals, ranks, winners: leaders, resultBand: null, tiedLead: false }
 }
 
 export function targetReached(sheet: ScoresheetSchema, total: number): boolean | null {
@@ -120,9 +255,38 @@ export interface SheetRow {
   category: ScoresheetCategory
   round: number | null
   label: string
+  // The last cell of its round in a round-by-round sheet: the round score follows it.
+  endsRound?: boolean
+}
+
+// Sheets whose entries in a round depend on each other (a bust, a ×2 card, a bid)
+// are laid out round by round instead of category by category.
+export function roundByRound(sheet: ScoresheetSchema): boolean {
+  return sheet.contract !== undefined
+    || sheet.categories.some((category) => category.zeroed_by !== undefined || category.multiplied_by !== undefined)
+}
+
+// Rounds shown in a round-by-round sheet: the fixed count, or the most any category has.
+export function sharedRoundCount(sheet: ScoresheetSchema, roundCounts: Record<string, number>): number {
+  return sheet.rounds ?? Math.max(1, ...Object.values(roundCounts))
 }
 
 export function sheetRows(sheet: ScoresheetSchema, roundCounts: Record<string, number>): SheetRow[] {
+  const once = sheet.categories
+    .filter((category) => category.scope === "once")
+    .map((category): SheetRow => ({ key: category.id, category, round: null, label: category.label }))
+  if (roundByRound(sheet)) {
+    const perRound = sheet.categories.filter((category) => category.scope === "per_round")
+    const rounds = Array.from({ length: sharedRoundCount(sheet, roundCounts) }, (_, round) =>
+      perRound.map((category, index): SheetRow => ({
+        key: `${category.id}:${round}`,
+        category,
+        round,
+        label: `Round ${round + 1} · ${category.label}`,
+        endsRound: index === perRound.length - 1,
+      })))
+    return [...once, ...rounds.flat()]
+  }
   return sheet.categories.flatMap((category): SheetRow[] => {
     if (category.scope === "once") {
       return [{ key: category.id, category, round: null, label: category.label }]
@@ -146,10 +310,17 @@ export function openRoundCount(breakdowns: Breakdown[], categoryId: string): num
   return Math.max(1, ...lengths)
 }
 
-export function cellValue(scores: Breakdown, row: SheetRow): Entry | undefined {
+// undefined when the cell is empty, including a blank round.
+export function cellValue(scores: Breakdown, row: SheetRow): number | boolean | undefined {
   const value = scores[row.category.id]
-  if (row.round === null) return value
-  return Array.isArray(value) ? value[row.round] : undefined
+  if (row.round === null) return Array.isArray(value) ? undefined : value
+  if (!Array.isArray(value)) return undefined
+  return value[row.round] ?? undefined
+}
+
+// A blank round is null, never 0; an unticked box is false.
+function blankFor(category: ScoresheetCategory): RoundItem {
+  return category.type === "boolean" ? false : null
 }
 
 export function withCell(
@@ -166,22 +337,23 @@ export function withCell(
     return next
   }
   const length = sheet.rounds ?? roundCount
-  const current = Array.isArray(next[row.category.id]) ? [...(next[row.category.id] as number[])] : []
-  while (current.length < length) current.push(0)
-  current[row.round] = typeof value === "number" ? value : 0
+  const current: RoundItem[] = Array.isArray(next[row.category.id]) ? [...(next[row.category.id] as RoundItem[])] : []
+  while (current.length < length) current.push(blankFor(row.category))
+  current[row.round] = value ?? blankFor(row.category)
   next[row.category.id] = current
   return next
 }
 
-// Entries the server accepts: per-round lists padded to the round count.
+// Entries the server accepts: per-round lists sized to the round count, blanks kept as blanks.
 export function completeBreakdown(sheet: ScoresheetSchema, scores: Breakdown, roundCounts: Record<string, number>): Breakdown {
   const complete: Breakdown = {}
+  const shared = roundByRound(sheet) ? sharedRoundCount(sheet, roundCounts) : null
   for (const category of sheet.categories) {
     const value = scores[category.id]
     if (category.scope === "per_round") {
-      const length = sheet.rounds ?? roundCounts[category.id] ?? 1
-      const rounds = Array.isArray(value) ? value.slice(0, length) : []
-      while (rounds.length < length) rounds.push(0)
+      const length = sheet.rounds ?? shared ?? roundCounts[category.id] ?? 1
+      const rounds: RoundItem[] = Array.isArray(value) ? value.slice(0, length) : []
+      while (rounds.length < length) rounds.push(blankFor(category))
       complete[category.id] = rounds
     } else if (value !== undefined) {
       complete[category.id] = value

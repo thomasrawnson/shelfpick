@@ -17,6 +17,8 @@
     },
     "win_condition": { "enum": ["highest", "lowest", "cooperative", "target"] },
     "target_score": { "type": "number" },
+    "starting_score": { "type": "number" },
+    "floor": { "type": "number" },
     "rounds": { "type": ["integer", "null"], "minimum": 1 },
     "categories": {
       "type": "array",
@@ -24,6 +26,24 @@
       "items": { "$ref": "#/$defs/category" }
     },
     "tie_breakers": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bid", "taken", "hit_per_trick", "miss_per_trick", "zero_per_card", "cards_dealt"],
+      "properties": {
+        "bid": { "type": "string", "minLength": 1 },
+        "taken": { "type": "string", "minLength": 1 },
+        "bonus": { "type": "string", "minLength": 1 },
+        "hit_per_trick": { "type": "number" },
+        "miss_per_trick": { "type": "number" },
+        "zero_per_card": { "type": "number" },
+        "cards_dealt": {
+          "type": "object",
+          "required": ["default"],
+          "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } }
+        }
+      }
+    },
     "result_bands": {
       "type": "array",
       "minItems": 1,
@@ -63,7 +83,10 @@
         "points_per": { "type": "number" },
         "allow_negative": { "type": "boolean" },
         "scope": { "enum": ["once", "per_round"] },
-        "tie_break_direction": { "enum": ["higher", "lower"] }
+        "tie_break_direction": { "enum": ["higher", "lower"] },
+        "zeroed_by": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "multiplied_by": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "factor": { "type": "number" }
       }
     }
   }

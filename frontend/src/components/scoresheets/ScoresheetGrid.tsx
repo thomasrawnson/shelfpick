@@ -3,8 +3,11 @@ import { useEffect, useRef, useState } from "react"
 import {
   cellProblem,
   cellValue,
+  roundByRound,
+  sharedRoundCount,
   sheetRows,
   withCell,
+  working,
   type Breakdown,
   type ScoredPlay,
   type ScoresheetSchema,
@@ -42,6 +45,20 @@ function shown(value: number | boolean | number[] | undefined) {
 // the maths keyboard; tick-box categories toggle in place.
 export default function ScoresheetGrid({ sheet, columns, breakdowns, roundCounts, scored, onChange, onAddRound, caption }: Props) {
   const rows = sheetRows(sheet, roundCounts)
+  const byRound = roundByRound(sheet)
+  const lastRound = byRound ? sharedRoundCount(sheet, roundCounts) - 1 : -1
+  const workings = columns.map((_, column) => working(sheet, breakdowns[column] ?? {}, columns.length))
+  // A round is unfinished while a number it needs is blank. A contract bonus is optional,
+  // and a bust (or other zeroing tick) makes the cells it zeroes unnecessary.
+  const roundOpen = (column: number, round: number) => {
+    const scores = breakdowns[column] ?? {}
+    return rows.some((row) => {
+      if (row.round !== round || row.category.type === "boolean" || row.category.id === sheet.contract?.bonus) return false
+      const zeroedBy = row.category.zeroed_by
+      if (zeroedBy !== undefined && Array.isArray(scores[zeroedBy]) && (scores[zeroedBy] as unknown[])[round] === true) return false
+      return cellValue(scores, row) === undefined
+    })
+  }
   const [active, setActive] = useState<{ row: number; column: number } | null>(null)
   const cellRefs = useRef(new Map<string, HTMLButtonElement>())
   const editable = rows.flatMap((row, rowIndex) => (row.category.type === "boolean" ? [] : [rowIndex]))
@@ -98,9 +115,19 @@ export default function ScoresheetGrid({ sheet, columns, breakdowns, roundCounts
             </tr>
           </thead>
           <tbody>
+            {sheet.starting_score !== undefined && (
+              <tr className="scoresheet-computed">
+                <th scope="row" className="scoresheet-category"><span>Start</span></th>
+                {columns.map((name, column) => (
+                  <td key={column} aria-label={`Start, ${name}: ${formatNumber(workings[column].start)}`}>{formatNumber(workings[column].start)}</td>
+                ))}
+              </tr>
+            )}
             {rows.map((row, rowIndex) => {
-              const isLastRound = row.round !== null && sheet.rounds === null
-                && row.round === (roundCounts[row.category.id] ?? 1) - 1
+              const isLastRound = row.round !== null && sheet.rounds === null && (byRound
+                ? row.endsRound === true && row.round === lastRound
+                : row.round === (roundCounts[row.category.id] ?? 1) - 1)
+              const roundNumber = (row.round ?? 0) + 1
               const multiplier = row.round !== null || row.category.points_per === 1
                 ? ""
                 : row.category.points_per === 0
@@ -150,10 +177,31 @@ export default function ScoresheetGrid({ sheet, columns, breakdowns, roundCounts
                     )
                   })}
                 </tr>,
+                row.endsRound && row.round !== null && (
+                  <tr key={`${row.key}-score`} className="scoresheet-computed">
+                    <th scope="row" className="scoresheet-category"><span>Round {roundNumber} score</span></th>
+                    {columns.map((name, column) => {
+                      const open = roundOpen(column, row.round!)
+                      const points = workings[column].rounds[row.round!]?.total ?? 0
+                      return (
+                        <td key={column} aria-label={`Round ${roundNumber} score, ${name}: ${open ? "not finished" : formatNumber(points)}`}>
+                          {open ? "–" : formatNumber(points)}
+                        </td>
+                      )
+                    })}
+                  </tr>
+                ),
                 isLastRound && (
                   <tr key={`${row.key}-add`} className="scoresheet-add-round">
                     <th scope="row" colSpan={columns.length + 1}>
-                      <button type="button" className="sheet-text-button" onClick={() => onAddRound(row.category.id)}>
+                      <button
+                        type="button"
+                        className="sheet-text-button"
+                        onClick={() => {
+                          if (!byRound) { onAddRound(row.category.id); return }
+                          for (const category of sheet.categories) if (category.scope === "per_round") onAddRound(category.id)
+                        }}
+                      >
                         Add round
                       </button>
                     </th>

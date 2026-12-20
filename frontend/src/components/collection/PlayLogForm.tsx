@@ -33,6 +33,7 @@ import {
   completeBreakdown,
   openRoundCount,
   scorePlay,
+  sheetProblems,
   sheetRows,
   targetReached,
   type Breakdown,
@@ -322,6 +323,13 @@ function PlayLogForm({
         isWinner: competitive && (winnersOverridden ? player.isWinner : scored.winners.includes(index)),
       }))
     : competitive ? resolveCompetitive(players, mode) : players
+  // Problems no single cell shows: a balance below the floor, a bid above the cards dealt.
+  const sheetIssue = schema
+    ? columnBreakdowns.map((breakdown, index) => {
+        const problem = sheetProblems(schema, breakdown, columnBreakdowns.length)[0]
+        return problem ? `${cooperativeSheet ? "Team" : players[index]?.name.trim() || `Player ${index + 1}`}: ${problem}` : ""
+      }).find(Boolean) ?? ""
+    : ""
   const sheetComplete = schema !== null && (cooperativeSheet || players.length > 0)
     && columnBreakdowns.every((breakdown) => sheetRows(schema, roundCounts)
       .every((row) => row.category.type === "boolean" || cellValue(breakdown, row) !== undefined))
@@ -462,6 +470,7 @@ function PlayLogForm({
   function buildSheetPlay(drafts: PlayerDraft[]): Built | string {
     if (!schema || !sheet || !scored) return "Choose a scoresheet."
     if (!anyEntry) return "Enter at least one score on the scoresheet."
+    if (sheetIssue) return sheetIssue
     if (effectiveOutcome === "cooperative" && coopResult === "") return "Choose whether the group won."
     const override = competitive && winnersOverridden
     const participants = drafts.map((player, index) => ({
@@ -968,6 +977,14 @@ function PlayLogForm({
                     onAddRound={(id) => setExtraRounds((current) => ({ ...current, [id]: (roundCounts[id] ?? 1) + 1 }))}
                   />}
               {sheetComplete && <p className="scoresheet-meta" role="status">All scores entered.</p>}
+              {sheetIssue && <p className="error-message" role="alert">{sheetIssue}</p>}
+              {scored.tiedLead && competitive && !winnersOverridden && (
+                <p className="scoresheet-result" role="status">
+                  {schema.rounds === null
+                    ? "Tied for the lead: play another round. Tap Add round for it."
+                    : "Tied for the lead after the last round: play a deciding round, then tap the winner's trophy to record it."}
+                </p>
+              )}
               {cooperativeSheet && (
                 <p className="scoresheet-result">
                   Team score {formatNumber(scored.totals[0] ?? 0)}{scored.resultBand ? ` · ${scored.resultBand}` : ""}
