@@ -30,3 +30,38 @@ export function markSearchResultMembership(
       : item
   )
 }
+
+// The words assistive technology uses to tell editions apart: title, year and expansion type where known.
+export function describeEdition(result: Pick<BGGSearchResult, "name" | "year_published" | "item_type">): string {
+  return [
+    result.name,
+    result.year_published,
+    result.item_type === "boardgameexpansion" ? "expansion" : null,
+  ].filter(Boolean).join(", ")
+}
+
+export type SearchPhase = "idle" | "loading" | "done" | "error"
+
+// Everything shown under the search box belongs to exactly one submitted title.
+export type SearchSnapshot = {
+  query: string
+  phase: SearchPhase
+  results: BGGSearchResult[]
+  error: string
+}
+
+export const IDLE_SEARCH: SearchSnapshot = { query: "", phase: "idle", results: [], error: "" }
+
+// Editing the box withdraws anything that belongs to a different title.
+export function searchAfterEdit(search: SearchSnapshot, text: string): SearchSnapshot {
+  return search.query === text.trim() ? search : IDLE_SEARCH
+}
+
+export function searchStatus(search: SearchSnapshot): string {
+  if (search.phase === "loading") return `Searching for "${search.query}"…`
+  if (search.phase !== "done") return ""
+  const count = search.results.length
+  if (count === 0) return `No BoardGameGeek games matched "${search.query}". Try another title.`
+  const narrow = count === 20 ? " Try a more specific title to narrow them down." : ""
+  return `${count} ${count === 1 ? "result" : "results"} for "${search.query}". Best title matches first.${narrow}`
+}

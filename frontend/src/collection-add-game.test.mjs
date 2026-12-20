@@ -7,8 +7,12 @@ import { createServer } from "vite"
 
 import { mergeGameIntoCollection } from "./collection-state.ts"
 import {
+  IDLE_SEARCH,
   beginAddGameAction as beginAction,
+  describeEdition,
   markSearchResultMembership as markMembership,
+  searchAfterEdit,
+  searchStatus,
 } from "./add-game-state.ts"
 
 let server
@@ -79,8 +83,9 @@ function renderResult(overrides = {}, pendingAction = "") {
 
 test("search results expose independent Owned and Want to Play actions", () => {
   const markup = renderResult()
-  assert.match(markup, /role="group" aria-label="Add Heat"/)
-  assert.match(markup, />Add to Owned<\/button>/)
+  assert.match(markup, /role="group" aria-label="Heat, 2022"/)
+  assert.match(markup, /aria-label="Add to Owned: Heat, 2022"[^>]*>Add to Owned<\/button>/)
+  assert.match(markup, /aria-label="Add to Want to Play: Heat, 2022"[^>]*>Add to Want to Play<\/button>/)
   assert.match(markup, />Add to Want to Play<\/button>/)
 })
 
@@ -142,4 +147,31 @@ test("membership updates preserve the search result set and other destination", 
   assert.equal(wishlisted.length, 2)
   assert.deepEqual(wishlisted[1], { ...results[1], wishlisted: true })
   assert.equal(wishlisted[0], results[0])
+})
+
+test("identically named editions get distinct accessible names", () => {
+  const first = renderResult({ bgg_id: 150145, name: "Skull King", year_published: 2013 })
+  const second = renderResult({ bgg_id: 380607, name: "Skull King", year_published: 2023 })
+  assert.match(first, /aria-label="Add to Owned: Skull King, 2013"/)
+  assert.match(second, /aria-label="Add to Owned: Skull King, 2023"/)
+  assert.equal(describeEdition({ name: "Heat: Heavy Rain", year_published: 2023, item_type: "boardgameexpansion" }), "Heat: Heavy Rain, 2023, expansion")
+  assert.equal(describeEdition({ name: "Mystery Box" }), "Mystery Box")
+})
+
+test("editing the title withdraws results that belong to another title", () => {
+  const done = { query: "Flip 7", phase: "done", results: [{ bgg_id: 1, name: "Flip 7" }], error: "" }
+  assert.equal(searchAfterEdit(done, " Flip 7 "), done)
+  assert.equal(searchAfterEdit(done, "Flip"), IDLE_SEARCH)
+  assert.equal(searchAfterEdit(done, ""), IDLE_SEARCH)
+  const failed = { query: "Skull King", phase: "error", results: [], error: "Couldn't search" }
+  assert.equal(searchAfterEdit(failed, "Skull King"), failed)
+})
+
+test("one status line covers loading, counts and no matches", () => {
+  assert.equal(searchStatus(IDLE_SEARCH), "")
+  assert.equal(searchStatus({ ...IDLE_SEARCH, query: "Flip 7", phase: "loading" }), 'Searching for "Flip 7"…')
+  assert.equal(searchStatus({ ...IDLE_SEARCH, query: "Flip 7", phase: "done" }), 'No BoardGameGeek games matched "Flip 7". Try another title.')
+  assert.equal(searchStatus({ ...IDLE_SEARCH, query: "Flip 7", phase: "done", results: [{}] }), '1 result for "Flip 7". Best title matches first.')
+  assert.match(searchStatus({ ...IDLE_SEARCH, query: "Catan", phase: "done", results: Array(20).fill({}) }), /20 results for "Catan".*more specific/)
+  assert.equal(searchStatus({ ...IDLE_SEARCH, query: "Flip 7", phase: "error", error: "x" }), "")
 })
