@@ -42,6 +42,7 @@ import {
   type ScoresheetSchema,
 } from "../../scoresheets/engine"
 import { formatNumber } from "../../scoresheets/math-input"
+import SignedNumberInput from "../ui/SignedNumberInput"
 import ScoresheetGrid from "../scoresheets/ScoresheetGrid"
 import ScoresheetBuilder from "../scoresheets/ScoresheetBuilder"
 import {
@@ -979,14 +980,13 @@ function PlayLogForm({
                     )}
                     {schema
                       ? <span className="play-row-total" aria-label={`${label} total ${player.score}`}>{player.score}</span>
-                      : <input
+                      : <SignedNumberInput
                           className="play-row-score"
-                          type="number"
-                          inputMode="decimal"
                           placeholder="Score"
-                          aria-label={`Score for ${label}`}
+                          label={`Score for ${label}`}
+                          revealOnFocus
                           value={player.score}
-                          onChange={(event) => updatePlayer(index, { score: event.target.value })}
+                          onChange={(score) => updatePlayer(index, { score })}
                         />}
                     {competitive && !schema && (
                       // Always present so every score box lines up, with or without a record.

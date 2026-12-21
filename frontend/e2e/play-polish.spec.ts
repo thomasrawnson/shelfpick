@@ -397,3 +397,32 @@ test.describe("Captures", () => {
     }
   }
 })
+
+// iPhone number pads have no minus key: the ± button shows while a score is typed.
+test("a minus score through the ± button", async ({ page }) => {
+  const bggId = resetFixture()
+  await stubSearch(page, bggId)
+  await signIn(page)
+  const stamp = Date.now().toString(36)
+  const [ana, bo] = [`Ana ${stamp}`, `Bo ${stamp}`]
+
+  await openFixtureSheet(page)
+  await addPlayers(page, [ana, bo])
+  const anaScore = sheet(page).getByLabel(`Score for ${ana}`)
+  await expect(sheet(page).getByRole("button", { name: "Make negative" })).toHaveCount(0)
+  await anaScore.fill("5")
+  const sign = sheet(page).getByRole("button", { name: "Make negative" })
+  await expect(sign).toBeVisible()
+  await page.screenshot({ path: "../docs/screenshots/sp-players-places-01/score-minus-button.png" })
+  await sign.click()
+  await expect(anaScore).toHaveValue("-5")
+  await expect(anaScore).toBeFocused()
+  await expect(sheet(page).getByRole("button", { name: "Make positive" })).toBeVisible()
+  await sheet(page).getByLabel(`Score for ${bo}`).fill("3")
+  await expect(sheet(page).getByRole("button", { name: /Make (negative|positive)/ })).toHaveCount(1)
+
+  await saveAndExpectSaved(page)
+  await expect(sheet(page).getByRole("region", { name: "Result" }).locator(".play-result-headline")).toHaveText(`${bo} won`)
+  await expect(resultRows(page).nth(1)).toContainText(ana)
+  await expect(resultRows(page).nth(1).locator(".play-result-score")).toHaveText(/Score [-−]5/)
+})
