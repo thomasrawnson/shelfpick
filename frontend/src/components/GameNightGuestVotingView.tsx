@@ -11,7 +11,7 @@ import {
 } from "../api/client"
 import BrandLogo from "./ui/BrandLogo"
 import RetryNotice from "./ui/RetryNotice"
-import { clearCredential, getCredential, isNativeIos, saveCredential } from "../native-secure-storage"
+import { clearCredential, getCredential, isNativeApp, saveCredential } from "../native-secure-storage"
 import { PHONE_VOTING_V1_AVAILABLE } from "../game-night-availability"
 import { APP_STORE_URL } from "../app-store"
 import { lightImpact } from "../haptics"
@@ -33,7 +33,7 @@ function credentialKey(joinToken: string) {
 // Plain link to the public listing. No data is collected and nothing is tracked.
 // Hidden inside the native app, where the guest already has ShelfPick.
 function GetShelfPickLink() {
-  if (isNativeIos) return null
+  if (isNativeApp) return null
   return (
     <p className="game-night-get-app">
       <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Get ShelfPick</a>
@@ -288,7 +288,7 @@ function GameNightGuestVotingView({ joinToken }: Props) {
             {submitting ? "Joining…" : "Join voting"}
           </button>
           <p className="form-help">
-            No account or email needed. Use a nickname. The host sees your nickname and group totals, not your individual choice. This {isNativeIos ? "app" : "browser"} keeps your vote for this Game Night; joining on another device could count twice.
+            No account or email needed. Use a nickname. The host sees your nickname and group totals, not your individual choice. This {isNativeApp ? "app" : "browser"} keeps your vote for this Game Night; joining on another device could count twice.
           </p>
         </form>
       )}

@@ -3,8 +3,9 @@ import type { PurchasesPackage, PurchasesStoreProduct } from "@revenuecat/purcha
 
 import { TIP_PRODUCT_IDS } from "../tip-jar"
 import type { PlanOffer } from "./plans"
+import { STORE_BRAND } from "./store-brand"
 
-// The App Store side of buying Pro, through RevenueCat. It only completes the
+// The store side (App Store or Google Play) of buying Pro, through RevenueCat. It only completes the
 // purchase on the device: whether the account is Pro is decided by the server
 // after it checks the purchase with RevenueCat.
 
@@ -54,7 +55,7 @@ const PREPARE_TIMEOUT_MS = 60_000
 
 function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("The App Store is taking too long to respond.")), ms)
+    const timer = setTimeout(() => reject(new Error(`${STORE_BRAND.storeStart} is taking too long to respond.`)), ms)
     work.then(
       value => { clearTimeout(timer); resolve(value) },
       (error: unknown) => { clearTimeout(timer); reject(error) },
@@ -180,7 +181,16 @@ export function createProStore({ apiKey, loadSdk, prepareTimeoutMs = PREPARE_TIM
   }
 }
 
-const apiKey = (import.meta.env.VITE_REVENUECAT_IOS_API_KEY ?? "").trim()
+// RevenueCat public SDK keys: appl_ for the App Store app, goog_ for the Google Play app. Both are public by design.
+export function revenueCatKeyFor(platform: string, keys: { ios?: string; android?: string }): string {
+  const key = platform === "ios" ? keys.ios : platform === "android" ? keys.android : ""
+  return (key ?? "").trim()
+}
+
+const apiKey = revenueCatKeyFor(Capacitor.getPlatform(), {
+  ios: import.meta.env.VITE_REVENUECAT_IOS_API_KEY,
+  android: import.meta.env.VITE_REVENUECAT_ANDROID_API_KEY,
+})
 
 // Capacitor plugin objects answer to every property name, including "then",
 // so a promise that resolves with one waits forever for a native method that
@@ -206,7 +216,7 @@ async function loadRevenueCat(): Promise<Sdk> {
 }
 
 // Local development only: placeholder price labels so the paywall can be built and tested
-// in a browser. Real prices always come from the App Store. A "purchase" here still has to be confirmed by the server,
+// in a browser. Real prices always come from the store. A "purchase" here still has to be confirmed by the server,
 // which only trusts RevenueCat, so it never unlocks Pro by itself.
 const developmentStore: ProStore = {
   bind: async () => {},
@@ -223,8 +233,8 @@ const developmentStore: ProStore = {
   managementUrl: async () => null,
 }
 
-// Purchases exist only in the iOS app and only when its build has a RevenueCat
-// public SDK key. Release builds without one (the PWA) have no store.
+// Purchases exist only in the native apps and only when the build has the RevenueCat public SDK key for
+// its platform. Release builds without one (the PWA) have no store.
 export const proStore: ProStore | null =
   apiKey && Capacitor.isNativePlatform()
     ? createProStore({ apiKey, loadSdk: loadRevenueCat })

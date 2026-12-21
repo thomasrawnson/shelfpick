@@ -469,6 +469,29 @@ install should return it, and `purchase_entitlements.environment` should read
 `SANDBOX`. App Review buys in the sandbox against production, so sandbox
 purchases are accepted and grant real Pro on the account that made them.
 
+Android (SP-ANDROID-01): the same backend, secrets, webhook and `pro` entitlement serve Google
+Play. Nothing changes on Render. Owner steps, in order:
+
+1. Create the app in Play Console (`com.plutonightlabs.shelfpick`) and upload a signed bundle to
+   internal testing (`bundle exec fastlane android build version:<v> build:<n>`).
+2. Create Pro Yearly (subscription, one yearly base plan), Pro Lifetime (one-time product) and the
+   three tips (`tip.coffee`, `tip.pint`, `tip.gamenight`, one-time products) in Play Console.
+   Keep the tip IDs exactly as in `TIP_PRODUCT_IDS`; the server ignores them by name.
+3. In RevenueCat add a Google Play app for the package, upload a Google service-account key
+   (a secret: never commit it), add the products, attach the subscription and lifetime products to
+   the `pro` entitlement and to the `default` offering (Annual + Lifetime). Tips stay unattached.
+4. Put the public `goog_` SDK key in `frontend/.env.android` as `VITE_REVENUECAT_ANDROID_API_KEY`
+   and build with `purchases:true`. The lane refuses without the key and reads the purchase state
+   and key count back out of the signed bundle.
+5. Test with a Play license tester: purchase, restore on a second install, and check
+   `purchase_entitlements.store` and `environment` (`SANDBOX`). Open question until then: how
+   RevenueCat reports a Play subscription's `product_identifier` (with or without the base plan
+   ID), because the server looks the subscription up by that identifier. Fix the lookup if the
+   first real purchase shows they differ.
+
+The Terms must describe Google Play subscriptions before testers can buy; the wording beside the
+price comes from `frontend/src/billing/store-brand.ts` and needs owner review.
+
 Rollback: remove `REVENUECAT_SECRET_API_KEY` and `REVENUECAT_WEBHOOK_AUTH` (with
 both gone, billing is off and existing purchase rows keep working until their
 expiry), or redeploy the previous commit. Do not downgrade the migration while

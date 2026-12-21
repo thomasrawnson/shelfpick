@@ -39,7 +39,7 @@ Object.assign(globalThis, {
   },
 })
 
-const { clearCredential, getCredential, isNativeIos, saveCredential } = await import("./native-secure-storage.ts")
+const { clearCredential, getCredential, isNativeApp, saveCredential } = await import("./native-secure-storage.ts")
 const { clearToken, getToken, restoreToken, saveToken } = await import("./auth.ts")
 const { deleteAccountAndClearSession } = await import("./account-deletion-session.ts")
 
@@ -57,7 +57,7 @@ test("fresh native install removes only stale ShelfPick credentials", async () =
 })
 
 test("native account session restores from Keychain, then clears on logout or expiry", async () => {
-  assert.equal(isNativeIos, true)
+  assert.equal(isNativeApp, true)
   webStorage.set("boardgamepicker_access_token", "obsolete-web-fixture")
   await saveToken("synthetic-account-token")
   assert.equal(webStorage.get("boardgamepicker_access_token"), undefined)

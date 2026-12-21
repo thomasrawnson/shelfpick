@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react"
 
+import { STORE_BRAND } from "../billing/store-brand"
 import { purchaseTip, TIP_PRODUCT_IDS, type PurchaseLayer, type TipProduct, type TipProductId } from "../tip-jar"
 import SettingsIcon, { type SettingsIconName } from "./ui/SettingsIcon"
 import Sheet from "./ui/Sheet"
@@ -52,7 +53,7 @@ export function TipJarContent({ phase, products, onBuy, onRetry }: {
     <p>Tips help pay for ShelfPick's development and hosting. They don't unlock anything, and ShelfPick Pro is separate.</p>
     {phase.kind === "loading" && <p role="status">Loading tips…</p>}
     {phase.kind === "load-failed" && <div role="alert" className="tip-jar-error">
-      <p>Couldn't load tips from the App Store.</p>
+      <p>Couldn't load tips from {STORE_BRAND.store}.</p>
       <button type="button" className="secondary-button" onClick={onRetry}>Try again</button>
     </div>}
     {products.length > 0 && <ul className="tip-jar-options" aria-busy={busy}>

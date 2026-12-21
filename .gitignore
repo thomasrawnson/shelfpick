@@ -13,6 +13,7 @@ frontend/dist/
 .env.*
 !.env.example
 !frontend/.env.ios
+!frontend/.env.android
 
 # Release tooling (fastlane): local gems and build output (archives, IPAs, records)
 .bundle/
