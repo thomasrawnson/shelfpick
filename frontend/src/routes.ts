@@ -34,6 +34,7 @@ export const APP_PATHS = {
   settings: "/settings",
   settingsProfile: "/settings/profile",
   settingsPreferences: "/settings/preferences",
+  settingsHomePlace: "/settings/home-place",
   settingsCollectionData: "/settings/collection-data",
   settingsImport: "/settings/import",
   settingsHelp: "/settings/help",

@@ -1,0 +1,141 @@
+/* SP-PLAY-POLISH-01: the result of the play just saved, in the Log play sheet.
+   Flat hairline rows like the form (SP-UI-02); Forest is the only accent (SP-UI-04). */
+
+.play-result {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.play-result-headline {
+  margin: 0;
+  font-family: var(--font-display, Lora, Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.play-result-rows {
+  margin: 0 calc(var(--space-4) * -1);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.play-result-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+}
+
+.play-result-row + .play-result-row {
+  border-top: 1px solid var(--color-border);
+}
+
+.play-result-place {
+  flex: 0 0 2ch;
+  color: var(--color-text-support);
+  font-size: var(--text-meta);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.play-result-avatar.player-avatar {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+
+.play-result-who {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+}
+
+.play-result-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.play-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
+  color: var(--color-text-support);
+  font-size: var(--text-meta);
+}
+
+.play-result-badge {
+  padding: 1px var(--space-2);
+  color: var(--color-brand-primary);
+  background: var(--color-brand-primary-soft);
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.play-result-score {
+  flex: 0 0 auto;
+  min-width: 3ch;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.play-result-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.play-result-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-text-support);
+  font-size: var(--text-meta);
+}
+
+.play-result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-support);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-result-table th,
+.play-result-table td {
+  padding: var(--space-2) 0 var(--space-2) var(--space-2);
+  border-top: 1px solid var(--color-border);
+  text-align: right;
+}
+
+.play-result-table thead th {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--color-text-support);
+  font-size: var(--text-meta);
+  font-weight: 700;
+}
+
+.play-result-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.play-result-table tbody th {
+  font-weight: 700;
+}
+
+.play-result-table abbr {
+  text-decoration: none;
+}

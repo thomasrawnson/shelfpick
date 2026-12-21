@@ -1101,15 +1101,6 @@ export async function getPlays(): Promise<ListedPlay[]> {
 }
 
 
-// Newest play on the account, used for "last used" defaults.
-export async function getLatestPlay(): Promise<ListedPlay | null> {
-  const response = await apiFetch("/plays?limit=1&offset=0")
-  if (!response.ok) throw new Error(`Plays request failed: ${response.status}`)
-  const page = await response.json() as { plays: ListedPlay[] }
-  return page.plays[0] ?? null
-}
-
-
 export async function sendFeedback(payload: FeedbackPayload): Promise<void> {
   let response: Response
   try {

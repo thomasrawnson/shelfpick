@@ -284,3 +284,159 @@ export function recordContext(
   const average = all.length === 0 ? null : Math.round((all.reduce((a, b) => a + b, 0) / all.length) * 10) / 10
   return { playerBest, bestAtCount: pick(atCount), average, worstWin: worst }
 }
+
+// --- The results summary after saving (SP-PLAY-POLISH-01) ---
+
+// The play just saved: the server's copy once synced, or what the form sent when it waits offline.
+export type SummaryPlay = PlayResult & {
+  id?: number
+  participants: PlayParticipant[]
+}
+
+export type SummaryBadge = "top" | "personal"
+
+export type SummaryRow = {
+  name: string
+  team: string | null
+  score: number | null
+  // Only when the play recorded places.
+  place: number | null
+  isWinner: boolean
+  badge: SummaryBadge | null
+}
+
+export type GroupFigures = {
+  plays: number
+  players: { name: string; wins: number; average: number | null; best: number | null }[]
+}
+
+export type PlaySummary = {
+  outcomeType: OutcomeType
+  headline: string
+  rows: SummaryRow[]
+  // Null when the account's plays of this game are unavailable (offline, failed or incomplete).
+  group: GroupFigures | null
+  statsShown: boolean
+}
+
+function listNames(names: string[]): string {
+  if (names.length <= 1) return names[0] ?? ""
+  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
+}
+
+function headlineFor(play: SummaryPlay): string {
+  const winners = play.participants.filter((participant) => participant.is_winner)
+  switch (play.outcome_type) {
+    case "cooperative":
+      return play.coop_result === "won" ? "The group won" : play.coop_result === "lost" ? "The group lost" : "Co-op play"
+    case "solo": {
+      const name = play.participants[0]?.name ?? "Solo"
+      return play.coop_result === "won" ? `${name} won` : play.coop_result === "lost" ? `${name} lost` : `${name} played solo`
+    }
+    case "team": {
+      const teams = Array.from(new Map(winners.map((winner) => winner.team?.trim() ?? "").filter(Boolean)
+        .map((team) => [team.toLowerCase(), team] as const)).values())
+      return teams.length === 0 ? "No winner recorded" : `${listNames(teams)} won`
+    }
+    default:
+      if (winners.length === 0) return "No winner recorded"
+      return winners.length === 1
+        ? `${winners[0].name} won`
+        : `${listNames(winners.map((winner) => winner.name))} shared the win`
+  }
+}
+
+// Finishing order: recorded places first, then winners, then the better score, then as entered.
+function orderedRows(play: SummaryPlay, direction: ScoreDirection): SummaryRow[] {
+  const rows = play.participants.map((participant, index) => ({
+    index,
+    row: {
+      name: participant.name,
+      team: participant.team?.trim() || null,
+      score: participant.score,
+      place: participant.rank ?? null,
+      isWinner: participant.is_winner,
+      badge: null,
+    } satisfies SummaryRow,
+  }))
+  if (play.outcome_type === "cooperative" || play.outcome_type === "solo") return rows.map(({ row }) => row)
+  const compare = better(direction)
+  return rows.sort((a, b) => (
+    (a.row.place ?? Infinity) - (b.row.place ?? Infinity)
+    || Number(b.row.isWinner) - Number(a.row.isWinner)
+    || (a.row.score === null || b.row.score === null
+      ? Number(a.row.score === null) - Number(b.row.score === null)
+      : compare(a.row.score, b.row.score))
+    || a.index - b.index
+  )).map(({ row }) => row)
+}
+
+function groupKey(play: { participants: { name: string }[] }): string {
+  return play.participants.map((participant) => nameKey(participant.name)).sort().join("\n")
+}
+
+// The account's plays of this game for the summary, including the one just saved. Null when the
+// saved play is missing (a stale offline copy) or the list was cut short, so no best is guessed.
+export function summaryHistory(history: { play_count: number; recent_plays: GamePlay[] } | null, playId: number): GamePlay[] | null {
+  if (!history || !Array.isArray(history.recent_plays)) return null
+  if (history.play_count > history.recent_plays.length) return null
+  return history.recent_plays.some((play) => play.id === playId) ? history.recent_plays : null
+}
+
+// What the saved-play screen shows. Bests compare only plays of the same kind (competitive with
+// competitive, and so on); co-op plays share one team score, so they get no score marks. A first
+// score at the game is a personal best. A tie with an earlier score is not a new best. Players are
+// matched by name, ignoring case and spacing; a different name is a different player.
+export function playSummary(
+  play: SummaryPlay,
+  direction: ScoreDirection,
+  history: GamePlay[] | null,
+): PlaySummary {
+  const rows = orderedRows(play, direction)
+  const headline = headlineFor(play)
+  const outcomeType = play.outcome_type
+  if (history === null) return { outcomeType, headline, rows, group: null, statsShown: false }
+
+  const compare = better(direction)
+  const beats = (score: number, others: number[]) => others.every((other) => compare(score, other) < 0)
+  const sameKind = history.filter((other) => other.id !== play.id && other.outcome_type === play.outcome_type)
+
+  if (play.outcome_type !== "cooperative") {
+    const earlier = sameKind.flatMap((other) => other.participants
+      .filter((participant) => participant.score !== null)
+      .map((participant) => ({ key: nameKey(participant.name), score: participant.score as number })))
+    const inPlay = rows.flatMap((row) => (row.score === null ? [] : [row.score]))
+    for (const row of rows) {
+      if (row.score === null) continue
+      const score = row.score
+      const own = earlier.filter((entry) => entry.key === nameKey(row.name)).map((entry) => entry.score)
+      const top = inPlay.every((other) => compare(score, other) <= 0) && beats(score, earlier.map((entry) => entry.score))
+      row.badge = top ? "top" : beats(score, own) ? "personal" : null
+    }
+  }
+
+  let group: GroupFigures | null = null
+  if (play.participants.length > 1) {
+    const key = groupKey(play)
+    const current = history.find((other) => other.id === play.id)
+    const plays = [
+      ...(current ? [current] : [play]),
+      ...sameKind.filter((other) => groupKey(other) === key),
+    ]
+    group = {
+      plays: plays.length,
+      players: rows.map((row) => {
+        const entries = plays.flatMap((other) => other.participants.filter((participant) => nameKey(participant.name) === nameKey(row.name)))
+        const scores = entries.flatMap((entry) => (entry.score === null ? [] : [entry.score]))
+        return {
+          name: row.name,
+          // The server marks every player of a won co-op or solo play as a winner, and shared wins count.
+          wins: entries.filter((entry) => entry.is_winner).length,
+          average: scores.length === 0 ? null : Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10,
+          best: scores.length === 0 ? null : [...scores].sort(compare)[0],
+        }
+      }),
+    }
+  }
+  return { outcomeType, headline, rows, group, statsShown: true }
+}
