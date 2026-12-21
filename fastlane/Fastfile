@@ -187,7 +187,7 @@ platform :ios do
       output_name: name,
       archive_path: File.join(out, "#{name}.xcarchive"),
       derived_data_path: File.join(out, "DerivedData"),
-      xcargs: "CURRENT_PROJECT_VERSION=#{build} MARKETING_VERSION=#{version}"
+      xcargs: "-allowProvisioningUpdates CURRENT_PROJECT_VERSION=#{build} MARKETING_VERSION=#{version}"
     )
 
     verify_ipa!(ipa, version: version, build: build, purchases: purchases)
