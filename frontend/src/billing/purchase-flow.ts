@@ -1,6 +1,7 @@
 import type { BillingAccount } from "../api/client"
 import type { PlanOffer } from "./plans"
 import type { ProStore } from "./store"
+import { STORE_BRAND } from "./store-brand"
 
 // What happens after the App Store sheet closes. The store only says a
 // purchase happened; Pro turns on when the server confirms it with RevenueCat.
@@ -67,7 +68,7 @@ export async function buyPlan(deps: FlowDeps, plan: PlanOffer): Promise<FlowResu
   try {
     outcome = await deps.store.purchase(plan, deps.appUserId)
   } catch (error) {
-    return { kind: "error", message: messageOf(error, "The App Store couldn’t complete the purchase. You haven’t been charged.") }
+    return { kind: "error", message: messageOf(error, `${STORE_BRAND.storeStart} couldn’t complete the purchase. You haven’t been charged.`) }
   }
   if (outcome === "cancelled") return { kind: "cancelled" }
   if (outcome === "pending") return { kind: "pending" }
@@ -84,7 +85,7 @@ export async function restorePurchases(deps: FlowDeps): Promise<FlowResult> {
   try {
     await deps.store.restore(deps.appUserId)
   } catch (error) {
-    return { kind: "error", message: messageOf(error, "The App Store couldn’t restore your purchases. Try again.") }
+    return { kind: "error", message: messageOf(error, `${STORE_BRAND.storeStart} couldn’t restore your purchases. Try again.`) }
   }
   try {
     return confirmed(await confirmWithServer(deps), { kind: "nothing-to-restore" })
@@ -100,7 +101,7 @@ export function flowMessage(result: FlowResult): { tone: "success" | "info" | "e
     case "superseded": return null
     case "pending": return { tone: "info", text: "Your purchase is waiting for approval. Pro turns on once it is approved." }
     case "unconfirmed": return { tone: "info", text: "Your purchase went through, but ShelfPick hasn’t confirmed it yet. Wait a moment, then choose Restore purchases." }
-    case "nothing-to-restore": return { tone: "info", text: "No Pro purchase was found for this Apple Account." }
+    case "nothing-to-restore": return { tone: "info", text: `No Pro purchase was found for this ${STORE_BRAND.account}.` }
     case "error": return { tone: "error", text: result.message }
   }
 }
