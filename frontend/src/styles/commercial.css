@@ -266,10 +266,10 @@ h1 {
   width: 100%;
 
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
   align-items: center;
   gap: 11px;
-  min-height: 88px;
+  min-height: 76px;
   padding: 8px 2px;
 
   color: var(--color-text-primary);
@@ -289,15 +289,15 @@ h1 {
 }
 
 .collection-thumb {
-  width: 72px;
-  height: 72px;
+  width: 60px;
+  height: 60px;
   background: var(--color-surface-raised);
   border-radius: 8px;
 }
 
-/* One square, cover-fit crop for every Shelf thumbnail (the grid tile uses the same). */
+/* Keep the whole cover visible in square Shelf thumbnails. */
 .collection-thumb img {
-  object-fit: cover;
+  object-fit: contain;
   background: var(--color-surface-raised);
 }
 
@@ -568,19 +568,6 @@ h1 {
   .app-phone-wide .collection-game,
   .app-phone-wide .wishlist-card {
     min-width: 0;
-  }
-}
-
-@media (max-width: 420px) {
-  .collection-game {
-    grid-template-columns: 64px minmax(0, 1fr) auto;
-    gap: 10px;
-    min-height: 80px;
-  }
-
-  .collection-thumb {
-    width: 64px;
-    height: 64px;
   }
 }
 

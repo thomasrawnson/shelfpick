@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { goldOffenders } from "./colour"
 import { ANALYTICS_ANSWERED, logIn } from "./support"
-import { avatarCollisions, mockGameDetail } from "./ui-fixtures"
+import { settingsCollisions, mockGameDetail } from "./ui-fixtures"
 
 // SP-UI-05: the game detail screen at 390x844, light and dark, against the real local backend with the shelf and the
 // game's history mocked (the account and sign-in are real). SP_UI_05_STAGE picks the screenshot folder.
@@ -93,16 +93,14 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(page.getByText("Players", { exact: true })).toHaveCount(0)
     })
 
-    test("the hero is one left-aligned column of text; Back to shelf and the avatar share a row", async ({ page }) => {
+    test("the hero is one left-aligned column with Back to shelf", async ({ page }) => {
       await openDetail(page, scheme)
       const left = async (selector: string) => Math.round((await page.locator(selector).first().boundingBox())!.x)
       expect(await left(".detail-cover")).toBe(await left(".detail-metric"))
       expect(await left(".detail-cover")).toBe(await left(".section-label"))
       expect(await page.locator(".detail-title h1").evaluate((element) => getComputedStyle(element).textAlign)).toMatch(/left|start/)
-      const back = (await page.getByRole("button", { name: /Back to shelf/ }).boundingBox())!
-      const avatar = (await page.getByRole("button", { name: /Open profile and settings/ }).boundingBox())!
-      expect(Math.abs((back.y + back.height / 2) - (avatar.y + avatar.height / 2)), "nav row centre line").toBeLessThanOrEqual(3)
-      expect(await avatarCollisions(page)).toEqual([])
+      await expect(page.getByRole("button", { name: /Back to shelf/ })).toBeVisible()
+      await expect(page.getByRole("link", { name: "Settings", exact: true })).toHaveCount(0)
     })
 
     test("each play: Rematch, Share play and Edit on one row, Delete play only behind the menu and a confirmation", async ({ page }) => {
@@ -276,7 +274,7 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(winner.locator(".won svg")).toHaveCount(1)
       await expect(play.locator(".history-player").nth(1).locator(".won")).toHaveCount(0)
       expect(await winner.evaluate((element) => { const style = getComputedStyle(element); return [style.borderTopWidth, style.outlineStyle, style.boxShadow] })).toEqual(["0px", "none", "none"])
-      expect(await goldOffenders(page, [".game-detail-screen", ".app-top-bar", ".app-nav"])).toEqual([])
+      expect(await goldOffenders(page, [".game-detail-screen", ".app-nav"])).toEqual([])
       const styles = await page.locator(".game-detail-screen .section-label").evaluateAll((labels) => labels.map((label) => {
         const style = getComputedStyle(label)
         return [style.fontSize, style.fontWeight, style.letterSpacing, style.textTransform, style.color].join("|")
@@ -340,7 +338,7 @@ for (const size of AX) {
       return problems
     })
     expect(report).toEqual([])
-    expect(await avatarCollisions(page)).toEqual([])
+    expect(await settingsCollisions(page)).toEqual([])
     // Delete play is still reachable behind the menu.
     await page.getByRole("button", { name: /More options for the .* play/ }).first().scrollIntoViewIfNeeded()
     await page.getByRole("button", { name: /More options for the .* play/ }).first().click()

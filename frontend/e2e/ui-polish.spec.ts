@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { logIn, ANALYTICS_ANSWERED } from "./support"
-import { GAMES, avatarCollisions, mockShelf } from "./ui-fixtures"
+import { GAMES, settingsCollisions, mockShelf } from "./ui-fixtures"
 
 // SP-UI-02: compact Log play sheet and Tonight's pick at 390x844, light and dark.
 const SHOTS = "../docs/screenshots/sp-ui-02"
@@ -153,13 +153,13 @@ test("Log play: score boxes line up with and without a record; date and minutes 
   await page.screenshot({ path: `${SHOTS}/after/log-play-aligned-390-dark.png` })
 })
 
-test("Tonight Fine-tune content lines up with its header", async ({ page }) => {
+test("Tonight More filters content lines up with its header", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await mockPicker(page)
   await page.goto("/tonight")
-  await page.getByText("Fine-tune").click()
-  // SP-UI-03: Fine-tune is a plain row, so its body lines up with the row's own label.
-  const header = await page.getByText("Fine-tune", { exact: true }).boundingBox()
+  await page.getByText("More filters").click()
+  // SP-UI-03: More filters is a plain row, so its body lines up with the row's own label.
+  const header = await page.getByText("More filters", { exact: true }).boundingBox()
   const label = await page.getByText("Pick style").boundingBox()
   expect(Math.abs(label!.x - header!.x)).toBeLessThanOrEqual(2)
   await page.getByText("Pick style").scrollIntoViewIfNeeded()
@@ -212,7 +212,7 @@ async function mockPicker(page: Page) {
 const STAGE = process.env.SP_UI_02_STAGE ?? "after"
 
 for (const scheme of ["light", "dark"] as const) {
-  test(`Tonight: Find a game explains itself, Time step and pick fit without scrolling (${scheme})`, async ({ page }) => {
+  test(`Tonight: Find a game, playing time and the pick fit without scrolling (${scheme})`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" })
     await mockPicker(page)
@@ -226,16 +226,10 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(page.getByText("Choose your player count")).toHaveCount(0)
     }
     await page.getByRole("button", { name: "3 players" }).click()
+    await page.getByRole("group", { name: /Maximum playing time/ }).getByRole("button", { name: "≤ 60" }).click()
+    expect(await inViewport(page, find)).toBe(true)
+    if (STAGE === "after") expect(await settingsCollisions(page)).toEqual([])
     await find.click()
-
-    // Time step: primary action visible without scrolling.
-    await expect(page.getByRole("heading", { name: /How much time/ })).toBeVisible()
-    await page.getByRole("button", { name: /Standard/ }).click()
-    const timeAction = page.getByRole("button", { name: "Find a game" })
-    expect(await inViewport(page, timeAction)).toBe(true)
-    if (STAGE === "after") expect(await avatarCollisions(page)).toEqual([])
-    await page.screenshot({ path: `${SHOTS}/${STAGE}/tonight-time-390-${scheme}.png` })
-    await timeAction.click()
 
     // Tonight's pick: title, details and primary action together.
     const title = page.getByRole("heading", { name: GAMES[0].name })
@@ -246,7 +240,7 @@ for (const scheme of ["light", "dark"] as const) {
       expect(await inViewport(page, action)).toBe(true)
       expect(await inViewport(page, title)).toBe(true)
       await expect(page.locator(".picker-result-score")).toHaveText("Great fit")
-      expect(await avatarCollisions(page)).toEqual([])
+      expect(await settingsCollisions(page)).toEqual([])
     }
     await page.screenshot({ path: `${SHOTS}/${STAGE === "after" ? "checkpoint" : STAGE}/tonight-pick-390-${scheme}.png` })
   })

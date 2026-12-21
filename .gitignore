@@ -43,3 +43,8 @@ docs/test-users.local.md
 
 # Local agent instructions (point at private studio paths)
 AGENTS.md
+
+# Store screenshots with real BoardGameGeek covers (publisher art; see frontend/e2e/app-store-screenshots.spec.ts)
+frontend/e2e/.store-games.json
+docs/screenshots/app-store-covers/
+docs/screenshots/play-store-covers/

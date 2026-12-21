@@ -1,41 +1,33 @@
-/* SP-UI-01: five-tab shell, compact header and Tonight mode control. Loaded last. */
-
-/* Tonight mode control. */
-
-/* Compact header: the avatar sits on the screen's title row instead of above it. */
-.app-top-bar {
-  position: absolute;
-  top: 0;
-  right: 22px;
-  min-height: 0;
-  height: 0;
-  align-items: flex-start;
-  padding: calc(8px + env(safe-area-inset-top)) 0 0;
-  overflow: visible;
-}
-.app-phone { position: relative; }
-/* One fixed avatar spot: every screen's title row keeps 56px clear on the right. */
-.page-transition > .screen > header { padding-right: 56px; }
-/* Centred step titles keep the same clearance on both sides so they stay centred. */
-.app-content .picker-step-screen:not(.player-step-screen) > header { padding-inline: 56px; }
 .app-content { padding-top: calc(4px + env(safe-area-inset-top)); }
 
-/* Keep titles and primary controls clear of the avatar in the title row. */
-
-/* The five tab screens share one title row (SP-UI-04): the same top, a 56px row that centres the title on the avatar,
-   and the same 1.5rem heading, so the title baseline does not move between tabs. */
-.tab-screen { padding-top: 22px; }
+.tab-screen { padding-top: 4px; }
 .tab-screen > header { min-height: 56px; display: flex; flex-direction: column; justify-content: center; text-align: left; }
-.tab-screen > header h1 { margin: 0; font-size: 1.5rem; line-height: 1.15; }
-/* One button switches layout; it shows the layout it will switch to. */
-
-/* Tonight: one spacing rhythm (16px between groups), full-width tappable rows. */
-
-/* The open Fine-tune body keeps the same 16px inset as its header. */
-
-/* Lighter floating tab bar, and room so content clears it. */
-.app-nav { box-shadow: 0 2px 8px var(--color-shadow); }
-
+.tab-screen > header h1 { margin: 0; font-size: 1.875rem; line-height: 1.15; }
+.tab-screen > .tab-action-header {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.tab-action-header .tab-header-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: auto;
+  max-width: 100%;
+  min-height: var(--target-min);
+  padding: 5px 14px;
+  border-block: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.tab-header-action .settings-icon { width: 16px; height: 16px; flex: none; color: currentColor; }
+.tab-header-action .settings-icon svg { display: block; width: 100%; height: 100%; }
 /* Skeleton loaders (static under reduced motion). */
 .skeleton { display: grid; gap: 12px; margin-top: 12px; }
 .skeleton-tile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -47,11 +39,43 @@
 @keyframes skeleton-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
 /* Plays tab. */
-.plays-log-button { width: 100%; min-height: 48px; margin: 2px 0 10px; }
-.plays-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.plays-filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.plays-filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  padding: 4px 12px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.plays-filter-button[aria-expanded="true"],
+.plays-filter-button:hover { background: var(--color-brand-primary-soft); }
+.plays-filter-button .settings-icon { width: 16px; height: 16px; color: var(--color-brand-primary); }
+.plays-filter-button svg { width: 100%; height: 100%; }
+.plays-filter-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  color: var(--color-text-support);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.plays-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 8px; margin-top: var(--space-2); }
+.plays-filters[hidden] { display: none; }
 .plays-search { min-height: 44px; width: 100%; padding: 0 12px; color: var(--color-text-primary); background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-md); font: inherit; }
-.plays-range-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 4px; }
-.plays-count { margin: 0; color: var(--color-text-support); font-size: var(--text-support); }
+.plays-range-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-block: var(--space-2) var(--space-1); }
+.plays-count { margin: 0; color: var(--color-text-support); font-size: 0.9375rem; }
+.plays-count strong { color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
 .plays-month h2 { margin: 18px 0 8px; color: var(--color-text-support); font-family: inherit; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .plays-month ul, .plays-game-picker { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 /* Compact play rows (SP-UI-02): cover opens the game, the row edits the play, Rematch is a small action. */
@@ -63,8 +87,13 @@
 .plays-cover .game-artwork-placeholder { width: 100%; height: 100%; }
 .plays-card-main { flex: 1 1 auto; display: grid; gap: 1px; min-width: 0; min-height: var(--target-min); padding: 0; text-align: left; color: var(--color-text-primary); background: transparent; border: 0; font: inherit; cursor: pointer; }
 .plays-card-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.plays-card-main span { display: -webkit-box; overflow: hidden; color: var(--color-text-support); font-size: 0.8125rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.plays-rematch { flex: none; min-height: var(--target-min); padding: 0 4px; color: var(--color-brand-primary); background: transparent; border: 0; font: inherit; font-size: 0.875rem; font-weight: 800; cursor: pointer; }
+.plays-facts, .plays-result { color: var(--color-text-support); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.plays-result { display: flex; align-items: center; gap: 4px; }
+.plays-result.is-win { color: var(--color-accent-text); }
+.plays-result .settings-icon { width: 1em; height: 1em; flex: none; color: currentColor; }
+.plays-result svg, .plays-rematch svg { display: block; width: 100%; height: 100%; }
+.plays-rematch { display: grid; place-items: center; flex: none; width: var(--target-min); min-height: var(--target-min); padding: 0; color: var(--color-brand-primary); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.plays-rematch .settings-icon { width: 20px; height: 20px; color: currentColor; }
 .plays-state { display: grid; gap: 8px; justify-items: start; padding: 20px 4px; color: var(--color-text-support); }
 .plays-empty-note { margin: 16px 0 0; color: var(--color-text-support); font-size: 0.8125rem; }
 .plays-game-picker button { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px 12px 8px 8px; text-align: left; color: var(--color-text-primary); background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 14px; font: inherit; cursor: pointer; }
@@ -100,8 +129,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .pull-spinner.is-spinning { animation: pull-spin 700ms linear infinite; }
   @keyframes pull-spin { to { transform: rotate(360deg); } }
-  .page-transition { animation: page-in 220ms ease-out both; }
-  @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .page-transition { animation: page-in 110ms ease-out both; }
+  @keyframes page-in { from { opacity: 0.55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 
 /* Dynamic Type: keep my compact controls from splitting words at the AX sizes. */
@@ -112,7 +141,6 @@
   
   
   
-  :root[data-native-ios] .plays-filters { grid-template-columns: 1fr; }
   :root[data-native-ios] .plays-card-main strong, :root[data-native-ios] .plays-card-main span { white-space: normal; }
 }
 
@@ -123,11 +151,3 @@
 .plays-cover .game-artwork-placeholder { display: grid; place-items: center; padding: 0; }
 .plays-cover .game-artwork-placeholder-copy { display: none; }
 .plays-cover .game-artwork-placeholder-mark { transform: scale(0.6); }
-
-/* The account avatar on every tab: a 44pt target with a neutral fill (gold is not an interface colour; SP-UI-04). */
-.app-top-bar .dice-menu-button { width: var(--target-min); height: var(--target-min); }
-.app-top-bar .player-avatar {
-  color: var(--color-text-primary);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-}

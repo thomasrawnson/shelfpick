@@ -18,6 +18,7 @@ import { useLocation } from "react-router-dom"
 import MonthlyRecapPanel from "./insights/MonthlyRecapPanel"
 import YearRecapEntry from "./insights/YearRecapEntry"
 import TrendsPanel from "./stats/TrendsPanel"
+import StatsTitle from "./stats/StatsTitle"
 import { insightHistoryState }
   from "../ui-empty-state"
 import {
@@ -40,7 +41,7 @@ const statsSections: Array<{
 }> = [
   {
     id: "trends",
-    label: "Trends",
+    label: "Overview",
   },
   {
     id: "collection",
@@ -204,7 +205,7 @@ function InsightsView({
   if (loading) {
     return (
       <section className="screen tab-screen insights-screen">
-        <h1>Stats</h1>
+        <StatsTitle />
         <p className="subtitle" role="status">Crunching the numbers...</p>
       </section>
     )
@@ -217,7 +218,7 @@ function InsightsView({
   ) {
     return (
       <section className="screen tab-screen insights-screen">
-        <h1>Stats</h1>
+        <StatsTitle />
 
         <p className="error-message">
           {error}
@@ -246,9 +247,7 @@ function InsightsView({
 
   return (
     <section className="screen tab-screen insights-screen">
-      <header>
-        <h1>Stats</h1>
-      </header>
+      <StatsTitle />
 
 
       <ChoiceGroup

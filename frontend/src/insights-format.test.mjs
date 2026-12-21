@@ -52,6 +52,7 @@ test("Stats player win rate is wins over decided plays, formatted like the playe
 
 test("Insights uses historical scope, accurate labels and recoverable states", async () => {
   const insights = await readFile(new URL("./components/InsightsView.tsx", import.meta.url), "utf8")
+  const title = await readFile(new URL("./components/stats/StatsTitle.tsx", import.meta.url), "utf8")
   const player = await readFile(new URL("./components/players/PlayerProfile.tsx", import.meta.url), "utf8")
 
   assert.match(insights, /historical_played_games_count/)
@@ -59,7 +60,9 @@ test("Insights uses historical scope, accurate labels and recoverable states", a
   assert.match(insights, /Games in history/)
   assert.match(insights, /Favourite game/)
   assert.doesNotMatch(insights, /Most played together|marked winner|>Insights</)
-  assert.match(insights, /<h1>Stats<\/h1>/)
+  assert.match(insights, /<StatsTitle \/>/)
+  assert.match(title, /title = "Stats"/)
+  assert.match(title, /<h1>\{title\}<\/h1>/)
   assert.match(insights, /scope="col">Win rate</)
   assert.match(insights, /Play time not recorded|durationCoverageCopy/)
   assert.match(insights, />\s*Retry\s*</)

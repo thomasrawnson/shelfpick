@@ -13,7 +13,7 @@
   --color-surface: #FFFFFF;
   --color-surface-raised: #EEEAE0;
   --color-text-primary: #1E2A24;
-  --color-text-secondary: #667068;
+  --color-text-secondary: #59635B;
   --color-text-inverse: #FFFFFF;
   --color-border: #D9D5CB;
   --color-success: #3F7655;
@@ -23,7 +23,7 @@
   /* Fixed light field for third-party brand marks designed for white artwork. */
   --color-brand-artwork-surface: #FFFFFF;
   --color-accent-text: #81591F;
-  --color-on-accent: #151816;
+  --color-on-accent: #10291F;
   --color-on-danger: #FFFFFF;
   --color-overlay: rgb(0 0 0 / 60%);
   --color-shadow: rgb(0 0 0 / 10%);
@@ -106,26 +106,26 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-brand-primary: #70A889;
-  --color-brand-primary-hover: #86B99C;
-  --color-brand-primary-soft: #26382E;
-  --color-brand-accent: #E3AD55;
-  --color-brand-accent-hover: #EDBC6E;
+  --color-brand-primary: #95DCAF;
+  --color-brand-primary-hover: #ADE7C3;
+  --color-brand-primary-soft: #29533E;
+  --color-brand-accent: #D9B675;
+  --color-brand-accent-hover: #E6C88E;
   --color-brand-accent-soft: #403522;
-  --color-bg: #151816;
-  --color-surface: #202521;
-  --color-surface-raised: #29302B;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #B8C1BA;
-  --color-text-inverse: #151816;
-  --color-border: #39413B;
+  --color-bg: #10291F;
+  --color-surface: #163427;
+  --color-surface-raised: #1C3C2E;
+  --color-text-primary: #F5F1E7;
+  --color-text-secondary: #A9BEB2;
+  --color-text-inverse: #10291F;
+  --color-border: #426654;
   --color-success: #68A77C;
   --color-warning: #DDB15B;
   --color-danger: #DF746A;
   --color-info: #6FA1AF;
-  --color-accent-text: #E3AD55;
-  --color-on-accent: #151816;
-  --color-on-danger: #151816;
+  --color-accent-text: #D9B675;
+  --color-on-accent: #10291F;
+  --color-on-danger: #10291F;
   --color-shadow: rgb(0 0 0 / 24%);
 }
 

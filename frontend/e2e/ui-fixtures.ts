@@ -81,36 +81,36 @@ function historyFor(index: number) {
   return { bgg_id: 1000 + index, play_count: count, last_played_at: LAST_PLAYED[index], average_players: 3, average_duration_minutes: 45, recent_plays: recent }
 }
 
-export async function mockShelf(page: Page) {
-  await page.route(/\/games(\?.*)?$/, route => route.fulfill({ json: GAMES }))
+export async function mockShelf(page: Page, games: typeof GAMES = GAMES) {
+  await page.route(/\/games(\?.*)?$/, route => route.fulfill({ json: games }))
   await page.route("**/collection/stats**", route => route.fulfill({
-    json: GAMES.map((game, index) => ({ bgg_id: game.bgg_id, play_count: PLAY_COUNTS[index], last_played_at: LAST_PLAYED[index] })),
+    json: games.map((game, index) => ({ bgg_id: game.bgg_id, play_count: PLAY_COUNTS[index], last_played_at: LAST_PLAYED[index] })),
   }))
   await page.route(/\/plays\?/, route => {
-    const plays = GAMES.flatMap((_, index) => historyFor(index).recent_plays.map(play => ({ ...play, bgg_id: 1000 + index })))
+    const plays = games.flatMap((_, index) => historyFor(index).recent_plays.map(play => ({ ...play, bgg_id: games[index].bgg_id })))
     return route.fulfill({ json: { total: plays.length, plays } })
   })
 }
 
 // Discover feed with enough cards to scroll, for layout checks.
-export async function mockDiscover(page: Page) {
-  const recommendations = GAMES.map((game, index) => ({
+export async function mockDiscover(page: Page, games: typeof GAMES = GAMES) {
+  const recommendations = games.map((game, index) => ({
     game: { ...game, owned: false }, score: 90 - index * 4, reasons: ["Popular this week", "Plays well at 3"],
     wishlisted: index === 1, source_rank: index + 1, section: null,
   }))
   await page.route(/\/discover\?/, route => route.fulfill({ json: recommendations }))
 }
 
-// Controls and headings whose box meets the avatar's box.
-export function avatarCollisions(page: Page) {
+// Controls and headings whose box meets the Stats Settings link.
+export function settingsCollisions(page: Page) {
   return page.evaluate(() => {
-    const avatar = document.querySelector(".app-top-bar .dice-menu-button")
-    if (!avatar) return ["no avatar"]
-    const a = avatar.getBoundingClientRect()
+    const settings = document.querySelector(".stats-settings-link")
+    if (!settings) return []
+    const a = settings.getBoundingClientRect()
     const meets = (b: DOMRect) => b.width > 0 && b.height > 0 && b.left < a.right && b.right > a.left && b.top < a.bottom && b.bottom > a.top
     return Array.from(document.querySelectorAll<HTMLElement>(".app-content :is(button, a[href], input, select, h1, h2, [role=tab])"))
       .filter((element) => {
-        if (getComputedStyle(element).visibility === "hidden") return false
+        if (element === settings || getComputedStyle(element).visibility === "hidden") return false
         // Headings are measured by their text, not their full-width block.
         if (/^H[12]$/.test(element.tagName)) {
           const range = document.createRange()

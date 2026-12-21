@@ -1,3 +1,4 @@
+import SettingsIcon from "./ui/SettingsIcon"
 import RetryNotice from "./ui/RetryNotice"
 import {
   useCallback,
@@ -638,15 +639,12 @@ function CollectionView({
                 game.bgg_id,
               )
 
-            const playCount =
-              stats?.play_count
-              ?? 0
+            const playCount = stats?.play_count
 
             if (
               playFilter
                 === "played"
-              && playCount
-                === 0
+              && !(playCount && playCount > 0)
             ) {
               return false
             }
@@ -654,8 +652,7 @@ function CollectionView({
             if (
               playFilter
                 === "never"
-              && playCount
-                > 0
+              && playCount !== 0
             ) {
               return false
             }
@@ -993,27 +990,25 @@ function CollectionView({
   return (
     <section className="screen tab-screen collection-screen">
       <PullIndicator {...pull} />
-      <header>
-        <h1>Shelf</h1>
-      </header>
-
-      <div className="shelf-count-row">
-        <p className="shelf-count">
-          {games.length} {games.length === 1 ? "game" : "games"}
-        </p>
-
+      <header className="tab-action-header">
+        <div className="shelf-heading">
+          <h1>Shelf</h1>
+          {!loading && !error && <p className="shelf-count">
+            {games.length} {games.length === 1 ? "game" : "games"}
+          </p>}
+        </div>
         {games.length > 0 && !addingGame && <button
           ref={addGameButtonRef}
           type="button"
-          className="text-action"
+          className="primary-button tab-header-action"
           aria-expanded="false"
           aria-controls="add-game-panel"
           data-add-game-trigger
           onClick={openAddGame}
         >
-          Add game
+          <SettingsIcon name="plus" /> Add game
         </button>}
-      </div>
+      </header>
 
       {sectionTabs}
       <SavedCopyNotice names={["games", "collection-stats"]} what="your shelf" />

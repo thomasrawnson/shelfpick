@@ -104,13 +104,13 @@ test("comparison distinguishes Pro gates and free phone voting", () => {
   assert.doesNotMatch(markup, /Free by policy; ranked source is currently blocked/)
 })
 
-test("V1 Discover and plan comparison omit Top 100 without changing Hot or For You", () => {
+test("V1 Discover and plan comparison omit Top 100 with Trending and For You", () => {
   const discover = renderToStaticMarkup(React.createElement(DiscoverView, {
     personalized: false, onViewWishlist: () => {}, onUnlockPro: () => {}, onPersonalize: () => {},
   }))
   const comparison = render(ProComparisonView, { user })
   assert.doesNotMatch(discover, />Top 100</)
-  assert.match(discover, /aria-pressed="true"[^>]*>Hot<\/button>/)
+  assert.match(discover, /aria-pressed="true"[^>]*>Trending<\/button>/)
   assert.match(discover, /aria-pressed="false"[^>]*>For You/)
   assert.doesNotMatch(comparison, /Discover Top 100/)
 })

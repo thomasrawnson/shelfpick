@@ -1,6 +1,6 @@
 import { plural } from "../../stats-model"
 
-export type BarDatum = { key: string; label: string; fullLabel: string; value: number }
+export type BarDatum = { key: string; label: string; fullLabel: string; value: number; highlighted?: boolean }
 
 type Props = {
   title: string
@@ -47,7 +47,7 @@ export default function BarChart({ title, summary, data, unit, labelEvery = 1, v
           const height = datum.value === 0 ? 0 : Math.max(2, y(0) - y(datum.value))
           return (
             <g key={datum.key}>
-              <rect className="stats-chart-bar" x={x} y={y(0) - height} width={barWidth} height={height} rx={2}>
+              <rect className={datum.highlighted ? "stats-chart-bar is-highlighted" : "stats-chart-bar"} x={x} y={y(0) - height} width={barWidth} height={height} rx={2}>
                 <title>{`${datum.fullLabel}: ${plural(datum.value, unit)}`}</title>
               </rect>
               {index % labelEvery === 0 && (

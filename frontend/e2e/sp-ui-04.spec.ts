@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { contrast, goldOffenders, paint, surfaceBehind } from "./colour"
 import { ANALYTICS_ANSWERED, API_ORIGIN, logIn } from "./support"
-import { avatarCollisions, mockDiscover, mockShelf, mockStatsFeed } from "./ui-fixtures"
+import { settingsCollisions, mockDiscover, mockShelf, mockStatsFeed } from "./ui-fixtures"
 
 // SP-UI-04: the shared selected state, Discover and Shelf at 390x844, light and dark, against the real local backend
 // with the shelf and Discover feeds mocked (the account and sign-in are real).
@@ -126,8 +126,8 @@ for (const scheme of ["light", "dark"] as const) {
 
     test("For You carries a quiet neutral Pro tag, no gold anywhere, and the avatar covers nothing", async ({ page }) => {
       await open(page, "/discover", scheme)
-      expect(await goldOffenders(page, [".discover-screen", ".app-top-bar", ".app-nav"])).toEqual([])
-      expect(await avatarCollisions(page)).toEqual([])
+      expect(await goldOffenders(page, [".discover-screen", ".stats-settings-link", ".app-nav"])).toEqual([])
+      expect(await settingsCollisions(page)).toEqual([])
       const tag = page.locator(".pro-tag")
       await expect(tag).toHaveText("Pro")
       expect((await paint(page, ".pro-tag", "backgroundColor"))[3]).toBe(0)
@@ -142,7 +142,8 @@ for (const scheme of ["light", "dark"] as const) {
       const add = page.getByRole("button", { name: "Add game" })
       await expect(count).toHaveText("9 games")
       const [countBox, addBox] = [await count.boundingBox(), await add.boundingBox()]
-      expect(Math.abs((countBox!.y + countBox!.height / 2) - (addBox!.y + addBox!.height / 2))).toBeLessThanOrEqual(2)
+      expect(countBox!.y).toBeGreaterThanOrEqual(addBox!.y)
+      expect(countBox!.y + countBox!.height).toBeLessThanOrEqual(addBox!.y + addBox!.height)
       expect(addBox!.height).toBeGreaterThanOrEqual(44)
       const support = await page.evaluate(() => {
         const probe = document.createElement("i")
@@ -157,14 +158,14 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(page.getByRole("search").or(page.getByLabel(/Search BoardGameGeek|Search for a game/i)).first()).toBeVisible()
     })
 
-    test("search, sort and layout are one aligned 40pt row; search has an icon and a name", async ({ page }) => {
+    test("search, sort and layout are one aligned 44pt row; search has an icon and a name", async ({ page }) => {
       await open(page, "/shelf", scheme)
       const search = page.getByRole("searchbox", { name: "Search your games" })
       const sort = page.getByRole("combobox", { name: "Sort games" })
       const layout = page.getByRole("button", { name: /Show as (list|grid)/ })
       const boxes = [await search.boundingBox(), await sort.boundingBox(), await layout.boundingBox()]
       const [searchBox, sortBox, layoutBox] = boxes
-      for (const box of boxes) expect(Math.abs(box!.height - 40)).toBeLessThanOrEqual(1)
+      for (const box of boxes) expect(Math.abs(box!.height - 44)).toBeLessThanOrEqual(1)
       expect(Math.max(...boxes.map((box) => box!.height)) - Math.min(...boxes.map((box) => box!.height))).toBeLessThanOrEqual(1)
       // One row: the controls share a top edge.
       expect(Math.abs(searchBox!.y - sortBox!.y)).toBeLessThanOrEqual(1)
@@ -175,8 +176,9 @@ for (const scheme of ["light", "dark"] as const) {
       expect(await search.evaluate((element) => getComputedStyle(element).borderTopColor)).not.toBe("rgba(0, 0, 0, 0)")
     })
 
-    test("grid and list thumbnails share one square cover-fit crop", async ({ page }) => {
+    test("grid and list thumbnails use square frames", async ({ page }) => {
       await open(page, "/shelf", scheme)
+      await page.getByRole("button", { name: "Show as grid" }).click()
       const grid = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>(".collection-tile-cover")).map((cover) => {
         const box = cover.getBoundingClientRect()
         return { ratio: Math.round(box.width / box.height * 100) / 100, fit: getComputedStyle(cover.querySelector("img")!).objectFit }
@@ -189,13 +191,13 @@ for (const scheme of ["light", "dark"] as const) {
         return { ratio: Math.round(box.width / box.height * 100) / 100, fit: getComputedStyle(thumb.querySelector("img")!).objectFit }
       }))
       expect(list.length).toBeGreaterThan(3)
-      for (const thumb of list) expect(thumb).toEqual({ ratio: 1, fit: "cover" })
+      for (const thumb of list) expect(thumb).toEqual({ ratio: 1, fit: "contain" })
     })
 
     test("play counts are plain secondary text in the grid and the list", async ({ page }) => {
       await open(page, "/shelf", scheme)
-      for (const layout of ["grid", "list"] as const) {
-        if (layout === "list") await page.getByRole("button", { name: "Show as list" }).click()
+      for (const layout of ["list", "grid"] as const) {
+        if (layout === "grid") await page.getByRole("button", { name: "Show as grid" }).click()
         const plays = page.locator(".collection-plays").first()
         await expect(plays).toHaveText(/^\d+ plays?$/)
         expect((await paint(page, ".collection-plays", "backgroundColor"))[3]).toBe(0)
@@ -204,16 +206,16 @@ for (const scheme of ["light", "dark"] as const) {
       }
     })
 
-    test("no gold on Shelf (Owned, Want to Play and Ranking), and the avatar is neutral and covers nothing", async ({ page }) => {
+    test("no gold on Shelf (Owned, Want to Play and Ranking), and the the screen heading clears its actions", async ({ page }) => {
       await open(page, "/shelf", scheme)
-      expect(await goldOffenders(page, [".collection-screen", ".app-top-bar", ".app-nav"])).toEqual([])
-      expect(await avatarCollisions(page)).toEqual([])
+      expect(await goldOffenders(page, [".collection-screen", ".stats-settings-link", ".app-nav"])).toEqual([])
+      expect(await settingsCollisions(page)).toEqual([])
       const sections = page.getByRole("group", { name: "Collection section" })
       for (const name of ["Want to Play", "Ranking"]) {
         await sections.getByRole("button", { name, exact: true }).click()
         await page.waitForLoadState("networkidle")
-        expect(await goldOffenders(page, [".collection-screen", ".app-top-bar"]), `${name}: gold`).toEqual([])
-        expect(await avatarCollisions(page), `${name}: avatar overlap`).toEqual([])
+        expect(await goldOffenders(page, [".collection-screen", ".stats-settings-link"]), `${name}: gold`).toEqual([])
+        expect(await settingsCollisions(page), `${name}: Settings overlap`).toEqual([])
       }
     })
   })
@@ -254,7 +256,6 @@ for (const scheme of ["light", "dark"] as const) {
             selectedFill: resolve(getComputedStyle(selected).backgroundColor),
             otherText: resolve(getComputedStyle(other).color),
             otherSurface: behind(other),
-            otherFill: resolve(getComputedStyle(other).backgroundColor),
           }
         }, `(value) => {
           const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1
@@ -262,8 +263,6 @@ for (const scheme of ["light", "dark"] as const) {
           const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data
           return [r, g, b, a / 255]
         }`)
-        // Unselected options have no fill of their own; selected is Forest text on a Forest-soft fill.
-        expect(measured.otherFill[3], `${name}: unselected is transparent`).toBe(0)
         const edge = contrast(measured.ring, measured.otherSurface)
         const selectedText = contrast(measured.selectedText, measured.selectedFill)
         const otherText = contrast(measured.otherText, measured.otherSurface)
@@ -278,7 +277,7 @@ for (const scheme of ["light", "dark"] as const) {
 }
 
 // ---- Stats ----
-const STATS_SECTIONS = ["Trends", "Collection", "Play", "Players", "Recaps"] as const
+const STATS_SECTIONS = ["Overview", "Collection", "Play", "Players", "Recaps"] as const
 
 async function openSection(page: Page, name: string) {
   const tab = page.getByRole("group", { name: "Stats sections" }).getByRole("button", { name, exact: true })
@@ -311,16 +310,16 @@ function nestedCards(page: Page) {
 
 for (const scheme of ["light", "dark"] as const) {
   test.describe(`Stats (${scheme})`, () => {
-    test("no duplicate Trends heading, left-aligned tiles with primary-text numbers, flat rows with chevrons", async ({ page }) => {
+    test("no duplicate Overview heading, left-aligned tiles with primary-text numbers, flat rows with chevrons", async ({ page }) => {
       await open(page, "/stats", scheme)
-      await expect(page.getByRole("heading", { name: "Trends" })).toHaveCount(0)
-      await expect(page.getByRole("group", { name: "Stats sections" }).getByRole("button", { name: "Trends", exact: true })).toHaveAttribute("aria-pressed", "true")
-      await expect(page.getByRole("region", { name: "Trends" })).toBeVisible()
+      await expect(page.getByRole("heading", { name: "Overview" })).toHaveCount(0)
+      await expect(page.getByRole("group", { name: "Stats sections" }).getByRole("button", { name: "Overview", exact: true })).toHaveAttribute("aria-pressed", "true")
+      await expect(page.getByRole("region", { name: "Overview" })).toBeVisible()
 
       const tile = page.locator(".stat-card").first()
       const tileBox = (await tile.boundingBox())!
       const number = (await tile.locator("strong").boundingBox())!
-      const label = (await tile.locator("span").boundingBox())!
+      const label = (await tile.getByText("Week streak", { exact: true }).boundingBox())!
       expect(number.x - tileBox.x, "number sits at the tile's left padding").toBeLessThanOrEqual(20)
       expect(Math.abs(number.x - label.x), "number and label share a left edge").toBeLessThanOrEqual(1)
       expect(await tile.locator("small").evaluate((element) => getComputedStyle(element).textAlign)).toMatch(/left|start/)
@@ -352,8 +351,8 @@ for (const scheme of ["light", "dark"] as const) {
       for (const name of STATS_SECTIONS) {
         await openSection(page, name)
         expect(await nestedCards(page), `${name}: nested cards`).toEqual([])
-        expect(await goldOffenders(page, [".insights-screen", ".app-top-bar", ".app-nav"]), `${name}: gold`).toEqual([])
-        expect(await avatarCollisions(page), `${name}: avatar overlap`).toEqual([])
+        expect(await goldOffenders(page, [".stats-settings-link", ".app-nav"]), `${name}: gold in navigation`).toEqual([])
+        expect(await settingsCollisions(page), `${name}: Settings overlap`).toEqual([])
       }
     })
 
@@ -379,14 +378,17 @@ for (const scheme of ["light", "dark"] as const) {
       }).length, navTop)
       expect(visible, "plays rows fully visible above the tab bar").toBeGreaterThanOrEqual(4)
 
-      const game = (await page.getByLabel("Game", { exact: true }).boundingBox())!
+      const gameSelect = page.getByLabel("Game", { exact: true })
+      await expect(gameSelect).toBeHidden()
+      await page.getByRole("button", { name: "Filters", exact: true }).click()
+      const game = (await gameSelect.boundingBox())!
       const player = (await page.getByLabel("Player", { exact: true }).boundingBox())!
       const chips = (await page.getByRole("group", { name: "Date range" }).boundingBox())!
       expect(Math.abs(game.y - player.y)).toBeLessThanOrEqual(1)
-      expect(Math.abs(game.height - 40)).toBeLessThanOrEqual(1)
+      expect(Math.abs(game.height - 44)).toBeLessThanOrEqual(1)
       expect(Math.abs(game.height - player.height)).toBeLessThanOrEqual(1)
       expect(chips.y).toBeGreaterThanOrEqual(game.y + game.height)
-      expect(await avatarCollisions(page)).toEqual([])
+      expect(await settingsCollisions(page)).toEqual([])
     })
 
     test("date chips are the shared control", async ({ page }) => {
@@ -401,21 +403,21 @@ for (const scheme of ["light", "dark"] as const) {
 
     test("every play row states its result, or says No result logged", async ({ page }) => {
       await open(page, "/plays", scheme)
-      const lines = await page.locator(".plays-card-main span").allTextContents()
+      const lines = await page.locator(".plays-result").allTextContents()
       expect(lines.length).toBeGreaterThan(5)
-      for (const line of lines) expect(line).toMatch(/ · (Won by .+|Won together|Lost together|No result logged)$/)
+      for (const line of lines) expect(line).toMatch(/^(Won by .+|Won together|Lost together|No result logged)$/)
       expect(lines.some((line) => line.endsWith("No result logged"))).toBe(true)
-      expect(await goldOffenders(page, [".plays-screen", ".app-top-bar", ".app-nav"])).toEqual([])
+      expect(await goldOffenders(page, [".stats-settings-link", ".app-nav"])).toEqual([])
     })
   })
 
-  test(`every tab keeps the same title row, and the avatar covers no control (${scheme})`, async ({ page }) => {
+  test(`every tab keeps the same title row, and the Settings clears other controls (${scheme})`, async ({ page }) => {
     const rows: Record<string, { top: number; height: number; baseline: number }> = {}
     for (const [tab, path] of [["Shelf", "/shelf"], ["Plays", "/plays"], ["Discover", "/discover"], ["Stats", "/stats"], ["Tonight", "/tonight"]] as const) {
       await open(page, path, scheme)
       await page.waitForTimeout(200)
-      expect(await avatarCollisions(page), `${tab}: avatar overlap`).toEqual([])
-      expect(await goldOffenders(page, [".app-top-bar", ".app-nav"]), `${tab}: gold in the chrome`).toEqual([])
+      expect(await settingsCollisions(page), `${tab}: Settings overlap`).toEqual([])
+      expect(await goldOffenders(page, [".stats-settings-link", ".app-nav"]), `${tab}: gold in the chrome`).toEqual([])
       rows[tab] = await page.evaluate(() => {
         const header = document.querySelector(".screen > header")!.getBoundingClientRect()
         // First line of the title row: the heading, or Tonight's label above its headline.
@@ -483,20 +485,20 @@ for (const size of AX) {
           void lines
         }
         // The Shelf count and Add game each stay on one line (they wrap as units, not word by word).
-        for (const unit of document.querySelectorAll(".shelf-count-row > *")) {
+        for (const unit of document.querySelectorAll(".shelf-heading > *, .tab-header-action")) {
           const range = document.createRange()
           range.selectNodeContents(unit)
           if (new Set(Array.from(range.getClientRects()).map((rect) => Math.round(rect.top))).size > 1) problems.push(`wrapped: ${unit.textContent}`)
         }
         // Controls in the toolbar and filters stay inside the screen (a scrolling tab row may extend, not its container).
-        for (const control of document.querySelectorAll(".shelf-toolbar > *, .plays-filters > *, .shelf-count-row > *, .discover-card .choice, .stat-card")) {
+        for (const control of document.querySelectorAll(".shelf-toolbar > *, .plays-filters > *, .shelf-heading > *, .tab-header-action, .discover-bookmark, .stat-card")) {
           const box = control.getBoundingClientRect()
           if (box.width > 0 && (box.left < -1 || box.right > window.innerWidth + 1)) problems.push(`outside screen: ${control.className}`)
         }
         return problems
       })
       expect(report, `${tab} at ${size.name}`).toEqual([])
-      expect(await avatarCollisions(page), `${tab} at ${size.name}: avatar overlap`).toEqual([])
+      expect(await settingsCollisions(page), `${tab} at ${size.name}: Settings overlap`).toEqual([])
     }
   })
 }

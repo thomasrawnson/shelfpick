@@ -2,14 +2,14 @@ import type { ShelfLayout } from "./components/collection/CollectionGameList"
 
 const STORAGE_KEY = "shelfpick-shelf-layout"
 
-// Grid with covers is the default; the choice is remembered on this device only.
+// The compact list is the default; the choice is remembered on this device only.
 export function readShelfLayout(
   storage: Pick<Storage, "getItem"> | null = safeStorage(),
 ): ShelfLayout {
   try {
-    return storage?.getItem(STORAGE_KEY) === "list" ? "list" : "grid"
+    return storage?.getItem(STORAGE_KEY) === "grid" ? "grid" : "list"
   } catch {
-    return "grid"
+    return "list"
   }
 }
 

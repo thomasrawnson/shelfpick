@@ -75,9 +75,7 @@ async function checkPick(page: Page, label: string) {
 async function openPick(page: Page) {
   await page.goto("/tonight")
   await page.getByRole("button", { name: "3 players" }).click()
-  await page.getByRole("button", { name: "Find a game" }).click()
-  await expect(page.getByRole("heading", { name: /How much time/ })).toBeVisible()
-  await page.getByRole("button", { name: /Standard/ }).click()
+  await page.getByRole("group", { name: /Maximum playing time/ }).getByRole("button", { name: "≤ 60" }).click()
   await page.getByRole("button", { name: "Find a game" }).click()
   await expect(page.locator(".picker-result-card")).toBeVisible()
 }

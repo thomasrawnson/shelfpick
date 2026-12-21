@@ -54,6 +54,17 @@ Always run through bundler: `bundle exec fastlane ios <lane> ...`
   `SHELFPICK_SIGNING_CERT` to the certificate's SHA-1 for that run. macOS may show a keychain prompt on export, sometimes behind other windows;
   choose Always Allow. The export step waits (it once waited over two hours) until it is answered.
 
+## Store screenshots and keywords (`fastlane/store_listing.rb`)
+
+Not a lane: plain Ruby on spaceship, same API key file. Dry run by default; add `go` to apply. It never submits for review.
+
+```bash
+bundle exec ruby fastlane/store_listing.rb default   # editable version: 6.1-inch screenshots + keyword field
+bundle exec ruby fastlane/store_listing.rb pages     # three custom product pages as drafts
+```
+
+`default` refuses when no version is editable. `STORE_SHOTS_DIR` picks the image set (default `docs/screenshots/app-store-next`). Custom page keywords and submission stay in App Store Connect. Plan: `docs/marketing/custom-product-pages.md`.
+
 ## Not covered (still manual or separate)
 
 Submitting for review, release notes and screenshots, pricing, subscription/IAP setup, App Privacy answers, and

@@ -1842,14 +1842,6 @@
   transition: transform 160ms ease;
 }
 
-.dice-menu-button:hover .settings-icon {
-  transform: scale(1.08);
-}
-
-.dice-menu-button:active .settings-icon {
-  transform: scale(0.94);
-}
-
 /* =========================================================
    Reveal polish: match badge, headline, roll and swipe
    ========================================================= */
@@ -2235,14 +2227,6 @@
    ========================================================= */
 
 /* Settings target and icon. */
-.dice-menu-button {
-  width: var(--target-min);
-  height: var(--target-min);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .settings-icon {
   width: 24px;
   height: 24px;
@@ -2250,15 +2234,6 @@
   transition:
     transform 170ms ease,
     filter 170ms ease;
-}
-
-.dice-menu-button:hover .settings-icon {
-  transform: translateY(-1px) scale(1.06);
-  filter: drop-shadow(0 2px 3px var(--color-shadow));
-}
-
-.dice-menu-button:active .settings-icon {
-  transform: translateY(2px) scale(0.94);
 }
 
 .picker-result-card {
@@ -2361,37 +2336,12 @@
    Reveal polish v6: balanced actions and aligned top controls
    ========================================================= */
 
-/* Settings and Share use the same circular control language. */
-.dice-menu-button {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  color: var(--sp-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  box-shadow: 0 6px 18px var(--color-shadow);
-}
-
 .settings-icon {
   width: 22px;
   height: 22px;
 }
 
-.dice-menu-button:hover {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-}
-
-.dice-menu-button:hover .settings-icon {
-  transform: translateY(-1px) scale(1.05);
-}
-
-.dice-menu-button:active .settings-icon {
-  transform: translateY(2px) scale(0.94);
-}
-
-/* Match the vertical position of the share control to Settings. */
+/* Position the share button above the result. */
 .picker-share-icon-button {
   top: -52px;
   right: 0;
