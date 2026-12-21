@@ -70,3 +70,136 @@ test("rematch keeps players, teams, type and location but no results", () => {
     teams: ["Red", "Blue"],
   })
 })
+
+// --- Results summary (SP-PLAY-POLISH-01) ---
+
+let nextId = 1
+const played = (outcome_type, participants, extra = {}) => ({
+  id: nextId++,
+  played_at: "2026-12-01T12:00:00Z",
+  player_count: participants.length,
+  duration_minutes: null,
+  location: null,
+  source: "manual",
+  outcome_type,
+  coop_result: null,
+  ...extra,
+  participants: participants.map(([name, score, is_winner = false, more = {}], index) => ({
+    id: index + 1, name, score, is_winner, outcome: is_winner ? "win" : "loss", team: null, rank: null, role: null, ...more,
+  })),
+})
+const badges = (summary) => Object.fromEntries(summary.rows.map((row) => [row.name, row.badge]))
+
+test("first-ever play: the top scorer gets Top score and everyone else a personal best", () => {
+  const play = played("competitive", [["Dad", 30], ["Mum", 51], ["Sister", 50], ["Tom", 64, true]])
+  const summary = results.playSummary(play, "highest", [play])
+  assert.equal(summary.headline, "Tom won")
+  assert.deepEqual(badges(summary), { Dad: "personal", Mum: "personal", Sister: "personal", Tom: "top" })
+  assert.equal(summary.group.plays, 1)
+  assert.deepEqual(summary.group.players.find((player) => player.name === "Tom"), { name: "Tom", wins: 1, average: 64, best: 64 })
+})
+
+test("highest wins: only beaten scores are bests, and Top score needs the account record", () => {
+  const before = played("competitive", [["Ann", 40, true], ["Ben", 30], ["Cat", 20], ["Dan", 35]])
+  const play = played("competitive", [["Ann", 38], ["Ben", 39], ["Cat", 41, true], ["Dan", 35]], { })
+  play.participants.forEach((participant, index) => { participant.rank = [3, 2, 1, 4][index] })
+  const summary = results.playSummary(play, "highest", [play, before])
+  assert.deepEqual(summary.rows.map((row) => row.name), ["Cat", "Ben", "Ann", "Dan"])
+  assert.deepEqual(summary.rows.map((row) => row.place), [1, 2, 3, 4])
+  assert.deepEqual(badges(summary), { Cat: "top", Ben: "personal", Ann: null, Dan: null })
+})
+
+test("lowest wins: best means lowest", () => {
+  const before = played("competitive", [["Ann", 12, true], ["Ben", 20]])
+  const play = played("competitive", [["Ann", 15], ["Ben", 11, true]])
+  const summary = results.playSummary(play, "lowest", [before, play])
+  assert.deepEqual(summary.rows.map((row) => row.name), ["Ben", "Ann"])
+  assert.deepEqual(badges(summary), { Ben: "top", Ann: null })
+  assert.equal(summary.group.players.find((player) => player.name === "Ben").best, 11)
+})
+
+test("ties: equalling an earlier best is not a new one; players tied for a new record share Top score", () => {
+  const before = played("competitive", [["Ann", 40, true], ["Ben", 30]])
+  const equal = played("competitive", [["Ann", 40, true], ["Ben", 25]])
+  assert.deepEqual(badges(results.playSummary(equal, "highest", [before, equal])), { Ann: null, Ben: null })
+  const record = played("competitive", [["Ann", 45, true], ["Ben", 45, true]])
+  const summary = results.playSummary(record, "highest", [before, record])
+  assert.equal(summary.headline, "Ann and Ben shared the win")
+  assert.deepEqual(badges(summary), { Ann: "top", Ben: "top" })
+})
+
+test("co-operative plays get the group result and no score marks", () => {
+  const before = played("cooperative", [["Ann", 10, true], ["Ben", 10, true]], { coop_result: "won" })
+  const play = played("cooperative", [["Ann", 14, false], ["Ben", 14, false]], { coop_result: "lost" })
+  const summary = results.playSummary(play, "highest", [before, play])
+  assert.equal(summary.headline, "The group lost")
+  assert.deepEqual(badges(summary), { Ann: null, Ben: null })
+  assert.equal(summary.group.plays, 2)
+  assert.equal(summary.group.players[0].wins, 1)
+})
+
+test("plain scores against other kinds: a team play's scores never count for a competitive best", () => {
+  const team = played("team", [["Ann", 90, true, { team: "Red" }], ["Ben", 10, false, { team: "Blue" }]])
+  const play = played("competitive", [["Ann", 50, true], ["Ben", 40]])
+  const summary = results.playSummary(play, "highest", [team, play])
+  assert.deepEqual(badges(summary), { Ann: "top", Ben: "personal" })
+  assert.equal(summary.group.plays, 1)
+  assert.equal(results.playSummary(team, "highest", [team]).headline, "Red won")
+})
+
+test("plays without scores show the result and order but no marks or averages", () => {
+  const play = played("competitive", [["Ann", null], ["Ben", null, true]])
+  const summary = results.playSummary(play, "highest", [play])
+  assert.deepEqual(summary.rows.map((row) => row.name), ["Ben", "Ann"])
+  assert.deepEqual(badges(summary), { Ann: null, Ben: null })
+  assert.deepEqual(summary.group.players.map((player) => [player.wins, player.average, player.best]), [[1, null, null], [0, null, null]])
+})
+
+test("group figures use only this exact group of names, matched without case or spacing", () => {
+  const sameGroup = played("competitive", [["tom ", 20, true], ["MUM", 10]])
+  const otherGroup = played("competitive", [["Tom", 99, true], ["Mum", 1], ["Dad", 5]])
+  const play = played("competitive", [["Tom", 30, true], ["Mum", 25]])
+  const summary = results.playSummary(play, "highest", [otherGroup, sameGroup, play])
+  assert.equal(summary.group.plays, 2)
+  assert.deepEqual(summary.group.players, [
+    { name: "Tom", wins: 2, average: 25, best: 30 },
+    { name: "Mum", wins: 0, average: 17.5, best: 25 },
+  ])
+  // Tom's 99 in the bigger group still holds the game's top score.
+  assert.deepEqual(badges(summary), { Tom: null, Mum: "personal" })
+})
+
+test("a player renamed between plays starts fresh under the new name", () => {
+  const before = played("competitive", [["Mom", 60, true], ["Tom", 30]])
+  const play = played("competitive", [["Mum", 40, true], ["Tom", 35]])
+  const summary = results.playSummary(play, "highest", [before, play])
+  assert.deepEqual(badges(summary), { Mum: "personal", Tom: "personal" })
+  assert.equal(summary.group.plays, 1)
+})
+
+test("without the account's plays, the summary keeps places and scores but hides stats", () => {
+  const play = { outcome_type: "competitive", coop_result: null, participants: [
+    { name: "Ann", score: 3, is_winner: false, rank: 2 }, { name: "Ben", score: 9, is_winner: true, rank: 1 },
+  ] }
+  const summary = results.playSummary(play, "highest", null)
+  assert.equal(summary.statsShown, false)
+  assert.equal(summary.group, null)
+  assert.deepEqual(summary.rows.map((row) => [row.name, row.place, row.score, row.badge]), [["Ben", 1, 9, null], ["Ann", 2, 3, null]])
+})
+
+test("solo plays name the player and get no group table", () => {
+  const before = played("solo", [["Ann", 50]], { coop_result: "won" })
+  const play = played("solo", [["Ann", 70]], { coop_result: "won" })
+  const summary = results.playSummary(play, "highest", [before, play])
+  assert.equal(summary.headline, "Ann won")
+  assert.deepEqual(badges(summary), { Ann: "top" })
+  assert.equal(summary.group, null)
+})
+
+test("summary history needs the saved play and a complete list", () => {
+  const play = played("competitive", [["Ann", 1]])
+  assert.equal(results.summaryHistory({ play_count: 1, recent_plays: [play] }, play.id).length, 1)
+  assert.equal(results.summaryHistory({ play_count: 2, recent_plays: [play] }, play.id), null)
+  assert.equal(results.summaryHistory({ play_count: 1, recent_plays: [play] }, play.id + 1000), null)
+  assert.equal(results.summaryHistory(null, play.id), null)
+})

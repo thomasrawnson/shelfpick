@@ -12,7 +12,6 @@ import { requestReviewAfterPlaySaved } from "../../review-prompt"
 import {
   addGameToCollection,
   getGameHistory,
-  getLatestPlay,
   getPlayers,
   getScoresheet,
   getScoresheets,
@@ -50,20 +49,29 @@ import {
   emptyDraft,
   finishingOrder,
   inferScoreDirection,
+  playSummary,
   playerBestFor,
   recordContext,
   resolveCompetitive,
+  summaryHistory,
   type PlayPrefill,
   type PlayerDraft,
+  type PlaySummary,
   type ScoreDirection,
+  type SummaryPlay,
 } from "../../play-results"
 import { createBGStatsPlayUrl } from "../../utils/bgstats"
 import { useLiveTimer } from "../../live-timer"
 import { usePlaySync } from "../../offline/play-sync-context"
+import { currentHomePlace, initialPlace } from "../../home-place"
+import { startPlayerAfterChange, type StartPlayerMark } from "../../start-player"
 import { elapsedSeconds, formatElapsed } from "../../live-timer-utils"
+import type { AvatarId } from "../../avatar-catalog"
 import PlayerAvatar from "../ui/PlayerAvatar"
 import Sheet from "../ui/Sheet"
 import ResilientGameArtwork from "../ResilientGameArtwork"
+import PlayResultSummary from "./PlayResultSummary"
+import { GoesFirstMark, StartPlayerPicker } from "./StartPlayerPicker"
 
 export type SavedPlayResult = {
   bgStatsUrl: string | null
@@ -199,6 +207,9 @@ function PlayLogForm({
   const [coopResult, setCoopResult] = useState<CoopResult | "">(initial.coopResult)
   const [winningTeam, setWinningTeam] = useState(initial.winningTeam)
   const [players, setPlayers] = useState<PlayerDraft[]>(initial.drafts)
+  // Who goes first is only for the table: it is never saved with the play.
+  const [startPlayer, setStartPlayer] = useState<StartPlayerMark | null>(null)
+  const [shuffling, setShuffling] = useState<number | null>(null)
   const [manualPlaces, setManualPlaces] = useState(initial.manualPlaces)
   const [winnersOverridden, setWinnersOverridden] = useState(initial.winnersOverridden)
   const [direction, setDirection] = useState<ScoreDirection>("highest")
@@ -218,6 +229,9 @@ function PlayLogForm({
   // Saved on this device only: there was no connection, so the play waits in the sync queue.
   const [savedOffline, setSavedOffline] = useState(false)
   const [bgStatsUrl, setBGStatsUrl] = useState<string | null>(null)
+  // The result shown after saving; bests and group figures arrive once the account's plays reload.
+  const [savedSummary, setSavedSummary] = useState<PlaySummary | null>(null)
+  const summaryRequest = useRef(0)
   const savePending = useRef(false)
   const lastSaved = useRef<PlayPrefill | null>(null)
   const [sheets, setSheets] = useState<Scoresheet[]>([])
@@ -258,18 +272,20 @@ function PlayLogForm({
 
   useEffect(() => {
     getPlayers().then(setKnownPlayers).catch((err) => console.error(err))
-    getGameHistory(game.bgg_id, HISTORY_LIMIT)
-      .then((result) => {
-        // Records are a nice-to-have: an odd response leaves them hidden.
-        const plays = Array.isArray(result?.recent_plays) ? result.recent_plays : []
-        setHistory(plays)
-        if (!directionTouched.current) setDirection(inferScoreDirection(plays))
-      })
-      .catch((err) => console.error(err))
+    const plays = getGameHistory(game.bgg_id, HISTORY_LIMIT)
+      // Records are a nice-to-have: an odd response leaves them hidden.
+      .then((result) => (Array.isArray(result?.recent_plays) ? result.recent_plays : []))
+      .catch((err) => { console.error(err); return [] as GamePlay[] })
+    void plays.then((loaded) => {
+      setHistory(loaded)
+      if (!directionTouched.current) setDirection(inferScoreDirection(loaded))
+    })
+    // A new play starts where this game was last played, else at the home place saved on this device.
     if (!locationTouched.current) {
-      getLatestPlay()
-        .then((latest) => { if (!locationTouched.current && latest?.location) setLocation(latest.location) })
-        .catch((err) => console.error(err))
+      void Promise.all([plays, currentHomePlace()]).then(([loaded, home]) => {
+        const place = initialPlace(loaded.find((play) => play.location?.trim())?.location, home)
+        if (!locationTouched.current && place) setLocation(place)
+      })
     }
   }, [game.bgg_id])
 
@@ -341,7 +357,7 @@ function PlayLogForm({
     void lightImpact()
   }, [sheetComplete])
   const records = useMemo(() => recordContext(history, players.length, direction), [history, players.length, direction])
-  const avatarFor = (name: string) => knownPlayers.find((player) => normalName(player.name) === normalName(name))?.avatar_key
+  const avatarFor = (name: string): AvatarId | undefined => knownPlayers.find((player) => normalName(player.name) === normalName(name))?.avatar_key
   const inPlay = new Set(players.map((player) => normalName(player.name)))
   const chips = knownPlayers.filter((player) => !inPlay.has(normalName(player.name))).slice(0, CHIP_LIMIT)
   const canAdd = schema !== null || outcomeType !== "solo" || players.length === 0
@@ -350,7 +366,9 @@ function PlayLogForm({
     : 0
 
   function updatePlayer(index: number, changes: Partial<PlayerDraft>) {
-    setPlayers((current) => current.map((player, at) => (at === index ? { ...player, ...changes } : player)))
+    const next = players.map((player, at) => (at === index ? { ...player, ...changes } : player))
+    setPlayers(next)
+    setStartPlayer((mark) => startPlayerAfterChange(mark, next.map((player) => player.name)))
     setError("")
   }
 
@@ -368,7 +386,9 @@ function PlayLogForm({
   }
 
   function removePlayer(index: number) {
-    setPlayers((current) => current.filter((_, at) => at !== index))
+    const next = players.filter((_, at) => at !== index)
+    setPlayers(next)
+    setStartPlayer((mark) => startPlayerAfterChange(mark, next.map((player) => player.name)))
     setBreakdowns((current) => current.filter((_, at) => at !== index))
     if (players.length <= 1) setRemoving(false)
   }
@@ -389,6 +409,7 @@ function PlayLogForm({
     setCoopResult("")
     setWinningTeam("")
     setPlayers(draftsFor(previous.names, previous.teams))
+    setStartPlayer(null)
     setBreakdowns(previous.names.map(() => ({})))
     setTeamBreakdown({})
     setExtraRounds({})
@@ -398,6 +419,8 @@ function PlayLogForm({
     setSaved(false)
     setSavedOffline(false)
     setBGStatsUrl(null)
+    setSavedSummary(null)
+    summaryRequest.current += 1
   }
 
   async function addToOwned() {
@@ -491,6 +514,24 @@ function PlayLogForm({
     }
   }
 
+  // Places and scores show at once from what was saved; bests and group figures follow from the
+  // account's plays of this game, which must include this play (a queued play has none yet).
+  function showSummary(play: SummaryPlay, scoreDirection: ScoreDirection) {
+    const request = ++summaryRequest.current
+    setSavedSummary(playSummary(play, scoreDirection, null))
+    if (play.id === undefined) return
+    const id = play.id
+    getGameHistory(game.bgg_id, HISTORY_LIMIT)
+      .then((result) => {
+        if (request !== summaryRequest.current) return
+        const plays = summaryHistory(result, id)
+        if (plays === null) return
+        setHistory(plays)
+        setSavedSummary(playSummary(plays.find((other) => other.id === id) ?? play, scoreDirection, plays))
+      })
+      .catch((err) => console.error(err))
+  }
+
   async function savePlay() {
     if (savePending.current) return
     if (saveBlocked) return
@@ -549,6 +590,7 @@ function PlayLogForm({
     let url: string | null = null
     let succeeded = false
     let queued = false
+    let savedId: number | null = null
     try {
       const playedAt = editingPlay && playDate === dateValue(new Date(editingPlay.played_at))
         ? editingPlay.played_at
@@ -581,7 +623,10 @@ function PlayLogForm({
         })
         queued = submitted.status === "queued"
         // The BG Stats link needs the server's play id, so a queued play gets none.
-        if (submitted.status === "synced") url = createBGStatsPlayUrl(game, submitted.play, participants, durationMinutes, result)
+        if (submitted.status === "synced") {
+          savedId = submitted.play.id
+          url = createBGStatsPlayUrl(game, submitted.play, participants, durationMinutes, result)
+        }
       }
       succeeded = true
     } catch (err) {
@@ -612,6 +657,9 @@ function PlayLogForm({
     }
     setBGStatsUrl(url)
     setSavedOffline(queued)
+    showSummary({ id: savedId ?? undefined, participants, ...result }, schema
+      ? schema.win_condition === "lowest" ? "lowest" : "highest"
+      : direction)
     setSaved(true)
     Analytics.track("play_logged", {
       source: "play_log_form",
@@ -707,6 +755,7 @@ function PlayLogForm({
         <div className="play-saved" role="status">
           <strong>{savedOffline ? "Saved on this device" : "Play saved"}</strong>
           {savedOffline && <p className="play-saved-note">You're offline. It will sync when you're back online.</p>}
+          {savedSummary && <PlayResultSummary summary={savedSummary} offline={savedOffline} avatarFor={avatarFor} />}
           <div className="play-saved-actions">
             <button type="button" className="secondary-button" onClick={() => { void lightImpact(); startRematch() }}>Rematch</button>
             {!owned && (
@@ -830,6 +879,14 @@ function PlayLogForm({
                 </select>
               </label>
             )}
+            {players.length > 1 && (
+              <StartPlayerPicker
+                names={players.map((player) => player.name)}
+                value={startPlayer}
+                onChange={setStartPlayer}
+                onHighlight={setShuffling}
+              />
+            )}
             {players.length > 0 && (
               <button type="button" className="sheet-text-button" aria-pressed={removing} onClick={() => setRemoving((value) => !value)}>
                 {removing ? "Done" : "Edit"}
@@ -843,7 +900,10 @@ function PlayLogForm({
                 const label = player.name.trim() || `Player ${index + 1}`
                 const best = competitive ? playerBestFor(records, player.name) : null
                 return (
-                  <li className={player.isWinner && competitive ? "play-row winner" : "play-row"} key={index}>
+                  <li
+                    className={["play-row", player.isWinner && competitive && "winner", shuffling === index && "start-highlight"].filter(Boolean).join(" ")}
+                    key={index}
+                  >
                     {removing && (
                       <button type="button" className="play-row-remove" aria-label={`Remove ${label}`} onClick={() => removePlayer(index)}>−</button>
                     )}
@@ -872,16 +932,19 @@ function PlayLogForm({
                       />
                     )}
                     <PlayerAvatar name={player.name} variant={avatarFor(player.name)} className="play-row-avatar" />
-                    <input
-                      className="play-row-name"
-                      type="text"
-                      list={`${ids}-known`}
-                      autoComplete="off"
-                      placeholder="Player name"
-                      aria-label={`Player ${index + 1} name`}
-                      value={player.name}
-                      onChange={(event) => updatePlayer(index, { name: event.target.value })}
-                    />
+                    <span className="play-row-who">
+                      <input
+                        className="play-row-name"
+                        type="text"
+                        list={`${ids}-known`}
+                        autoComplete="off"
+                        placeholder="Player name"
+                        aria-label={`Player ${index + 1} name`}
+                        value={player.name}
+                        onChange={(event) => updatePlayer(index, { name: event.target.value })}
+                      />
+                      {startPlayer?.index === index && <GoesFirstMark />}
+                    </span>
                     {effectiveOutcome === "team" && (
                       <input
                         className="play-row-team"

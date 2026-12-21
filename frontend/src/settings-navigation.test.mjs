@@ -40,7 +40,7 @@ function render(view, props, path = "/settings") {
 
 test("Settings root lists the groups in the agreed order with no avatar header", () => {
   const markup = render(SettingsView, { user, purchases: null })
-  for (const path of ["profile", "pro", "preferences", "collection-data", "import", "whats-new", "help"]) {
+  for (const path of ["profile", "pro", "preferences", "home-place", "collection-data", "import", "whats-new", "help"]) {
     assert.match(markup, new RegExp(`href="/settings/${path}"`))
   }
   assert.deepEqual(
@@ -139,6 +139,15 @@ test("profile and preferences render only their selected controls", () => {
   assert.match(preferences, /Cooperative/)
   assert.match(preferences, /Used when a new Picker session starts/)
   assert.doesNotMatch(preferences, /Player name/)
+})
+
+test("home place section has its input, note and save button", () => {
+  const markup = render(SettingsSectionView, { section: "home-place", user, onUserChange: () => {} }, "/settings/home-place")
+  assert.match(markup, /<h1[^>]*>Home place<\/h1>/)
+  assert.match(markup, /for="home-place"/)
+  assert.match(markup, /maxLength="200"|maxlength="200"/i)
+  assert.match(markup, /Saved on this device only/)
+  assert.match(markup, />Save<\/button>/)
 })
 
 test("legacy preferences without play style use the neutral option", () => {

@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom"
 import type { AuthUser } from "../auth"
 import { Analytics } from "../analytics"
 import { APP_BUILD, APP_VERSION, CONTACT_URL, REVIEW_URL, SOCIAL_LINKS } from "../app-links"
+import { readHomePlace } from "../home-place"
 import { lastBggSync, relativeSyncTime } from "../bgg-sync-time"
 import type { FeedbackType } from "../feedback"
 import { PRIVACY_POLICY_URL } from "../public-legal-links"
@@ -80,8 +81,15 @@ function SettingsView({ user, purchases: injected }: Props) {
   const [tips, setTips] = useState(tipCount)
   const [sheet, setSheet] = useState<"tips" | FeedbackType | null>(null)
   const [opener, setOpener] = useState<string | null>(null)
+  const [homePlace, setHomePlace] = useState("")
   const synced = lastBggSync()
   const isPro = user.tier === "PRO"
+
+  useEffect(() => {
+    let current = true
+    void readHomePlace(user.id).then((place) => { if (current) setHomePlace(place) })
+    return () => { current = false }
+  }, [user.id])
 
   useEffect(() => {
     const state = location.state as { focusEntry?: string } | null
@@ -179,6 +187,7 @@ function SettingsView({ user, purchases: injected }: Props) {
     <SettingsGroup title="Preferences">
       <ThemeRow />
       {linkRow({ id: "preferences", label: "Picker defaults", icon: "sliders", to: APP_PATHS.settingsPreferences, value: pickerDefaultsSummary(user) })}
+      {linkRow({ id: "home-place", label: "Home place", icon: "pin", to: APP_PATHS.settingsHomePlace, value: homePlace || "Not set" })}
     </SettingsGroup>
 
     <SettingsGroup title="Collection">

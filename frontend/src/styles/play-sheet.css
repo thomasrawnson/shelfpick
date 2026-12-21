@@ -349,6 +349,7 @@
 
 .play-players-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   margin-bottom: calc(var(--space-2) * -1);
@@ -601,21 +602,19 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* After saving: a quiet status line, then the result (play-result.css) and the next steps. */
 .play-saved {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  padding-top: var(--space-3);
 }
 
-.play-saved strong {
-  font-family: var(--font-display, Lora, Georgia, serif);
-  font-size: 24px;
+.play-saved > strong {
+  color: var(--color-brand-primary);
+  font-size: var(--text-support);
 }
 
 .play-saved-actions {
   display: grid;
   gap: var(--space-2);
-  width: min(100%, 320px);
 }
 
 .play-sheet-form input[type="number"] {
@@ -641,4 +640,47 @@
 
 .play-sheet-cover .game-artwork-placeholder-mark {
   transform: scale(0.6);
+}
+
+/* Start player pick (nothing here is saved with the play) */
+
+.play-players-head .sheet-text-button {
+  white-space: nowrap;
+}
+
+/* The name and its "Goes first" mark stack, so a long name or large text never hides the name. */
+.play-row-who {
+  display: grid;
+  flex: 1 1 auto;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.play-sheet-form .play-row-who .play-row-name {
+  width: 100%;
+}
+
+.goes-first-mark {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  background: var(--color-brand-primary-soft);
+  color: var(--color-brand-primary);
+  font-size: var(--text-meta);
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.play-row.start-highlight {
+  background: var(--color-brand-primary-soft);
+  transition: background-color 90ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-row.start-highlight {
+    transition: none;
+  }
 }

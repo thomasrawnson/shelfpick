@@ -22,6 +22,7 @@ import RetryNotice from "./components/ui/RetryNotice";
 import BrandLogo from "./components/ui/BrandLogo";
 import { getMe, refreshSession, sendFeedback } from "./api/client";
 import { isUnreachableError } from "./offline/connectivity";
+import { clearHomePlace } from "./home-place";
 import { clearAllSavedCopies } from "./offline/cache";
 import { clearPlayQueue } from "./offline/play-queue";
 import { PlaySyncProvider } from "./offline/PlaySyncProvider";
@@ -423,6 +424,7 @@ function App() {
   // Deleting the account deletes everything it left on the device, including unsynced plays.
   function finishAccountDeletion(deletedUserId: number) {
     void clearPlayQueue(createDeviceStore(), deletedUserId);
+    void clearHomePlace(deletedUserId);
     finishLogout();
   }
 
@@ -653,6 +655,7 @@ function App() {
             />
             {([
               [APP_PATHS.settingsPreferences, "preferences"],
+              [APP_PATHS.settingsHomePlace, "home-place"],
               [APP_PATHS.settingsCollectionData, "collection-data"],
               [APP_PATHS.settingsImport, "import"],
               [APP_PATHS.settingsWhatsNew, "whats-new"],
