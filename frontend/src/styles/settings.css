@@ -613,3 +613,101 @@ button.settings-row {
   gap: var(--space-2);
   margin-top: var(--space-2);
 }
+
+/* Settings → Places (SP-PLAYERS-PLACES-01). */
+.places-intro {
+  margin-top: 0;
+}
+
+.places-add-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.places-add-row .setup-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--target-min);
+}
+
+.places-add-row .primary-button {
+  flex: none;
+  width: auto;
+  min-height: var(--target-min);
+  margin-top: 0;
+  padding-inline: 20px;
+}
+
+.places-status:empty {
+  display: none;
+}
+
+.places-empty {
+  margin-top: var(--space-4);
+}
+
+.places-list {
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.places-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  min-height: 56px;
+  padding: var(--space-1) var(--page-gutter);
+}
+
+.places-row + .places-row {
+  border-top: 1px solid var(--line);
+}
+
+.places-row-body {
+  display: grid;
+  flex: 1 1 8rem;
+  gap: 2px;
+  min-width: 0;
+}
+
+.places-row-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-2);
+  color: var(--text-primary);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.places-row-detail {
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+}
+
+.places-home-tag {
+  padding: 1px 8px;
+  color: var(--color-brand-primary);
+  background: var(--color-brand-primary-soft);
+  border-radius: 999px;
+  font-size: var(--text-meta);
+  font-weight: 700;
+}
+
+.places-row-actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+}
+
+.places-row-actions .text-action {
+  padding-inline: 4px;
+}
+
+.places-row-actions .places-remove,
+.places-row-actions .places-remove:hover {
+  color: var(--color-danger);
+}

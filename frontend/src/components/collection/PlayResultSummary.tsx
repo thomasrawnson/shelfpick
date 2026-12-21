@@ -1,7 +1,10 @@
 import { useId } from "react"
+import { Link } from "react-router-dom"
 
 import type { AvatarId } from "../../avatar-catalog"
 import type { PlaySummary } from "../../play-results"
+import { playerStatsLabel } from "../../insights-format"
+import { FROM_APP, playerPath } from "../../routes"
 import { formatNumber } from "../../scoresheets/math-input"
 import PlayerAvatar from "../ui/PlayerAvatar"
 
@@ -43,7 +46,14 @@ function PlayResultSummary({ summary, offline, avatarFor }: Props) {
             </span>
             <PlayerAvatar name={row.name} variant={avatarFor(row.name)} className="play-result-avatar" />
             <span className="play-result-who">
-              <span className="play-result-name">{row.name}</span>
+              {row.playerId === null
+                ? <span className="play-result-name">{row.name}</span>
+                : (
+                  <Link className="play-result-name play-result-player-link" to={playerPath(row.playerId)} state={FROM_APP}
+                    aria-label={playerStatsLabel(row.name)}>
+                    {row.name}
+                  </Link>
+                )}
               {(row.team || (row.isWinner && !shared) || row.badge) && (
                 <span className="play-result-meta">
                   {row.team && <span>{row.team}</span>}

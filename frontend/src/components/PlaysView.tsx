@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useState } from "react"
+import { Link } from "react-router-dom"
 
 import {
   getGames,
@@ -22,6 +23,8 @@ import {
   type FeedFilters,
 } from "../plays-feed"
 import { rematchPrefill, type PlayPrefill } from "../play-results"
+import { playerStatsLabel, savedPlayerId } from "../insights-format"
+import { FROM_APP, playerPath } from "../routes"
 import { useOnline } from "../offline/connectivity"
 import { usePlaySync } from "../offline/play-sync-context"
 import { queuedGamePlay } from "../offline/queued-plays"
@@ -283,6 +286,21 @@ function PlaysView({ onOpenGame }: Props) {
                       <button type="button" className="plays-rematch" onClick={() => setScreen({ kind: "log", game, prefill: rematchPrefill(play), key: Date.now() })} aria-label={`Rematch ${game.name}`}>
                         <SettingsIcon name="sync" />
                       </button>
+                      {play.participants.some(participant => savedPlayerId(participant) !== null) && (
+                        <ul className="plays-card-players" aria-label={`Players in this ${game.name} play`}>
+                          {play.participants.map(participant => {
+                            const playerId = savedPlayerId(participant)
+                            if (playerId === null) return null
+                            return (
+                              <li key={participant.id}>
+                                <Link className="plays-player-link" to={playerPath(playerId)} state={FROM_APP} aria-label={playerStatsLabel(participant.name)}>
+                                  {participant.name}
+                                </Link>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      )}
                       <PendingPlayControls play={play} withDelete onChanged={() => setReloadKey(current => current + 1)} />
                     </li>
                   )

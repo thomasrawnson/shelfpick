@@ -690,6 +690,60 @@ class Player(Base):
         "PlayParticipant",
         back_populates="player",
     )
+
+
+class Place(Base):
+    """A saved place to pick when logging a play (SP-PLAYERS-PLACES-01).
+
+    Matched to plays by ``normalized_name`` only: a play keeps its own
+    ``location`` text, and deleting a place never changes a play.
+    """
+
+    __tablename__ = "places"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "normalized_name",
+            name="uq_places_user_normalized_name",
+        ),
+        # At most one home place per account.
+        Index(
+            "uq_places_user_home",
+            "user_id",
+            unique=True,
+            postgresql_where=text("is_home"),
+            sqlite_where=text("is_home"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+
+    # Same length as plays.location, so any play's place can be saved.
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+
+    normalized_name: Mapped[str] = mapped_column(String(200), nullable=False)
+
+    is_home: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default="false",
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+
+
 class Play(Base):
     __tablename__ = "plays"
 

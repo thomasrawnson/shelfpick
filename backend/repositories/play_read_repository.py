@@ -55,6 +55,7 @@ def serialize_play(
         "participants": [
             {
                 "id": participant.id,
+                "player_id": participant.player_id,
                 "name": participant.name,
                 "score": participant.score,
                 "is_winner": participant.is_winner,
@@ -696,64 +697,59 @@ class PlayReadRepository:
             else None
         )
 
-        game_counts: dict[
-            int,
-            dict,
-        ] = {}
+        # Every game this player has played, with outcomes counted by the
+        # same rule as the totals above, so the per-game rows add up to them.
+        games_by_id: dict[int, dict] = {}
+        for (_participant, play, game), outcome in zip(
+            participant_rows, outcomes
+        ):
+            entry = games_by_id.setdefault(
+                game.id,
+                {
+                    "bgg_id": game.bgg_id,
+                    "name": game.name,
+                    "thumbnail_url": game.thumbnail_url,
+                    "play_count": 0,
+                    "wins": 0,
+                    "losses": 0,
+                    "draws": 0,
+                    "unknown_results": 0,
+                    "decided_plays": 0,
+                    "win_rate": None,
+                    "last_played_at": None,
+                },
+            )
+            entry["play_count"] += 1
+            if outcome == "win":
+                entry["wins"] += 1
+            elif outcome == "loss":
+                entry["losses"] += 1
+            elif outcome == "draw":
+                entry["draws"] += 1
+            else:
+                entry["unknown_results"] += 1
+            if (
+                entry["last_played_at"] is None
+                or play.played_at > entry["last_played_at"]
+            ):
+                entry["last_played_at"] = play.played_at
 
-        for (
-            _participant,
-            play,
-            game,
-        ) in participant_rows:
-            if game.id not in game_counts:
-                game_counts[
-                    game.id
-                ] = {
-                    "bgg_id":
-                        game.bgg_id,
-                    "name":
-                        game.name,
-                    "play_count":
-                        0,
-                    "last_played_at":
-                        None,
-                }
-
-            game_counts[
-                game.id
-            ]["play_count"] += 1
-
-            current_last_played_at = (
-                game_counts[
-                    game.id
-                ][
-                    "last_played_at"
-                ]
+        for entry in games_by_id.values():
+            entry["decided_plays"] = (
+                entry["wins"] + entry["losses"] + entry["draws"]
+            )
+            entry["win_rate"] = (
+                round(entry["wins"] / entry["decided_plays"] * 100, 1)
+                if entry["decided_plays"]
+                else None
             )
 
-            if (
-                current_last_played_at
-                is None
-                or play.played_at
-                > current_last_played_at
-            ):
-                game_counts[
-                    game.id
-                ][
-                    "last_played_at"
-                ] = play.played_at
-
-        most_played_games = sorted(
-            game_counts.values(),
-            key=lambda item: (
-                -item[
-                    "play_count"
-                ],
-                item["name"].casefold(),
-                item["bgg_id"],
-            ),
-        )[:5]
+        games = sorted(
+            games_by_id.values(),
+            key=lambda item: (item["name"].casefold(), item["bgg_id"]),
+        )
+        games.sort(key=lambda item: item["last_played_at"], reverse=True)
+        games.sort(key=lambda item: item["play_count"], reverse=True)
 
         recent_games = [
             {
@@ -857,6 +853,8 @@ class PlayReadRepository:
                     player.id,
                 "name":
                     player.name,
+                "avatar_key":
+                    player.avatar_key,
             },
             "total_plays":
                 total_plays,
@@ -876,8 +874,8 @@ class PlayReadRepository:
                 decided_plays,
             "win_rate":
                 win_rate,
-            "most_played_games":
-                most_played_games,
+            "games":
+                games,
             "recent_games":
                 recent_games,
             "common_partners":

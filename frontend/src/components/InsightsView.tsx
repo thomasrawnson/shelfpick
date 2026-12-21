@@ -9,12 +9,10 @@ import {
   type CollectionInsights,
 } from "../api/client"
 
-import PlayerProfile
-  from "./players/PlayerProfile"
-
 import RankingCategorySummary
   from "./rankings/RankingCategorySummary"
-import { useLocation } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
+import { APP_PATHS, FROM_APP, playerPath } from "../routes"
 import MonthlyRecapPanel from "./insights/MonthlyRecapPanel"
 import YearRecapEntry from "./insights/YearRecapEntry"
 import TrendsPanel from "./stats/TrendsPanel"
@@ -79,6 +77,10 @@ function formatPlayedAt(
 }
 
 
+// The section last shown, so coming back from a player's page returns to it.
+let lastSection: StatsSection = "trends"
+
+
 type Props = {
   onOpenGame:
     (bggId: number) => void
@@ -93,6 +95,7 @@ function InsightsView({
   onOpenPicker,
 }: Props) {
   const location = useLocation()
+  const navigate = useNavigate()
   const openYearRecap = (location.state as { openYearRecap?: boolean } | null)?.openYearRecap === true
   const [
     insights,
@@ -117,13 +120,6 @@ function InsightsView({
   ] = useState(0)
 
   const [
-    selectedPlayerId,
-    setSelectedPlayerId,
-  ] = useState<number | null>(
-    null,
-  )
-
-  const [
     showAllNeglected,
     setShowAllNeglected,
   ] = useState(false)
@@ -142,8 +138,16 @@ function InsightsView({
     activeSection,
     setActiveSection,
   ] = useState<StatsSection>(
-    openYearRecap ? "recaps" : "trends"
+    openYearRecap ? "recaps" : lastSection
   )
+
+  useEffect(() => {
+    lastSection = activeSection
+  }, [activeSection])
+
+  function openPlayer(playerId: number) {
+    navigate(playerPath(playerId), { state: FROM_APP })
+  }
 
 
   useEffect(() => {
@@ -177,30 +181,6 @@ function InsightsView({
     )
   }
 
-
-  if (
-    selectedPlayerId !== null
-  ) {
-    return (
-      <PlayerProfile
-        playerId={
-          selectedPlayerId
-        }
-        onBack={() =>
-          setSelectedPlayerId(
-            null
-          )
-        }
-        onSelectPlayer={(
-          playerId: number,
-        ) =>
-          setSelectedPlayerId(
-            playerId
-          )
-        }
-      />
-    )
-  }
 
   if (loading) {
     return (
@@ -624,6 +604,9 @@ function InsightsView({
               <h2 id="stats-players-title">
                 Players
               </h2>
+              <Link className="text-action stats-all-players-link" to={APP_PATHS.statsPlayers} state={FROM_APP}>
+                See all players
+              </Link>
             </div>
 
             <p className="stats-table-note">
@@ -646,7 +629,7 @@ function InsightsView({
                       <button
                         type="button"
                         className="stats-row-link"
-                        onClick={() => setSelectedPlayerId(player.id)}
+                        onClick={() => openPlayer(player.id)}
                       >
                         {player.name}
                       </button>
@@ -693,7 +676,7 @@ function InsightsView({
                         <button
                           type="button"
                           className="stats-row-link"
-                          onClick={() => setSelectedPlayerId(favourite.player_id)}
+                          onClick={() => openPlayer(favourite.player_id)}
                         >
                           {favourite.player_name}
                         </button>

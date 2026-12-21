@@ -7,6 +7,7 @@ from database.models import User
 from repositories.game_repository import GameRepository
 from repositories.game_night_voting_repository import GameNightVotingRepository
 from repositories.insights_repository import InsightsRepository
+from repositories.place_repository import PlaceRepository
 from repositories.play_repository import PlayRepository
 from repositories.stats_repository import StatsRepository
 from repositories.picker_analytics_repository import (
@@ -23,6 +24,7 @@ from services.game_service import GameService
 from services.insights_service import InsightsService
 from repositories.stats_repository import StatsFilters
 from services.stats_service import StatsService
+from services.place_service import PlaceService
 from services.play_service import PlayService
 from repositories.scoresheet_repository import ScoresheetRepository
 from services.scoresheet_service import ScoresheetService
@@ -82,6 +84,13 @@ def get_play_repository(
         db,
         user_id=current_user.id,
     )
+
+
+def get_place_service(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> PlaceService:
+    return PlaceService(PlaceRepository(db, user_id=current_user.id))
 
 
 def get_scoresheet_service(

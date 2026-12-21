@@ -22,7 +22,6 @@ import RetryNotice from "./components/ui/RetryNotice";
 import BrandLogo from "./components/ui/BrandLogo";
 import { getMe, refreshSession, sendFeedback } from "./api/client";
 import { isUnreachableError } from "./offline/connectivity";
-import { clearHomePlace } from "./home-place";
 import { clearAllSavedCopies } from "./offline/cache";
 import { clearPlayQueue } from "./offline/play-queue";
 import { PlaySyncProvider } from "./offline/PlaySyncProvider";
@@ -45,6 +44,8 @@ import CollectionView, {
 import DiscoverView from "./components/DiscoverView";
 
 import InsightsView from "./components/InsightsView";
+import AllPlayers from "./components/players/AllPlayers";
+import PlayerProfile from "./components/players/PlayerProfile";
 
 import GameNightGuestVotingView from "./components/GameNightGuestVotingView";
 
@@ -87,6 +88,8 @@ import {
   isProtectedAppPath,
   legacyRedirect,
   gameNightJoinToken,
+  openedFromApp,
+  playerIdFromParam,
   safeReturnPath,
   wishlistGamePath,
 } from "./routes";
@@ -112,6 +115,41 @@ function pageShell(content: React.ReactNode) {
       <section className="phone">{content}</section>
     </main>
   );
+}
+
+// Back from a page under Stats: step back when it was opened inside the app, else go to Stats.
+function useStatsBack() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  return useCallback(() => {
+    if (openedFromApp(location.state)) navigate(-1);
+    else navigate(APP_PATHS.stats);
+  }, [location.state, navigate]);
+}
+
+function PlayerRoute({
+  profilePlayerId,
+  onOpenGame,
+}: {
+  profilePlayerId: number | null;
+  onOpenGame: (bggId: number) => void;
+}) {
+  const playerId = playerIdFromParam(useParams().playerId);
+  const onBack = useStatsBack();
+  if (playerId === null) return <Navigate to={APP_PATHS.statsPlayers} replace />;
+  return (
+    <PlayerProfile
+      playerId={playerId}
+      profilePlayerId={profilePlayerId}
+      onBack={onBack}
+      onOpenGame={onOpenGame}
+    />
+  );
+}
+
+function AllPlayersRoute({ profilePlayerId }: { profilePlayerId: number | null }) {
+  const onBack = useStatsBack();
+  return <AllPlayers profilePlayerId={profilePlayerId} onBack={onBack} />;
 }
 
 function CollectionRoute({
@@ -424,7 +462,6 @@ function App() {
   // Deleting the account deletes everything it left on the device, including unsynced plays.
   function finishAccountDeletion(deletedUserId: number) {
     void clearPlayQueue(createDeviceStore(), deletedUserId);
-    void clearHomePlace(deletedUserId);
     finishLogout();
   }
 
@@ -647,6 +684,23 @@ function App() {
               }
             />
 
+            <Route
+              path={APP_PATHS.statsPlayers}
+              element={<AllPlayersRoute profilePlayerId={user.profile_player_id} />}
+            />
+
+            <Route
+              path={`${APP_PATHS.statsPlayers}/:playerId`}
+              element={
+                <NeedsConnection feature="Player stats">
+                  <PlayerRoute
+                    profilePlayerId={user.profile_player_id}
+                    onOpenGame={openOwnedCollectionGame}
+                  />
+                </NeedsConnection>
+              }
+            />
+
             <Route path={APP_PATHS.settings} element={<SettingsView user={user} />} />
             <Route
               path={APP_PATHS.settingsProfile}
@@ -655,7 +709,7 @@ function App() {
             />
             {([
               [APP_PATHS.settingsPreferences, "preferences"],
-              [APP_PATHS.settingsHomePlace, "home-place"],
+              [APP_PATHS.settingsPlaces, "places"],
               [APP_PATHS.settingsCollectionData, "collection-data"],
               [APP_PATHS.settingsImport, "import"],
               [APP_PATHS.settingsWhatsNew, "whats-new"],

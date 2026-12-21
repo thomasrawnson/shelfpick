@@ -648,11 +648,6 @@ h1 {
   border-top-color: var(--sp-line);
 }
 
-.players-card .player-rank {
-  color: var(--color-accent-text);
-  background: transparent;
-}
-
 .insights-view-all {
   margin-top: 6px;
 }

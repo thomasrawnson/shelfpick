@@ -185,6 +185,7 @@ def test_get_player_stats():
         assert stats["player"] == {
             "id": alex["id"],
             "name": "Alex",
+            "avatar_key": alex["avatar_key"],
         }
 
         assert (
@@ -214,14 +215,14 @@ def test_get_player_stats():
 
         assert (
             stats[
-                "most_played_games"
+                "games"
             ][0]["bgg_id"]
             == TEST_GAME_ONE_BGG_ID
         )
 
         assert (
             stats[
-                "most_played_games"
+                "games"
             ][0]["play_count"]
             == 2
         )

@@ -187,6 +187,14 @@ test("without the account's plays, the summary keeps places and scores but hides
   assert.deepEqual(summary.rows.map((row) => [row.name, row.place, row.score, row.badge]), [["Ben", 1, 9, null], ["Ann", 2, 3, null]])
 })
 
+test("summary rows carry the saved player once the server has matched the name", () => {
+  const play = { outcome_type: "competitive", coop_result: null, participants: [
+    { name: "Ann", score: 3, is_winner: false, player_id: 4 }, { name: "Ben", score: 9, is_winner: true },
+  ] }
+  const summary = results.playSummary(play, "highest", null)
+  assert.deepEqual(summary.rows.map((row) => [row.name, row.playerId]), [["Ben", null], ["Ann", 4]])
+})
+
 test("solo plays name the player and get no group table", () => {
   const before = played("solo", [["Ann", 50]], { coop_result: "won" })
   const play = played("solo", [["Ann", 70]], { coop_result: "won" })

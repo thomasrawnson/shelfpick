@@ -205,6 +205,9 @@ export type ParticipantOutcome =
 
 export interface PlayParticipant {
   name: string
+  // The saved player this participant is, from the server. Plays being written leave it out:
+  // the server matches names to players when it saves them.
+  player_id?: number | null
   score: number | null
   is_winner: boolean
   team?: string | null
@@ -218,6 +221,7 @@ export interface PlayParticipant {
 export interface GamePlayParticipant
   extends PlayParticipant {
   id: number
+  player_id: number | null
   outcome: ParticipantOutcome
 }
 
@@ -416,10 +420,19 @@ export interface Player {
   avatar_key: AvatarId
 }
 
-export interface PlayerStatsGame {
+// One game a player has played, with their record at it. win_rate is a percent of decided_plays
+// (wins, losses and draws), to one decimal; null when none of their plays of it has a result.
+export interface PlayerGameStats {
   bgg_id: number
   name: string
+  thumbnail_url: string | null
   play_count: number
+  wins: number
+  losses: number
+  draws: number
+  unknown_results: number
+  decided_plays: number
+  win_rate: number | null
   last_played_at: string | null
 }
 
@@ -449,7 +462,8 @@ export interface PlayerStats {
   unknown_results: number
   decided_plays: number
   win_rate: number | null
-  most_played_games: PlayerStatsGame[]
+  // Every game the player has played, most plays first.
+  games: PlayerGameStats[]
   recent_games: PlayerRecentGame[]
   common_partners: PlayerPartner[]
 }
@@ -1513,6 +1527,55 @@ Promise<Player[]> {
 
     return response.json() as Promise<Player[]>
   })
+}
+
+// A place the account has played at. The server saves one whenever a play is saved with a location.
+export interface Place {
+  id: number
+  name: string
+  is_home: boolean
+  play_count: number
+  last_used_at: string | null
+}
+
+// Home first, then most recently used. Kept on the device so the location picker works offline.
+export async function getPlaces(): Promise<Place[]> {
+  return readThrough("places", async () => {
+    const response = await apiFetch("/places")
+    if (!response.ok) throw new Error(`Places request failed: ${response.status}`)
+    return response.json() as Promise<Place[]>
+  })
+}
+
+// Adds a place, or returns the one already saved with that name (created is then false).
+export async function createPlace(
+  name: string,
+  isHome = false,
+): Promise<{ place: Place; created: boolean }> {
+  const response = await apiFetch("/places", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(isHome ? { name, is_home: true } : { name }),
+  })
+  if (!response.ok) throw new Error(await readError(response, "Couldn't add the place."))
+  return { place: await response.json() as Place, created: response.status === 201 }
+}
+
+// Marks a place as home (any other home place stops being home), or stops it being home.
+export async function setPlaceHome(id: number, isHome: boolean): Promise<Place> {
+  const response = await apiFetch(`/places/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ is_home: isHome }),
+  })
+  if (!response.ok) throw new Error(await readError(response, "Couldn't change your home place."))
+  return response.json()
+}
+
+// Plays logged there keep their location text.
+export async function deletePlace(id: number): Promise<void> {
+  const response = await apiFetch(`/places/${id}`, { method: "DELETE" })
+  if (!response.ok) throw new Error(await readError(response, "Couldn't remove the place."))
 }
 
 export async function createPlayer(

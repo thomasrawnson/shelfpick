@@ -9,6 +9,8 @@ import {
   gameNightJoinToken,
   isIncompleteOnboardingPath,
   legacyRedirect,
+  playerIdFromParam,
+  playerPath,
   safeReturnPath,
   wishlistGamePath,
 } from "./routes.ts"
@@ -74,6 +76,32 @@ test("every tab owns its routes", () => {
   assert.equal(appViewForPath(APP_PATHS.plays), "plays")
   assert.equal(appViewForPath(APP_PATHS.discover), "discover")
   assert.equal(appViewForPath(APP_PATHS.stats), "stats")
+  assert.equal(appViewForPath(APP_PATHS.statsPlayers), "stats")
+  assert.equal(appViewForPath(playerPath(7)), "stats")
+  assert.equal(appViewForPath(APP_PATHS.settingsPlaces), "setup")
+})
+
+
+test("player pages live under Stats, are protected and survive login", () => {
+  assert.equal(APP_PATHS.statsPlayers, "/stats/players")
+  assert.equal(playerPath(7), "/stats/players/7")
+  assert.equal(safeReturnPath(APP_PATHS.statsPlayers), "/stats/players")
+  assert.equal(safeReturnPath(playerPath(42)), "/stats/players/42")
+  assert.equal(legacyRedirect(playerPath(42)), null)
+  // A path that only starts with "stats" is not a Stats page.
+  assert.equal(safeReturnPath("/statsx"), null)
+})
+
+
+test("player ids in the URL must be positive whole numbers", () => {
+  assert.equal(playerIdFromParam("7"), 7)
+  assert.equal(playerIdFromParam("0"), null)
+  assert.equal(playerIdFromParam("-3"), null)
+  assert.equal(playerIdFromParam("1.5"), null)
+  assert.equal(playerIdFromParam("abc"), null)
+  assert.equal(playerIdFromParam(""), null)
+  assert.equal(playerIdFromParam(undefined), null)
+  assert.equal(playerIdFromParam("99999999999999999999"), null)
 })
 
 
@@ -139,6 +167,7 @@ test("return routes accept app deep links but reject unsafe paths", () => {
   assert.equal(safeReturnPath(APP_PATHS.settingsPro), APP_PATHS.settingsPro)
   assert.equal(appViewForPath(APP_PATHS.settingsPreferences), "setup")
   assert.equal(safeReturnPath(APP_PATHS.settingsCollectionData), APP_PATHS.settingsCollectionData)
+  assert.equal(safeReturnPath(APP_PATHS.settingsPlaces), "/settings/places")
   assert.equal(safeReturnPath(APP_PATHS.tonightPlay), APP_PATHS.tonightPlay)
   assert.equal(appViewForPath(APP_PATHS.tonightPlay), "tonight")
 })

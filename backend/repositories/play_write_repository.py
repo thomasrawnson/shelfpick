@@ -16,6 +16,7 @@ from database.models import (
     UserGame,
     LivePlayTimer,
 )
+from repositories.place_repository import PlaceRepository
 from repositories.play_read_repository import serialize_play
 from models.play import (
     Play as DomainPlay,
@@ -171,7 +172,10 @@ class PlayWriteRepository:
 
         if timer is not None:
             self.db.delete(timer)
-            
+
+        # A play's place is saved for picking next time.
+        PlaceRepository(self.db, self.user_id).ensure(location)
+
         self.db.commit()
         self.db.refresh(database_play)
 
@@ -303,6 +307,8 @@ class PlayWriteRepository:
         for data in state["participants"]:
             player = self._get_or_create_player(data["name"])
             play.participants.append(self._build_participant(player, data))
+
+        PlaceRepository(self.db, self.user_id).ensure(play.location)
 
         self.db.commit()
         self.db.refresh(play)
