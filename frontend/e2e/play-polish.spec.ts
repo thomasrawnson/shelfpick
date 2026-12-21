@@ -21,6 +21,7 @@ const LARGE_TEXT_PX = 28
 
 test.use({ viewport: { width: 390, height: 844 } })
 
+// eslint-disable-next-line no-empty-pattern
 test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.name !== "iPhone 15", "one phone-size project is enough")
 })
