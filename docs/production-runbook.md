@@ -527,6 +527,7 @@ imported plays keep a null id; nulls never collide.
 | Date | Commit | Deploy | Migration | Email | Backup/restore | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | YYYY-MM-DD | SHA | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | |
+| 2026-12-21 | 33cc9fd | Pass: API `dep-dckh3jivcj2c73bchdfg` (1m 48s) then web `dep-dckh4p7lot8c73dkavv0` (34.6s), manual deploys of the exact commit | Pass: no new migration; pre-deploy `seed_scoresheets` added Skull King, Flip 7 and Hot Streak | Not checked | Not run (no migration) | Ships #73 (Android, Play purchases off), #74, #75 and #76; API was at 1375fab. `/health` 200 with database ok; live web bundle has the SP-PLAY-POLISH-01 strings; `/settings/home-place` reloads. Not checked signed in or on a phone. Deployed by Claude Code on owner instruction |
 
 ### Phone voting switch
 
