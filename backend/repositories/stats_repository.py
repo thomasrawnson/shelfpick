@@ -21,6 +21,8 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Session, aliased
 
+from services import scoresheet_engine
+
 from database.models import (
     Game,
     Mechanic,
@@ -392,8 +394,9 @@ class StatsRepository:
     def _best_categories(self, po, scoped, bgg_ids: set[int]) -> dict:
         """Highest single category entry per game, from scoresheet breakdowns.
 
-        Points are the category's raw total times its ``points_per``, using the
-        exact sheet version each play was logged on. Ties go to the label that
+        Points are the category's points as the scoring engine counts them
+        (blanks are 0, a bust or ×2 applies per round), using the exact sheet
+        version each play was logged on. Ties go to the label that
         sorts first.
         """
         rows = (
@@ -425,19 +428,15 @@ class StatsRepository:
             if schema is None or not isinstance(row.score_breakdown, dict):
                 continue
             for category in schema.get("categories", []):
-                points_per = category.get("points_per", 0)
-                if not points_per:
+                if not category.get("points_per", 0):
                     continue
                 value = row.score_breakdown.get(category["id"])
                 if value is None:
                     continue
-                if isinstance(value, list):
-                    raw = sum(value)
-                elif category.get("type") == "boolean":
-                    raw = 1 if value else 0
-                else:
-                    raw = value
-                points = raw * points_per
+                # The engine applies blanks and per-round modifiers (bust, ×2).
+                points = scoresheet_engine.category_points(
+                    category, value, row.score_breakdown
+                )
                 label = category.get("label") or category["id"]
                 current = best.get(row.bgg_id)
                 if (

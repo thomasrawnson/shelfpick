@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "bgg_id": 420087,
+  "name": "Flip 7",
+  "supported_players": [3, 18],
+  "win_condition": "target",
+  "target_score": 200,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "numbers",
+      "label": "Number cards",
+      "help": "Add up the number cards in front of you. A ×2 card doubles only this line.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round",
+      "zeroed_by": "bust",
+      "multiplied_by": "doubler",
+      "factor": 2
+    },
+    {
+      "id": "modifiers",
+      "label": "Bonus cards",
+      "help": "Add up your +2 to +10 cards. They are never doubled.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round",
+      "zeroed_by": "bust"
+    },
+    {
+      "id": "doubler",
+      "label": "×2 card",
+      "help": "Tick if you kept a ×2 card this round.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "flip_seven",
+      "label": "Seven numbers",
+      "help": "Tick if you had seven different number cards: 15 more points.",
+      "type": "boolean",
+      "points_per": 15,
+      "allow_negative": false,
+      "scope": "per_round",
+      "zeroed_by": "bust"
+    },
+    {
+      "id": "bust",
+      "label": "Bust",
+      "help": "Tick if you drew a number you already had. Your round scores 0.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": ["play_on"],
+  "source": {
+    "rulebook_title": "Flip 7 FAQs",
+    "edition_or_year": "The Op Games, 2024",
+    "url": "https://theop.games/pages/flip-7-faqs",
+    "checked_against_rulebook": true
+  },
+  "notes": "Order of scoring from the publisher FAQ: number cards, then ×2 on number cards only, then bonus cards, then 15 for seven number cards. A bust scores 0 for the round. The game ends after the round in which someone reaches 200; most points wins, and a tie for the lead plays another round. Second Chance, Freeze and Flip Three cards score nothing. BoardGameGeek lists 3 to 18 players."
+}

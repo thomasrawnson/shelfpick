@@ -1,0 +1,14 @@
+{
+  "bgg_id": 446497,
+  "provenance": "hand-calculated",
+  "players": [
+    { "name": "Ana", "scores": { "cash": [3, -3, 7] } },
+    { "name": "Ben", "scores": { "cash": [-7, -3, 7] } },
+    { "name": "Cy", "scores": { "cash": [6, -2, 3] } },
+    { "name": "Dee", "scores": { "cash": [2, 1, -4] } }
+  ],
+  "expected": {
+    "totals": { "Ana": 17, "Ben": 7, "Cy": 17, "Dee": 9 },
+    "winner": ["Ana", "Cy"]
+  }
+}

@@ -139,10 +139,20 @@ def test_edit_of_another_users_play_is_refused(api):
     assert client.patch("/plays/9999", json={}).status_code == 404
 
 
-def test_edit_to_game_outside_collection_is_rejected(api):
-    client, _, _ = api
+def test_edit_to_a_catalogue_game_off_the_shelf_keeps_the_shelf(api):
+    client, _, Session = api
     play_id = log(client)
     response = client.patch(f"/plays/{play_id}", json={"bgg_id": 200})
+    assert response.status_code == 200, response.text
+    assert response.json()["bgg_id"] == 200
+    with Session() as db:
+        assert db.query(UserGame).filter_by(user_id=1, game_id=2).count() == 0
+
+
+def test_edit_to_an_unknown_game_is_rejected(api):
+    client, _, _ = api
+    play_id = log(client)
+    response = client.patch(f"/plays/{play_id}", json={"bgg_id": 999})
     assert response.status_code == 400
 
 

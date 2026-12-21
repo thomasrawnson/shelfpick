@@ -19,13 +19,7 @@ class GameService:
         bgg_id: int,
     ) -> Game | None:
         if self.user_id is not None:
-            return (
-                self.repository
-                .get_owned_by_bgg_id(
-                    self.user_id,
-                    bgg_id,
-                )
-            )
+            return self.get_known_game(bgg_id)
 
         return (
             self.repository
@@ -67,17 +61,38 @@ class GameService:
             bgg_id
         )
 
+    def get_known_game(
+        self,
+        bgg_id: int,
+    ) -> Game | None:
+        """A game the caller owns or has played; None otherwise."""
+        if self.user_id is None:
+            return None
+        return self.repository.get_known_by_bgg_id(self.user_id, bgg_id)
+
     def remove_from_collection(
         self,
         bgg_id: int,
-    ) -> bool:
-        if self.user_id is None:
-            return False
+    ) -> dict | None:
+        """Take a game off the shelf. Plays, rankings and wishlist stay.
 
-        return (
-            self.repository
-            .remove_from_user_collection(
+        Returns the removed membership's source (so Undo can restore it)
+        and how many plays the caller keeps, or None when it wasn't owned.
+        """
+        if self.user_id is None:
+            return None
+
+        source = self.repository.remove_from_user_collection(
+            self.user_id,
+            bgg_id,
+        )
+        if source is None:
+            return None
+
+        return {
+            "source": source,
+            "play_count": self.repository.count_user_plays(
                 self.user_id,
                 bgg_id,
-            )
-        )
+            ),
+        }

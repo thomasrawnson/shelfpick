@@ -210,13 +210,16 @@ def search_collection_games(
 )
 def add_collection_game(
     bgg_id: int,
+    # Undo after a removal passes back the removed membership's source.
+    source: str = Query("manual", pattern="^(manual|bgg)$"),
     service: CollectionService = Depends(
         get_collection_service
     ),
 ):
     try:
         game = service.add_game(
-            bgg_id
+            bgg_id,
+            source=source,
         )
     except ValueError as exc:
         raise HTTPException(
@@ -246,6 +249,30 @@ def add_collection_game(
 
     return game
 
+@router.post("/catalogue/games/{bgg_id}")
+def resolve_catalogue_game(
+    bgg_id: int,
+    service: CollectionService = Depends(
+        get_collection_service
+    ),
+):
+    """Make a BoardGameGeek title playable without adding it anywhere."""
+    try:
+        return service.resolve_catalogue_game(bgg_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except httpx.TimeoutException as exc:
+        raise HTTPException(
+            status_code=504,
+            detail="BoardGameGeek took too long to respond. Please try again.",
+        ) from exc
+    except (httpx.HTTPStatusError, RuntimeError, ET.ParseError) as exc:
+        raise HTTPException(
+            status_code=502,
+            detail="Couldn't find that game on BoardGameGeek.",
+        ) from exc
+
+
 @router.get("/collection/stats")
 def get_collection_stats(
     repository: PlayRepository = Depends(
@@ -272,7 +299,7 @@ def remove_from_collection(
         )
     )
 
-    if not removed:
+    if removed is None:
         raise HTTPException(
             status_code=404,
             detail=(
@@ -281,7 +308,6 @@ def remove_from_collection(
         )
 
     return {
-        "message": (
-            "Game removed from collection"
-        )
+        "message": "Game removed from collection",
+        **removed,
     }

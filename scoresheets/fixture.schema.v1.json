@@ -21,7 +21,7 @@
             "type": "object",
             "additionalProperties": {
               "type": ["number", "boolean", "array"],
-              "items": { "type": "number" }
+              "items": { "type": ["number", "boolean", "null"] }
             }
           }
         }
@@ -34,7 +34,8 @@
       "properties": {
         "totals": { "type": "object", "additionalProperties": { "type": "number" } },
         "winner": { "type": "array", "items": { "type": "string" } },
-        "result_band": { "type": "string" }
+        "result_band": { "type": "string" },
+        "tied_lead": { "type": "boolean" }
       }
     }
   }

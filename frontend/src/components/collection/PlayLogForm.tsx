@@ -10,6 +10,7 @@ import { lightImpact } from "../../haptics"
 import { Analytics } from "../../analytics"
 import { requestReviewAfterPlaySaved } from "../../review-prompt"
 import {
+  addGameToCollection,
   getGameHistory,
   getLatestPlay,
   getPlayers,
@@ -32,6 +33,7 @@ import {
   completeBreakdown,
   openRoundCount,
   scorePlay,
+  sheetProblems,
   sheetRows,
   targetReached,
   type Breakdown,
@@ -86,6 +88,8 @@ type Props = Prefill & {
   onDone?: () => void
   // Edit an already saved play instead of recording a new one.
   editingPlay?: GamePlay | null
+  // Called after the optional Add to Owned on the save confirmation.
+  onAddedToOwned?: (game: Game) => void
 }
 
 const HISTORY_LIMIT = 500
@@ -147,6 +151,7 @@ function PlayLogForm({
   onClose,
   onDone,
   editingPlay = null,
+  onAddedToOwned,
   initialPlayerCount = 0,
   initialPlayerNames = [],
   initialTeams = [],
@@ -206,6 +211,10 @@ function PlayLogForm({
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
   const [saved, setSaved] = useState(false)
+  // Logging never changes ownership; the confirmation offers it separately.
+  const [owned, setOwned] = useState(game.owned)
+  const [addingOwned, setAddingOwned] = useState(false)
+  const [ownedError, setOwnedError] = useState("")
   // Saved on this device only: there was no connection, so the play waits in the sync queue.
   const [savedOffline, setSavedOffline] = useState(false)
   const [bgStatsUrl, setBGStatsUrl] = useState<string | null>(null)
@@ -314,6 +323,13 @@ function PlayLogForm({
         isWinner: competitive && (winnersOverridden ? player.isWinner : scored.winners.includes(index)),
       }))
     : competitive ? resolveCompetitive(players, mode) : players
+  // Problems no single cell shows: a balance below the floor, a bid above the cards dealt.
+  const sheetIssue = schema
+    ? columnBreakdowns.map((breakdown, index) => {
+        const problem = sheetProblems(schema, breakdown, columnBreakdowns.length)[0]
+        return problem ? `${cooperativeSheet ? "Team" : players[index]?.name.trim() || `Player ${index + 1}`}: ${problem}` : ""
+      }).find(Boolean) ?? ""
+    : ""
   const sheetComplete = schema !== null && (cooperativeSheet || players.length > 0)
     && columnBreakdowns.every((breakdown) => sheetRows(schema, roundCounts)
       .every((row) => row.category.type === "boolean" || cellValue(breakdown, row) !== undefined))
@@ -384,6 +400,20 @@ function PlayLogForm({
     setBGStatsUrl(null)
   }
 
+  async function addToOwned() {
+    setAddingOwned(true)
+    setOwnedError("")
+    try {
+      const added = await addGameToCollection(game.bgg_id)
+      setOwned(true)
+      onAddedToOwned?.(added)
+    } catch (err) {
+      setOwnedError(err instanceof Error ? `Couldn't add ${game.name} to Owned. ${err.message}` : `Couldn't add ${game.name} to Owned.`)
+    } finally {
+      setAddingOwned(false)
+    }
+  }
+
   function applySheet(next: Scoresheet) {
     setSheet(next)
     setBreakdowns(players.map((_, index) => pruneBreakdown(next.schema, breakdowns[index])))
@@ -440,6 +470,7 @@ function PlayLogForm({
   function buildSheetPlay(drafts: PlayerDraft[]): Built | string {
     if (!schema || !sheet || !scored) return "Choose a scoresheet."
     if (!anyEntry) return "Enter at least one score on the scoresheet."
+    if (sheetIssue) return sheetIssue
     if (effectiveOutcome === "cooperative" && coopResult === "") return "Choose whether the group won."
     const override = competitive && winnersOverridden
     const participants = drafts.map((player, index) => ({
@@ -678,8 +709,15 @@ function PlayLogForm({
           {savedOffline && <p className="play-saved-note">You're offline. It will sync when you're back online.</p>}
           <div className="play-saved-actions">
             <button type="button" className="secondary-button" onClick={() => { void lightImpact(); startRematch() }}>Rematch</button>
+            {!owned && (
+              <button type="button" className="ghost-button" disabled={addingOwned} onClick={() => { void addToOwned() }}>
+                {addingOwned ? "Adding to Owned…" : "Add to Owned"}
+              </button>
+            )}
             {bgStatsUrl && <a className="bgstats-button" href={bgStatsUrl} target="_blank" rel="noopener noreferrer">Send to BG Stats</a>}
           </div>
+          {owned && !game.owned && <p className="play-saved-note">{game.name} is now on your shelf.</p>}
+          {ownedError && <p className="error-message" role="alert">{ownedError}</p>}
         </div>
       ) : (
         <form
@@ -939,6 +977,14 @@ function PlayLogForm({
                     onAddRound={(id) => setExtraRounds((current) => ({ ...current, [id]: (roundCounts[id] ?? 1) + 1 }))}
                   />}
               {sheetComplete && <p className="scoresheet-meta" role="status">All scores entered.</p>}
+              {sheetIssue && <p className="error-message" role="alert">{sheetIssue}</p>}
+              {scored.tiedLead && competitive && !winnersOverridden && (
+                <p className="scoresheet-result" role="status">
+                  {schema.rounds === null
+                    ? "Tied for the lead: play another round. Tap Add round for it."
+                    : "Tied for the lead after the last round: play a deciding round, then tap the winner's trophy to record it."}
+                </p>
+              )}
               {cooperativeSheet && (
                 <p className="scoresheet-result">
                   Team score {formatNumber(scored.totals[0] ?? 0)}{scored.resultBand ? ` · ${scored.resultBand}` : ""}

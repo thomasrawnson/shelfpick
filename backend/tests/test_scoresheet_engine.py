@@ -32,7 +32,7 @@ def test_fixture_totals_and_winner(path):
     assert template_problems(sheet) == []
     players = fixture["players"]
     for player in players:
-        assert engine.check_inputs(sheet, player["scores"]) == []
+        assert engine.check_inputs(sheet, player["scores"], len(players)) == []
 
     result = engine.score_play(sheet, [p["scores"] for p in players])
 
@@ -41,6 +41,7 @@ def test_fixture_totals_and_winner(path):
     assert sorted(names[i] for i in result["winners"]) == sorted(
         fixture["expected"]["winner"]
     )
+    assert result["tied_lead"] == fixture["expected"].get("tied_lead", False)
     if "result_band" in fixture["expected"]:
         assert result["result_band"] == fixture["expected"]["result_band"]
 
@@ -219,6 +220,7 @@ def test_solo_has_no_finishing_order():
     result = engine.score_play(sheet(), [{"points": 3}])
     assert result == {
         "totals": [3], "ranks": None, "winners": [], "result_band": None,
+        "tied_lead": False,
     }
 
 
@@ -234,3 +236,131 @@ def test_custom_limits():
     assert custom_sheet_problems(sheet(tie_breakers=["shared", "coins"])) == [
         '"shared" must be last in tie_breakers'
     ]
+
+
+# SP-PLAY-OWNERSHIP-01 C: per-round modifiers, contracts, starting amounts,
+# blanks and tied leads.
+
+FLIP_7 = TEMPLATES[420087]
+
+
+def flip_round(numbers, modifiers=0, doubler=False, seven=False, bust=False):
+    return {
+        "numbers": [numbers], "modifiers": [modifiers], "doubler": [doubler],
+        "flip_seven": [seven], "bust": [bust],
+    }
+
+
+def test_flip_7_doubles_numbers_only_and_a_bust_scores_nothing():
+    # 1-7 doubled, +4 and the seven-card bonus: the publisher's 75.
+    assert engine.player_total(FLIP_7, flip_round(28, 4, True, True)) == 75
+    assert engine.player_total(FLIP_7, flip_round(28, 4, True, True, True)) == 0
+    assert engine.player_total(FLIP_7, flip_round(10, 6)) == 16
+    working = engine.working(FLIP_7, flip_round(28, 4, True, True))
+    assert working["rounds"][0]["categories"] == {
+        "numbers": 56, "modifiers": 4, "doubler": 0, "flip_seven": 15, "bust": 0,
+    }
+
+
+def test_flip_7_tied_lead_over_200_plays_another_round():
+    ana = {
+        "numbers": [100, 105], "modifiers": [0, 0], "doubler": [False, False],
+        "flip_seven": [False, False], "bust": [False, False],
+    }
+    result = engine.score_play(FLIP_7, [ana, dict(ana), flip_round(5)])
+    assert result["tied_lead"] is True
+    assert result["winners"] == []
+    assert result["ranks"] is None
+
+
+def test_blank_rounds_score_zero_and_are_valid():
+    scores = {
+        "numbers": [12, None], "modifiers": [None, 3],
+        "doubler": [False, False], "flip_seven": [False, False],
+        "bust": [False, False],
+    }
+    assert engine.check_inputs(FLIP_7, scores) == []
+    assert engine.player_total(FLIP_7, scores) == 15
+
+
+def test_modifiers_must_name_another_round_tick_box():
+    broken = json.loads(json.dumps(FLIP_7))
+    broken["categories"][0]["zeroed_by"] = "modifiers"
+    broken["categories"][1]["multiplied_by"] = "doubler"
+    problems = template_problems(broken)
+    assert "numbers: zeroed_by must name another per_round tick box" in problems
+    assert "modifiers: multiplied_by and factor go together" in problems
+
+
+def test_play_on_must_be_last():
+    broken = {**FLIP_7, "tie_breakers": ["play_on", "numbers"]}
+    assert '"play_on" must be last in tie_breakers' in template_problems(broken)
+
+
+HOT_STREAK = TEMPLATES[446497]
+
+
+def test_hot_streak_balance_starts_at_ten_and_cannot_go_below_zero():
+    # The brief's +3, −3, +7 is a net +7 on the $10 start: $17 in hand.
+    assert engine.player_total(HOT_STREAK, {"cash": [3, -3, 7]}) == 17
+    # With $3 in hand a loss of 5 costs only 3: enter −3, not −5.
+    assert engine.check_inputs(HOT_STREAK, {"cash": [-7, -3, 0]}) == []
+    assert engine.check_inputs(HOT_STREAK, {"cash": [-7, -5, 5]}) == [
+        "round 2: the total can't go below 0",
+    ]
+    # Race three: a doubled +4 and an ordinary −1 pay +7; a doubled −3 and
+    # an ordinary +2 cost 4.
+    assert engine.player_total(HOT_STREAK, {"cash": [0, 0, 7]}) == 17
+    assert engine.player_total(HOT_STREAK, {"cash": [0, 0, -4]}) == 6
+    working = engine.working(HOT_STREAK, {"cash": [3, -3, 7]})
+    assert working["start"] == 10
+    assert [r["total"] for r in working["rounds"]] == [3, -3, 7]
+
+
+def test_hot_streak_tie_is_shared():
+    result = engine.score_play(
+        HOT_STREAK, [{"cash": [3, -3, 7]}, {"cash": [6, -2, 3]}],
+    )
+    assert result["winners"] == [0, 1]
+    assert result["tied_lead"] is False
+
+
+SKULL_KING = TEMPLATES[150145]
+
+
+def skull_round(round_number, bid, taken, bonus=None):
+    blank = [None] * 10
+    scores = {"bid": list(blank), "taken": list(blank), "bonus": list(blank)}
+    scores["bid"][round_number - 1] = bid
+    scores["taken"][round_number - 1] = taken
+    scores["bonus"][round_number - 1] = bonus
+    return scores
+
+
+def test_skull_king_brief_examples():
+    total = engine.player_total
+    assert total(SKULL_KING, skull_round(5, 0, 0), 4) == 50
+    assert total(SKULL_KING, skull_round(5, 0, 2), 4) == -50
+    assert total(SKULL_KING, skull_round(3, 2, 3, 20), 4) == -10
+    assert total(SKULL_KING, skull_round(3, 2, 2, 20), 4) == 60
+    # A zero bid uses cards dealt: with 8 players round 10 deals 8, not 10.
+    assert total(SKULL_KING, skull_round(10, 0, 0), 8) == 80
+    assert total(SKULL_KING, skull_round(10, 0, 0), 4) == 100
+    # A round without both a bid and tricks scores nothing yet.
+    assert total(SKULL_KING, skull_round(3, 2, None, 20), 4) == 0
+    working = engine.working(SKULL_KING, skull_round(3, 2, 2, 20), 4)
+    assert working["rounds"][2]["contract"] == 60
+
+
+def test_skull_king_bids_cannot_exceed_cards_dealt():
+    assert engine.check_inputs(SKULL_KING, skull_round(9, 9, 0), 8) == [
+        "bid: round 9 deals only 8 cards",
+    ]
+    assert engine.check_inputs(SKULL_KING, skull_round(9, 9, 0), 4) == []
+
+
+def test_skull_king_tied_lead_needs_a_deciding_round():
+    tied = skull_round(4, 2, 2)
+    result = engine.score_play(SKULL_KING, [tied, dict(tied), skull_round(1, 0, 1)])
+    assert result["tied_lead"] is True
+    assert result["winners"] == []

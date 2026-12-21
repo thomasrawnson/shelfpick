@@ -1,0 +1,40 @@
+{
+  "bgg_id": 420087,
+  "provenance": "rulebook-example",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "numbers": [28, 40, 45],
+        "modifiers": [4, 10, 0],
+        "doubler": [true, false, true],
+        "flip_seven": [true, false, false],
+        "bust": [false, false, false]
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "numbers": [20, 33, 50],
+        "modifiers": [6, 2, 8],
+        "doubler": [true, false, false],
+        "flip_seven": [false, false, true],
+        "bust": [true, false, false]
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "numbers": [18, 25, 40],
+        "modifiers": [0, 2, 4],
+        "doubler": [false, false, true],
+        "flip_seven": [false, false, false],
+        "bust": [false, false, true]
+      }
+    }
+  ],
+  "expected": {
+    "totals": { "Ana": 215, "Ben": 108, "Cy": 45 },
+    "winner": ["Ana"]
+  }
+}

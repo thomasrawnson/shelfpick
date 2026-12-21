@@ -157,21 +157,82 @@ def template_problems(sheet) -> list[str]:
         problems.append("cooperative games take no tie_breakers")
     breakers = sheet["tie_breakers"]
     for index, cid in enumerate(breakers):
-        if cid == "shared":
+        if cid in ("shared", "play_on"):
             if index != len(breakers) - 1:
-                problems.append('"shared" must be last in tie_breakers')
+                problems.append(f'"{cid}" must be last in tie_breakers')
         elif cid not in ids:
             problems.append(f"tie_breaker {cid} is not a category id")
+    by_id = {category["id"]: category for category in sheet["categories"]}
+
+    def round_tick(cid):
+        target = by_id.get(cid)
+        return (
+            target is not None
+            and target["type"] == "boolean"
+            and target["scope"] == "per_round"
+        )
+
     for category in sheet["categories"]:
+        cid = category["id"]
         if category["type"] == "boolean" and category["allow_negative"]:
-            problems.append(f"{category['id']}: boolean cannot allow_negative")
-        if category["type"] == "boolean" and category["scope"] == "per_round":
-            problems.append(f"{category['id']}: boolean must be once-scope")
+            problems.append(f"{cid}: boolean cannot allow_negative")
+        for key in ("zeroed_by", "multiplied_by"):
+            if key not in category:
+                continue
+            if category["scope"] != "per_round":
+                problems.append(f"{cid}: {key} needs a per_round category")
+            if category[key] == cid or not round_tick(category[key]):
+                problems.append(
+                    f"{cid}: {key} must name another per_round tick box"
+                )
+        if ("multiplied_by" in category) != ("factor" in category):
+            problems.append(f"{cid}: multiplied_by and factor go together")
+    if "contract" in sheet:
+        problems.extend(_contract_problems(sheet, by_id))
+    if "floor" in sheet and sheet["floor"] > sheet.get("starting_score", 0):
+        problems.append("floor is above starting_score")
+    if condition == "cooperative" and (
+        "contract" in sheet or "starting_score" in sheet
+    ):
+        problems.append(
+            "cooperative games take no contract or starting_score"
+        )
     bands = sheet.get("result_bands")
     if bands:
         mins = [band["min_total"] for band in bands]
         if len(set(mins)) != len(mins):
             problems.append("duplicate result_bands min_total")
+    return problems
+
+
+def _contract_problems(sheet: dict, by_id: dict) -> list[str]:
+    problems = []
+    contract = sheet["contract"]
+    for key in ("bid", "taken", "bonus"):
+        if key not in contract:
+            continue
+        category = by_id.get(contract[key])
+        if (
+            category is None
+            or category["scope"] != "per_round"
+            or category["type"] != "count"
+        ):
+            problems.append(f"contract {key} must name a per_round count category")
+        elif category["points_per"] != 0:
+            problems.append(f"contract {key} category must have points_per 0")
+    rounds = sheet["rounds"]
+    if rounds is None:
+        problems.append("contract needs a fixed number of rounds")
+    low, high = sheet["supported_players"]
+    for players, dealt in contract["cards_dealt"].items():
+        if players != "default" and not (
+            players.isdigit() and low <= int(players) <= high
+        ):
+            problems.append(
+                f"contract cards_dealt key {players} is not a supported player count"
+            )
+        if rounds is not None and len(dealt) != rounds:
+            problems.append(f"contract cards_dealt {players} needs {rounds} rounds")
     return problems
 
 

@@ -1,8 +1,10 @@
+from sqlalchemy import exists
 from sqlalchemy.orm import Session
 
 from database.models import Category
 from database.models import Game as DatabaseGame
 from database.models import Mechanic
+from database.models import Play as DatabasePlay
 from models.game import Game as DomainGame
 from models.game import PlayerCountPoll
 from database.models import UserGame
@@ -126,11 +128,60 @@ class GameRepository:
 
         return True
 
+    def get_known_by_bgg_id(
+        self,
+        user_id: int,
+        bgg_id: int,
+    ) -> DomainGame | None:
+        """A game this account owns or has played, flagged with ownership."""
+        owned = self.get_owned_by_bgg_id(user_id, bgg_id)
+        if owned is not None:
+            return owned
+
+        database_game = (
+            self.db.query(DatabaseGame)
+            .filter(
+                DatabaseGame.bgg_id == bgg_id,
+                exists().where(
+                    DatabasePlay.game_id == DatabaseGame.id,
+                    DatabasePlay.user_id == user_id,
+                ),
+            )
+            .first()
+        )
+        if database_game is None:
+            return None
+
+        game = self._to_domain(database_game)
+        game.owned = False
+        return game
+
+    def is_owned(self, user_id: int, bgg_id: int) -> bool:
+        return self.db.query(
+            exists().where(
+                UserGame.user_id == user_id,
+                UserGame.game_id == DatabaseGame.id,
+                DatabaseGame.bgg_id == bgg_id,
+            )
+        ).scalar()
+
+    def count_user_plays(self, user_id: int, bgg_id: int) -> int:
+        return (
+            self.db.query(DatabasePlay)
+            .join(DatabaseGame, DatabaseGame.id == DatabasePlay.game_id)
+            .filter(
+                DatabasePlay.user_id == user_id,
+                DatabaseGame.bgg_id == bgg_id,
+            )
+            .count()
+        )
+
     def remove_from_user_collection(
         self,
         user_id: int,
         bgg_id: int,
-    ) -> bool:
+    ) -> str | None:
+        """Delete only the shelf membership; returns its source, or None."""
         membership = (
             self.db.query(UserGame)
             .join(
@@ -146,12 +197,13 @@ class GameRepository:
         )
 
         if membership is None:
-            return False
+            return None
 
+        source = membership.source
         self.db.delete(membership)
         self.db.commit()
 
-        return True
+        return source
 
     def get_wishlist_by_user(
         self,

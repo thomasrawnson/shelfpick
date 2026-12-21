@@ -1,0 +1,57 @@
+{
+  "format_version": 1,
+  "bgg_id": 150145,
+  "name": "Skull King",
+  "supported_players": [2, 8],
+  "win_condition": "highest",
+  "rounds": 10,
+  "categories": [
+    {
+      "id": "bid",
+      "label": "Bid",
+      "help": "The number of tricks you said you would win, entered before the round is played.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "taken",
+      "label": "Tricks won",
+      "help": "The number of tricks you actually won this round.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "bonus",
+      "label": "Bonus",
+      "help": "Bonus points from captured 14s, Mermaids, Pirates, the Skull King and Loot. They count only when your bid was exactly right.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "contract": {
+    "bid": "bid",
+    "taken": "taken",
+    "bonus": "bonus",
+    "hit_per_trick": 20,
+    "miss_per_trick": -10,
+    "zero_per_card": 10,
+    "cards_dealt": {
+      "default": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "8": [1, 2, 3, 4, 5, 6, 7, 8, 8, 8]
+    }
+  },
+  "tie_breakers": ["play_on"],
+  "source": {
+    "rulebook_title": "Skull King rulebook",
+    "edition_or_year": "Grandpa Beck's Games, English, 2024",
+    "url": "https://heyzine.com/flip-book/46b5bd7166.html",
+    "checked_against_rulebook": true
+  },
+  "notes": "Ten rounds; round n deals n cards, except that with 8 players rounds 9 and 10 deal 8. An exact bid of 1 or more scores 20 per trick plus bonuses. A missed bid loses 10 per trick off, with no bonus. A bid of 0 scores 10 per card dealt if you win no tricks (plus bonuses), or loses the same if you win any. A tie for the lead plays a deciding round, recorded with the manual result. Rascal scoring is a separate variant and is not on this sheet."
+}

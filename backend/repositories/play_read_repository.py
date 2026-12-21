@@ -306,19 +306,11 @@ class PlayReadRepository:
         if self.user_id is None:
             return None
 
+        # Plays outlive ownership, so history needs only the catalogue row;
+        # every query below is limited to the caller's own plays.
         database_game = (
             self.db.query(DatabaseGame)
-            .join(
-                UserGame,
-                UserGame.game_id
-                == DatabaseGame.id,
-            )
-            .filter(
-                DatabaseGame.bgg_id
-                == bgg_id,
-                UserGame.user_id
-                == self.user_id,
-            )
+            .filter(DatabaseGame.bgg_id == bgg_id)
             .first()
         )
 
