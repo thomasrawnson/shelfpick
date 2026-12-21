@@ -7,8 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A1B2C3D41FED7965001601AB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41FED7965001601AA /* PrivacyInfo.xcprivacy */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
+		4849D42E81949B2439EF8C24 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 976762E4DB8B2665DB1BA7C0 /* WidgetKit.framework */; };
+		4BC88F1D317FFCBCD2098628 /* PlayTimerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5369D40157E972409781342C /* PlayTimerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
@@ -16,11 +17,45 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		516F5D21F4DEFECD4880EEC4 /* PlayTimerWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B64C80A8AE3F6D3389309270 /* PlayTimerWidgetBundle.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
+		9ADC5A49F899231F41D90CCE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E28FBAFD46A2215379A1FA43 /* Foundation.framework */; };
+		9DE0A54159F1101F287B0E1F /* PlayTimerAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C613121362B71BFE66A12AB3 /* PlayTimerAttributes.swift */; };
+		A1B2C3D41FED7965001601AB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41FED7965001601AA /* PrivacyInfo.xcprivacy */; };
+		BFBA39105CCB7F3589F91E82 /* PlayTimerLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C20B369ABB15A7175264F99 /* PlayTimerLiveActivity.swift */; };
+		CB6EA8A228869B390F2F338D /* PlayTimerActivityPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126D038B6612CF9ACE38949D /* PlayTimerActivityPlugin.swift */; };
+		E8526D98D4C9C5BE71C0F664 /* PlayTimerAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C613121362B71BFE66A12AB3 /* PlayTimerAttributes.swift */; };
+		EF7087E6F89BDF2DA4C04D22 /* ShelfPickBridgeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985527B34B01741A0676FCD5 /* ShelfPickBridgeViewController.swift */; };
+		F489F066BE7286344E6736AE /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B42FB9F56CF5503EE44E8E30 /* SwiftUI.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		F2357C28952B875B3AE4E8BF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7B77EFCE16EED271FF8EA0C4;
+			remoteInfo = PlayTimerWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6B4EEFB93E5EB8FED4445812 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4BC88F1D317FFCBCD2098628 /* PlayTimerWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
-		A1B2C3D41FED7965001601AA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		126D038B6612CF9ACE38949D /* PlayTimerActivityPlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayTimerActivityPlugin.swift; sourceTree = "<group>"; };
+		1C20B369ABB15A7175264F99 /* PlayTimerLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayTimerLiveActivity.swift; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -30,11 +65,30 @@
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		5369D40157E972409781342C /* PlayTimerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PlayTimerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		976762E4DB8B2665DB1BA7C0 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
+		985527B34B01741A0676FCD5 /* ShelfPickBridgeViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShelfPickBridgeViewController.swift; sourceTree = "<group>"; };
+		A1B2C3D41FED7965001601AA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B42FB9F56CF5503EE44E8E30 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
+		B64C80A8AE3F6D3389309270 /* PlayTimerWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayTimerWidgetBundle.swift; sourceTree = "<group>"; };
+		C613121362B71BFE66A12AB3 /* PlayTimerAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayTimerAttributes.swift; sourceTree = "<group>"; };
+		D9DEBAA8DE7AA8690C1630CE /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E28FBAFD46A2215379A1FA43 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		37439B8BD75D86C7BD160E92 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9ADC5A49F899231F41D90CCE /* Foundation.framework in Frameworks */,
+				4849D42E81949B2439EF8C24 /* WidgetKit.framework in Frameworks */,
+				F489F066BE7286344E6736AE /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3011FED79650016851F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -46,12 +100,26 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2775D6CE24C6666CEB8B1A18 /* PlayTimerWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B64C80A8AE3F6D3389309270 /* PlayTimerWidgetBundle.swift */,
+				1C20B369ABB15A7175264F99 /* PlayTimerLiveActivity.swift */,
+				D9DEBAA8DE7AA8690C1630CE /* Info.plist */,
+			);
+			name = PlayTimerWidget;
+			path = PlayTimerWidget;
+			sourceTree = "<group>";
+		};
 		504EC2FB1FED79650016851F = {
 			isa = PBXGroup;
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
 				504EC3051FED79650016851F /* Products */,
+				9A28427367B16822E335BA68 /* PlayTimerShared */,
+				2775D6CE24C6666CEB8B1A18 /* PlayTimerWidget */,
+				5F74E0CA1FBA1BEECD61AEAA /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -59,6 +127,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				5369D40157E972409781342C /* PlayTimerWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -76,8 +145,37 @@
 				A1B2C3D41FED7965001601AA /* PrivacyInfo.xcprivacy */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				126D038B6612CF9ACE38949D /* PlayTimerActivityPlugin.swift */,
+				985527B34B01741A0676FCD5 /* ShelfPickBridgeViewController.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		5F74E0CA1FBA1BEECD61AEAA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				622716B9E96F07DE7CDB906B /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		622716B9E96F07DE7CDB906B /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E28FBAFD46A2215379A1FA43 /* Foundation.framework */,
+				976762E4DB8B2665DB1BA7C0 /* WidgetKit.framework */,
+				B42FB9F56CF5503EE44E8E30 /* SwiftUI.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		9A28427367B16822E335BA68 /* PlayTimerShared */ = {
+			isa = PBXGroup;
+			children = (
+				C613121362B71BFE66A12AB3 /* PlayTimerAttributes.swift */,
+			);
+			name = PlayTimerShared;
+			path = PlayTimerShared;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -90,10 +188,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				6B4EEFB93E5EB8FED4445812 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				9968E74D75BA14A93B61D5B9 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -102,6 +202,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		7B77EFCE16EED271FF8EA0C4 /* PlayTimerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1606A9247A1E5C15F128E3B5 /* Build configuration list for PBXNativeTarget "PlayTimerWidget" */;
+			buildPhases = (
+				E1DFEDD05AB92678E16A2206 /* Sources */,
+				37439B8BD75D86C7BD160E92 /* Frameworks */,
+				B57DC415BFC0DC4505D28C81 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PlayTimerWidget;
+			productName = PlayTimerWidget;
+			productReference = 5369D40157E972409781342C /* PlayTimerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -136,6 +253,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				7B77EFCE16EED271FF8EA0C4 /* PlayTimerWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -155,6 +273,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B57DC415BFC0DC4505D28C81 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -164,10 +289,32 @@
 			files = (
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
+				CB6EA8A228869B390F2F338D /* PlayTimerActivityPlugin.swift in Sources */,
+				EF7087E6F89BDF2DA4C04D22 /* ShelfPickBridgeViewController.swift in Sources */,
+				9DE0A54159F1101F287B0E1F /* PlayTimerAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1DFEDD05AB92678E16A2206 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				516F5D21F4DEFECD4880EEC4 /* PlayTimerWidgetBundle.swift in Sources */,
+				BFBA39105CCB7F3589F91E82 /* PlayTimerLiveActivity.swift in Sources */,
+				E8526D98D4C9C5BE71C0F664 /* PlayTimerAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9968E74D75BA14A93B61D5B9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PlayTimerWidget;
+			target = 7B77EFCE16EED271FF8EA0C4 /* PlayTimerWidget */;
+			targetProxy = F2357C28952B875B3AE4E8BF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -189,6 +336,31 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		3991DC6398FF5542AEAAB083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 14;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PlayTimerWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shelfpick.prototype.PlayTimerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
@@ -343,9 +515,42 @@
 			};
 			name = Release;
 		};
+		749EECDAE27B1427CEB9B3EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 14;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PlayTimerWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shelfpick.prototype.PlayTimerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1606A9247A1E5C15F128E3B5 /* Build configuration list for PBXNativeTarget "PlayTimerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3991DC6398FF5542AEAAB083 /* Release */,
+				749EECDAE27B1427CEB9B3EE /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

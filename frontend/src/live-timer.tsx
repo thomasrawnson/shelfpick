@@ -9,6 +9,7 @@ import {
   startLiveTimer,
   type LiveTimer,
 } from "./api/client"
+import { syncLiveActivity } from "./live-activity"
 
 type TimerContextValue = {
   enabled: boolean
@@ -37,11 +38,15 @@ export function LiveTimerProvider({ enabled, children }: { enabled: boolean; chi
   const [loading, setLoading] = useState(true)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState("")
+  // True once the server has answered, so a failed restore never clears the
+  // Lock Screen timer on a guess.
+  const [confirmed, setConfirmed] = useState(false)
   const actionPending = useRef(false)
 
   const refresh = useCallback(async () => {
     try {
       setTimer(await (enabled ? getLiveTimer() : getLiveTimerRecovery()))
+      setConfirmed(true)
       setError("")
     }
     catch (err) { setError(err instanceof Error ? err.message : "Couldn't restore the live timer.") }
@@ -53,13 +58,20 @@ export function LiveTimerProvider({ enabled, children }: { enabled: boolean; chi
     return () => window.clearTimeout(id)
   }, [refresh])
 
+  useEffect(() => {
+    if (confirmed) void syncLiveActivity(timer, enabled)
+  }, [confirmed, timer, enabled])
+
+  // Signing out unmounts the provider: take the timer off the Lock Screen.
+  useEffect(() => () => { void syncLiveActivity(null, false) }, [])
+
   async function act(action: () => Promise<LiveTimer | null>) {
     if (!enabled) return
     if (actionPending.current) return
     actionPending.current = true
     setPending(true)
     setError("")
-    try { setTimer(await action()) }
+    try { setTimer(await action()); setConfirmed(true) }
     catch (err) { setError(err instanceof Error ? err.message : "Couldn't update the live timer."); throw err }
     finally { actionPending.current = false; setPending(false) }
   }
