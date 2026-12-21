@@ -80,20 +80,24 @@
 .plays-month ul, .plays-game-picker { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 /* Compact play rows (SP-UI-02): cover opens the game, the row edits the play, Rematch is a small action. */
 .plays-month ul { gap: 0; border-block: 1px solid var(--color-border); }
-.plays-card { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 0; }
+.plays-card { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 60px; padding: 6px 0; }
 .plays-card + .plays-card { border-top: 1px solid var(--color-border); }
-.plays-cover { flex: none; width: 44px; height: 44px; overflow: hidden; padding: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; display: block; cursor: pointer; }
+.plays-cover { width: 44px; height: 44px; overflow: hidden; padding: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; display: block; cursor: pointer; }
 .plays-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .plays-cover .game-artwork-placeholder { width: 100%; height: 100%; }
-.plays-card-main { flex: 1 1 auto; display: grid; gap: 1px; min-width: 0; min-height: var(--target-min); padding: 0; text-align: left; color: var(--color-text-primary); background: transparent; border: 0; font: inherit; cursor: pointer; }
+.plays-card-main { display: grid; gap: 1px; min-width: 0; min-height: var(--target-min); padding: 0; text-align: left; color: var(--color-text-primary); background: transparent; border: 0; font: inherit; cursor: pointer; }
 .plays-card-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .plays-facts, .plays-result { color: var(--color-text-support); font-size: 0.8125rem; overflow-wrap: anywhere; }
 .plays-result { display: flex; align-items: center; gap: 4px; }
 .plays-result.is-win { color: var(--color-accent-text); }
 .plays-result .settings-icon { width: 1em; height: 1em; flex: none; color: currentColor; }
 .plays-result svg, .plays-rematch svg { display: block; width: 100%; height: 100%; }
-.plays-rematch { display: grid; place-items: center; flex: none; width: var(--target-min); min-height: var(--target-min); padding: 0; color: var(--color-brand-primary); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.plays-rematch { display: grid; place-items: center; width: var(--target-min); min-height: var(--target-min); padding: 0; color: var(--color-brand-primary); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
 .plays-rematch .settings-icon { width: 20px; height: 20px; color: currentColor; }
+/* Each linked player opens their stats: its own 44px target beside, never inside, the edit button. */
+.plays-month .plays-card-players { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0 2px; margin: -6px 0 0 -8px; padding: 0; list-style: none; border: 0; }
+.plays-player-link { display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 8px; color: var(--color-brand-primary); font-size: 0.8125rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; overflow-wrap: anywhere; border-radius: var(--radius-sm); }
+.plays-player-link:hover { text-decoration-color: currentColor; }
 .plays-state { display: grid; gap: 8px; justify-items: start; padding: 20px 4px; color: var(--color-text-support); }
 .plays-empty-note { margin: 16px 0 0; color: var(--color-text-support); font-size: 0.8125rem; }
 .plays-game-picker button { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px 12px 8px 8px; text-align: left; color: var(--color-text-primary); background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 14px; font: inherit; cursor: pointer; }

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 import {
   deletePlay,
@@ -11,6 +12,8 @@ import {
 import { createBGStatsHistoryUrl } from "../../utils/bgstats";
 import { minutesOrDash, playsLabel, winnersFirst } from "../../game-detail-format";
 import { outcomeLabel } from "../../play-results";
+import { playerStatsLabel, savedPlayerId } from "../../insights-format";
+import { FROM_APP, playerPath } from "../../routes";
 import { usePlaySync } from "../../offline/play-sync-context";
 import { historyWithQueued } from "../../offline/queued-plays";
 import PendingPlayControls from "../offline/PendingPlayControls";
@@ -115,10 +118,18 @@ function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRemat
             {winnersFirst(play.participants).map((participant) => {
               const winner = participant.outcome === "win" || participant.outcome === "draw";
               const label = outcomeLabel(participant.outcome);
+              const playerId = savedPlayerId(participant);
               return (
                 <li className={winner ? "history-player winner" : "history-player"} key={participant.id}>
                   <span className="history-player-name">
-                    {participant.name}
+                    {playerId === null
+                      ? participant.name
+                      : (
+                        <Link className="history-player-link" to={playerPath(playerId)} state={FROM_APP}
+                          aria-label={playerStatsLabel(participant.name)}>
+                          {participant.name}
+                        </Link>
+                      )}
                     {participant.team && ` · ${participant.team}`}
                     {participant.rank != null && ` · #${participant.rank}`}
                     {!winner && label && ` · ${label}`}

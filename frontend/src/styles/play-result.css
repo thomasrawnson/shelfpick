@@ -63,6 +63,22 @@
   overflow-wrap: anywhere;
 }
 
+/* A saved player's name opens their stats. */
+.play-result-player-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--target-min);
+  color: var(--color-brand-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
+}
+
+.play-result-player-link:hover {
+  text-decoration-color: currentColor;
+}
+
 .play-result-meta {
   display: flex;
   flex-wrap: wrap;

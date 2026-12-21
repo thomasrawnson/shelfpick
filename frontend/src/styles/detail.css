@@ -113,6 +113,8 @@
 .history-player { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: 4px 0; font-size: var(--text-support); }
 .history-player-name { flex: 1 1 auto; min-width: 0; color: var(--color-text-support); overflow-wrap: anywhere; }
 .history-player.winner .history-player-name { color: var(--color-text-primary); font-weight: 700; }
+.history-player-link { display: inline-flex; align-items: center; min-height: var(--target-min); color: inherit; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; }
+.history-player-link:hover { text-decoration-color: currentColor; }
 .history-player strong { min-width: 2ch; font-variant-numeric: tabular-nums; text-align: right; }
 .won { display: inline-flex; align-items: center; gap: 4px; color: var(--color-brand-primary); font-weight: 700; white-space: nowrap; }
 .won-check { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }

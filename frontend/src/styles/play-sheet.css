@@ -333,6 +333,96 @@
   grid-column: 1 / -1;
 }
 
+/* Location: a field that lists your places (SP-PLAYERS-PLACES-01). The list floats over the form. */
+.play-location {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.play-location > label > span {
+  color: var(--color-text-support);
+  font-size: var(--text-meta);
+  font-weight: 700;
+}
+
+.place-picker {
+  position: relative;
+  min-width: 0;
+}
+
+.place-picker-list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  max-height: min(17rem, 45vh);
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px var(--color-shadow);
+}
+
+.place-picker-list[hidden] {
+  display: none;
+}
+
+.place-picker-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 4px 12px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.place-picker-option:hover,
+.place-picker-option.is-active {
+  background: var(--color-surface-raised);
+}
+
+.place-picker-option.is-active {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: -2px;
+}
+
+.place-picker-option.is-action {
+  color: var(--color-brand-primary);
+  font-weight: 700;
+}
+
+.place-picker-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.place-picker-home {
+  flex: none;
+  padding: 1px 8px;
+  color: var(--color-brand-primary);
+  background: var(--color-brand-primary-soft);
+  border-radius: 999px;
+  font-size: var(--text-meta);
+  font-weight: 700;
+}
+
+.place-picker-note {
+  margin: 4px 0 0;
+  color: var(--color-text-support);
+  font-size: var(--text-meta);
+}
+
+.place-picker-note:empty {
+  margin: 0;
+}
+
 .play-timer {
   display: flex;
   flex-wrap: wrap;

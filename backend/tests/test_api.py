@@ -1028,6 +1028,7 @@ def test_get_player_stats():
                 "player": {
                     "id": 7,
                     "name": "Alex",
+                    "avatar_key": "forest",
                 },
                 "total_plays": 12,
                 "unique_games": 6,
@@ -1037,11 +1038,18 @@ def test_get_player_stats():
                 "unknown_results": 0,
                 "decided_plays": 12,
                 "win_rate": 33.3,
-                "most_played_games": [
+                "games": [
                     {
                         "bgg_id": 1,
                         "name": "Dune",
+                        "thumbnail_url": None,
                         "play_count": 3,
+                        "wins": 2,
+                        "losses": 1,
+                        "draws": 0,
+                        "unknown_results": 0,
+                        "decided_plays": 3,
+                        "win_rate": 66.7,
                         "last_played_at": (
                             datetime(
                                 2026,
@@ -1102,6 +1110,7 @@ def test_get_player_stats():
     assert data["player"] == {
         "id": 7,
         "name": "Alex",
+        "avatar_key": "forest",
     }
 
     assert data["total_plays"] == 12
@@ -1114,7 +1123,7 @@ def test_get_player_stats():
     assert data["win_rate"] == 33.3
 
     assert (
-        data["most_played_games"][0][
+        data["games"][0][
             "name"
         ]
         == "Dune"

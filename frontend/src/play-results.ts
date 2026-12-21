@@ -6,6 +6,7 @@ import type {
   PlayParticipant,
   PlayResult,
 } from "./api/client"
+import { savedPlayerId } from "./insights-format"
 
 export const OUTCOME_TYPES: { value: OutcomeType; label: string }[] = [
   { value: "competitive", label: "Competitive" },
@@ -297,6 +298,8 @@ export type SummaryBadge = "top" | "personal"
 
 export type SummaryRow = {
   name: string
+  // The saved player, once the server has matched the name; their stats open from the row.
+  playerId: number | null
   team: string | null
   score: number | null
   // Only when the play recorded places.
@@ -352,6 +355,7 @@ function orderedRows(play: SummaryPlay, direction: ScoreDirection): SummaryRow[]
     index,
     row: {
       name: participant.name,
+      playerId: savedPlayerId(participant),
       team: participant.team?.trim() || null,
       score: participant.score,
       place: participant.rank ?? null,

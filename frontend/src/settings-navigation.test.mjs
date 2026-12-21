@@ -40,7 +40,7 @@ function render(view, props, path = "/settings") {
 
 test("Settings root lists the groups in the agreed order with no avatar header", () => {
   const markup = render(SettingsView, { user, purchases: null })
-  for (const path of ["profile", "pro", "preferences", "home-place", "collection-data", "import", "whats-new", "help"]) {
+  for (const path of ["profile", "pro", "preferences", "places", "collection-data", "import", "whats-new", "help"]) {
     assert.match(markup, new RegExp(`href="/settings/${path}"`))
   }
   assert.deepEqual(
@@ -141,13 +141,15 @@ test("profile and preferences render only their selected controls", () => {
   assert.doesNotMatch(preferences, /Player name/)
 })
 
-test("home place section has its input, note and save button", () => {
-  const markup = render(SettingsSectionView, { section: "home-place", user, onUserChange: () => {} }, "/settings/home-place")
-  assert.match(markup, /<h1[^>]*>Home place<\/h1>/)
-  assert.match(markup, /for="home-place"/)
+test("Places section adds a place by name and explains the home place", () => {
+  const markup = render(SettingsSectionView, { section: "places", user, onUserChange: () => {} }, "/settings/places")
+  assert.match(markup, /<h1[^>]*>Places<\/h1>/)
+  assert.match(markup, /for="place-name"[^>]*>Add a place</)
   assert.match(markup, /maxLength="200"|maxlength="200"/i)
-  assert.match(markup, /Saved on this device only/)
-  assert.match(markup, />Save<\/button>/)
+  assert.match(markup, /A new play starts at your home place/)
+  assert.match(markup, /<button type="submit"[^>]*>Add<\/button>/)
+  assert.match(markup, /Loading your places/)
+  assert.match(markup, /href="\/settings"[^>]*>Back to Settings</)
 })
 
 test("legacy preferences without play style use the neutral option", () => {
