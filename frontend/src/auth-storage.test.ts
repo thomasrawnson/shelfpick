@@ -2,10 +2,10 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import { clearToken, getToken, restoreToken, saveToken } from "./auth.ts"
-import { clearCredential, getCredential, isNativeIos, saveCredential } from "./native-secure-storage.ts"
+import { clearCredential, getCredential, isNativeApp, saveCredential } from "./native-secure-storage.ts"
 
 test("web sessions and guest credentials retain the existing localStorage contract", async () => {
-  assert.equal(isNativeIos, false)
+  assert.equal(isNativeApp, false)
   const values = new Map<string, string>()
   const previous = globalThis.localStorage
   globalThis.localStorage = {

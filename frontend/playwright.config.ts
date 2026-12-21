@@ -25,6 +25,7 @@ export default defineConfig({
   projects: [
     { name: "iPhone 15", use: { ...devices["iPhone 15"], browserName: "webkit" } },
     { name: "iPhone SE", use: { ...devices["iPhone SE"], browserName: "webkit" } },
+    { name: "Pixel 7", use: { ...devices["Pixel 7"] } },
   ],
   webServer: [
     {
