@@ -1,6 +1,6 @@
 # SP-TIMER-LIVE-01 Part 2: play timer on the Lock Screen and Dynamic Island
 
-**Status** Built and checked in the Simulator, 21 December 2026. **Not device-verified**: the physical-iPhone check below is Tom's. Nothing uploaded to App Store Connect or TestFlight.
+**Status** Built and checked in the Simulator, 21 December 2026. **Not device-verified**: the physical-iPhone check below is Tom's. **Internal TestFlight build 1.3.4 (38) uploaded 21 December 2026** with Tom's approval (no App Review submission, no external testers).
 **Brief** `docs/tasks/SP-TIMER-LIVE-01-BRIEF.md` (in the primary checkout). Part 1: `docs/SP-TIMER-LIVE-01-ASSESSMENT.md`.
 **Branch** `claude/sp-timer-live-01-013b4a` (Part 1 is 842d8d4; Part 2 is the commit after it). Not pushed.
 
@@ -82,6 +82,14 @@ Also checked in the Simulator without a separate screenshot:
 - **VoiceOver on the activity**.
 - **A real cover image**: the local fixtures have no artwork, so screenshots show the dice placeholder.
 - **The real 8-hour limit**.
+
+## Internal TestFlight build
+
+- **1.3.4 (38)**, from commit 673cae9 on this branch (based on `main` 4b23b29, so it does **not** include PR #78 / `main` 01417eb). 1.3.3 (37) is live, so this build uses the next version. Build 38 follows 37, the latest on TestFlight.
+- Built with `bundle exec fastlane ios build version:1.3.4 build:38 purchases:true`. All 400 tests passed. IPA checks passed: Apple Distribution 9CDNVY8UKQ, privacy manifest, play timer extension matches (`com.plutonightlabs.shelfpick.PlayTimerWidget`, 1.3.4 (38)), purchases on, Privacy and Terms links.
+- The archive now passes `-allowProvisioningUpdates`, so Xcode's automatic signing could register the widget bundle ID and create its profile. That was a one-time Apple account change, approved by Tom.
+- IPA SHA-256 `a7b77ee06df2efb7d6ef1cfc51c54ba2be2848f231d2f3e622e4410b8c637c30`. Uploaded with `upload approve:a7b77ee0`, internal TestFlight only. App Store Connect then listed 1.3.4 (38) as the latest build; processing continues there.
+- Not done: App Review submission, external testers, push, PR, merge, deploy.
 
 ## Physical-iPhone check for Tom (not done; record separately)
 
