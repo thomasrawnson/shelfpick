@@ -1,3 +1,5 @@
+import { App } from "@capacitor/app"
+import { Capacitor } from "@capacitor/core"
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import {
   discardLiveTimer,
@@ -56,6 +58,14 @@ export function LiveTimerProvider({ enabled, children }: { enabled: boolean; chi
   useEffect(() => {
     const id = window.setTimeout(() => { void refresh() }, 0)
     return () => window.clearTimeout(id)
+  }, [refresh])
+
+  // Coming back to ShelfPick on iPhone re-reads the timer, so a Lock Screen
+  // timer changed on another device is put right as soon as the app opens.
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== "ios") return
+    const listener = App.addListener("appStateChange", ({ isActive }) => { if (isActive) void refresh() })
+    return () => { void listener.then(registered => registered.remove()) }
   }, [refresh])
 
   useEffect(() => {

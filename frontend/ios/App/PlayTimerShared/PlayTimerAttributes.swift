@@ -25,6 +25,6 @@ struct PlayTimerAttributes: ActivityAttributes {
     var timerId: String
     var gameName: String
     /// A small JPEG of the game's cover, downscaled by the app so the whole
-    /// payload stays under ActivityKit's 4 KB limit. Nil when unavailable.
+    /// payload stays under ActivityKit's 4 KB limit. Nil when it is unavailable or too big.
     var cover: Data?
 }

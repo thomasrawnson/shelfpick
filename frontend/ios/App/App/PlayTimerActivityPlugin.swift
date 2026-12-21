@@ -68,25 +68,44 @@ public class PlayTimerActivityPlugin: CAPPlugin, CAPBridgedPlugin {
 
 @available(iOS 16.2, *)
 private enum PlayTimerActivities {
+    /// iOS keeps an activity running for about 8 hours from when it was
+    /// started, then ends it and leaves it on the Lock Screen for a while.
+    /// Marking it out of date just before then means it never shows a time
+    /// that has stopped being true.
+    static let staleAfter: TimeInterval = 8 * 3600 - 10 * 60
+
     static func sync(timerId: String, gameName: String, thumbnailUrl: URL?, state: PlayTimerAttributes.ContentState) async -> Bool {
         await endAll(except: timerId)
-        let content = ActivityContent(state: state, staleDate: nil)
         let matching = Activity<PlayTimerAttributes>.activities.filter { $0.attributes.timerId == timerId }
-        if let current = matching.first {
-            for duplicate in matching.dropFirst() {
+        // One near or past iOS's time limit can't be kept fresh: an update
+        // keeps its stale date and an ended one can't be updated. The app is
+        // open with the real timer now, so replace it with a fresh one.
+        let now = Date()
+        let live = matching.filter {
+            $0.activityState == .active && ($0.content.staleDate.map { $0 > now } ?? true)
+        }
+        for finished in matching where !live.contains(where: { $0.id == finished.id }) {
+            await finished.end(nil, dismissalPolicy: .immediate)
+        }
+        if let current = live.first {
+            for duplicate in live.dropFirst() {
                 await duplicate.end(nil, dismissalPolicy: .immediate)
             }
-            await current.update(content)
+            await current.update(ActivityContent(state: state, staleDate: current.content.staleDate))
             return true
         }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return false }
-        let attributes = PlayTimerAttributes(timerId: timerId, gameName: gameName, cover: await coverData(from: thumbnailUrl))
-        do {
-            _ = try Activity.request(attributes: attributes, content: content, pushType: nil)
-            return true
-        } catch {
-            return false
+        let content = ActivityContent(state: state, staleDate: Date().addingTimeInterval(staleAfter))
+        let cover = await coverData(from: thumbnailUrl)
+        // If the cover still pushes the activity past iOS's size limit, show
+        // it without one rather than not at all.
+        for attempt in cover == nil ? [nil] : [cover, nil] {
+            let attributes = PlayTimerAttributes(timerId: timerId, gameName: gameName, cover: attempt)
+            if (try? Activity.request(attributes: attributes, content: content, pushType: nil)) != nil {
+                return true
+            }
         }
+        return false
     }
 
     static func endAll(except timerId: String?) async {
@@ -96,7 +115,7 @@ private enum PlayTimerActivities {
     }
 
     /// ActivityKit allows 4 KB for attributes and state together, and Data is
-    /// base64-encoded, so the cover must stay well under 3 KB.
+    /// base64-encoded, so the cover must stay near 2 KB.
     private static func coverData(from url: URL?) async -> Data? {
         guard let url, url.scheme == "https" else { return nil }
         var request = URLRequest(url: url)
@@ -106,7 +125,7 @@ private enum PlayTimerActivities {
             let image = UIImage(data: data)
         else { return nil }
         for (side, quality) in [(96.0, 0.6), (72.0, 0.5), (56.0, 0.4)] {
-            if let jpeg = squareThumbnail(image, side: side).jpegData(compressionQuality: quality), jpeg.count <= 2400 {
+            if let jpeg = squareThumbnail(image, side: side).jpegData(compressionQuality: quality), jpeg.count <= 2000 {
                 return jpeg
             }
         }

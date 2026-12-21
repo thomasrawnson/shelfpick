@@ -86,6 +86,22 @@ test("losing Pro ends the Live Activity without touching the timer", async () =>
   assert.deepEqual(calls.map(([name]) => name), ["sync", "end"])
 })
 
+test("on launch, a timer finished elsewhere ends the Lock Screen timer left from before", async () => {
+  // A fresh app run knows nothing about the old activity; the server says
+  // there is no timer (or a finished one), so the bridge sends end.
+  for (const serverTimer of [null, timer("finished")]) {
+    const { calls, sync } = recorder()
+    await sync(serverTimer, true)
+    assert.deepEqual(calls, [["end"]])
+  }
+})
+
+test("on launch, a timer still running elsewhere is matched rather than duplicated", async () => {
+  const { calls, sync } = recorder()
+  await sync(timer("running"), true)
+  assert.deepEqual(calls.map(([name, payload]) => [name, payload?.timerId]), [["sync", "timer-1"]])
+})
+
 test("nothing is sent on the web or Android", async () => {
   const { calls, sync } = recorder({ isIOS: false })
   await sync(timer("running"), true)

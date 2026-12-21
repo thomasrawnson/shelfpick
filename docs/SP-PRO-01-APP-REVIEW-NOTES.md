@@ -29,6 +29,12 @@ Add this paragraph to the same Notes field when the build with the Tip jar is su
 
 Also: each tip needs its own review screenshot in App Store Connect (the Tip jar sheet), and the tips are submitted with the version like the Pro products.
 
+### 1c. Added for the Live Activity timer build (SP-TIMER-LIVE-01)
+
+Add this paragraph to the same Notes field when the build with the Lock Screen timer is submitted:
+
+> On iOS 16.2 or later, a running Pro game timer also appears on the Lock Screen and in the Dynamic Island as a Live Activity. To see it with a Pro account: open a game, tap "Log a play", open "Date, place and time", tap "Start timer", then lock the phone or go to the Home Screen. Tapping the activity opens the timer screen. It updates only while ShelfPick runs (no push notifications are used), and ends when the timer is finished or discarded.
+
 ## 2. App Store Connect checklist (owner)
 
 1. **In-App Purchases.** Confirm both products exist and are "Ready to Submit": `com.plutonightlabs.shelfpick.pro.yearly` (auto-renewing subscription, 1 year) and `com.plutonightlabs.shelfpick.pro.lifetime` (one-time purchase, check the type in App Store Connect). For each: display name, description, price, availability, and the **review screenshot** (a screenshot of the Pro page showing both plans is enough).

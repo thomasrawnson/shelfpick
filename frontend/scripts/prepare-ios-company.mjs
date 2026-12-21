@@ -39,6 +39,13 @@ function replaceExpected(before, after, count) {
   project = project.replaceAll(before, after)
 }
 replaceExpected("PRODUCT_BUNDLE_IDENTIFIER = com.shelfpick.prototype;", "PRODUCT_BUNDLE_IDENTIFIER = com.plutonightlabs.shelfpick;", 2)
+// The play timer Live Activity extension must be a child of the app's ID and
+// signed by the same team (SP-TIMER-LIVE-01).
+replaceExpected(
+  "PRODUCT_BUNDLE_IDENTIFIER = com.shelfpick.prototype.PlayTimerWidget;",
+  "DEVELOPMENT_TEAM = 9CDNVY8UKQ;\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.plutonightlabs.shelfpick.PlayTimerWidget;",
+  2,
+)
 replaceExpected('TARGETED_DEVICE_FAMILY = "1,2";', "TARGETED_DEVICE_FAMILY = 1;", 2)
 replaceExpected("INFOPLIST_FILE = App/Info.plist;", "INFOPLIST_FILE = App/Info-Company.plist;", 2)
 replaceExpected('DEVELOPMENT_TEAM = "";', "DEVELOPMENT_TEAM = 9CDNVY8UKQ;", 1)
