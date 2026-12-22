@@ -231,6 +231,7 @@ function InsightsView({
 
 
       <ChoiceGroup
+        variant="tabs"
         value={activeSection}
         ariaLabel="Stats sections"
         className="stats-sections"

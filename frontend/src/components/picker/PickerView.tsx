@@ -374,7 +374,7 @@ function PickerView({
           onGroupVote={onGroupVote}
           phoneVotingAvailable={phoneVotingAvailable}
           footer={playerStepFooter}
-          notice={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
+          recap={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
         />
       )}
 

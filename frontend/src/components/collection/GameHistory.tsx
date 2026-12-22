@@ -246,7 +246,7 @@ function GameHistory({
   }
   return (
     <div className="detail-block game-history">
-      <h2 className="section-label">Your history</h2>
+      <h2 className="detail-heading">Your history</h2>
       <SavedCopyNotice names={[historyCacheName(game.bgg_id)]} what="history" />
 
       {loading ? (
@@ -273,8 +273,8 @@ function GameHistory({
             </div>
 
             <div className="detail-metric">
-              <strong>{minutesOrDash(history.average_duration_minutes)}</strong>
-              <span>Avg mins</span>
+              <strong>{minutesOrDash(history.average_duration_minutes)}{history.average_duration_minutes ? <span className="detail-scale"> min</span> : null}</strong>
+              <span>Avg time played</span>
             </div>
           </div>
 

@@ -2,7 +2,7 @@
 
 .tab-screen { padding-top: 4px; }
 .tab-screen > header { min-height: 56px; display: flex; flex-direction: column; justify-content: center; text-align: left; }
-.tab-screen > header h1 { margin: 0; font-size: 1.875rem; line-height: 1.15; }
+.tab-screen > header h1 { margin: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -0.015em; }
 .tab-screen > .tab-action-header {
   flex-flow: row wrap;
   align-items: center;
@@ -10,6 +10,7 @@
   gap: var(--space-2) var(--space-3);
   margin-bottom: var(--space-2);
 }
+/* The screen's own action (Add game, Log play) is a text action beside the title, not a second filled button. */
 .tab-action-header .tab-header-action {
   display: inline-flex;
   align-items: center;
@@ -18,12 +19,9 @@
   width: auto;
   max-width: 100%;
   min-height: var(--target-min);
-  padding: 5px 14px;
-  border-block: 3px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
+  padding: 0 0 0 8px;
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.2;
 }
 .tab-header-action .settings-icon { width: 16px; height: 16px; flex: none; color: currentColor; }
@@ -39,26 +37,28 @@
 @keyframes skeleton-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
 /* Plays tab. */
-.plays-filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+/* Period tabs and Filters share one row on a fine rule; the row wraps before anything shrinks. */
+.plays-filter-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0 20px; border-bottom: 1px solid var(--color-border); }
+.plays-filter-row .choice-group.tabs { border-bottom: 0; }
 .plays-filter-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
   min-height: var(--target-min);
-  padding: 4px 12px;
-  color: var(--color-text-primary);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
+  padding: 0;
+  color: var(--color-text-support);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   font: inherit;
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
   cursor: pointer;
 }
-.plays-filter-button[aria-expanded="true"],
-.plays-filter-button:hover { background: var(--color-brand-primary-soft); }
-.plays-filter-button .settings-icon { width: 16px; height: 16px; color: var(--color-brand-primary); }
+.plays-filter-button:hover { color: var(--color-text-primary); }
+.plays-filter-button[aria-expanded="true"] { color: var(--color-brand-primary); font-weight: 800; box-shadow: inset 0 -3px 0 currentColor; }
+.plays-filter-button .settings-icon { width: 16px; height: 16px; color: currentColor; }
 .plays-filter-button svg { width: 100%; height: 100%; }
 .plays-filter-state {
   display: flex;
@@ -73,20 +73,21 @@
 .plays-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 8px; margin-top: var(--space-2); }
 .plays-filters[hidden] { display: none; }
 .plays-search { min-height: 44px; width: 100%; padding: 0 12px; color: var(--color-text-primary); background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-md); font: inherit; }
-.plays-range-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-block: var(--space-2) var(--space-1); }
-.plays-count { margin: 0; color: var(--color-text-support); font-size: 0.9375rem; }
-.plays-count strong { color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
-.plays-month h2 { margin: 18px 0 8px; color: var(--color-text-support); font-family: inherit; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.plays-count { margin: 0; color: var(--color-text-support); font-size: var(--text-support); font-variant-numeric: tabular-nums; }
+/* Each month is a serif heading over its rows. */
+.plays-month h2 { margin: 20px 0 4px; color: var(--color-text-primary); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
 .plays-month ul, .plays-game-picker { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 /* Compact play rows (SP-UI-02): cover opens the game, the row edits the play, Rematch is a small action. */
-.plays-month ul { gap: 0; border-block: 1px solid var(--color-border); }
-.plays-card { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 60px; padding: 6px 0; }
+/* Rows: day, cover, game and session, then Rematch in thumb reach. Quiet rules between rows only. */
+.plays-month ul { gap: 0; }
+.plays-card { display: grid; grid-template-columns: 1.75rem 44px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 60px; padding: 8px 0; }
 .plays-card + .plays-card { border-top: 1px solid var(--color-border); }
-.plays-cover { width: 44px; height: 44px; overflow: hidden; padding: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; display: block; cursor: pointer; }
+.plays-day { align-self: center; color: var(--color-text-primary); font-family: var(--font-display); font-size: 1.125rem; font-variant-numeric: tabular-nums; text-align: center; }
+.plays-cover { width: 44px; height: 44px; overflow: hidden; padding: 0; background: var(--color-surface-raised); border: 0; border-radius: 6px; display: block; cursor: pointer; }
 .plays-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .plays-cover .game-artwork-placeholder { width: 100%; height: 100%; }
 .plays-card-main { display: grid; gap: 1px; min-width: 0; min-height: var(--target-min); padding: 0; text-align: left; color: var(--color-text-primary); background: transparent; border: 0; font: inherit; cursor: pointer; }
-.plays-card-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plays-card-main strong { overflow: hidden; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
 .plays-facts, .plays-result { color: var(--color-text-support); font-size: 0.8125rem; overflow-wrap: anywhere; }
 .plays-result { display: flex; align-items: center; gap: 4px; }
 .plays-result.is-win { color: var(--color-accent-text); }
@@ -95,7 +96,7 @@
 .plays-rematch { display: grid; place-items: center; width: var(--target-min); min-height: var(--target-min); padding: 0; color: var(--color-brand-primary); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
 .plays-rematch .settings-icon { width: 20px; height: 20px; color: currentColor; }
 /* Each linked player opens their stats: its own 44px target beside, never inside, the edit button. */
-.plays-month .plays-card-players { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0 2px; margin: -6px 0 0 -8px; padding: 0; list-style: none; border: 0; }
+.plays-month .plays-card-players { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 0 2px; margin: -6px 0 0 -8px; padding: 0; list-style: none; border: 0; }
 .plays-player-link { display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 8px; color: var(--color-brand-primary); font-size: 0.8125rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; overflow-wrap: anywhere; border-radius: var(--radius-sm); }
 .plays-player-link:hover { text-decoration-color: currentColor; }
 .plays-state { display: grid; gap: 8px; justify-items: start; padding: 20px 4px; color: var(--color-text-support); }

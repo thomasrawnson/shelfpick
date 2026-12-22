@@ -7,8 +7,8 @@ function StatsTitle({ title = "Stats" }: { title?: string }) {
   return (
     <header className="stats-title-row">
       <h1>{title}</h1>
-      <Link to={APP_PATHS.settings} className="stats-settings-link" aria-label="Settings" title="Settings">
-        <SettingsIcon name="settings" />
+      <Link to={APP_PATHS.settings} className="stats-settings-link">
+        <SettingsIcon name="settings" /> Settings
       </Link>
     </header>
   )

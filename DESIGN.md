@@ -267,6 +267,32 @@ one ballot but cannot guarantee one real person across multiple browsers or
 devices. Invalid and expired links explain that the session is unavailable;
 closed links show final results.
 
+## SP-UI-09 Quieter, compact screens — 22 December 2026
+
+One continuous background on every tab: fine 1px rules separate groups, with no
+panel fills, card shadows, nested outlines, decorative icons or pill tracks.
+
+- **Tab bar.** A flat, full-width bar on a top rule (no floating dock). Five
+  labelled icons; the active tab is Forest, heavier, with a short 3px bar at the
+  top. Safe-area inset is padding inside the bar. A running timer is a flat row
+  directly above it. Gold stays out of the bar (SP-UI-04).
+- **Choices.** `ChoiceGroup` has three looks: `segmented` and `chips` (selected
+  = solid Forest fill, inverse text) and `tabs` for local sections (Shelf,
+  Plays range, Stats, Discover): weight plus a Forest underline on one rule.
+- **Headers.** The screen's own action (Add game, Log play, Want to Play,
+  Settings) is a Forest text action beside the title.
+- **Tonight.** Choices are text until chosen; groups sit on rules; the year
+  recap moves below Recently played so Find a game stays above the fold.
+- **Shelf.** Tabs, flat toolbar, a "Showing N of M games · Reset" line when a
+  search or play filter hides games.
+- **Plays.** Day number column, period tabs and Filters on one row.
+- **Game detail.** Your history first, then About the game (rating, weight,
+  categories, mechanics); typical time lives in the meta line.
+- **Stats.** Plays per month leads Overview; streak and H-index are flat
+  figures; milestone rows show "plays / target" without progress bars.
+- **Discover.** Two-column, borderless cover-led entries; a saved game shows a
+  filled Forest bookmark, without a tinted square.
+
 ## SP-UI-06 Flat Settings, compact notice, tip thank-you — 1 December 2026
 
 - **Settings.** Flat full-width lists (`--page-gutter` bleed): no rounded boxes, hairlines inset past the icon, 48px rows,
@@ -440,7 +466,7 @@ Inputs and search fields sit on `surface-raised`, use primary text and readable 
 
 Cards use tonal separation and a border before elevation. Recommendation cards give the cover, game title and fit explanation the clearest hierarchy. Compact badges and chips may use Forest-soft for selection or a neutral outline for a quiet tag, with text colors chosen for contrast.
 
-Segmented controls and chip rows are one component (`ChoiceGroup`; see SP-UI-04): the selected option is Forest on Forest-soft with a 2px Forest edge. The bottom navigation currently uses five equal targets with 24px icons, short labels and a Forest-soft active tile, including the usable host-led Game Night flow. Dialogs use the surface color, the established 16px–18px radius range, a clear close action and the stronger overlay shadow.
+Segmented controls, chip rows and local tabs are one component (`ChoiceGroup`; see SP-UI-09): a selected choice is solid Forest with inverse text, and a selected local tab is heavier Forest text with a Forest underline. The bottom navigation is a flat full-width bar with five equal targets, 24px icons, short labels and a short Forest bar over the active tab. Dialogs use the surface color, the established 16px–18px radius range, a clear close action and the stronger overlay shadow.
 
 ### Picker participant modes — 28 September 2026
 

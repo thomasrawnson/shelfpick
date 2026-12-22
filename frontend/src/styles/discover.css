@@ -1,14 +1,15 @@
 /* Discover leads with the original cover artwork. */
 .discover-screen { container-type: inline-size; }
 .discover-header h1 { margin: 0; }
-.discover-modes { margin-top: var(--space-2); }
-.discover-wishlist { margin-top: var(--space-1); color: var(--color-text-support); }
+/* Want to Play sits beside the title as a text action; the lists are local tabs on one fine rule. */
+.discover-wishlist { color: var(--color-brand-primary); background: transparent; }
+.discover-wishlist svg { width: 16px; height: 16px; flex: none; }
 
 .discover-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  margin-top: var(--space-2);
+  gap: var(--space-5) var(--space-3);
+  margin-top: var(--space-3);
 }
 
 .discover-card {
@@ -22,8 +23,8 @@
   place-items: center;
   aspect-ratio: 1;
   overflow: hidden;
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-sm);
 }
 .discover-media img { width: 100%; height: 100%; object-fit: contain; }
 .discover-media .game-artwork-placeholder { width: 100%; height: 100%; }
@@ -32,18 +33,20 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: var(--space-1);
+  gap: 2px;
   padding-top: var(--space-2);
 }
 .discover-title {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: start;
   gap: var(--space-1);
 }
 .discover-title h2 {
   margin: 0;
+  padding-top: 10px;
   color: var(--color-text-primary);
+  font-family: var(--font-display);
   font-size: 1.0625rem;
   line-height: 1.25;
   white-space: normal;
@@ -73,6 +76,7 @@
   place-items: center;
   width: var(--target-min);
   min-height: var(--target-min);
+  margin-right: -12px;
   padding: 0;
   color: var(--color-text-support);
   background: transparent;
@@ -81,11 +85,9 @@
   cursor: pointer;
 }
 .discover-bookmark svg { width: 20px; height: 20px; }
+/* Saved is shown by the filled Forest bookmark itself, not a tinted square behind it. */
 .discover-bookmark:hover,
-.discover-bookmark[aria-pressed="true"] {
-  color: var(--color-brand-primary);
-  background: var(--color-brand-primary-soft);
-}
+.discover-bookmark[aria-pressed="true"] { color: var(--color-brand-primary); }
 .discover-bookmark:disabled { cursor: wait; }
 
 /* Anchor the menu inside the grid on narrow screens. */

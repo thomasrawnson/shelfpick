@@ -200,7 +200,8 @@ for (const scheme of ["light", "dark"] as const) {
     test("flat facts with scales; missing durations show a dash and never 0; one play reads as 1 play", async ({ page }) => {
       await openDetail(page, scheme)
       const tiles = await page.locator(".detail-metrics .detail-metric").evaluateAll((nodes) => nodes.map((node) => (node.textContent ?? "").replace(/\s+/g, " ").trim()))
-      expect(tiles).toEqual(["8.1 / 10Rating", "2.2 / 5Weight", "30Minutes", "3plays", "2.7Avg players", "47Avg mins"])
+      // SP-UI-09: your history leads; the catalogue facts follow under About the game, and typical time lives in the meta line.
+      expect(tiles).toEqual(["3plays", "2.7Avg players", "47 minAvg time played", "8.1 / 10Rating", "2.2 / 5Weight"])
       const metric = page.locator(".detail-metric").first()
       expect(await metric.evaluate((node) => { const style = getComputedStyle(node); return [style.textAlign, style.borderTopWidth, style.backgroundColor] })).toEqual(["left", "0px", "rgba(0, 0, 0, 0)"])
       const primary = await page.evaluate(() => { const probe = document.createElement("i"); probe.style.color = "var(--color-text-primary)"; document.body.append(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
@@ -212,7 +213,7 @@ for (const scheme of ["light", "dark"] as const) {
       const history = page.locator(".game-history .detail-metric")
       await expect(history.nth(0)).toHaveText(/^1\s*play$/)
       await expect(history.nth(1)).toHaveText(/^—\s*Avg players$/)
-      await expect(history.nth(2)).toHaveText(/^—\s*Avg mins$/)
+      await expect(history.nth(2)).toHaveText(/^—\s*Avg time played$/)
       await expect(page.locator(".game-history").getByText(/^0$/)).toHaveCount(0)
     })
 
@@ -223,7 +224,7 @@ for (const scheme of ["light", "dark"] as const) {
       await page.route(/\/games\/1000\/plays/, (route) => route.fulfill({ json: { bgg_id: 1000, play_count: 2, last_played_at: null, average_players: 2, average_duration_minutes: 0, recent_plays: [] } }))
       await page.goto("/shelf")
       await page.getByRole("button", { name: /^Clockwork Market/ }).click()
-      await expect(page.locator(".game-history .detail-metric").nth(2)).toHaveText(/^—\s*Avg mins$/)
+      await expect(page.locator(".game-history .detail-metric").nth(2)).toHaveText(/^—\s*Avg time played$/)
     })
 
     test("Remove from collection is in the nav-row menu and needs a confirmation sheet that names the game", async ({ page }) => {
@@ -279,10 +280,12 @@ for (const scheme of ["light", "dark"] as const) {
         const style = getComputedStyle(label)
         return [style.fontSize, style.fontWeight, style.letterSpacing, style.textTransform, style.color].join("|")
       }))
-      expect(styles.length).toBeGreaterThanOrEqual(4)
+      expect(styles.length).toBeGreaterThanOrEqual(3)
       expect(new Set(styles).size, "one label style").toBe(1)
       const texts = await page.locator(".game-detail-screen .section-label").allTextContents()
-      expect(texts).toEqual(expect.arrayContaining(["Categories", "Mechanics", "Your history", "Recent plays"]))
+      expect(texts).toEqual(expect.arrayContaining(["Categories", "Mechanics", "Recent plays"]))
+      // SP-UI-09: the two parts of the page are headings, history first.
+      await expect(page.locator(".game-detail-screen .detail-heading")).toHaveText(["Your history", "About the game"])
     })
 
     test("every control on the page has an accessible name", async ({ page }) => {

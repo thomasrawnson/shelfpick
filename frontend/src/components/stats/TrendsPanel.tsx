@@ -21,7 +21,6 @@ import {
 } from "../../stats-model"
 import ChoiceGroup from "../ui/ChoiceGroup"
 import ResilientGameArtwork from "../ResilientGameArtwork"
-import SettingsIcon from "../ui/SettingsIcon"
 import RetryNotice from "../ui/RetryNotice"
 import Skeleton from "../ui/Skeleton"
 import BarChart from "./BarChart"
@@ -53,7 +52,7 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
             <RetryNotice message="Couldn't load your streak." onRetry={streak.retry} />
           ) : (
             <>
-              <div className="stat-card-number"><strong>{streakText!.value}</strong><SettingsIcon name="flame" /></div>
+              <div className="stat-card-number"><strong>{streakText!.value}</strong></div>
               <span>Week streak</span>
               <small>{streakText!.note}</small>
             </>
@@ -64,7 +63,7 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
             <RetryNotice message="Couldn't load your H-index." onRetry={hIndex.retry} />
           ) : (
             <>
-              <div className="stat-card-number"><strong>{hIndex.data!.h_index}</strong><SettingsIcon name="chart" /></div>
+              <div className="stat-card-number"><strong>{hIndex.data!.h_index}</strong></div>
               <span>H-index</span>
               <small>{hIndexSummary(hIndex.data!)}</small>
             </>
@@ -75,7 +74,7 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
       {milestone && milestone.raise_list.length > 0 && (
         <section className="stats-card" aria-labelledby="stats-raise-title">
           <h3 id="stats-raise-title" className="stats-milestone-title">
-            <SettingsIcon name="target" /> {milestone.reachable ? "Your next milestone" : raiseHIndexHeading(milestone)}
+            {milestone.reachable ? "Your next milestone" : raiseHIndexHeading(milestone)}
           </h3>
           <p className="stats-note">
             {milestone.reachable
@@ -93,8 +92,11 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
                     </span>}
                     <span className="stats-raise-text">
                       <span>{game.name}</span>
-                      <progress value={game.plays} max={milestone.next_target} aria-hidden="true" />
-                      <small>{game.plays} of {milestone.next_target} plays · {raiseHIndexNeed(game)}</small>
+                      <small>{raiseHIndexNeed(game)}</small>
+                    </span>
+                    <span className="stats-raise-count">
+                      <span aria-hidden="true">{game.plays} / {milestone.next_target}</span>
+                      <span className="sr-only">{game.plays} of {milestone.next_target} plays</span>
                     </span>
                     <svg className="stats-row-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" /></svg>
                   </button>
@@ -123,6 +125,7 @@ function MonthsChart({ filters }: { filters: StatsFilterValues }) {
       <div className="stats-card-head">
         <h3 id="stats-months-title">Plays per month</h3>
         <ChoiceGroup
+          variant="chips"
           value={range}
           onChange={setRange}
           ariaLabel="Months shown"
@@ -189,8 +192,8 @@ type Props = {
   onOpenGame: (bggId: number) => void
 }
 
-// The Stats Overview tab: a streak, an H-index you can raise, a month chart and
-// a calendar for everyone; score records, head-to-head and filters for Pro.
+// The Stats Overview tab (SP-UI-09 order): monthly plays lead, then the streak and H-index side by side, the next
+// milestone as rows and the calendar, for everyone; score records, head-to-head and filters for Pro.
 export default function TrendsPanel({ onOpenGame }: Props) {
   const isPro = useEntitlement("advanced_stats")
   const [filters, setFilters] = useState<StatsFilterValues>({})
@@ -200,8 +203,8 @@ export default function TrendsPanel({ onOpenGame }: Props) {
   return (
     <div className="stats-section-content trends-panel" role="region" aria-label="Overview">
       {isPro && <StatsFilters filters={filters} onChange={setFilters} />}
-      <StreakAndHIndex filters={active} onOpenGame={onOpenGame} />
       <MonthsChart filters={active} />
+      <StreakAndHIndex filters={active} onOpenGame={onOpenGame} />
       <YearHeatmap filters={active} />
       <h2 className="stats-subheading">Pro stats</h2>
       <ProStatsPanel isPro={isPro} filters={active} />

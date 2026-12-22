@@ -113,12 +113,13 @@ for (const scheme of ["light", "dark"] as const) {
       expect(small).toEqual([])
     })
 
-    test("the Want to Play list is a quiet text link under the lists, not a header pill", async ({ page }) => {
+    test("the Want to Play list is a quiet text action beside the title, not a header pill", async ({ page }) => {
       await open(page, "/discover", scheme)
       const link = page.getByRole("button", { name: "Want to Play", exact: true })
       const modes = page.getByRole("group", { name: "Discover lists" })
       const [linkBox, modesBox] = [await link.boundingBox(), await modes.boundingBox()]
-      expect(linkBox!.y).toBeGreaterThanOrEqual(modesBox!.y + modesBox!.height)
+      // SP-UI-09: it moved into the header, above the lists.
+      expect(linkBox!.y + linkBox!.height).toBeLessThanOrEqual(modesBox!.y)
       expect((await paint(page, ".discover-wishlist", "backgroundColor"))[3]).toBe(0)
       await link.click()
       await expect(page).toHaveURL(/\/shelf/)
@@ -249,11 +250,14 @@ for (const scheme of ["light", "dark"] as const) {
           }
           const selected = element.querySelector(".choice.selected")!
           const other = element.querySelector(".choice:not(.selected)")!
-          const ring = /rgba?\([^)]*\)/.exec(getComputedStyle(selected).boxShadow)![0]
+          // SP-UI-09: local tabs mark the choice with an underline (inset shadow) on the page; other choices with a
+          // solid fill. The underline or the fill is the selected edge, and the text sits on the fill or the page.
+          const fill = resolve(getComputedStyle(selected).backgroundColor)
+          const underline = /rgba?\([^)]*\)/.exec(getComputedStyle(selected).boxShadow)?.[0]
           return {
-            ring: resolve(ring),
+            ring: underline ? resolve(underline) : fill,
             selectedText: resolve(getComputedStyle(selected).color),
-            selectedFill: resolve(getComputedStyle(selected).backgroundColor),
+            selectedFill: fill[3] > 0.9 ? fill : behind(selected),
             otherText: resolve(getComputedStyle(other).color),
             otherSurface: behind(other),
           }
@@ -387,7 +391,8 @@ for (const scheme of ["light", "dark"] as const) {
       expect(Math.abs(game.y - player.y)).toBeLessThanOrEqual(1)
       expect(Math.abs(game.height - 44)).toBeLessThanOrEqual(1)
       expect(Math.abs(game.height - player.height)).toBeLessThanOrEqual(1)
-      expect(chips.y).toBeGreaterThanOrEqual(game.y + game.height)
+      // SP-UI-09: the period tabs share the row with Filters, so the opened panel sits below them.
+      expect(game.y).toBeGreaterThanOrEqual(chips.y + chips.height)
       expect(await settingsCollisions(page)).toEqual([])
     })
 

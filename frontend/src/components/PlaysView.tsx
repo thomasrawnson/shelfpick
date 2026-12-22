@@ -171,8 +171,15 @@ function PlaysView({ onOpenGame }: Props) {
         />
       )}
       <header className="tab-action-header">
-        <h1>Plays</h1>
-        <button type="button" className="primary-button tab-header-action" onClick={() => setScreen({ kind: "choose" })}>
+        <div className="shelf-heading">
+          <h1>Plays</h1>
+          {!loading && !error && entries.length > 0 && (
+            <p className="plays-count" aria-live="polite">
+              {visible.length}{visible.length !== entries.length && ` of ${entries.length}`} {entries.length === 1 ? "play" : "plays"}
+            </p>
+          )}
+        </div>
+        <button type="button" className="text-action tab-header-action" onClick={() => setScreen({ kind: "choose" })}>
           <SettingsIcon name="plus" /> Log play
         </button>
       </header>
@@ -197,11 +204,15 @@ function PlaysView({ onOpenGame }: Props) {
 
       {!loading && !error && entries.length > 0 && (
         <>
+          {/* Period and filters share one row under the title; the filter fields open beneath it. */}
           <div className="plays-filter-row">
-            <p className="plays-count" aria-live="polite">
-              <strong>{visible.length}</strong> {visible.length === 1 ? "play" : "plays"}
-              {visible.length !== entries.length && ` of ${entries.length}`}
-            </p>
+            <ChoiceGroup
+              variant="tabs"
+              value={filters.range}
+              ariaLabel="Date range"
+              options={RANGES}
+              onChange={range => setFilters(current => ({ ...current, range }))}
+            />
             <button
               type="button"
               className="plays-filter-button"
@@ -240,15 +251,6 @@ function PlaysView({ onOpenGame }: Props) {
               <button type="button" className="text-action" onClick={() => setFilters(NO_FILTERS)}>Clear filters</button>
             </div>
           )}
-          <div className="plays-range-row">
-            <ChoiceGroup
-              variant="chips"
-              value={filters.range}
-              ariaLabel="Date range"
-              options={RANGES}
-              onChange={range => setFilters(current => ({ ...current, range }))}
-            />
-          </div>
 
           {visible.length === 0 && (
             <div className="plays-state">
@@ -262,10 +264,10 @@ function PlaysView({ onOpenGame }: Props) {
               <ul>
                 {group.entries.map(entry => {
                   const { game, play } = entry
-                  const date = new Date(play.played_at).toLocaleDateString(undefined, { day: "numeric", month: "short" })
+                  const playedAt = new Date(play.played_at)
+                  const fullDate = playedAt.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
                   const outcome = winnersLabel(play)
                   const won = outcome?.startsWith("Won")
-                  const facts = `${date} · ${playSummary(play)}`
                   const result = (
                     <span className={won ? "plays-result is-win" : "plays-result"}>
                       {won && <SettingsIcon name="trophy" />}
@@ -274,12 +276,17 @@ function PlaysView({ onOpenGame }: Props) {
                   )
                   return (
                     <li key={play.id} className={`plays-card${play.pending ? " has-pending" : ""}`}>
+                      {/* The month heading gives the month; the column shows the day and reads the full date. */}
+                      <time className="plays-day" dateTime={play.played_at}>
+                        <span aria-hidden="true">{playedAt.getDate()}</span>
+                        <span className="sr-only">{fullDate}</span>
+                      </time>
                       <button type="button" className="plays-cover" onClick={() => onOpenGame(game.bgg_id)} aria-label={`Open ${game.name}`}>
                         <ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} />
                       </button>
-                      <button type="button" className="plays-card-main" onClick={() => setScreen({ kind: "edit", entry })} aria-label={`${game.name}${entry.onShelf ? "" : ", not owned"}. ${playRowMeta(play, date)}. Edit play`}>
+                      <button type="button" className="plays-card-main" onClick={() => setScreen({ kind: "edit", entry })} aria-label={`${game.name}${entry.onShelf ? "" : ", not owned"}. ${playRowMeta(play, fullDate)}. Edit play`}>
                         <strong>{game.name}</strong>
-                        <span className="plays-facts">{facts}</span>
+                        <span className="plays-facts">{playSummary(play)}</span>
                         {result}
                         {!entry.onShelf && <span className="plays-not-owned" aria-hidden="true">Not owned</span>}
                       </button>
