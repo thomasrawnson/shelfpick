@@ -11,7 +11,9 @@ import { Analytics } from "../../analytics"
 import { requestReviewAfterPlaySaved } from "../../review-prompt"
 import {
   addGameToCollection,
+  createPlace,
   getGameHistory,
+  getPlaces,
   getPlayers,
   getScoresheet,
   getScoresheets,
@@ -20,6 +22,7 @@ import {
   type Game,
   type GamePlay,
   type OutcomeType,
+  type Place,
   type Player,
   type PlayParticipant,
   type PlayResult,
@@ -39,6 +42,7 @@ import {
   type ScoresheetSchema,
 } from "../../scoresheets/engine"
 import { formatNumber } from "../../scoresheets/math-input"
+import SignedNumberInput from "../ui/SignedNumberInput"
 import ScoresheetGrid from "../scoresheets/ScoresheetGrid"
 import ScoresheetBuilder from "../scoresheets/ScoresheetBuilder"
 import {
@@ -63,13 +67,14 @@ import {
 import { createBGStatsPlayUrl } from "../../utils/bgstats"
 import { useLiveTimer } from "../../live-timer"
 import { usePlaySync } from "../../offline/play-sync-context"
-import { currentHomePlace, initialPlace } from "../../home-place"
+import { homePlace, initialPlace, withPlace } from "../../places"
 import { startPlayerAfterChange, type StartPlayerMark } from "../../start-player"
 import { elapsedSeconds, formatElapsed } from "../../live-timer-utils"
 import type { AvatarId } from "../../avatar-catalog"
 import PlayerAvatar from "../ui/PlayerAvatar"
 import Sheet from "../ui/Sheet"
 import ResilientGameArtwork from "../ResilientGameArtwork"
+import PlacePicker from "./PlacePicker"
 import PlayResultSummary from "./PlayResultSummary"
 import { GoesFirstMark, StartPlayerPicker } from "./StartPlayerPicker"
 
@@ -173,6 +178,7 @@ function PlayLogForm({
   const formId = `${ids}-form`
   const titleId = `${ids}-title`
   const detailsId = `${ids}-details`
+  const locationId = `${ids}-location`
   const liveTimer = useLiveTimer()
   const sync = usePlaySync()
   const isEditing = editingPlay !== null
@@ -216,6 +222,7 @@ function PlayLogForm({
   const directionTouched = useRef(false)
   const [history, setHistory] = useState<GamePlay[]>([])
   const [knownPlayers, setKnownPlayers] = useState<Player[]>([])
+  const [places, setPlaces] = useState<Place[]>([])
   const [newName, setNewName] = useState("")
   const [detailsOpen, setDetailsOpen] = useState(false)
   const [removing, setRemoving] = useState(false)
@@ -280,14 +287,29 @@ function PlayLogForm({
       setHistory(loaded)
       if (!directionTouched.current) setDirection(inferScoreDirection(loaded))
     })
-    // A new play starts where this game was last played, else at the home place saved on this device.
+    // Saved on the device too, so the picker and the home place work offline.
+    const saved = getPlaces().catch((err) => { console.error(err); return [] as Place[] })
+    void saved.then(setPlaces)
+    // A new play starts where this game was last played, else at the home place.
     if (!locationTouched.current) {
-      void Promise.all([plays, currentHomePlace()]).then(([loaded, home]) => {
-        const place = initialPlace(loaded.find((play) => play.location?.trim())?.location, home)
+      void Promise.all([plays, saved]).then(([loaded, list]) => {
+        const place = initialPlace(loaded.find((play) => play.location?.trim())?.location, homePlace(list)?.name)
         if (!locationTouched.current && place) setLocation(place)
       })
     }
   }, [game.bgg_id])
+
+  // Adds what was typed as a place now, so it is offered next time; the play saves the text either way.
+  async function addPlace(name: string): Promise<string | null> {
+    try {
+      const { place } = await createPlace(name)
+      setPlaces((current) => withPlace(current, place))
+      return place.name
+    } catch (err) {
+      console.error(err)
+      return null
+    }
+  }
 
   useEffect(() => {
     getScoresheets(game.bgg_id)
@@ -826,17 +848,16 @@ function PlayLogForm({
                   onChange={(event) => setDuration(event.target.value)}
                 />
               </label>
-              <label className="play-details-wide">
-                <span>Location</span>
-                <input
-                  type="text"
-                  maxLength={200}
-                  autoComplete="off"
-                  placeholder="e.g. The Dice Cup"
+              <div className="play-details-wide play-location">
+                <label htmlFor={locationId}><span>Location</span></label>
+                <PlacePicker
+                  inputId={locationId}
                   value={location}
-                  onChange={(event) => { locationTouched.current = true; setLocation(event.target.value) }}
+                  places={places}
+                  onChange={(value) => { locationTouched.current = true; setLocation(value) }}
+                  onAddPlace={addPlace}
                 />
-              </label>
+              </div>
               {liveTimer.enabled && !isEditing && (
                 <div className="play-details-wide play-timer">
                   {matchingTimer ? (
@@ -959,14 +980,13 @@ function PlayLogForm({
                     )}
                     {schema
                       ? <span className="play-row-total" aria-label={`${label} total ${player.score}`}>{player.score}</span>
-                      : <input
+                      : <SignedNumberInput
                           className="play-row-score"
-                          type="number"
-                          inputMode="decimal"
                           placeholder="Score"
-                          aria-label={`Score for ${label}`}
+                          label={`Score for ${label}`}
+                          revealOnFocus
                           value={player.score}
-                          onChange={(event) => updatePlayer(index, { score: event.target.value })}
+                          onChange={(score) => updatePlayer(index, { score })}
                         />}
                     {competitive && !schema && (
                       // Always present so every score box lines up, with or without a record.

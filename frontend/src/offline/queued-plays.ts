@@ -25,6 +25,8 @@ export function queuedGamePlay(item: QueuedPlay): GamePlay {
   const participants: GamePlayParticipant[] = payload.participants.map((participant, index) => ({
     ...participant,
     id: id * 100 - index,
+    // Not saved yet, so not matched to a player.
+    player_id: null,
     outcome: participantOutcome(participant.is_winner, payload.outcome_type),
   }))
   return {

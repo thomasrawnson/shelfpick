@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from "react"
+import { useRef, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 
 import type { AuthUser } from "../auth"
 import { APP_PATHS } from "../routes"
 import { rememberSettingsEntry } from "../settings-focus"
 import { Analytics } from "../analytics"
-import { HOME_PLACE_MAX_LENGTH, readHomePlace, writeHomePlace } from "../home-place"
+import PlacesSettings from "./PlacesSettings"
 import ProfileSettings from "./ProfileSettings"
 import SetupView from "./SetupView"
 import BggAttribution from "./ui/BggAttribution"
@@ -15,7 +15,7 @@ import { LEGAL_DRAFTS_ENABLED } from "../legal-drafts"
 import { PRIVACY_POLICY_URL, TERMS_URL, SUPPORT_EMAIL_URL } from "../public-legal-links"
 import { deleteAccountAndClearSession } from "../account-deletion-session"
 
-type Section = "profile" | "preferences" | "home-place" | "collection-data" | "import" | "whats-new" | "help"
+type Section = "profile" | "preferences" | "places" | "collection-data" | "import" | "whats-new" | "help"
 type Props = {
   section: Section
   user: AuthUser
@@ -26,7 +26,7 @@ type Props = {
 }
 
 const titles: Record<Section, string> = {
-  profile: "Profile", preferences: "Picker defaults", "home-place": "Home place",
+  profile: "Profile", preferences: "Picker defaults", places: "Places",
   "collection-data": "BoardGameGeek sync", import: "Import plays",
   "whats-new": "What's new", help: "Help",
 }
@@ -63,40 +63,6 @@ function SessionActions({ onLogout, onLogoutAll }: { onLogout: () => Promise<voi
 function SettingsBackLink({ section }: { section: Section }) {
   return <Link className="settings-back-link" to={APP_PATHS.settings}
     state={{ focusEntry: section }} onClick={() => rememberSettingsEntry(section)}>Back to Settings</Link>
-}
-
-function HomePlaceSetting({ userId }: { userId: number }) {
-  const [place, setPlace] = useState("")
-  const [message, setMessage] = useState("")
-  const [error, setError] = useState("")
-
-  useEffect(() => {
-    let current = true
-    void readHomePlace(userId).then((saved) => { if (current) setPlace(saved) })
-    return () => { current = false }
-  }, [userId])
-
-  async function save() {
-    setMessage("")
-    setError("")
-    try {
-      const saved = await writeHomePlace(userId, place)
-      setPlace(saved)
-      setMessage(saved ? "Home place saved." : "Home place cleared.")
-    } catch {
-      setError("Couldn't save your home place.")
-    }
-  }
-
-  return <section className="setup-card profile-settings" aria-label="Home place">
-    <label className="setup-label" htmlFor="home-place">Home place</label>
-    <input id="home-place" className="setup-input" value={place} maxLength={HOME_PLACE_MAX_LENGTH}
-      placeholder="e.g. Home" autoComplete="off" onChange={(event) => { setPlace(event.target.value); setMessage("") }} />
-    <p className="settings-field-note">Saved on this device only. A new play starts here unless that game was last played somewhere else.</p>
-    <button type="button" className="primary-button" onClick={() => void save()}>Save</button>
-    {message && <p className="setup-success" role="status">{message}</p>}
-    {error && <p className="error-message" role="alert">{error}</p>}
-  </section>
 }
 
 function AnalyticsSetting() {
@@ -158,7 +124,7 @@ function SettingsSectionView({ section, user, onUserChange, onAccountDeleted, on
       {onLogout && <SessionActions onLogout={onLogout} onLogoutAll={onLogoutAll} />}
     </>}
     {section === "preferences" && <ProfileSettings user={user} onChange={onUserChange} mode="preferences" />}
-    {section === "home-place" && <HomePlaceSetting userId={user.id} />}
+    {section === "places" && <PlacesSettings />}
     {section === "collection-data" && <>
       <SetupView initialUsername={user.bgg_username} onUsernameChange={(username) => onUserChange({ ...user, bgg_username: username })} compact part="sync" />
       <p className="settings-attribution">Collection information is imported from BoardGameGeek. BoardGameGeek is not affiliated with ShelfPick.</p>

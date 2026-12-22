@@ -27,6 +27,7 @@ export const APP_PATHS = {
   plays: "/plays",
   discover: "/discover",
   stats: "/stats",
+  statsPlayers: "/stats/players",
   // Guest voting links keep their original public path.
   gameNightJoin: "/game-night/join",
   liveTimer: "/live-timer",
@@ -34,7 +35,7 @@ export const APP_PATHS = {
   settings: "/settings",
   settingsProfile: "/settings/profile",
   settingsPreferences: "/settings/preferences",
-  settingsHomePlace: "/settings/home-place",
+  settingsPlaces: "/settings/places",
   settingsCollectionData: "/settings/collection-data",
   settingsImport: "/settings/import",
   settingsHelp: "/settings/help",
@@ -114,6 +115,32 @@ export function wishlistGamePath(
 }
 
 
+export function playerPath(
+  playerId: number,
+): string {
+  return `${APP_PATHS.statsPlayers}/${playerId}`
+}
+
+
+// Navigation state for a page opened from inside the app, so its Back can step back through history.
+// A page reached any other way (a deep link, a reload) goes back to its tab instead.
+export const FROM_APP = { fromApp: true } as const
+
+export function openedFromApp(state: unknown): boolean {
+  return (state as { fromApp?: unknown } | null)?.fromApp === true
+}
+
+
+// The player id in /stats/players/:id, or null when it is not a positive whole number.
+export function playerIdFromParam(
+  value: string | undefined,
+): number | null {
+  if (!value || !/^\d+$/.test(value)) return null
+  const id = Number(value)
+  return Number.isSafeInteger(id) && id > 0 ? id : null
+}
+
+
 export function appViewForPath(
   pathname: string,
 ): AppView {
@@ -142,7 +169,7 @@ export function isProtectedAppPath(
     || onPath(APP_PATHS.plays)
     || pathname === APP_PATHS.discover
     || pathname === APP_PATHS.liveTimer
-    || pathname === APP_PATHS.stats
+    || onPath(APP_PATHS.stats)
     || pathname === APP_PATHS.setup
     || onPath(APP_PATHS.settings)
   )

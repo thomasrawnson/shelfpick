@@ -22,6 +22,7 @@ import {
   type CategoryType,
   type WinCondition,
 } from "../../scoresheets/engine"
+import SignedNumberInput from "../ui/SignedNumberInput"
 import ScoresheetGrid from "./ScoresheetGrid"
 
 type Props = {
@@ -161,7 +162,7 @@ export default function ScoresheetBuilder({ gameName, bggId, editing, titleId, o
           {draft.winCondition === "target" && (
             <label className="builder-field">
               <span>Target score</span>
-              <input type="number" inputMode="decimal" value={draft.targetScore} onChange={(event) => update({ targetScore: event.target.value })} />
+              <SignedNumberInput label="Target score" value={draft.targetScore} onChange={(targetScore) => update({ targetScore })} />
             </label>
           )}
           <label className="builder-field">
@@ -201,7 +202,7 @@ export default function ScoresheetBuilder({ gameName, bggId, editing, titleId, o
                     </label>
                     <label className="builder-field">
                       <span>Points each</span>
-                      <input type="number" inputMode="decimal" value={category.pointsPer} onChange={(event) => updateCategory(category.key, { pointsPer: event.target.value })} />
+                      <SignedNumberInput label={`Points each for ${name}`} value={category.pointsPer} onChange={(pointsPer) => updateCategory(category.key, { pointsPer })} />
                     </label>
                   </div>
                   <label className="builder-field">

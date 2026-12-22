@@ -17,6 +17,7 @@ from database.models import (
     OperationLeaseSlot,
     PickerEvent,
     PickerSession,
+    Place,
     Play,
     PlayParticipant,
     Player,
@@ -119,6 +120,7 @@ class AccountService:
                 AuthToken,
                 Feedback,
                 UserOperationLease,
+                Place,
                 Player,
             ):
                 self.db.query(model).filter(

@@ -33,3 +33,42 @@ export function winRateCopy(
 ): string {
   return winRate === null ? "—" : `${winRate}%`
 }
+
+// A win rate with the decided plays it is out of, e.g. "50% of 4 decided". Plays with no recorded
+// result are not decided, so a player with none of those has no rate at all.
+export function decidedWinRateCopy(
+  winRate: number | null,
+  decided: number,
+): string {
+  if (winRate === null || decided === 0) return "No decided plays"
+  return `${winRateCopy(winRate)} of ${decided} decided`
+}
+
+export function countCopy(
+  count: number,
+  one: string,
+  many: string,
+): string {
+  return `${count} ${count === 1 ? one : many}`
+}
+
+// Every player on the account for the All players list: you first, then A to Z.
+export function orderPlayers<T extends { id: number; name: string }>(
+  players: T[],
+  profilePlayerId: number | null | undefined,
+): T[] {
+  return [...players].sort((a, b) =>
+    Number(b.id === profilePlayerId) - Number(a.id === profilePlayerId)
+    || a.name.localeCompare(b.name))
+}
+
+// The accessible name of a link to a player's stats.
+export function playerStatsLabel(name: string): string {
+  return `See ${name.trim()}'s stats`
+}
+
+// The saved player behind a play participant. Copies saved on the device before plays carried
+// player ids have none, so anything but a number means the name is not linked.
+export function savedPlayerId(participant: { player_id?: number | null }): number | null {
+  return typeof participant.player_id === "number" ? participant.player_id : null
+}

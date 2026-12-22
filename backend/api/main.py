@@ -25,6 +25,7 @@ from api.routers import (
     imports,
     insights,
     picker,
+    places,
     plays,
     rankings,
     scoresheets,
@@ -109,6 +110,10 @@ app.include_router(
 
 app.include_router(
     plays.router
+)
+
+app.include_router(
+    places.router
 )
 
 app.include_router(

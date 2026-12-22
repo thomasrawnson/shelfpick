@@ -8,6 +8,11 @@ let durationCoverageCopy
 let formatRecordedHours
 let winRateCopy
 let playerWinRateCopy
+let decidedWinRateCopy
+let countCopy
+let orderPlayers
+let playerStatsLabel
+let savedPlayerId
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom" })
@@ -16,6 +21,11 @@ before(async () => {
   formatRecordedHours = helpers.formatRecordedHours
   winRateCopy = helpers.winRateCopy
   playerWinRateCopy = helpers.playerWinRateCopy
+  decidedWinRateCopy = helpers.decidedWinRateCopy
+  countCopy = helpers.countCopy
+  orderPlayers = helpers.orderPlayers
+  playerStatsLabel = helpers.playerStatsLabel
+  savedPlayerId = helpers.savedPlayerId
 })
 
 after(async () => { await server?.close() })
@@ -48,6 +58,27 @@ test("Stats player win rate is wins over decided plays, formatted like the playe
   assert.equal(playerWinRateCopy(0, 140), "0%")
   // No decided plays (every result unknown): a dash, not 0%.
   assert.equal(playerWinRateCopy(0, 0), "—")
+})
+
+test("a game's win rate names its decided-play denominator", () => {
+  assert.equal(decidedWinRateCopy(50, 4), "50% of 4 decided")
+  assert.equal(decidedWinRateCopy(66.7, 3), "66.7% of 3 decided")
+  assert.equal(decidedWinRateCopy(0, 1), "0% of 1 decided")
+  assert.equal(decidedWinRateCopy(null, 0), "No decided plays")
+  assert.equal(decidedWinRateCopy(null, 2), "No decided plays")
+  assert.equal(countCopy(1, "play", "plays"), "1 play")
+  assert.equal(countCopy(0, "win", "wins"), "0 wins")
+})
+
+test("All players lists you first, then everyone A to Z", () => {
+  const players = [{ id: 3, name: "Zoe" }, { id: 1, name: "Morgan" }, { id: 2, name: "Ann" }]
+  assert.deepEqual(orderPlayers(players, 1).map((player) => player.name), ["Morgan", "Ann", "Zoe"])
+  assert.deepEqual(orderPlayers(players, null).map((player) => player.name), ["Ann", "Morgan", "Zoe"])
+  assert.equal(playerStatsLabel(" Sam "), "See Sam's stats")
+  // Plays saved on the device before player ids existed are not linked.
+  assert.equal(savedPlayerId({ player_id: 4 }), 4)
+  assert.equal(savedPlayerId({ player_id: null }), null)
+  assert.equal(savedPlayerId({}), null)
 })
 
 test("Insights uses historical scope, accurate labels and recoverable states", async () => {

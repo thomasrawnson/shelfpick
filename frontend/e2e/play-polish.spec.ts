@@ -6,6 +6,7 @@ import { expect, test, type Page } from "@playwright/test"
 import { API_ORIGIN, BACKEND_DIR, LOCAL_PASSWORD, backendEnv, backendPython, logIn } from "./support"
 
 // SP-PLAY-POLISH-01: the result after saving a play, the home place, and the start-player pick.
+// The home place comes from Settings → Places since SP-PLAYERS-PLACES-01.
 // Real local backend. Only BoardGameGeek title search is stubbed (a catalogue fixture), so opening the game
 // makes no outside call. Captures go to docs/screenshots/sp-play-polish-01 and nowhere else.
 const EMAIL = "local-free@shelfpick.app"
@@ -217,11 +218,14 @@ test.describe("Result when saved offline", () => {
 })
 
 test.describe("Home place", () => {
+  // The home place is now the saved place marked Home in Settings → Places (SP-PLAYERS-PLACES-01).
   async function setHomePlace(page: Page, value: string) {
-    await page.goto("/settings/home-place")
-    await page.locator("#home-place").fill(value)
-    await page.getByRole("button", { name: "Save", exact: true }).click()
-    await expect(page.getByText("Home place saved.")).toBeVisible()
+    await page.goto("/settings/places")
+    await page.getByLabel("Add a place").fill(value)
+    await page.getByRole("button", { name: "Add", exact: true }).click()
+    await expect(page.getByText(`Added ${value}.`)).toBeVisible()
+    await page.getByRole("button", { name: `Make ${value} home` }).click()
+    await expect(page.getByText(`${value} is your home place.`)).toBeVisible()
   }
 
   const summaryText = (page: Page) => sheet(page).locator(".play-summary-text")
@@ -368,11 +372,14 @@ test.describe("Captures", () => {
         const tag = `${size.width}x${size.height}-${scheme}`
         const names = ["Ana", "Bo", "Cy", "Di"]
 
-        // The Home place settings page.
-        await page.goto("/settings/home-place")
-        await page.locator("#home-place").fill("Home")
-        await page.getByRole("button", { name: "Save", exact: true }).click()
-        await expect(page.getByText("Home place saved.")).toBeVisible()
+        // The Places settings page, with Home marked as home.
+        await page.goto("/settings/places")
+        await page.getByLabel("Add a place").fill("Home")
+        await page.getByRole("button", { name: "Add", exact: true }).click()
+        await expect(page.getByText(/^(Added Home\.|Home is already in your places\.)$/)).toBeVisible()
+        const makeHome = page.getByRole("button", { name: "Make Home home" })
+        if (await makeHome.count()) await makeHome.click()
+        await expect(page.getByRole("button", { name: "Stop using Home as home" })).toBeVisible()
         await page.screenshot({ path: `${SHOTS}/home-place-${tag}.png` })
 
         await logEarlierAndCurrentPlay(page, names)
@@ -389,4 +396,33 @@ test.describe("Captures", () => {
       })
     }
   }
+})
+
+// iPhone number pads have no minus key: the ± button shows while a score is typed.
+test("a minus score through the ± button", async ({ page }) => {
+  const bggId = resetFixture()
+  await stubSearch(page, bggId)
+  await signIn(page)
+  const stamp = Date.now().toString(36)
+  const [ana, bo] = [`Ana ${stamp}`, `Bo ${stamp}`]
+
+  await openFixtureSheet(page)
+  await addPlayers(page, [ana, bo])
+  const anaScore = sheet(page).getByLabel(`Score for ${ana}`)
+  await expect(sheet(page).getByRole("button", { name: "Make negative" })).toHaveCount(0)
+  await anaScore.fill("5")
+  const sign = sheet(page).getByRole("button", { name: "Make negative" })
+  await expect(sign).toBeVisible()
+  await page.screenshot({ path: "../docs/screenshots/sp-players-places-01/score-minus-button.png" })
+  await sign.click()
+  await expect(anaScore).toHaveValue("-5")
+  await expect(anaScore).toBeFocused()
+  await expect(sheet(page).getByRole("button", { name: "Make positive" })).toBeVisible()
+  await sheet(page).getByLabel(`Score for ${bo}`).fill("3")
+  await expect(sheet(page).getByRole("button", { name: /Make (negative|positive)/ })).toHaveCount(1)
+
+  await saveAndExpectSaved(page)
+  await expect(sheet(page).getByRole("region", { name: "Result" }).locator(".play-result-headline")).toHaveText(`${bo} won`)
+  await expect(resultRows(page).nth(1)).toContainText(ana)
+  await expect(resultRows(page).nth(1).locator(".play-result-score")).toHaveText(/Score [-−]5/)
 })
