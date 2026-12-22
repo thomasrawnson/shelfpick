@@ -209,7 +209,12 @@ def test_player_stats_list_every_game_with_outcomes_that_add_up(world, api):
     assert stats["player"]["id"] == alex_id
     assert stats["player"]["name"] == "Alex"
     assert stats["player"]["avatar_key"] in {"forest", "gold", "clay", "dice", "meeple", "cards"}
-    assert "most_played_games" not in stats
+    # Older app builds (up to 1.3.4 (38)) read the old top-five list.
+    legacy = stats["most_played_games"]
+    assert [g["name"].removesuffix(f" {world.tag}") for g in legacy] == [
+        "Azul", "Brass", "Cascadia", "Dune", "Everdell",
+    ]
+    assert all(set(g) == {"bgg_id", "name", "play_count", "last_played_at"} for g in legacy)
 
     games = stats["games"]
     assert len(games) == 7 == stats["unique_games"]
