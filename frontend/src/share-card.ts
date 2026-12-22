@@ -76,8 +76,8 @@ export function buildShareCardContent(
     result = "Cooperative win"
   } else if (isTie) {
     result = privacy.includePlayerNames
-      ? `Tie: ${tieLabels.join(", ")}`
-      : "Tie"
+      ? `Tied: ${tieLabels.join(", ")}`
+      : "Tied"
   } else if (winners.length > 1) {
     result = privacy.includePlayerNames
       ? `Shared win: ${winnerLabels.join(", ")}`

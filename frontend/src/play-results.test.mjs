@@ -125,7 +125,7 @@ test("ties: equalling an earlier best is not a new one; players tied for a new r
   // The server records an equal top score as a draw for both (SP-GAME-NIGHT-02).
   const record = played("competitive", [["Ann", 45, true, { outcome: "draw" }], ["Ben", 45, true, { outcome: "draw" }]])
   const summary = results.playSummary(record, "highest", [before, record])
-  assert.equal(summary.headline, "Ann and Ben drew")
+  assert.equal(summary.headline, "Ann and Ben tied")
   assert.deepEqual(badges(summary), { Ann: "top", Ben: "top" })
 })
 
@@ -265,7 +265,7 @@ test("the saved-play summary shows a 10-10 tie as a draw and credits neither pla
     participants: [{ name: "Robyn", score: 10, is_winner: true, rank: 1 }, { name: "Pip", score: 10, is_winner: true, rank: 1 }],
   }
   const quick = results.playSummary(sent, "highest", null)
-  assert.equal(quick.headline, "Robyn and Pip drew")
+  assert.equal(quick.headline, "Robyn and Pip tied")
   assert.deepEqual(quick.rows.map((row) => [row.name, row.place, row.outcome]), [["Robyn", 1, "draw"], ["Pip", 1, "draw"]])
   const saved = played("competitive", [["Robyn", 10, true, { rank: 1, outcome: "draw" }], ["Pip", 10, true, { rank: 1, outcome: "draw" }]])
   const earlier = played("competitive", [["Robyn", 12, true], ["Pip", 8]])
@@ -293,7 +293,7 @@ test("team draws and resolved ties keep their meaning in the headline", () => {
   const teams = { outcome_type: "team", coop_result: null, participants: [
     { name: "A", score: null, is_winner: true, team: "Red" }, { name: "B", score: null, is_winner: true, team: "Blue" },
   ] }
-  assert.equal(results.playSummary(teams, "highest", null).headline, "Red and Blue drew")
+  assert.equal(results.playSummary(teams, "highest", null).headline, "Red and Blue tied")
   const tiebreak = { outcome_type: "competitive", coop_result: null, participants: [
     { name: "Robyn", score: 10, is_winner: true, rank: 1 }, { name: "Pip", score: 10, is_winner: false, rank: 2 },
   ] }

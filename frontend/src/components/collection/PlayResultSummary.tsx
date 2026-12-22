@@ -40,8 +40,8 @@ function PlayResultSummary({ summary, offline, avatarFor }: Props) {
 
       <ol className="play-result-rows">
         {summary.rows.map((row, index) => {
-          // Co-op and solo results are the headline; a tie for first shows Draw, never Won.
-          const mark = shared ? null : row.outcome === "win" ? "Won" : row.outcome === "draw" ? "Draw" : null
+          // Co-op and solo results are the headline; a tie for first shows Tied, never Won.
+          const mark = shared ? null : row.outcome === "win" ? "Won" : row.outcome === "draw" ? "Tied" : null
           return (
           <li className={mark ? "play-result-row winner" : "play-result-row"} key={`${row.name}-${index}`}>
             <span className="play-result-place">
@@ -61,7 +61,7 @@ function PlayResultSummary({ summary, offline, avatarFor }: Props) {
                 <span className="play-result-meta">
                   {row.team && <span>{row.team}</span>}
                   {mark === "Won" && <span className="won"><CheckMark />Won</span>}
-                  {mark === "Draw" && <span className="won">Draw</span>}
+                  {mark === "Tied" && <span className="won">Tied</span>}
                   {row.badge && <span className="play-result-badge">{BADGES[row.badge]}</span>}
                 </span>
               )}

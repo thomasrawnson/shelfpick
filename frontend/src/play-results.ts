@@ -213,7 +213,7 @@ export function outcomeLabel(outcome: ParticipantOutcome): string | null {
     case "loss":
       return "Lost"
     case "draw":
-      return "Draw"
+      return "Tied"
     default:
       return null
   }
@@ -399,14 +399,14 @@ function headlineFor(play: SummaryPlay, outcomes: ParticipantOutcome[]): string 
     }
     case "team": {
       const drew = teamNames(named("draw"))
-      if (drew.length > 0) return `${listNames(drew)} drew`
+      if (drew.length > 0) return `${listNames(drew)} tied`
       const teams = teamNames(named("win"))
       return teams.length === 0 ? "No winner recorded" : `${listNames(teams)} won`
     }
     default: {
       const drew = named("draw").map((participant) => participant.name)
       if (drew.length > 0) {
-        return drew.length === play.participants.length ? `${listNames(drew)} drew` : `${listNames(drew)} tied for first`
+        return drew.length === play.participants.length ? `${listNames(drew)} tied` : `${listNames(drew)} tied for first`
       }
       const winners = named("win").map((participant) => participant.name)
       if (winners.length === 0) return "No winner recorded"

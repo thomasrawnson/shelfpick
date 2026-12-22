@@ -405,7 +405,7 @@ for (const scheme of ["light", "dark"] as const) {
       await open(page, "/plays", scheme)
       const lines = await page.locator(".plays-result").allTextContents()
       expect(lines.length).toBeGreaterThan(5)
-      for (const line of lines) expect(line).toMatch(/^(Won by .+|Draw: .+|Won together|Lost together|No result logged)$/)
+      for (const line of lines) expect(line).toMatch(/^(Won by .+|Tied: .+|Won together|Lost together|No result logged)$/)
       expect(lines.some((line) => line.endsWith("No result logged"))).toBe(true)
       expect(await goldOffenders(page, [".stats-settings-link", ".app-nav"])).toEqual([])
     })

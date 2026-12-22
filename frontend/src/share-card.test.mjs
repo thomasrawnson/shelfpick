@@ -145,7 +145,7 @@ test("cooperative and tied results are distinguished without guessing a loser", 
   )
   assert.equal(cooperative.result, "Shared win: Alex, Morgan")
   assert.equal(cooperativeContent.result, "Cooperative win")
-  assert.equal(tied.result, "Tie: Alex, Morgan")
+  assert.equal(tied.result, "Tied: Alex, Morgan")
 })
 
 test("artwork loading failure renders the branded fallback PNG", async () => {
@@ -424,7 +424,7 @@ test("tied places share as a tie, like a tied score (SP-GAME-NIGHT-02)", () => {
     { name: "Robyn", score: 12, is_winner: true, rank: 1, outcome: "draw" },
     { name: "Pip", score: 9, is_winner: true, rank: 1, outcome: "draw" },
   ] }
-  assert.equal(buildShareCardContent(game, placed, named).result, "Tie: Robyn, Pip")
+  assert.equal(buildShareCardContent(game, placed, named).result, "Tied: Robyn, Pip")
   const handPicked = { ...play, participants: [
     { name: "Robyn", score: null, is_winner: true, outcome: "win" },
     { name: "Pip", score: null, is_winner: true, outcome: "win" },

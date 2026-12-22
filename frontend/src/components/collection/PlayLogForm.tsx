@@ -572,8 +572,7 @@ function PlayLogForm({
       .catch((err) => console.error(err))
   }
 
-  // separate: the person chose to log this as its own play and leave the timer running.
-  async function savePlay({ separate = false } = {}) {
+  async function savePlay() {
     if (savePending.current) return
     if (saveBlocked) return
     setPlaceErrors([])
@@ -622,7 +621,7 @@ function PlayLogForm({
     }
     const { participants, result, scoresheet } = built
     let durationMinutes = duration.trim() === "" ? null : Number(duration)
-    const finishing = separate ? null : timerToFinish
+    const finishing = timerToFinish
     if (finishing === null && durationMinutes !== null && (Number.isNaN(durationMinutes) || durationMinutes < 0)) {
       setError("Duration must be a valid number.")
       setDetailsOpen(true)
@@ -633,7 +632,7 @@ function PlayLogForm({
     setSaving(true)
     setError("")
     // Everything above is checked first, so a play that could not be saved never finishes the timer.
-    let timerId = timerSessionId ?? (!separate && matchingTimer?.status === "finished" ? matchingTimer.public_id : null)
+    let timerId = timerSessionId ?? (matchingTimer?.status === "finished" ? matchingTimer.public_id : null)
     if (finishing !== null) {
       let finished: Awaited<ReturnType<typeof liveTimer.finish>> = null
       try {
@@ -885,9 +884,6 @@ function PlayLogForm({
                 The timer for this game is {timerToFinish.status === "paused" ? "paused" : "running"}. Saving finishes it
                 and adds its time to this play.
               </p>
-              <button type="button" className="sheet-text-button" disabled={saving} onClick={() => { void savePlay({ separate: true }) }}>
-                Save as a separate play
-              </button>
               {error && finishFailed && <p id={errorId} className="error-message" role="alert">{error}</p>}
             </div>
           )}

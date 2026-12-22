@@ -133,7 +133,7 @@ test.describe("one timed session makes one play", () => {
     await expect(page.locator(".live-timer-indicator")).toHaveCount(0)
   })
 
-  test("a paused timer, reopened in a fresh form, is finished by Save; Save as a separate play leaves it running", async ({ page }) => {
+  test("a paused timer, reopened in a fresh form, is finished by Save, with no way to leave it running", async ({ page }) => {
     const api = await signIn(page)
     const id = unique()
     await openLogForm(page, LANTERN.name)
@@ -143,27 +143,17 @@ test.describe("one timed session makes one play", () => {
     await setTimerMinutes(page, 12)
     await sheet(page).getByRole("button", { name: "Cancel" }).click()
 
-    // A separate play on purpose: the timer keeps going.
+    // Reopened after a reload: the note says Save finishes the paused timer, and offers nothing else.
     const before = (await api.plays(LANTERN.bggId)).play_count
     await page.reload()
     await page.getByRole("button", { name: "Log a play" }).click()
     await expect(sheet(page).getByText("The timer for this game is paused.")).toBeVisible()
-    await addPlayers(page, [[`Sam ${id}`, "3"]])
-    await sheet(page).getByRole("button", { name: "Save as a separate play" }).click()
-    await expect(sheet(page).getByText("Play saved")).toBeVisible()
-    let after = await api.plays(LANTERN.bggId)
-    expect(after.play_count).toBe(before + 1)
-    expect(after.recent_plays[0].duration_minutes).toBeNull()
-    expect((await api.timer())?.status).toBe("paused")
-    await sheet(page).getByRole("button", { name: "Done" }).click()
-
-    // Reopened: the paused timer is finished by Save and its 12 minutes recorded once.
-    await page.getByRole("button", { name: "Log a play" }).click()
+    await expect(sheet(page).getByRole("button", { name: "Save as a separate play" })).toHaveCount(0)
     await addPlayers(page, [[`Robyn ${id}`, "4"], [`Pip ${id}`, "6"]])
     await sheet(page).getByRole("button", { name: "Finish timer and save play" }).click()
     await expect(sheet(page).getByText("Play saved")).toBeVisible()
-    after = await api.plays(LANTERN.bggId)
-    expect(after.play_count).toBe(before + 2)
+    const after = await api.plays(LANTERN.bggId)
+    expect(after.play_count).toBe(before + 1)
     expect(after.recent_plays[0].duration_minutes).toBe(12)
     expect(await api.timer()).toBeNull()
   })
@@ -272,8 +262,8 @@ test.describe("one timed session makes one play", () => {
   })
 })
 
-test.describe("a tie for first is a draw everywhere", () => {
-  test("10-10 shows Draw on the confirmation, in history, the feed and the player's stats; nobody gets the win", async ({ page }) => {
+test.describe("a tie for first shows as tied everywhere", () => {
+  test("10-10 shows Tied on the confirmation, in history, the feed and the player's stats; nobody gets the win", async ({ page }) => {
     const api = await signIn(page)
     const id = unique()
     const robyn = `Robyn ${id}`
@@ -282,8 +272,8 @@ test.describe("a tie for first is a draw everywhere", () => {
     await addPlayers(page, [[robyn, "10"], [pip, "10"]])
     await sheet(page).getByRole("button", { name: "Save play" }).click()
     const result = sheet(page).getByRole("region", { name: "Result" })
-    await expect(result.locator(".play-result-headline")).toHaveText(`${robyn} and ${pip} drew`)
-    await expect(result.getByText("Draw", { exact: true })).toHaveCount(2)
+    await expect(result.locator(".play-result-headline")).toHaveText(`${robyn} and ${pip} tied`)
+    await expect(result.getByText("Tied", { exact: true })).toHaveCount(2)
     await expect(result.getByText("Won", { exact: true })).toHaveCount(0)
     await expect(result.locator(".play-result-place")).toHaveText(["Place 1", "Place 1"])
     await expect(result.locator(".play-result-table tbody td:nth-child(2)")).toHaveText(["0", "0"])
@@ -298,11 +288,11 @@ test.describe("a tie for first is a draw everywhere", () => {
     // Game history.
     await sheet(page).getByRole("button", { name: "Done" }).click()
     const recent = page.locator(".game-history, section").filter({ hasText: robyn }).first()
-    await expect(recent.getByText("Draw").first()).toBeVisible()
+    await expect(recent.getByText("Tied").first()).toBeVisible()
 
     // Plays feed.
     await page.goto("/plays")
-    await expect(page.getByText(`Draw: ${robyn}, ${pip}`).first()).toBeVisible()
+    await expect(page.getByText(`Tied: ${robyn}, ${pip}`).first()).toBeVisible()
     await expect(page.getByText(`Won by ${robyn}`)).toHaveCount(0)
 
     // Player stats: a draw, not a win.

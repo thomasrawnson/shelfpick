@@ -41,7 +41,7 @@ cheap, local and easy to undo.
   Undo", restores them (one tap restores all; per-game undo only if testers ask).
 - Session boundary: kept in memory for the open Tonight screen and in `sessionStorage`, cleared when the app
   is closed, after 6 hours from the first skip, or on sign-out, whichever comes first. Built with 6 hours;
-  change on request.
+  the owner kept 6 hours on 2026-12-22.
 - Version 2, vote shortlist: a remove action per shortlisted game before the vote opens. Needs a small API
   option on the game-night recommendations call to leave out given games so the list refills to 5 (server
   cap is 5). No schema change. Once a vote is open, the shortlist is frozen so every guest votes on the same

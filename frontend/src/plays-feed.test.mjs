@@ -101,9 +101,9 @@ test("a tie for first reads as a draw in the feed, not as two winners (SP-GAME-N
   const tied = play(9, "2026-12-22", ["Robyn", "Pip"], { participants: [
     { id: 1, name: "Robyn", outcome: "draw" }, { id: 2, name: "Pip", outcome: "draw" },
   ] })
-  assert.equal(winnersLabel(tied), "Draw: Robyn, Pip")
+  assert.equal(winnersLabel(tied), "Tied: Robyn, Pip")
   const threeWay = play(10, "2026-12-22", [], { participants: [
     { id: 1, name: "Robyn", outcome: "draw" }, { id: 2, name: "Pip", outcome: "draw" }, { id: 3, name: "Sam", outcome: "loss" },
   ] })
-  assert.equal(winnersLabel(threeWay), "Draw: Robyn, Pip")
+  assert.equal(winnersLabel(threeWay), "Tied: Robyn, Pip")
 })

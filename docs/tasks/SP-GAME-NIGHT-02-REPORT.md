@@ -4,11 +4,11 @@
 
 ## Owner summary
 
-**IMPLEMENTATION:** All four fixes are done. Save now finishes a running or paused timer before posting, so one timed session makes one play. A tie for first shows as a draw everywhere, matching the server. Impossible manual places are refused by the form and the server. The no-match line is two sentences.
+**IMPLEMENTATION:** All four fixes are done. Save now finishes a running or paused timer before posting, so one timed session makes one play. A tie for first shows as tied everywhere, matching the server. Impossible manual places are refused by the form and the server. The no-match line is two sentences.
 **AUTOMATED CHECKS:** Frontend: 417 unit tests, lint, types, build and PWA check pass. Backend: 789 tests pass (19 skipped by environment) plus timer integrity on Postgres. Browser: the new suite passes 12/12 in Chromium at 390 and 375px, and the related suites pass 45 (56 skipped by their own setup).
 **COMPLETED:** Fixes, regression tests, screenshots, feature review, and "Not tonight" v1 (chosen from the review).
 **REMAINING RISK:** Phone, WebKit and VoiceOver checks were not run. One older play with impossible places blocks unrelated edits until its places are corrected.
-**OWNER DECISION NEEDED:** Confirm the "Save as a separate play" escape, the tie wording and the 6-hour skip window.
+**OWNER DECISIONS (2026-12-22):** "Save as a separate play" removed; ties read "tied" everywhere; the skip window stays at 6 hours.
 **FILES:** 21 source and test files, two new e2e specs, the feature review and this report.
 **EVIDENCE:** `docs/tasks/SP-GAME-NIGHT-02-evidence/`.
 **GIT:** Uncommitted on `claude/sp-game-night-02` from `cace746`, which equals `origin/main` `4b5eb71`.
@@ -37,8 +37,8 @@ The fixes therefore apply to current main as tested. The earlier worry ("timer m
 
 ### 1. One timed session makes one play (High)
 - `frontend/src/components/collection/PlayLogForm.tsx`: when a matching timer is running or paused, the header
-  button reads **Finish and save**. A note explains that saving finishes the timer and adds its time, and offers
-  **Save as a separate play**. Save validates everything first, then finishes the timer, then posts once with
+  button reads **Finish and save**. A note explains that saving finishes the timer and adds its time. There is no
+  way to save while leaving the timer running (owner decision, 2026-12-22). Save validates everything first, then finishes the timer, then posts once with
   `timer_session_id`. If the finish fails, nothing is posted, the entries stay and the error appears inside the
   note. If the post fails after a finish, the finished duration is kept and Save retries the same play. The
   server deduplicates by `client_id` and `timer_session_id`. The button is disabled while the timer request is
@@ -50,10 +50,11 @@ The fixes therefore apply to current main as tested. The earlier worry ("timer m
 ### 2. Ties are consistent (Medium)
 - `frontend/src/play-results.ts`: new `playOutcomes()` mirrors the backend resolver: the server's outcome
   when present, rank 1 shared means a draw, equal scored winners draw, co-op and solo use the group result,
-  two winning teams draw. The summary headline says "Ann and Ben drew" (all tied) or "Ann and Ben tied for
+  two winning teams draw. The summary headline says "Ann and Ben tied" (all tied) or "Ann and Ben tied for
   first"; a hand-picked shared win still says "shared the win". Group win counts only count wins.
-- `PlayResultSummary.tsx` shows "Draw" instead of "Won" for tied players. `plays-feed.ts` shows
-  "Draw: Robyn, Pip". `share-card.ts` and `offline/queued-plays.ts` use the same outcomes. Queued losers now
+- `PlayResultSummary.tsx` shows "Tied" instead of "Won" for tied players. `plays-feed.ts` shows
+  "Tied: Robyn, Pip". Game history, a player's recent plays, head-to-head recent plays and the share card
+  ("Tied: …") say "Tied" too; the stats totals keep their "Draws" count. `share-card.ts` and `offline/queued-plays.ts` use the same outcomes. Queued losers now
   show as "loss", matching the server.
 - Backend aggregates (stats, insights, player profiles) already used the resolver; no backend change was
   needed. Saved records are not rewritten.
@@ -91,10 +92,10 @@ The fixes therefore apply to current main as tested. The earlier worry ("timer m
 - `backend/tests/test_play_edit_api.py`: refusal on create and edit, tied places kept, a legacy impossible
   play opens, refuses an unrelated edit and accepts corrected places.
 - Frontend unit tests: `play-results`, `offline/queued-plays`, `plays-feed`, `share-card`, `ui-empty-state`.
-  Two existing expectations changed because they encoded the bug: a 45–45 tie fixture now expects "drew",
+  Two existing expectations changed because they encoded the bug: a 45–45 tie fixture now expects "tied",
   and a queued loser now expects "loss".
 - `frontend/e2e/game-night-02.spec.ts` (new, 12 tests, real local backend and database, no mocked plays):
-  running timer with pause and resume, double tap, paused timer and reopen, separate play, failed finish,
+  running timer with pause and resume, double tap, paused timer and reopen with no separate-play option, failed finish,
   lost finish answer, lost save answer then resync, offline finish and ordinary offline logging, 10–10 ties
   across confirmation, history, feed and player stats, 10–10–7, tiebreak places, rematch, co-op, places 2/9,
   2/2, 0, 1.5, 1–1–3, server refusal, legacy correction, offline refusal, Picker no-match at 375 and 390.
@@ -103,8 +104,7 @@ The fixes therefore apply to current main as tested. The earlier worry ("timer m
 - `frontend/e2e/not-tonight.spec.ts` (new, 3 tests, real local backend): skip, Try another through the rest,
   Start over, reload, Bring back, no server writes; skip every match and bring them back by keyboard;
   six-hour expiry, a new browser session, and sign-out clearing.
-- `frontend/e2e/sp-ui-04.spec.ts`: feed winner pattern also accepts "Draw: …". That spec skips itself in
-  this setup, so the change is not exercised.
+- `frontend/e2e/sp-ui-04.spec.ts`: feed winner pattern also accepts "Tied: …". The test that uses it passes in WebKit (iPhone 15).
 
 ## Commands and results
 
@@ -142,16 +142,15 @@ the alert role are covered by the spec; zoom and large text were not checked.
 
 ## Unresolved decisions
 
-1. **Save as a separate play.** This escape saves the form as an ordinary play and leaves the timer running.
-   It covers "I'm logging a different session of the same game". Remove it if you prefer one path only.
+1. **Save as a separate play.** Decided 2026-12-22: removed. Save always finishes a running or paused timer.
 2. **Offline with a running timer.** The timer lives on the server, so it cannot finish offline. The form
    keeps the entries and says so, but if the sheet is closed the draft is lost. A persistent draft would be a
    new feature.
-3. **Tie wording.** "Ann and Ben drew" when every player tied, "tied for first" otherwise, "Draw" on rows and
-   "Draw: …" in the feed. DESIGN.md says ties are shared; the server already records them as draws for both.
+3. **Tie wording.** Decided 2026-12-22: "tied". "Ann and Ben tied" when every player tied, "tied for first"
+   otherwise, "Tied" on rows and "Tied: …" in the feed and share card. Stats totals still count "Draws".
 4. **Legacy impossible places.** Existing plays are not rewritten. Editing one requires correcting its places
    first. An automatic clean-up would be a data rewrite and needs approval.
-5. **Not tonight window.** Built as 6 hours from the first skip; "until midnight" is the alternative.
+5. **Not tonight window.** Decided 2026-12-22: stays at 6 hours from the first skip.
 6. **Team places** are not validated in the form (only imports set them). Left as is.
 
 ## Integration risks
