@@ -751,6 +751,22 @@ class PlayReadRepository:
         games.sort(key=lambda item: item["last_played_at"], reverse=True)
         games.sort(key=lambda item: item["play_count"], reverse=True)
 
+        # Kept for app builds up to 1.3.4 (38), whose player page reads this
+        # list and fails without it. Owner-approved 2026-12-22; remove once
+        # those builds are no longer in use.
+        most_played_games = [
+            {
+                "bgg_id": item["bgg_id"],
+                "name": item["name"],
+                "play_count": item["play_count"],
+                "last_played_at": item["last_played_at"],
+            }
+            for item in sorted(
+                games_by_id.values(),
+                key=lambda item: (-item["play_count"], item["name"].casefold(), item["bgg_id"]),
+            )[:5]
+        ]
+
         recent_games = [
             {
                 "play_id":
@@ -876,6 +892,8 @@ class PlayReadRepository:
                 win_rate,
             "games":
                 games,
+            "most_played_games":
+                most_played_games,
             "recent_games":
                 recent_games,
             "common_partners":
