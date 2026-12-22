@@ -704,6 +704,11 @@ ongoing-notification approaches are considered only where the supported
 platform exposes a reliable lifecycle. A continuously visible timer is not the
 same as a one-off notification. Do not promise background execution or request
 notification permission until that assessment selects a supported design.
+SP-TIMER-LIVE-01 (21 December 2026) did that assessment and built an iOS Live
+Activity (Lock Screen and Dynamic Island, iOS 16.2+, no push or notification
+permission) on branch `claude/sp-timer-live-01-013b4a`; Simulator-checked only,
+physical-iPhone check and first TestFlight archive pending. See
+`docs/SP-TIMER-LIVE-01-REPORT.md`.
 
 See `docs/pre-beta-work-plan-2026-09-28.md` for dependencies, acceptance criteria
 and unresolved choices. Historical slice numbers below are retained.

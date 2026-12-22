@@ -17,6 +17,7 @@ require "time"
 require "tmpdir"
 require "fileutils"
 require_relative "bundle_flags"
+require_relative "extensions"
 
 default_platform(:ios)
 
@@ -109,6 +110,14 @@ def verify_ipa!(ipa, version:, build:, purchases:)
     sig = `codesign -dvv "#{app}" 2>&1`
     UI.user_error!("not signed with Apple Distribution for team #{TEAM_ID}") unless sig.include?("Authority=Apple Distribution") && sig.include?("TeamIdentifier=#{TEAM_ID}")
     UI.user_error!("PrivacyInfo.xcprivacy is missing from the app") unless File.file?(File.join(app, "PrivacyInfo.xcprivacy"))
+    read_plist = ->(path) { JSON.parse(sh("plutil", "-convert", "json", "-o", "-", path, log: false)) }
+    appexes = Dir[File.join(app, "PlugIns/*.appex")].to_h { |appex| [File.basename(appex), read_plist.call(File.join(appex, "Info.plist"))] }
+    extension_problems = Extensions.problems(read_plist.call(File.join(app, "Info.plist")), appexes)
+    UI.user_error!("IPA extension check failed: #{extension_problems.join('; ')}") unless extension_problems.empty?
+    appexes.each_key do |name|
+      appex_sig = `codesign -dvv "#{File.join(app, 'PlugIns', name)}" 2>&1`
+      UI.user_error!("#{name} is not signed with Apple Distribution for team #{TEAM_ID}") unless appex_sig.include?("Authority=Apple Distribution") && appex_sig.include?("TeamIdentifier=#{TEAM_ID}")
+    end
     web = BundleFlags.web_js(File.join(app, "public"))
     keys = web.scan(/appl_[A-Za-z0-9]{20,}/).uniq.size
     # The public SDK key is compiled in from frontend/.env.ios whether or not purchases are switched on.
@@ -117,7 +126,7 @@ def verify_ipa!(ipa, version:, build:, purchases:)
     # not trusted from the flag that was requested (SP-STORE-R02).
     flag_problems = BundleFlags.problems(web, purchases: purchases)
     UI.user_error!("IPA web bundle check failed: #{flag_problems.join('; ')}") unless flag_problems.empty?
-    UI.success("IPA checks passed: #{APP_ID} #{version} (#{build}), Apple Distribution #{TEAM_ID}, privacy manifest present, one public SDK key, " \
+    UI.success("IPA checks passed: #{APP_ID} #{version} (#{build}), Apple Distribution #{TEAM_ID}, privacy manifest present, play timer extension matches, one public SDK key, " \
                "purchases #{purchases ? 'ON' : 'OFF'} in the archive, Privacy Policy and Terms links present")
   end
 end
@@ -178,7 +187,7 @@ platform :ios do
       output_name: name,
       archive_path: File.join(out, "#{name}.xcarchive"),
       derived_data_path: File.join(out, "DerivedData"),
-      xcargs: "CURRENT_PROJECT_VERSION=#{build} MARKETING_VERSION=#{version}"
+      xcargs: "-allowProvisioningUpdates CURRENT_PROJECT_VERSION=#{build} MARKETING_VERSION=#{version}"
     )
 
     verify_ipa!(ipa, version: version, build: build, purchases: purchases)

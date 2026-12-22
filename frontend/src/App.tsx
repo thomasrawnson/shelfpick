@@ -94,6 +94,7 @@ import {
   wishlistGamePath,
 } from "./routes";
 
+import { listenForAppLinks, nativeAppLinks } from "./timer-link";
 import "./App.css";
 
 type NavigationState = {
@@ -300,6 +301,12 @@ function CollectionRoute({
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
+
+  // shelfpick://timer from the Lock Screen or Dynamic Island opens the timer.
+  useEffect(
+    () => listenForAppLinks(nativeAppLinks, (path) => navigate(path, { replace: window.location.pathname === path })),
+    [navigate],
+  );
 
   const [user, setUser] = useState<AuthUser | null>(null);
 
