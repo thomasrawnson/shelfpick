@@ -165,6 +165,8 @@ def test_edit_to_an_unknown_game_is_rejected(api):
     {"outcome_type": "team", "participants": [
         {"name": "A", "team": "Red"}, {"name": "B"}]},
     {"participants": [{"name": "A", "rank": 1}, {"name": "B"}]},
+    {"participants": [{"name": "A", "rank": 2}, {"name": "B", "rank": 9}]},
+    {"participants": [{"name": "A", "rank": 2}, {"name": "B", "rank": 2}]},
     {"participants": [{"name": "A"}, {"name": "a "}]},
     {"coop_result": "won"},
     {"played_at": None},
@@ -422,3 +424,49 @@ def test_list_plays_empty_and_validates_paging(api):
     assert client.get("/plays", params={"limit": 0}).status_code == 422
     assert client.get("/plays", params={"limit": 201}).status_code == 422
     assert client.get("/plays", params={"offset": -1}).status_code == 422
+
+
+# SP-GAME-NIGHT-02: a complete table needs whole places from 1 to the number of
+# players and at least one first place, on create and on edit.
+@pytest.mark.parametrize("ranks", [[2, 9], [2, 2], [1, 3]])
+def test_impossible_places_are_refused_on_create(api, ranks):
+    client, _, Session = api
+    response = client.post("/plays", json={
+        "bgg_id": 100,
+        "played_at": "2026-12-22T19:00:00Z",
+        "participants": [
+            {"name": "Robyn", "rank": ranks[0]},
+            {"name": "Pip", "rank": ranks[1]},
+        ],
+    })
+    assert response.status_code == 400
+    assert "place" in response.json()["detail"]
+    with Session() as db:
+        assert db.query(Play).count() == 0
+
+
+def test_valid_tied_places_are_kept(api):
+    client, _, Session = api
+    play_id = log(client, participants=[
+        {"name": "Robyn", "rank": 1}, {"name": "Pip", "rank": 1}, {"name": "Sam", "rank": 3},
+    ])
+    with Session() as db:
+        assert sorted(p.rank for p in db.get(Play, play_id).participants) == [1, 1, 3]
+
+
+def test_a_legacy_impossible_play_still_opens_and_can_be_corrected(api):
+    client, _, Session = api
+    play_id = log(client)
+    with Session() as db:
+        # Saved before the rule existed: second and ninth of two.
+        for participant, rank in zip(db.get(Play, play_id).participants, [2, 9]):
+            participant.rank = rank
+            participant.is_winner = False
+        db.commit()
+    history = client.get("/games/100/plays").json()
+    assert [p["rank"] for p in history["recent_plays"][0]["participants"]] == [2, 9]
+    assert client.patch(f"/plays/{play_id}", json={"location": "Cafe"}).status_code == 400
+    fixed = client.patch(f"/plays/{play_id}", json={"participants": [
+        {"name": "Alex", "rank": 2}, {"name": "Sam", "rank": 1},
+    ]})
+    assert fixed.status_code == 200, fixed.text

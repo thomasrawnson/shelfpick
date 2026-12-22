@@ -435,6 +435,29 @@
   font-size: 20px;
 }
 
+/* A running timer for this game: Save finishes it (SP-GAME-NIGHT-02). */
+.play-timer-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  color: var(--color-text-support);
+  font-size: var(--text-support);
+}
+
+.play-timer-note p {
+  margin: 0;
+}
+
+.play-timer-note .sheet-text-button {
+  padding: 0;
+}
+
+.play-timer-note .error-message {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 /* Player rows */
 
 .play-players-head {
@@ -514,6 +537,10 @@
   flex: 0 0 2.75rem;
   width: 2.75rem;
   text-align: center;
+}
+
+.play-sheet-form .play-row-place[aria-invalid="true"] {
+  border-color: var(--color-danger);
 }
 
 .play-row-best {

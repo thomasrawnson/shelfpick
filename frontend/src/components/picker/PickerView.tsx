@@ -30,6 +30,15 @@ import PickerNoMatch from "./PickerNoMatch";
 import PickerPlayEntry from "./PickerPlayEntry";
 import YearRecapBanner from "../insights/YearRecapBanner";
 import { Analytics, timeBand } from "../../analytics";
+import {
+  activeSkips,
+  clearTonightSkips,
+  readTonightSkips,
+  skipForTonight,
+  skippedLine,
+  withoutSkipped,
+  type TonightSkips,
+} from "../../picker-skips";
 import { APP_PATHS } from "../../routes";
 
 type Step =
@@ -87,6 +96,7 @@ function PickerView({
   const [helpHIndex, setHelpHIndex] = useState(false);
   const [matches, setMatches] = useState<PickerMatch[]>([]);
   const [matchIndex, setMatchIndex] = useState(0);
+  const [skips, setSkips] = useState<TonightSkips>(() => readTonightSkips(Date.now()));
   const [noMatchGuidance, setNoMatchGuidance] =
     useState<PickerNoMatchGuidance | null>(null);
   const [pickerSessionId, setPickerSessionId] = useState<string | null>(null);
@@ -122,8 +132,10 @@ function PickerView({
     };
   }, [optionsAttempt]);
 
-  const match = matches[matchIndex];
-  const hasMoreMatches = matchIndex < matches.length - 1;
+  // Games skipped for tonight are left out of every pick, including after Start over.
+  const visibleMatches = withoutSkipped(matches, skips);
+  const match = visibleMatches[matchIndex];
+  const hasMoreMatches = matchIndex < visibleMatches.length - 1;
 
   function toggleCategory(category: string) {
     setPreferredCategories((current) =>
@@ -164,6 +176,7 @@ function PickerView({
     pending.current = true;
     setLoading(true);
     setError("");
+    setSkips((current) => activeSkips(current, Date.now()));
 
     Analytics.track("pick_started", {
       source: "pick", player_count: players, time_band: timeBand(nextMaxPlayTime),
@@ -241,16 +254,33 @@ function PickerView({
     if (!hasMoreMatches) return;
 
     const nextIndex = matchIndex + 1;
-    const nextMatch = matches[nextIndex];
+    const nextMatch = visibleMatches[nextIndex];
 
     void recordPickerEvent(
       pickerSessionId,
       "try_another",
       nextMatch.game.bgg_id,
-      nextIndex,
+      matches.indexOf(nextMatch),
     );
 
     setMatchIndex(nextIndex);
+  }
+
+  // Not tonight: the next game slides into this place; at the end of the list, the previous one shows.
+  function skipTonight() {
+    if (!match) return;
+    const next = skipForTonight(skips, { bggId: match.game.bgg_id, name: match.game.name }, Date.now());
+    setSkips(next);
+    setMatchIndex((index) => Math.max(0, Math.min(index, withoutSkipped(matches, next).length - 1)));
+  }
+
+  // Bring back works as an undo: the most recently skipped game shows again.
+  function bringBackSkipped() {
+    const lastSkipped = skips.games[skips.games.length - 1];
+    const lastIndex = matches.findIndex((item) => item.game.bgg_id === lastSkipped?.bggId);
+    const currentIndex = match ? matches.indexOf(match) : 0;
+    setSkips(clearTonightSkips());
+    setMatchIndex(lastIndex >= 0 ? lastIndex : Math.max(0, currentIndex));
   }
 
   function startOver() {
@@ -447,7 +477,7 @@ function PickerView({
           <PickerResult
             match={match}
             matchIndex={matchIndex}
-            totalMatches={matches.length}
+            totalMatches={visibleMatches.length}
             mode={mode}
             playerCount={players ?? 1}
             hasMoreMatches={hasMoreMatches}
@@ -459,8 +489,35 @@ function PickerView({
               navigate(APP_PATHS.tonightPlay);
             }}
             playSavedMessage={playSavedMessage}
+            onNotTonight={skipTonight}
+            skippedText={skips.games.length > 0 ? skippedLine(skips) : ""}
+            onBringBack={bringBackSkipped}
           />
         </div>
+      )}
+
+      {step === "reveal" && !match && matches.length > 0 && (
+        <section className="screen picker-no-match-screen picker-all-skipped" aria-labelledby="picker-all-skipped-title">
+          <header>
+            <h1 id="picker-all-skipped-title">Every match is skipped</h1>
+            <p className="subtitle" role="status">
+              {matches.length === 1
+                ? "You've ruled out the one game that fits these choices tonight."
+                : `You've ruled out all ${matches.length} games that fit these choices tonight.`}
+            </p>
+          </header>
+          <div className="picker-no-match-actions">
+            <button type="button" className="primary-button" onClick={bringBackSkipped}>
+              Bring back skipped games
+            </button>
+            <button type="button" className="secondary-button" onClick={() => setStep("players")}>
+              Adjust your choices
+            </button>
+          </div>
+          <button type="button" className="ghost-button" onClick={startOver}>
+            Start over
+          </button>
+        </section>
       )}
       </fieldset>
     </>

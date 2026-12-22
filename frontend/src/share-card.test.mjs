@@ -417,3 +417,17 @@ test("exported play card carries the unmodified Powered by BGG logo and no cover
     globalThis.window = originalWindow
   }
 })
+
+test("tied places share as a tie, like a tied score (SP-GAME-NIGHT-02)", () => {
+  const named = { ...defaults, includePlayerNames: true }
+  const placed = { ...play, outcome_type: "competitive", participants: [
+    { name: "Robyn", score: 12, is_winner: true, rank: 1, outcome: "draw" },
+    { name: "Pip", score: 9, is_winner: true, rank: 1, outcome: "draw" },
+  ] }
+  assert.equal(buildShareCardContent(game, placed, named).result, "Tie: Robyn, Pip")
+  const handPicked = { ...play, participants: [
+    { name: "Robyn", score: null, is_winner: true, outcome: "win" },
+    { name: "Pip", score: null, is_winner: true, outcome: "win" },
+  ] }
+  assert.equal(buildShareCardContent(game, handPicked, named).result, "Shared win: Robyn, Pip")
+})

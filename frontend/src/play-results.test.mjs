@@ -122,9 +122,10 @@ test("ties: equalling an earlier best is not a new one; players tied for a new r
   const before = played("competitive", [["Ann", 40, true], ["Ben", 30]])
   const equal = played("competitive", [["Ann", 40, true], ["Ben", 25]])
   assert.deepEqual(badges(results.playSummary(equal, "highest", [before, equal])), { Ann: null, Ben: null })
-  const record = played("competitive", [["Ann", 45, true], ["Ben", 45, true]])
+  // The server records an equal top score as a draw for both (SP-GAME-NIGHT-02).
+  const record = played("competitive", [["Ann", 45, true, { outcome: "draw" }], ["Ben", 45, true, { outcome: "draw" }]])
   const summary = results.playSummary(record, "highest", [before, record])
-  assert.equal(summary.headline, "Ann and Ben shared the win")
+  assert.equal(summary.headline, "Ann and Ben drew")
   assert.deepEqual(badges(summary), { Ann: "top", Ben: "top" })
 })
 
@@ -210,4 +211,103 @@ test("summary history needs the saved play and a complete list", () => {
   assert.equal(results.summaryHistory({ play_count: 2, recent_plays: [play] }, play.id), null)
   assert.equal(results.summaryHistory({ play_count: 1, recent_plays: [play] }, play.id + 1000), null)
   assert.equal(results.summaryHistory(null, play.id), null)
+})
+
+// --- SP-GAME-NIGHT-02: ties and impossible places ---
+
+test("impossible manual places are refused and name the rows at fault", () => {
+  const ranks = (...values) => values.map((rank, index) => draft(`P${index}`, { rank }))
+  const second = results.buildResult("competitive", ranks("2", "9"), "", "")
+  assert.equal(second.ok, false)
+  assert.equal(second.error, "Places must be whole numbers from 1 to 2 for 2 players.")
+  assert.deepEqual(second.players, [1])
+  const noFirst = results.buildResult("competitive", ranks("2", "2"), "", "")
+  assert.equal(noFirst.ok, false)
+  assert.match(noFirst.error, /place 1/)
+  assert.deepEqual(noFirst.players, [0, 1])
+  assert.deepEqual(results.buildResult("competitive", ranks("0", "1"), "", "").players, [0])
+  assert.deepEqual(results.buildResult("competitive", ranks("1.5", "1"), "", "").players, [0])
+  assert.deepEqual(results.buildResult("competitive", ranks("1", "3"), "", "").players, [1])
+  for (const valid of [["1", "1", "3"], ["1", "2"], ["2", "1"], ["1", "1"], ["1", "2", "2"]]) {
+    const built = results.buildResult("competitive", ranks(...valid), "", "")
+    assert.equal(built.ok, true, valid.join(","))
+    assert.deepEqual(built.participants.map((p) => p.rank), valid.map(Number))
+  }
+  // Unranked plays and partial-free rules are unchanged.
+  assert.equal(results.buildResult("competitive", [draft("A"), draft("B")], "", "").ok, true)
+})
+
+test("outcomes follow the server: a tie for first is a draw, by scores or by places", () => {
+  const competitive = (participants) => ({ outcome_type: "competitive", coop_result: null, participants })
+  const p = (score, is_winner, extra = {}) => ({ score, is_winner, ...extra })
+  assert.deepEqual(results.playOutcomes(competitive([p(10, true), p(10, true)])), ["draw", "draw"])
+  assert.deepEqual(results.playOutcomes(competitive([p(10, true, { rank: 1 }), p(10, true, { rank: 1 }), p(7, false, { rank: 3 })])),
+    ["draw", "draw", "loss"])
+  // An explicit tiebreak: equal scores, but places decide.
+  assert.deepEqual(results.playOutcomes(competitive([p(10, true, { rank: 1 }), p(10, false, { rank: 2 })])), ["win", "loss"])
+  // Winners chosen by hand without scores share the win.
+  assert.deepEqual(results.playOutcomes(competitive([p(null, true), p(null, true), p(null, false)])), ["win", "win", "loss"])
+  assert.deepEqual(results.playOutcomes(competitive([p(5, false), p(3, false)])), ["unknown", "unknown"])
+  assert.deepEqual(results.playOutcomes({ outcome_type: "cooperative", coop_result: "won", participants: [p(null, false), p(null, false)] }), ["win", "win"])
+  assert.deepEqual(results.playOutcomes({ outcome_type: "solo", coop_result: "lost", participants: [p(3, false)] }), ["loss"])
+  const team = (a, b) => ({ outcome_type: "team", coop_result: null, participants: [
+    p(null, a, { team: "Red" }), p(null, a, { team: "red " }), p(null, b, { team: "Blue" }),
+  ] })
+  assert.deepEqual(results.playOutcomes(team(true, false)), ["win", "win", "loss"])
+  assert.deepEqual(results.playOutcomes(team(true, true)), ["draw", "draw", "draw"])
+  // The server's own answer is used when the play carries one.
+  assert.deepEqual(results.playOutcomes(competitive([{ ...p(4, true), outcome: "win" }, { ...p(4, true), outcome: "win" }])), ["win", "win"])
+})
+
+test("the saved-play summary shows a 10-10 tie as a draw and credits neither player a win", () => {
+  const sent = {
+    outcome_type: "competitive", coop_result: null,
+    participants: [{ name: "Robyn", score: 10, is_winner: true, rank: 1 }, { name: "Pip", score: 10, is_winner: true, rank: 1 }],
+  }
+  const quick = results.playSummary(sent, "highest", null)
+  assert.equal(quick.headline, "Robyn and Pip drew")
+  assert.deepEqual(quick.rows.map((row) => [row.name, row.place, row.outcome]), [["Robyn", 1, "draw"], ["Pip", 1, "draw"]])
+  const saved = played("competitive", [["Robyn", 10, true, { rank: 1, outcome: "draw" }], ["Pip", 10, true, { rank: 1, outcome: "draw" }]])
+  const earlier = played("competitive", [["Robyn", 12, true], ["Pip", 8]])
+  const summary = results.playSummary(saved, "highest", [saved, earlier])
+  assert.deepEqual(summary.group.players.map((player) => [player.name, player.wins]), [["Robyn", 1], ["Pip", 0]])
+  // Shared first place still earns the score badges.
+  assert.deepEqual(badges(results.playSummary(saved, "highest", [saved])), { Robyn: "top", Pip: "top" })
+})
+
+test("a three-player 10-10-7 summary: two tie for first, the third lost", () => {
+  const sent = {
+    outcome_type: "competitive", coop_result: null,
+    participants: [
+      { name: "Sam", score: 7, is_winner: false, rank: 3 },
+      { name: "Robyn", score: 10, is_winner: true, rank: 1 },
+      { name: "Pip", score: 10, is_winner: true, rank: 1 },
+    ],
+  }
+  const summary = results.playSummary(sent, "highest", null)
+  assert.equal(summary.headline, "Robyn and Pip tied for first")
+  assert.deepEqual(summary.rows.map((row) => [row.name, row.outcome]), [["Robyn", "draw"], ["Pip", "draw"], ["Sam", "loss"]])
+})
+
+test("team draws and resolved ties keep their meaning in the headline", () => {
+  const teams = { outcome_type: "team", coop_result: null, participants: [
+    { name: "A", score: null, is_winner: true, team: "Red" }, { name: "B", score: null, is_winner: true, team: "Blue" },
+  ] }
+  assert.equal(results.playSummary(teams, "highest", null).headline, "Red and Blue drew")
+  const tiebreak = { outcome_type: "competitive", coop_result: null, participants: [
+    { name: "Robyn", score: 10, is_winner: true, rank: 1 }, { name: "Pip", score: 10, is_winner: false, rank: 2 },
+  ] }
+  assert.equal(results.playSummary(tiebreak, "highest", null).headline, "Robyn won")
+})
+
+test("negative scores tie for first the same way, whichever direction wins", () => {
+  const competitive = (scores, winners) => ({ outcome_type: "competitive", coop_result: null,
+    participants: scores.map((score, index) => ({ score, is_winner: winners[index], team: null, rank: null })) })
+  const highest = results.autoWinners(["-3", "-3", "-5"], "highest")
+  assert.deepEqual(highest, [true, true, false])
+  assert.deepEqual(results.playOutcomes(competitive([-3, -3, -5], highest)), ["draw", "draw", "loss"])
+  const lowest = results.autoWinners(["-5", "-5", "-3"], "lowest")
+  assert.deepEqual(lowest, [true, true, false])
+  assert.deepEqual(results.playOutcomes(competitive([-5, -5, -3], lowest)), ["draw", "draw", "loss"])
+  assert.deepEqual(results.playOutcomes(competitive([-2, -4], results.autoWinners(["-2", "-4"], "highest"))), ["win", "loss"])
 })

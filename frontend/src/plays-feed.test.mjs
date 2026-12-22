@@ -96,3 +96,14 @@ test("a game known only from a play keeps its name and covers and is not owned",
   assert.equal(game.thumbnail_url, "t.png")
   assert.equal(playedGame({ ...play(2, "2026-12-19T20:00:00Z"), bgg_id: 4, game: null }).name, "Unknown game")
 })
+
+test("a tie for first reads as a draw in the feed, not as two winners (SP-GAME-NIGHT-02)", () => {
+  const tied = play(9, "2026-12-22", ["Robyn", "Pip"], { participants: [
+    { id: 1, name: "Robyn", outcome: "draw" }, { id: 2, name: "Pip", outcome: "draw" },
+  ] })
+  assert.equal(winnersLabel(tied), "Draw: Robyn, Pip")
+  const threeWay = play(10, "2026-12-22", [], { participants: [
+    { id: 1, name: "Robyn", outcome: "draw" }, { id: 2, name: "Pip", outcome: "draw" }, { id: 3, name: "Sam", outcome: "loss" },
+  ] })
+  assert.equal(winnersLabel(threeWay), "Draw: Robyn, Pip")
+})

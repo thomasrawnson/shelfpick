@@ -39,8 +39,11 @@ function PlayResultSummary({ summary, offline, avatarFor }: Props) {
       <p className="play-result-headline">{summary.headline}</p>
 
       <ol className="play-result-rows">
-        {summary.rows.map((row, index) => (
-          <li className={row.isWinner && !shared ? "play-result-row winner" : "play-result-row"} key={`${row.name}-${index}`}>
+        {summary.rows.map((row, index) => {
+          // Co-op and solo results are the headline; a tie for first shows Draw, never Won.
+          const mark = shared ? null : row.outcome === "win" ? "Won" : row.outcome === "draw" ? "Draw" : null
+          return (
+          <li className={mark ? "play-result-row winner" : "play-result-row"} key={`${row.name}-${index}`}>
             <span className="play-result-place">
               {row.place !== null && <><span className="sr-only">Place </span>{row.place}</>}
             </span>
@@ -54,17 +57,19 @@ function PlayResultSummary({ summary, offline, avatarFor }: Props) {
                     {row.name}
                   </Link>
                 )}
-              {(row.team || (row.isWinner && !shared) || row.badge) && (
+              {(row.team || mark || row.badge) && (
                 <span className="play-result-meta">
                   {row.team && <span>{row.team}</span>}
-                  {row.isWinner && !shared && <span className="won"><CheckMark />Won</span>}
+                  {mark === "Won" && <span className="won"><CheckMark />Won</span>}
+                  {mark === "Draw" && <span className="won">Draw</span>}
                   {row.badge && <span className="play-result-badge">{BADGES[row.badge]}</span>}
                 </span>
               )}
             </span>
             <span className="play-result-score"><span className="sr-only">Score </span>{score(row.score)}</span>
           </li>
-        ))}
+          )
+        })}
       </ol>
 
       {group && (

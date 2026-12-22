@@ -72,8 +72,11 @@ export function winnersLabel(play: GamePlay): string | null {
   if (play.outcome_type === "cooperative") {
     return play.coop_result === "won" ? "Won together" : play.coop_result === "lost" ? "Lost together" : null
   }
-  const winners = play.participants.filter(p => p.outcome === "win" || p.outcome === "draw").map(p => p.name)
-  return winners.length > 0 ? `Won by ${winners.join(", ")}` : null
+  // A tie for first is a draw: the players in it are not listed as winners.
+  const winners = play.participants.filter(p => p.outcome === "win").map(p => p.name)
+  if (winners.length > 0) return `Won by ${winners.join(", ")}`
+  const drew = play.participants.filter(p => p.outcome === "draw").map(p => p.name)
+  return drew.length > 0 ? `Draw: ${drew.join(", ")}` : null
 }
 
 // The second line of a Plays row: date, players, time and the result. A play with no winner or result says so.

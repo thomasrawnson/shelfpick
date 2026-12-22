@@ -26,6 +26,15 @@ export function pickerEmptyKind(
 }
 
 
+// The Picker's line when owned games exist but none fits. Two sentences, so the next step reads clearly.
+export function pickerNoMatchMessage(
+  playerCount: number,
+): string {
+  const players = `${playerCount} ${playerCount === 1 ? "player" : "players"}`
+  return `No owned game fits every choice for ${players}. Adjust your choices or relax a limit below.`
+}
+
+
 export function insightHistoryState(
   totalPlays: number,
 ): HistoryState {

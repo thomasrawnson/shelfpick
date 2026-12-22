@@ -105,6 +105,11 @@ def test_normalize_cooperative_derives_winner_flags():
         ("competitive", None, [p("A", rank=1), p("B")]),
         ("competitive", None, [p("A", rank=0), p("B", rank=1)]),
         ("competitive", None, [p("A", rank=2, is_winner=True), p("B", rank=1)]),
+        # SP-GAME-NIGHT-02: places run from 1 to the number of players, and someone is first.
+        ("competitive", None, [p("A", rank=2), p("B", rank=9)]),
+        ("competitive", None, [p("A", rank=2), p("B", rank=2)]),
+        ("competitive", None, [p("A", rank=1), p("B", rank=3)]),
+        ("competitive", None, [p("A", rank=2)]),
         ("mystery", None, [p("A")]),
     ],
 )
@@ -120,9 +125,34 @@ def test_ranks_derive_winners_and_ties():
     assert [r["is_winner"] for r in rows] == [True, True, False]
 
 
+@pytest.mark.parametrize("ranks", [[1, 2], [2, 1], [1, 1], [1, 1, 3], [1, 2, 2], [1]])
+def test_whole_places_within_the_field_are_accepted(ranks):
+    rows = [p(f"P{i}", rank=rank) for i, rank in enumerate(ranks)]
+    _, normalized = normalize_results("competitive", None, rows)
+    assert [r["rank"] for r in normalized] == ranks
+    assert [r["is_winner"] for r in normalized] == [rank == 1 for rank in ranks]
+
+
+def test_impossible_places_explain_the_field_size():
+    with pytest.raises(ValueError, match="from 1 to 2"):
+        normalize_results("competitive", None, [p("A", rank=2), p("B", rank=9)])
+    with pytest.raises(ValueError, match="place 1"):
+        normalize_results("competitive", None, [p("A", rank=2), p("B", rank=2)])
+
+
 def test_team_names_merge_case_insensitively():
     _, rows = normalize_results(
         "team", None,
         [p("A", team="Red"), p("B", team=" red "), p("C", team="Blue")],
     )
     assert [r["team"] for r in rows] == ["Red", "Red", "Blue"]
+
+
+def test_negative_scores_tie_for_first_as_a_draw():
+    rows = [
+        {"score": -3, "is_winner": True},
+        {"score": -3, "is_winner": True},
+        {"score": -5, "is_winner": False},
+    ]
+    assert outcomes(play(rows=rows)) == ["draw", "draw", "loss"]
+    assert outcomes(play(rows=[{"score": -2, "is_winner": True}, {"score": -4}])) == ["win", "loss"]
