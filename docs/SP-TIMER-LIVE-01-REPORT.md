@@ -1,6 +1,6 @@
 # SP-TIMER-LIVE-01 Part 2: play timer on the Lock Screen and Dynamic Island
 
-**Status** Built and checked in the Simulator, 21 December 2026. **Not device-verified**: the physical-iPhone check below is Tom's. **Internal TestFlight build 1.3.4 (38) uploaded 21 December 2026** with Tom's approval (no App Review submission, no external testers).
+**Status** Built and checked in the Simulator, 21 December 2026. **Physical-iPhone check reported as passed by Tom on 22 December 2026** (items 1–6; see below). **Internal TestFlight build 1.3.4 (38) uploaded 21 December 2026** with Tom's approval (no App Review submission, no external testers).
 **Brief** `docs/tasks/SP-TIMER-LIVE-01-BRIEF.md` (in the primary checkout). Part 1: `docs/SP-TIMER-LIVE-01-ASSESSMENT.md`.
 **Branch** `claude/sp-timer-live-01-013b4a` (Part 1 is 842d8d4; Part 2 is the commit after it). Not pushed.
 
@@ -91,7 +91,7 @@ Also checked in the Simulator without a separate screenshot:
 - IPA SHA-256 `a7b77ee06df2efb7d6ef1cfc51c54ba2be2848f231d2f3e622e4410b8c637c30`. Uploaded with `upload approve:a7b77ee0`, internal TestFlight only. App Store Connect then listed 1.3.4 (38) as the latest build; processing continues there.
 - Not done: App Review submission, external testers, push, PR, merge, deploy.
 
-## Physical-iPhone check for Tom (not done; record separately)
+## Physical-iPhone check for Tom
 
 Use an iPhone on iOS 16.2 or later with an internal TestFlight build that includes this branch, signed in as a Pro account.
 
@@ -104,6 +104,26 @@ Use an iPhone on iOS 16.2 or later with an internal TestFlight build that includ
 7. Optional, longer: start a timer on this phone and finish it on the web. The activity stays until ShelfPick is opened, then disappears.
 8. Optional, needs 8 hours: leave a timer running. Note whether the activity changes to "Out of date" by itself, or only when ShelfPick is opened.
 9. Note the iPhone model and iOS version, and whether a real game cover showed.
+
+### Result (owner-reported, 22 December 2026)
+
+Tom ran this checklist on his own physical iPhone with internal TestFlight build 1.3.4 (38) and reported "all workd". This is his report. I did not observe the run, and no screenshots or device details were supplied.
+
+| Item | Result |
+|---|---|
+| 1. Start, lock, Lock Screen shows name, "Playing" and counting time | Pass (owner-reported) |
+| 2. Locked 10 minutes, time kept counting | Pass (owner-reported) |
+| 3. Pause shows "Paused" and held time | Pass (owner-reported) |
+| 4. Resume continues from held time | Pass (owner-reported) |
+| 5. Tapping the activity opens the timer screen | Pass (owner-reported) |
+| 6. Finish and save ends the activity | Pass (owner-reported) |
+| 7. Finished on another device, cleared when ShelfPick opens | Not confirmed separately |
+| 8. 8-hour stale behaviour | Not confirmed separately |
+| 9. iPhone model, iOS version, real cover shown | Not confirmed separately (not reported) |
+
+To show the Pro-only "Start timer" button, Pro was granted manually on **production** to user IDs 2 and 7 (Tom's accounts) on 22 December 2026. This was done outside this branch, which changes no backend data or code.
+
+Risk 1 below (the stale view without an update) is still open, because item 8 was not confirmed.
 
 ## Privacy and App Review
 
