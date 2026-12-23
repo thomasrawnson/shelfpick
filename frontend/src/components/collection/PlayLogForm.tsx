@@ -4,6 +4,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactNode,
 } from "react"
 
 import { lightImpact } from "../../haptics"
@@ -149,6 +150,10 @@ function editModes(drafts: PlayerDraft[]) {
 function pruneBreakdown(schema: ScoresheetSchema, breakdown: Breakdown | null | undefined): Breakdown {
   const ids = new Set(schema.categories.map((category) => category.id))
   return Object.fromEntries(Object.entries(breakdown ?? {}).filter(([id]) => ids.has(id)))
+}
+
+function ToolIcon({ children }: { children: ReactNode }) {
+  return <svg className="play-tool-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{children}</svg>
 }
 
 function TrophyIcon() {
@@ -755,15 +760,19 @@ function PlayLogForm({
   const needsDetails = location.trim() === "" && duration.trim() === "" && timerText === null
   const footer = competitive
     ? [
-        records.bestAtCount !== null ? `Best ${players.length}p: ${records.bestAtCount}` : null,
-        records.average !== null ? `Avg: ${records.average}` : null,
-        records.worstWin !== null ? `Worst win: ${records.worstWin}` : null,
-      ].filter(Boolean)
+        { label: `Best ${players.length}p score`, value: records.bestAtCount },
+        { label: "Best score ever", value: records.best },
+        { label: "Worst winning score", value: records.worstWin },
+        { label: "Average score", value: records.average },
+      ].filter((record) => record.value !== null)
     : []
   const teams = Array.from(new Map(players.map((player) => player.team.trim()).filter(Boolean)
     .map((team) => [team.toLowerCase(), team] as const)).values())
   const done = onDone ?? onClose
   const chosenSheet = sheets.find((item) => item.id === chosenSheetId) ?? sheets[0] ?? null
+  const plainScores = !schema && !sheetLoading && !pinnedUnavailable
+  const showTimerTool = liveTimer.enabled && !isEditing
+  const showSheetTool = plainScores && (sheets.length > 0 || canBuildSheets)
 
   if (builder !== null) {
     return (
@@ -878,16 +887,6 @@ function PlayLogForm({
             </label>}
           </div>
 
-          {timerToFinish && (
-            <div className="play-timer-note">
-              <p>
-                The timer for this game is {timerToFinish.status === "paused" ? "paused" : "running"}. Saving finishes it
-                and adds its time to this play.
-              </p>
-              {error && finishFailed && <p id={errorId} className="error-message" role="alert">{error}</p>}
-            </div>
-          )}
-
           {detailsOpen && (
             <div id={detailsId} className="play-details">
               <label>
@@ -915,36 +914,84 @@ function PlayLogForm({
                   onAddPlace={addPlace}
                 />
               </div>
-              {liveTimer.enabled && !isEditing && (
-                <div className="play-details-wide play-timer">
-                  {matchingTimer ? (
-                    <>
-                      <strong className="play-timer-clock">{formatElapsed(elapsedSeconds(matchingTimer))}</strong>
-                      {matchingTimer.status === "running" && <button type="button" className="secondary-button" disabled={liveTimer.pending} onClick={() => void liveTimer.pause()}>Pause</button>}
-                      {matchingTimer.status === "paused" && <button type="button" className="secondary-button" disabled={liveTimer.pending} onClick={() => void liveTimer.resume()}>Resume</button>}
-                      {matchingTimer.status !== "finished" && <button type="button" className="primary-button" disabled={liveTimer.pending} onClick={() => void liveTimer.finish()}>Finish</button>}
-                      {matchingTimer.status === "finished" && <span role="status">Duration ready</span>}
-                    </>
-                  ) : liveTimer.timer ? (
-                    <p className="supporting-copy">A timer is already running for {liveTimer.timer.game.name}.</p>
-                  ) : (
-                    <button
-                      type="button"
-                      className="secondary-button"
-                      disabled={liveTimer.pending}
-                      onClick={() => void liveTimer.start(game.bgg_id, players.map((player) => player.name.trim()).filter(Boolean), location.trim())}
-                    >
-                      Start timer · Pro
-                    </button>
-                  )}
-                  {liveTimer.error && !finishFailed && <p className="error-message" role="alert">{liveTimer.error}</p>}
-                </div>
-              )}
             </div>
           )}
 
+          {(showTimerTool || !isEditing || showSheetTool) && (
+            <div className="play-tools">
+              {showTimerTool && (matchingTimer && matchingTimer.status !== "finished" ? (
+                <button
+                  type="button"
+                  className="play-tool"
+                  disabled={liveTimer.pending}
+                  onClick={() => void (matchingTimer.status === "paused" ? liveTimer.resume() : liveTimer.pause())}
+                >
+                  <ToolIcon>{matchingTimer.status === "paused" ? <path d="M8 5.5v13l10.5-6.5Z" /> : <path d="M8.5 5.5v13M15.5 5.5v13" />}</ToolIcon>
+                  <span className="sr-only">{matchingTimer.status === "paused" ? "Resume timer, " : "Pause timer, "}</span>
+                  <span className="play-tool-clock">{formatElapsed(elapsedSeconds(matchingTimer))}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="play-tool"
+                  aria-label={matchingTimer ? undefined : "Start timer · Pro"}
+                  disabled={liveTimer.pending || liveTimer.timer !== null}
+                  onClick={() => void liveTimer.start(game.bgg_id, players.map((player) => player.name.trim()).filter(Boolean), location.trim())}
+                >
+                  <ToolIcon><circle cx="12" cy="13.5" r="7" /><path d="M12 9.5v4M9.5 3h5M12 3v3.5" /></ToolIcon>
+                  {matchingTimer ? "Time added" : "Start timer"}
+                </button>
+              ))}
+              {!isEditing && (
+                <StartPlayerPicker
+                  names={players.map((player) => player.name)}
+                  value={startPlayer}
+                  onChange={setStartPlayer}
+                  onHighlight={setShuffling}
+                />
+              )}
+              {showSheetTool && (
+                <button
+                  type="button"
+                  className="play-tool"
+                  aria-label={chosenSheet ? "Use scoresheet" : "Build a scoresheet"}
+                  onClick={() => (chosenSheet ? applySheet(chosenSheet) : setBuilder({ editing: null }))}
+                >
+                  <ToolIcon><rect x="4.5" y="3.5" width="15" height="17" rx="2" /><path d="M4.5 9h15M4.5 14.5h15M10 9v11.5" /></ToolIcon>
+                  Scoresheet
+                </button>
+              )}
+              {showTimerTool && !matchingTimer && liveTimer.timer && (
+                <p className="play-tool-note">A timer is already running for {liveTimer.timer.game.name}.</p>
+              )}
+              {showTimerTool && liveTimer.error && !finishFailed && <p className="play-tool-note error-message" role="alert">{liveTimer.error}</p>}
+            </div>
+          )}
+
+          {timerToFinish && (
+            <div className="play-timer-note">
+              <p>
+                The timer for this game is {timerToFinish.status === "paused" ? "paused" : "running"}. Saving finishes it
+                and adds its time to this play.
+              </p>
+              <button type="button" className="sheet-text-button" disabled={liveTimer.pending} onClick={() => void liveTimer.finish()}>Finish timer now</button>
+              {error && finishFailed && <p id={errorId} className="error-message" role="alert">{error}</p>}
+            </div>
+          )}
+
+          {plainScores && sheets.length > 1 && (
+            <label className="play-inline-select">
+              <span>Scoresheet</span>
+              <select value={chosenSheet?.id ?? ""} onChange={(event) => setChosenSheetId(Number(event.target.value))}>
+                {sheets.map((item) => (
+                  <option key={item.id} value={item.id}>{item.schema.name}{item.kind === "custom" ? " (yours)" : ""}</option>
+                ))}
+              </select>
+            </label>
+          )}
+
           <div className="play-players-head">
-            <span className="preference-label">Players · {players.length}</span>
+            <span className="play-players-count">Players · {players.length}</span>
             {competitive && !manualPlaces && !schema && (
               <label className="play-direction-menu">
                 <span className="sr-only">Scoring</span>
@@ -1017,7 +1064,12 @@ function PlayLogForm({
                         value={player.name}
                         onChange={(event) => updatePlayer(index, { name: event.target.value })}
                       />
-                      {startPlayer?.index === index && <GoesFirstMark />}
+                      {((best !== null && !schema) || startPlayer?.index === index) && (
+                        <span className="play-row-meta">
+                          {best !== null && !schema && <span className="play-row-best">Best {best}</span>}
+                          {startPlayer?.index === index && <GoesFirstMark />}
+                        </span>
+                      )}
                     </span>
                     {effectiveOutcome === "team" && (
                       <input
@@ -1041,12 +1093,6 @@ function PlayLogForm({
                           value={player.score}
                           onChange={(score) => updatePlayer(index, { score })}
                         />}
-                    {competitive && !schema && (
-                      // Always present so every score box lines up, with or without a record.
-                      best !== null
-                        ? <span className="play-row-best" aria-label={`${label}'s best: ${best}`}>best {best}</span>
-                        : <span className="play-row-best" aria-hidden="true" />
-                    )}
                   </li>
                 )
               })}
@@ -1087,13 +1133,6 @@ function PlayLogForm({
               </div>
             </div>
           )}
-
-          <StartPlayerPicker
-            names={players.map((player) => player.name)}
-            value={startPlayer}
-            onChange={setStartPlayer}
-            onHighlight={setShuffling}
-          />
 
           {schema && sheet && scored ? (
             <section className="scoresheet-section" aria-label="Scoresheet">
@@ -1155,30 +1194,7 @@ function PlayLogForm({
               </div>
               {convertPrompt}
             </section>
-          ) : (sheets.length > 0 || canBuildSheets) && (
-            <div className="scoresheet-picker">
-              {sheets.length > 1 && (
-                <label className="play-inline-select">
-                  <span>Scoresheet</span>
-                  <select value={chosenSheet?.id ?? ""} onChange={(event) => setChosenSheetId(Number(event.target.value))}>
-                    {sheets.map((item) => (
-                      <option key={item.id} value={item.id}>{item.schema.name}{item.kind === "custom" ? " (yours)" : ""}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              {chosenSheet && (
-                <button type="button" className="secondary-button" onClick={() => applySheet(chosenSheet)}>
-                  Use scoresheet
-                </button>
-              )}
-              {canBuildSheets && (
-                <button type="button" className="sheet-text-button" onClick={() => setBuilder({ editing: null })}>
-                  Build a scoresheet
-                </button>
-              )}
-            </div>
-          )}
+          ) : null}
 
           {competitive && players.length > 1 && schema && (
             <div className="play-winner-note" role="status">
@@ -1190,13 +1206,16 @@ function PlayLogForm({
             </div>
           )}
 
-          {competitive && players.length > 1 && !schema && (
+          {((competitive && players.length > 1 && !schema) || (plainScores && canBuildSheets && sheets.length > 0)) && (
             <div className="play-winner-note">
-              {manualPlaces
+              {!(competitive && players.length > 1) ? null : manualPlaces
                 ? <button type="button" className="sheet-text-button" onClick={() => { setManualPlaces(false); setWinnersOverridden(false) }}>Use scores for places</button>
                 : winnersOverridden
                   ? <><span>Winner chosen by hand.</span> <button type="button" className="sheet-text-button" onClick={() => setWinnersOverridden(false)}>Use scores</button></>
                   : <button type="button" className="sheet-text-button" onClick={() => { setManualPlaces(true); setWinnersOverridden(false); setPlayers(shown) }}>Set places manually</button>}
+              {plainScores && canBuildSheets && sheets.length > 0 && (
+                <button type="button" className="sheet-text-button" onClick={() => setBuilder({ editing: null })}>Build a scoresheet</button>
+              )}
             </div>
           )}
 
@@ -1222,7 +1241,11 @@ function PlayLogForm({
             </label>
           )}
 
-          {footer.length > 0 && <p className="play-records">{footer.join(" · ")}</p>}
+          {footer.length > 0 && (
+            <dl className="play-records">
+              {footer.map((record) => <div key={record.label}><dt>{record.label}</dt><dd>{record.value}</dd></div>)}
+            </dl>
+          )}
 
           {error && placeErrors.length === 0 && !(finishFailed && timerToFinish) && <p id={errorId} className="error-message" role="alert">{error}</p>}
         </form>

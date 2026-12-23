@@ -99,7 +99,7 @@ for (const scheme of ["light", "dark"] as const) {
     // Last used location fills the summary line; records show per player and in the footer.
     await expect(sheet.locator(".play-summary-text")).toContainText("Sheepfold Home")
     await expect(sheet.getByText("best 77").first()).toBeVisible()
-    await expect(sheet.locator(".play-records")).toContainText("Best 3p: 77")
+    await expect(sheet.locator(".play-records")).toContainText("Best 3p score77")
 
     // Scores decide the winner.
     await sheet.getByLabel("Score for Tom").fill("70")

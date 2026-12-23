@@ -94,11 +94,12 @@ test("record context: player best, best at count, average and worst win; empty w
   assert.equal(r.playerBestFor(ctx, "tom "), 90)
   assert.equal(r.playerBestFor(ctx, "Wales"), 75)
   assert.equal(r.playerBestFor(ctx, "Nobody"), null)
+  assert.equal(ctx.best, 90)
   assert.equal(ctx.bestAtCount, 77)
   assert.equal(ctx.average, 58.6)
   assert.equal(ctx.worstWin, 75)
   const empty = r.recordContext([], 3, "highest")
-  assert.deepEqual([empty.bestAtCount, empty.average, empty.worstWin, empty.playerBest.size], [null, null, null, 0])
+  assert.deepEqual([empty.best, empty.bestAtCount, empty.average, empty.worstWin, empty.playerBest.size], [null, null, null, null, 0])
 })
 
 test("player counts read Solo, N players or a range", () => {

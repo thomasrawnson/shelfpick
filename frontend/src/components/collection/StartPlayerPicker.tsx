@@ -56,19 +56,24 @@ export function StartPlayerPicker({ names, value, onChange, onHighlight }: Props
   }
 
   return (
-    <div className="start-player">
+    <>
       <button
         type="button"
-        className="secondary-button"
+        className="play-tool"
+        aria-label={value ? undefined : "Pick start player"}
         disabled={named < 2 || animating}
         data-animating={animating ? "true" : undefined}
         aria-describedby={named < 2 ? hintId : undefined}
         onClick={pick}
       >
-        {value ? "Pick again" : "Pick start player"}
+        <svg className="play-tool-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="4" y="4" width="16" height="16" rx="3.5" />
+          <path className="play-tool-pips" d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" />
+        </svg>
+        {value ? "Pick again" : "Start player"}
       </button>
-      {named < 2 && <p id={hintId} className="start-player-hint">Name two or more players to pick who goes first.</p>}
+      {named < 2 && <p id={hintId} className="play-tool-note">Name two or more players to pick who goes first.</p>}
       <span className="sr-only" role="status">{value && !animating ? `${value.name.trim()} goes first.` : ""}</span>
-    </div>
+    </>
   )
 }
