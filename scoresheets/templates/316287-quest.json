@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "bgg_id": 316287,
+  "name": "Quest",
+  "supported_players": [4, 10],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winning_side",
+      "label": "On the winning side",
+      "help": "When the game ends, tick everyone who won. That is usually all of Good or all of Evil.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": ["shared"],
+  "source": {
+    "rulebook_title": "Quest rulebook (German edition)",
+    "edition_or_year": "Elznir Games, licensed from Indie Game Studios, 2020",
+    "url": "https://elznir-games.de/wp-content/uploads/Quest_rulebook_GER_web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Quest is won by a side, not by points, so a win counts as 1 and a loss as 0, and everyone on the winning side shares the win. Good wins after three successful quests unless the Blind Hunter is in play, in which case the Hunt decides it. Three failed quests (two with four players) lead to the Final Quest, which either side can win. Winners are ticked per player because the Turncoat is Evil but can win or lose with Good. Checked against the German edition; the English rulebook was not read."
+}
