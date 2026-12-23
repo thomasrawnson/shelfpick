@@ -62,15 +62,13 @@ async function openTonight(page: Page, scheme: "light" | "dark") {
 
 for (const scheme of ["light", "dark"] as const) {
   test.describe(`Tonight (${scheme})`, () => {
-    test("Find a game says why it is off, linked to the button, and the hint goes once a count is chosen", async ({ page }) => {
+    test("Find a game tells screen readers why it is off, and the reason goes once a count is chosen", async ({ page }) => {
       await openTonight(page, scheme)
       const find = page.getByRole("button", { name: "Find a game" })
       const hint = page.getByText("Choose how many are playing")
       await expect(find).toBeDisabled()
-      await expect(hint).toBeVisible()
       await expect(find).toHaveAccessibleDescription("Choose how many are playing")
-      const [findBox, hintBox] = [await find.boundingBox(), await hint.boundingBox()]
-      expect(hintBox!.y).toBeGreaterThan(findBox!.y + findBox!.height - 1)
+      await expect(hint).toHaveClass("sr-only")
 
       await page.getByRole("button", { name: "3 players" }).click()
       await expect(find).toBeEnabled()
@@ -118,7 +116,7 @@ for (const scheme of ["light", "dark"] as const) {
 
       const vote = page.getByRole("button", { name: "Start a group vote" })
       await expect(vote).toBeVisible()
-      await expect(vote).toContainText("Can’t agree on a game?")
+      await expect(vote).toHaveText("Group vote")
       const findBox = (await page.getByRole("button", { name: "Find a game" }).boundingBox())!
       const voteBox = (await vote.boundingBox())!
       expect(voteBox.y).toBeGreaterThanOrEqual(findBox.y + findBox.height)
@@ -127,10 +125,6 @@ for (const scheme of ["light", "dark"] as const) {
     test("controls on Tonight meet WCAG AA", async ({ page }, testInfo) => {
       await openTonight(page, scheme)
       const report: string[] = []
-      // The hint is only there while no count is chosen.
-      const hintRatio = contrast(await paint(page, ".tonight-hint", "color"), await surfaceBehind(page, ".tonight-hint"))
-      report.push(`hint: ${hintRatio.toFixed(2)}:1`)
-      expect(hintRatio, "hint contrast").toBeGreaterThanOrEqual(4.5)
       await page.getByRole("button", { name: "3 players" }).click()
       await page.getByRole("button", { name: "Medium" }).click()
 
@@ -241,7 +235,7 @@ for (const size of [{ name: "AX1", px: 28 }, { name: "AX3", px: 40 }, { name: "A
         }
       }
       // Text wider than its box (clipped), headline included.
-      for (const element of root.querySelectorAll<HTMLElement>("h1, .tonight-label, .tonight-choice, .tonight-group-head .text-action, .tonight-vote-card, .primary-button, .tonight-hint")) {
+      for (const element of root.querySelectorAll<HTMLElement>("h1, .tonight-label, .tonight-choice, .tonight-group-head .text-action, .tonight-vote-card, .primary-button")) {
         if (element.scrollWidth > element.clientWidth + 1) found.push(`clipped: ${element.tagName.toLowerCase()}.${element.className} "${element.textContent?.trim().slice(0, 24)}"`)
       }
       if (document.documentElement.scrollWidth > document.documentElement.clientWidth) found.push("horizontal overflow")

@@ -9,23 +9,24 @@
 
 .stats-title-row h1 { min-width: 0; margin: 0; overflow-wrap: break-word; }
 
+/* Settings is a labelled text action beside the title, like Add game and Log play. */
 .stats-title-row .stats-settings-link {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   flex: none;
-  width: var(--target-min);
-  height: var(--target-min);
-  color: var(--color-text-primary);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding-left: 8px;
+  color: var(--color-brand-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.stats-title-row .stats-settings-link:hover {
-  color: var(--color-text-primary);
-  background: var(--color-brand-primary-soft);
-}
-.stats-settings-link .settings-icon { color: currentColor; }
+.stats-title-row .stats-settings-link:hover { color: var(--color-brand-primary-hover); }
+.stats-settings-link .settings-icon { width: 18px; height: 18px; color: currentColor; }
+.stats-settings-link .settings-icon svg { display: block; width: 100%; height: 100%; }
 
 /* Stats trends: streak, H-index, charts, heatmap, Pro records (SP-STATS-01).
    Chart marks use the brand green at full strength; heatmap levels mix it
@@ -51,18 +52,21 @@
   font-size: 22px;
 }
 
+/* SP-UI-09: sections sit on the page, each opened by a fine rule; no panel fills, outlines or shadows. */
 .stats-card {
-  padding: 16px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
 }
 
 .stats-card h3,
 .stats-locked h3 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 18px;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
 }
 
 .stats-card-head {
@@ -229,11 +233,11 @@
 }
 
 .stats-raise-text { display: grid; gap: 2px; min-width: 0; }
-.stats-raise-text > span { font-weight: 600; overflow-wrap: anywhere; }
+.stats-raise-text > span { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; overflow-wrap: anywhere; }
 
 .stats-raise-game small {
   color: var(--color-text-support);
-  font-size: var(--text-meta);
+  font-size: 0.8125rem;
 }
 
 .stats-row-chevron {
@@ -427,7 +431,7 @@
   }
 }
 
-/* Overview uses gold for achievements and the peak activity bar. */
+/* Overview uses gold for the peak activity bar only. */
 .stat-card-number {
   display: flex;
   justify-content: space-between;
@@ -437,11 +441,6 @@
   flex-wrap: wrap;
 }
 .stat-card-number strong, .stats-month-total strong { font-variant-numeric: tabular-nums; }
-.stat-card-number .settings-icon { margin: 0; color: var(--color-brand-primary); }
-.stat-card-streak .stat-card-number .settings-icon,
-.stats-milestone-title .settings-icon { color: var(--color-accent-text); }
-.stats-milestone-title { display: flex; gap: var(--space-2); align-items: center; }
-.stats-milestone-title .settings-icon { flex: none; }
 
 .stats-raise-cover {
   display: grid;
@@ -456,25 +455,15 @@
 .stats-raise-cover img { width: 100%; height: 100%; object-fit: contain; }
 .stats-raise-cover .game-artwork-placeholder-copy { display: none; }
 .stats-raise-text { flex: 1; }
-.stats-raise-text progress {
-  width: 100%;
-  height: 0.375rem;
-  border: 0;
-  border-radius: 999px;
-  overflow: hidden;
-  appearance: none;
-  color: var(--stats-mark);
-  background: var(--color-border);
-}
-.stats-raise-text progress::-webkit-progress-bar { background: var(--color-border); }
-.stats-raise-text progress::-webkit-progress-value { background: var(--stats-mark); border-radius: 999px; }
-.stats-raise-text progress::-moz-progress-bar { background: var(--stats-mark); border-radius: 999px; }
+.stats-raise-count { flex: none; color: var(--color-text-support); font-size: var(--text-support); font-variant-numeric: tabular-nums; }
 
-.stats-month-total { margin: var(--space-2) 0; color: var(--color-text-support); }
+.stats-month-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: var(--space-1) 0 0; color: var(--color-text-support); }
 .stats-month-total strong {
   color: var(--color-text-primary);
   font-family: var(--font-display);
-  font-size: 2rem;
-  line-height: 1.15;
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 .stats-chart-bar.is-highlighted { fill: var(--color-accent-text); }

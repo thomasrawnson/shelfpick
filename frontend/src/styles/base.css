@@ -424,10 +424,12 @@ textarea:focus-visible {
 
 :root {
 
-  /* Floating tab bar (SP-UI-02): compact, sitting just above the home indicator. */
-  --shelfpick-nav-height: 58px;
-  --shelfpick-nav-bottom: max(8px, calc(env(safe-area-inset-bottom) - 12px));
-  --shelfpick-nav-clearance: calc(var(--shelfpick-nav-height) + var(--shelfpick-nav-bottom) + 24px);
+  /* Full-width tab bar (SP-UI-09): the tabs, then the home-indicator inset below them. */
+  --shelfpick-nav-height: 56px;
+  --shelfpick-nav-inset: env(safe-area-inset-bottom, 0px);
+  --shelfpick-nav-clearance: calc(var(--shelfpick-nav-height) + var(--shelfpick-nav-inset) + 24px);
+  /* The running-timer row that sits on top of the tab bar. */
+  --shelfpick-timer-height: 52px;
 }
 
 /* Overall signed-in application */

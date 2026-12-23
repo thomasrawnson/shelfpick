@@ -27,7 +27,6 @@ function renderPlayerStep({
     selectedPlayerNames,
     complexityBand,
     maxPlayTime: null,
-    phoneVotingAvailable: true,
     onGroupVote,
     preferredCategories: [],
     preferredMechanics: [],
@@ -76,10 +75,10 @@ test("count-only mode retains the player-count choices and selected count", () =
   assert.doesNotMatch(markup, />Use group size instead</)
 })
 
-test("a disabled Find a game says why, linked with aria-describedby, and the hint goes once a count is chosen", () => {
+test("a disabled Find a game tells screen readers why, and the reason goes once a count is chosen", () => {
   const empty = renderPlayerStep({ onGroupVote: () => {} })
-  const hint = /<p class="tonight-hint" id="([^"]+)">Choose how many are playing<\/p>/.exec(empty)
-  assert.ok(hint, "the hint is shown under the button")
+  const hint = /<p class="sr-only" id="([^"]+)">Choose how many are playing<\/p>/.exec(empty)
+  assert.ok(hint, "the reason is there for screen readers only")
   const button = /<button type="button" class="primary-button"[^>]*>Find a game<\/button>/.exec(empty)[0]
   assert.ok(button.includes(`aria-describedby="${hint[1]}"`), "the button points at the hint")
   assert.ok(button.includes('disabled=""'))
@@ -97,7 +96,8 @@ test("group vote has a clearly named card below the sole primary action", () => 
   assert.equal((markup.match(/class="primary-button"/g) ?? []).length, 1)
   assert.doesNotMatch(markup, /secondary-button|ghost-button/)
   assert.match(markup, /class="tonight-vote-card" aria-label="Start a group vote"/)
-  assert.match(markup, /Invite friends to vote. No app needed./)
+  assert.match(markup, /<strong>Group vote<\/strong>/)
+  assert.doesNotMatch(markup, /Can’t agree on a game|Invite friends to vote|Make a shortlist/)
 })
 
 test("the chosen count and the chosen complexity expose their pressed state and differ in fill", () => {

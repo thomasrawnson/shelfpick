@@ -8,7 +8,7 @@ import type {
   Removal,
 } from "../../api/client"
 import { displayTerms, shownTerms, TERM_LIMIT } from "../../detail-terms"
-import { metaLine, minutesOrDash, scaled } from "../../game-detail-format"
+import { metaLine, scaled } from "../../game-detail-format"
 import { useCoverAccent } from "../../use-cover-accent"
 import { rematchPrefill, type PlayPrefill } from "../../play-results"
 
@@ -93,6 +93,7 @@ function GameDetail({
   const [addError, setAddError] = useState("")
   const removedNoticeRef = useRef<HTMLDivElement>(null)
   const ownershipRef = useRef<HTMLDivElement>(null)
+  const aboutId = useId()
 
   async function confirmRemove() {
     setRemoving(true)
@@ -202,15 +203,7 @@ function GameDetail({
           onAddedToOwned={onAddedToOwned}
         />
 
-        <div className="detail-metrics">
-          <Metric label="Rating" value={rating.value} scale={rating.scale} />
-          <Metric label="Weight" value={weight.value} scale={weight.scale} />
-          <Metric label="Minutes" value={minutesOrDash(game.max_play_time)} />
-        </div>
-
-        <Terms label="Categories" terms={game.categories} />
-        <Terms label="Mechanics" terms={game.mechanics} />
-
+        {/* Your own history comes first; the catalogue facts follow. The typical play time is in the meta line above. */}
         <GameHistory
           game={game}
           history={history}
@@ -225,6 +218,17 @@ function GameDetail({
             window.scrollTo({ top: 0, behavior: "smooth" })
           }}
         />
+
+        <section className="detail-about" aria-labelledby={aboutId}>
+          <h2 className="detail-heading" id={aboutId}>About the game</h2>
+          <div className="detail-metrics">
+            <Metric label="Rating" value={rating.value} scale={rating.scale} />
+            <Metric label="Weight" value={weight.value} scale={weight.scale} />
+          </div>
+
+          <Terms label="Categories" terms={game.categories} />
+          <Terms label="Mechanics" terms={game.mechanics} />
+        </section>
 
       </article>
 

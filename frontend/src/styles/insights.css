@@ -196,44 +196,45 @@
 .insights-stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-  gap: 12px;
+  gap: 12px 24px;
   margin-bottom: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
 }
 
+/* SP-UI-09: key numbers sit side by side on the page, a number over its name and its definition; no tile. */
 .stat-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
-  min-height: 120px;
-  padding: 18px 12px;
-  background: var(--color-surface-raised);
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .stat-card strong {
   color: var(--color-text-primary);
   font-family: var(--font-display);
-  font-size: 2.25rem;
+  font-size: 2rem;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .stat-card span {
-  margin-top: 8px;
-  color: var(--color-text-support);
-  font-size: var(--text-meta);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin-top: 2px;
+  color: var(--color-text-primary);
+  font-size: var(--text-support);
+  font-weight: 700;
 }
 
 .stat-card small {
-  margin-top: 6px;
+  margin-top: 2px;
   color: var(--color-text-support);
-  font-size: var(--text-meta);
-  line-height: 1.3;
+  font-size: 0.8125rem;
+  line-height: 1.35;
   text-align: left;
 }
 

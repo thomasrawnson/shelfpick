@@ -1,0 +1,152 @@
+{
+  "375/tonight": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "375/shelf": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "375/plays": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "375/discover": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "375/stats": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "390/tonight": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "390/shelf": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "390/plays": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "390/discover": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "390/stats": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "430/tonight": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "430/shelf": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "430/plays": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "430/discover": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "430/stats": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "768/tonight": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "768/shelf": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "768/plays": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "768/discover": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "768/stats": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1024/tonight": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1024/shelf": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1024/plays": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1024/discover": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1024/stats": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1440/tonight": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1440/shelf": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1440/plays": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1440/discover": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  },
+  "1440/stats": {
+    "sidewaysScroll": false,
+    "navSpansWindow": true,
+    "navAtBottom": true
+  }
+}

@@ -53,7 +53,6 @@ type Props = {
   onViewGame: (bggId: number) => void;
   onViewCollection: () => void;
   onGroupVote?: () => void;
-  phoneVotingAvailable?: boolean;
   playerStepFooter?: ReactNode;
   defaultPlayers?: number | null;
   defaultTime?: number | null;
@@ -68,7 +67,6 @@ function PickerView({
   onViewGame,
   onViewCollection,
   onGroupVote,
-  phoneVotingAvailable = false,
   playerStepFooter,
   defaultPlayers = null,
   defaultTime = null,
@@ -402,9 +400,8 @@ function PickerView({
           onClearFineTune={clearFineTune}
           onContinue={revealGame}
           onGroupVote={onGroupVote}
-          phoneVotingAvailable={phoneVotingAvailable}
           footer={playerStepFooter}
-          notice={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
+          recap={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
         />
       )}
 

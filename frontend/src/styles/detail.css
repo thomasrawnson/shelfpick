@@ -26,14 +26,14 @@
 /* Hero: a capped cover, then the year, title and one meta line, all left-aligned. */
 .detail-hero {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: 112px minmax(0, 1fr);
   align-items: center;
   gap: var(--space-4);
   margin-bottom: var(--space-4);
 }
 .detail-cover {
-  width: 120px;
-  height: 120px;
+  width: 112px;
+  height: 112px;
   overflow: hidden;
   background: var(--color-surface-raised);
   border-radius: 14px;
@@ -42,13 +42,18 @@
 .detail-cover .game-artwork-placeholder { width: 100%; height: 100%; }
 .game-detail.has-cover-accent .detail-cover {
   background: color-mix(in srgb, var(--cover-accent) 26%, var(--color-surface-raised));
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--cover-accent) 28%, transparent);
 }
 .game-detail.has-cover-accent .detail-cover img { background: transparent; }
 .detail-title { min-width: 0; }
-.detail-title h1 { margin: 0; font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
+.detail-title h1 { margin: 0; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: anywhere; text-wrap: balance; }
 .detail-year { margin: 0 0 4px; color: var(--cover-accent-text, var(--color-text-support)); font-size: 0.8125rem; font-weight: 700; }
-.detail-meta { margin: 6px 0 0; color: var(--color-text-support); font-size: var(--text-support); }
+.detail-meta { margin: 6px 0 0; color: var(--color-text-primary); font-size: 1rem; }
+
+/* Your history and About the game: serif section titles on the page, each opened by a fine rule. */
+.detail-heading { margin: 0; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }
+.detail-about { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.detail-about > .detail-metrics { margin-top: var(--space-2); }
+.detail-about > .detail-block { margin-top: var(--space-4); }
 
 /* Flat facts: left-aligned, primary-colour numbers with their scale, hairlines above and below. */
 .detail-metrics {
@@ -56,8 +61,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
   margin: var(--space-4) 0 0;
-  padding: var(--space-3) 0;
-  border-block: 1px solid var(--color-border);
+  padding: var(--space-2) 0 var(--space-3);
 }
 .detail-metric { display: grid; align-content: start; gap: 2px; min-width: 0; text-align: left; }
 .detail-metric strong { color: var(--color-text-primary); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
@@ -80,13 +84,12 @@
 .detail-terms li:not(:last-child)::after { margin-inline: 8px; content: "·"; }
 
 /* History */
-.game-history { justify-items: stretch; margin-top: var(--space-5); }
+.game-history { justify-items: stretch; gap: var(--space-1); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .history-last-played,
 .history-empty { margin: 0; color: var(--color-text-support); font-size: var(--text-support); }
-.recent-plays { display: grid; justify-items: stretch; gap: 0; margin-top: var(--space-2); }
+.recent-plays { display: grid; justify-items: stretch; gap: 0; margin-top: var(--space-3); }
 .recent-plays > .section-label { padding-bottom: var(--space-2); }
-.recent-play-detail { padding: var(--space-2) 0 var(--space-3); border-top: 1px solid var(--color-border); }
-.recent-play-detail:last-child { border-bottom: 1px solid var(--color-border); }
+.recent-play-detail { padding: var(--space-1) 0 var(--space-2); border-top: 1px solid var(--color-border); }
 .recent-play-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .recent-play-when { display: grid; gap: 2px; min-width: 0; }
 .recent-play-when strong { font-size: 1rem; }
@@ -109,8 +112,8 @@
 .recent-play-location,
 .recent-play-type { margin: 6px 0 0; color: var(--color-text-support); font-size: var(--text-support); }
 
-.play-participants { display: grid; gap: 0; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
-.history-player { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: 4px 0; font-size: var(--text-support); }
+.play-participants { display: grid; gap: 0; margin: var(--space-1) 0 0; padding: 0; list-style: none; }
+.history-player { display: flex; align-items: center; gap: var(--space-2); min-height: 28px; padding: 2px 0; font-size: var(--text-support); }
 .history-player-name { flex: 1 1 auto; min-width: 0; color: var(--color-text-support); overflow-wrap: anywhere; }
 .history-player.winner .history-player-name { color: var(--color-text-primary); font-weight: 700; }
 .history-player-link { display: inline-flex; align-items: center; min-height: var(--target-min); color: inherit; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; }
@@ -120,7 +123,7 @@
 .won-check { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Rematch is the main action (a Forest outline pill with room around its label); Share and Edit are quiet text. */
-.recent-play-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-3); margin-top: var(--space-2); }
+.recent-play-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-3); margin-top: var(--space-1); }
 .rematch-action {
   min-height: var(--target-min);
   padding: 0 var(--space-4);

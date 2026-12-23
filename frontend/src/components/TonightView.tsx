@@ -1,7 +1,6 @@
 import { useLocation, useSearchParams } from "react-router-dom"
 
 import type { PickerPlayStyle } from "../api/client"
-import { PHONE_VOTING_V1_AVAILABLE } from "../game-night-availability"
 import { APP_PATHS } from "../routes"
 import GameNightView from "./GameNightView"
 import PickerView from "./picker/PickerView"
@@ -52,7 +51,6 @@ function TonightView({
     <PickerView
       onViewGame={onViewGame}
       onViewCollection={onViewShelf}
-      phoneVotingAvailable={PHONE_VOTING_V1_AVAILABLE && gameNightEnabled && votingEnabled}
       onGroupVote={() => setSearchParams({ mode: "vote" })}
       playerStepFooter={<RecentlyPlayed onOpenGame={onViewGame} />}
       defaultPlayers={defaultPlayers}

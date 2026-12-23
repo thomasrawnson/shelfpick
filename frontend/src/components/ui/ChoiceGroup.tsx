@@ -14,16 +14,16 @@ type Props<T extends string> = {
   options: ReadonlyArray<Option<T>>
   onChange: (value: T) => void
   ariaLabel: string
-  // "segmented": a track of equal options. "chips": separate pills.
-  variant?: "segmented" | "chips"
+  // "segmented": equal options sharing a row. "chips": options at their own width. "tabs": local tabs, underlined.
+  variant?: "segmented" | "chips" | "tabs"
   // One row that scrolls sideways instead of wrapping (a long tab row).
   scroll?: boolean
   className?: string
 }
 
-// The one selected-state control for every segmented control and chip row (SP-UI-04).
-// Selected = Forest on a Forest-soft fill with a 2px Forest edge and bold text; unselected = no fill and supporting
-// text. The state is exposed as aria-pressed, so it is never colour alone (see .choice in styles/choice.css).
+// The one selected-state control for every segmented control, chip row and local tab row (SP-UI-04, SP-UI-09).
+// A picked choice is filled Forest with bold text; a current tab is bold and underlined; unselected options have no
+// fill. The state is exposed as aria-pressed, so it is never colour alone (see .choice in styles/controls.css).
 function ChoiceGroup<T extends string>({
   value,
   options,

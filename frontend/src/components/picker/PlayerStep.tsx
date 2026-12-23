@@ -48,9 +48,9 @@ type Props = {
   onClearFineTune: () => void
   onContinue: () => void
   onGroupVote?: () => void
-  phoneVotingAvailable: boolean
   footer?: ReactNode
-  notice?: ReactNode
+  // Shown after the footer: the seasonal recap sits below Recently played.
+  recap?: ReactNode
 }
 
 
@@ -149,9 +149,8 @@ function PlayerStep({
   onClearFineTune,
   onContinue,
   onGroupVote,
-  phoneVotingAvailable,
   footer,
-  notice,
+  recap,
 }: Props) {
   const ids = useId()
   const countLabelId = `${ids}-count`
@@ -178,7 +177,6 @@ function PlayerStep({
       </header>
 
       <div className="tonight-body">
-        {notice}
         <div className="tonight-group">
           <div className="tonight-group-head">
             <p className="tonight-label" id={countLabelId}>Who is playing?</p>
@@ -404,30 +402,23 @@ function PlayerStep({
             {loading ? "Searching the shelf…" : "Find a game"}
           </button>
           {players === null && (
-            <p className="tonight-hint" id={findHintId}>Choose how many are playing</p>
+            <p className="sr-only" id={findHintId}>Choose how many are playing</p>
           )}
           {onGroupVote && (
             <button
               type="button"
               className="tonight-vote-card"
               aria-label="Start a group vote"
-              aria-describedby={`${ids}-vote-copy`}
               onClick={onGroupVote}
             >
-              <svg className="tonight-vote-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="9" cy="7" r="3" />
-                <path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2" />
-              </svg>
-              <span id={`${ids}-vote-copy`}>
-                <strong>Can’t agree on a game?</strong>
-                <small>{phoneVotingAvailable ? "Invite friends to vote. No app needed." : "Make a shortlist for your group."}</small>
-              </span>
+              <strong>Group vote</strong>
               <Chevron />
             </button>
           )}
         </div>
 
         {footer}
+        {recap}
       </div>
     </section>
   )

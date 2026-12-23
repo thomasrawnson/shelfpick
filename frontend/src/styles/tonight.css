@@ -34,27 +34,28 @@
 .tonight-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .tonight-group-head .text-action { text-align: right; }
 .tonight-group-head .tonight-chevron { width: 14px; height: 14px; }
-.tonight-time .choice { padding-inline: 10px; }
-.tonight-time { gap: var(--space-1); }
+/* Time limit: six options share the row and wrap only when the text grows. */
+.choice-group.tonight-time { gap: 2px; }
+.choice-group.tonight-time .choice { flex: 1 0 auto; min-width: 44px; padding-inline: 4px; }
 
-/* Body: groups 16px apart; the choice grids reflow by the width available, measured in em. */
+/* Body (SP-UI-09): one continuous page. Each choice group is a labelled row closed by a fine rule; the choice grids
+   reflow by the width available, measured in em. */
 .tonight-body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   container-type: inline-size;
   text-align: left;
 }
-.tonight-group { display: grid; gap: 8px; }
+.tonight-group { display: grid; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
 
-/* Year in Review: one row between hairlines, text actions only. */
+/* Year in Review: a quiet text row under Recently played. */
 .year-recap-banner {
   display: flex;
   align-items: center;
   gap: 4px;
-  border-block: 1px solid var(--color-border);
 }
-.year-recap-banner p { flex: 1; min-width: 0; margin: 0; padding-block: 10px; color: var(--color-text-primary); font-weight: 700; }
+.year-recap-banner p { flex: 1; min-width: 0; margin: 0; padding-block: 10px; color: var(--color-brand-primary); font-weight: 700; }
 .tonight-screen .year-recap-banner button {
   display: grid;
   flex: none;
@@ -76,11 +77,13 @@
 
 /* Choices: the player count and complexity share one control. */
 .tonight-count-grid,
-.tonight-segments { display: grid; gap: 6px; }
+.tonight-segments { display: grid; gap: 2px; }
 .tonight-count-grid { grid-template-columns: repeat(6, minmax(44px, 1fr)); }
 .tonight-segments { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @container (max-width: 294px) or (max-width: 15em) {
   .tonight-count-grid { grid-template-columns: repeat(3, minmax(44px, 1fr)); }
+  /* At the largest text sizes "Solo" is the one word wider than its cell. */
+  .tonight-choice.solo strong { font-size: 0.875em; }
 }
 @container (max-width: 15em) {
   .tonight-segments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -90,6 +93,7 @@
   .tonight-segments { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Unpicked choices are plain labels on the page; only the picked one is filled. */
 .tonight-choice {
   position: relative;
   display: grid;
@@ -98,36 +102,20 @@
   min-height: var(--target-min);
   padding: 0.25rem;
   color: var(--color-text-primary);
-  background: var(--color-surface-raised);
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
-.tonight-count-grid .tonight-choice {
-  justify-self: center;
-  width: min(100%, max(44px, 3.5rem));
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-.tonight-segments {
-  gap: var(--space-1);
-  padding: 3px;
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-}
-.tonight-segments .tonight-choice { background: transparent; }
-.tonight-segments .tonight-choice.selected { background: var(--color-brand-primary-soft); }
-.tonight-choice strong { font-size: 1.125rem; font-weight: inherit; line-height: 1.2; overflow-wrap: normal; }
-.tonight-choice.solo strong { font-size: 0.875rem; }
-.tonight-segments .tonight-choice strong { font-size: 1rem; }
-.tonight-choice:hover { border-color: var(--color-border); }
+.tonight-choice strong { font-size: 1rem; font-weight: inherit; line-height: 1.2; overflow-wrap: normal; }
+.tonight-choice:hover:not(.selected) { background: var(--color-surface-raised); }
+.tonight-choice:active { transform: scale(0.98); }
 .tonight-choice.selected {
-  color: var(--color-brand-primary);
-  background: var(--color-brand-primary-soft);
-  border-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  background: var(--color-brand-primary);
   font-weight: 700;
 }
 
@@ -144,7 +132,7 @@
   color: var(--color-text-primary);
   background: transparent;
   border: 0;
-  border-block: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   border-radius: 0;
   font: inherit;
   font-weight: 600;
@@ -183,47 +171,38 @@
   border-radius: 0;
 }
 
-.tonight-actions { display: grid; gap: var(--space-2); }
-.tonight-actions .primary-button { min-height: 3.25rem; margin: 0; font-size: 1rem; }
-.tonight-hint { margin: 0; color: var(--color-text-support); font-size: 0.875rem; line-height: 1.4; text-align: center; }
+.tonight-actions { display: grid; gap: var(--space-1); margin-top: 4px; }
+.tonight-actions .primary-button { min-height: 3.25rem; margin: 0; font-size: 1.0625rem; }
+/* Group vote: a text row under Find a game, not a second card. */
 .tonight-vote-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3);
+  padding: 8px 0;
   min-height: var(--target-min);
   color: var(--color-text-primary);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   text-align: left;
   cursor: pointer;
 }
-.tonight-vote-card:hover { background: var(--color-surface-raised); }
-.tonight-vote-card strong, .tonight-vote-card small { display: block; overflow-wrap: anywhere; }
-.tonight-vote-card small { color: var(--color-text-support); font-size: 0.875rem; }
-.tonight-vote-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--color-brand-primary);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
+.tonight-vote-card strong { display: block; color: var(--color-brand-primary); font-weight: 700; overflow-wrap: anywhere; }
+.tonight-vote-card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Recently played: the row scrolls sideways and its right edge fades. */
-.tonight-recent h2 { margin: 0 0 var(--space-3); font-size: 1.25rem; }
+.tonight-recent { margin-top: 8px; }
+.tonight-recent h2 { margin: 0 0 var(--space-3); font-size: 1.375rem; letter-spacing: -0.01em; }
 .tonight-recent-scroll {
   -webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
   mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
 }
 .tonight-recent ul { display: flex; gap: 12px; margin: 0; padding: 0 2.5rem 8px 0; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 .tonight-recent ul::-webkit-scrollbar { display: none; }
-.tonight-recent li { flex: none; width: 96px; scroll-snap-align: start; }
+.tonight-recent li { flex: none; width: 84px; scroll-snap-align: start; }
 .tonight-recent button { display: grid; gap: 6px; width: 100%; padding: 0; text-align: left; color: var(--color-text-primary); background: transparent; border: 0; cursor: pointer; }
-.tonight-recent-cover { display: block; width: 96px; aspect-ratio: 1; overflow: hidden; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 14px; }
+.tonight-recent-cover { display: block; width: 84px; aspect-ratio: 1; overflow: hidden; background: var(--color-surface-raised); border-radius: var(--radius-sm); }
 .tonight-recent-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tonight-recent-cover .game-artwork-placeholder { width: 100%; height: 100%; }
 .tonight-recent-name { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; word-break: normal; hyphens: none; }

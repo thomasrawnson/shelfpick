@@ -358,6 +358,7 @@ function CollectionView({
   const sectionTabs = (
     <ChoiceGroup
       value={section}
+      variant="tabs"
       ariaLabel="Collection section"
       className="shelf-sections"
       options={[
@@ -1047,7 +1048,7 @@ function CollectionView({
         {games.length > 0 && !addingGame && <button
           ref={addGameButtonRef}
           type="button"
-          className="primary-button tab-header-action"
+          className="text-action tab-header-action"
           aria-expanded="false"
           aria-controls="add-game-panel"
           data-add-game-trigger
@@ -1122,6 +1123,27 @@ function CollectionView({
         }
       />
 
+
+      {(search.trim() !== "" || playFilter !== "all") && filteredGames.length > 0 && (
+        <p className="shelf-filter-state" role="status">
+          <span>Showing {filteredGames.length} of {games.length} games</span>
+          <button
+            type="button"
+            className="text-action"
+            onClick={() =>
+              onUiStateChange(
+                (current) => ({
+                  ...current,
+                  search: "",
+                  playFilter: "all",
+                }),
+              )
+            }
+          >
+            Reset
+          </button>
+        </p>
+      )}
 
       <CollectionGameList
         layout={layout}

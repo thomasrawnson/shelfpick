@@ -291,12 +291,16 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
   return (
     <section className="screen tab-screen discover-screen">
       <PullIndicator {...pull} />
-      <header className="discover-header">
+      <header className="tab-action-header discover-header">
         <h1>Discover</h1>
+        <button type="button" className="text-action tab-header-action discover-wishlist" onClick={onViewWishlist}>
+          <BookmarkIcon filled={false} /> Want to Play
+        </button>
       </header>
 
       <ChoiceGroup
         value={mode}
+        variant="tabs"
         ariaLabel="Discover lists"
         className="discover-modes"
         options={tabs.map((tab) => ({
@@ -308,9 +312,6 @@ function DiscoverView({ personalized, onViewWishlist, onUnlockPro, onPersonalize
         }))}
         onChange={selectMode}
       />
-      <button type="button" className="text-action discover-wishlist" onClick={onViewWishlist}>
-        Want to Play <span aria-hidden="true">›</span>
-      </button>
 
       <>
           {loading && <Skeleton rows={4} label="Finding games" />}

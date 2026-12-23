@@ -1,7 +1,9 @@
 /* SP-UI-04: shared controls. One selected state (ChoiceGroup), the overflow menu, the undo toast, text actions and the
    Pro tag. Semantic tokens only. Forest is the only interactive accent; there is no gold in these controls. */
 
-/* ---- Selected state: Forest on Forest-soft with a subtle Forest edge, bold text. Unselected: no fill, supporting text. ---- */
+/* ---- Selected state (SP-UI-09): a picked choice is filled Forest with inverse bold text; unpicked choices have no
+   fill. Local tabs (.choice-group.tabs) show the current tab by weight and an underline instead. The state is always
+   exposed as aria-pressed, so it is never colour alone. ---- */
 .choice {
   position: relative;
   display: inline-flex;
@@ -11,10 +13,10 @@
   min-width: 0;
   min-height: var(--target-min);
   padding: 0 14px;
-  color: var(--color-text-support);
+  color: var(--color-text-primary);
   background: transparent;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -23,12 +25,13 @@
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
+.choice:hover:not(.selected):not(:disabled) { background: var(--color-surface-raised); }
 .choice.selected {
-  color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
   font-weight: 700;
-  background: var(--color-brand-primary-soft);
-  box-shadow: inset 0 0 0 1px var(--color-brand-primary);
+  background: var(--color-brand-primary);
 }
+.choice:active:not(:disabled) { transform: scale(0.98); }
 .choice:disabled { opacity: 0.6; cursor: default; }
 
 /* A standalone pill (a toggle such as Want to Play): same states, a hairline edge while unselected. */
@@ -38,26 +41,42 @@
   box-shadow: inset 0 0 0 1px var(--color-border);
   font-size: var(--text-support);
 }
-.choice.pill.selected { box-shadow: inset 0 0 0 2px var(--color-brand-primary); }
+.choice.pill.selected { box-shadow: none; }
 
 /* ---- Groups ---- */
-.choice-group { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.choice-group.segmented {
-  gap: 4px;
-  padding: 3px;
-  background: var(--color-surface-raised);
-  border-radius: calc(var(--radius-md) + 3px);
-}
+.choice-group { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
 /* Options share the row and wrap to their own line when large text no longer fits. */
 .choice-group.segmented .choice { flex: 1 1 max-content; }
 .choice-group.chips .choice {
   min-height: var(--target-min);
   padding: 0 12px;
-  border-radius: 999px;
-  background: var(--color-surface);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
-.choice-group.chips .choice.selected { background: var(--color-brand-primary-soft); }
+
+/* Local tabs: text on the page with a rule underneath; the current tab is Forest, bold and underlined. */
+.choice-group.tabs {
+  gap: 0 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+.choice-group.tabs .choice {
+  flex: 0 0 auto;
+  min-height: var(--target-min);
+  padding: 0;
+  color: var(--color-text-support);
+  background: transparent;
+  border-radius: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.choice-group.tabs .choice:hover:not(.selected) { color: var(--color-text-primary); background: transparent; }
+.choice-group.tabs .choice.selected {
+  color: var(--color-brand-primary);
+  font-weight: 800;
+  background: transparent;
+  box-shadow: inset 0 -3px 0 currentColor;
+}
+.choice-group.tabs .choice:focus-visible { outline-offset: -2px; }
 
 /* A long row scrolls sideways; its options keep their width and no label is clipped. */
 .choice-group.scrolls { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
@@ -228,7 +247,7 @@
 .undo-toast {
   position: fixed;
   right: 16px;
-  bottom: calc(var(--shelfpick-nav-height) + var(--shelfpick-nav-bottom) + 12px);
+  bottom: calc(var(--shelfpick-nav-height) + var(--shelfpick-nav-inset) + 12px);
   left: 16px;
   z-index: 30;
   display: flex;
@@ -263,9 +282,8 @@
 }
 
 /* Tab rows that sit under a screen title keep a little air below. */
-.shelf-sections { margin-bottom: var(--space-3); }
+.shelf-sections,
 .discover-modes { margin-bottom: var(--space-1); }
 
 /* Five Stats tabs fit the phone width at the default text size; larger text scrolls the row instead. */
-.stats-sections { margin-bottom: var(--space-4); }
-.stats-sections .choice { padding-inline: 8px; font-size: 0.875rem; }
+.stats-sections { gap: 0 16px; margin-bottom: var(--space-4); }

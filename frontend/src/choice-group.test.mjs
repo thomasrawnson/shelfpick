@@ -48,7 +48,7 @@ test("Discover's lists and Shelf's play filter use the shared control, not their
   const discover = renderToStaticMarkup(React.createElement(DiscoverView, {
     personalized: false, onViewWishlist() {}, onUnlockPro() {}, onPersonalize() {},
   }))
-  assert.match(discover, /class="choice-group segmented discover-modes" role="group" aria-label="Discover lists"/)
+  assert.match(discover, /class="choice-group tabs discover-modes" role="group" aria-label="Discover lists"/)
   assert.doesNotMatch(discover, /role="tab"|discover-tab|Hot now/)
   const shelf = renderToStaticMarkup(React.createElement(CollectionFilters, {
     search: "", sort: "name", playFilter: "never", onSearchChange() {}, onSortChange() {}, onPlayFilterChange() {},

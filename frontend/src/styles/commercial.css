@@ -266,11 +266,11 @@ h1 {
   width: 100%;
 
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 11px;
-  min-height: 76px;
-  padding: 8px 2px;
+  gap: 12px;
+  min-height: 68px;
+  padding: 8px 0;
 
   color: var(--color-text-primary);
   text-align: left;
@@ -289,10 +289,10 @@ h1 {
 }
 
 .collection-thumb {
-  width: 60px;
-  height: 60px;
+  width: 52px;
+  height: 52px;
   background: var(--color-surface-raised);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 /* Keep the whole cover visible in square Shelf thumbnails. */
@@ -314,7 +314,7 @@ h1 {
   color: var(--color-text-primary);
 
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 1.0625rem;
   line-height: 1.2;
 
   display: -webkit-box;

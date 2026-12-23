@@ -11,29 +11,22 @@
   font-size: var(--text-support);
 }
 
-.shelf-sections.choice-group.segmented {
-  gap: var(--space-3) var(--space-2);
-  padding: 4px;
-  border-radius: 20px;
-}
-.shelf-sections .choice,
+/* Played status: compact choices with a 44px touch area; only the chosen one is filled. */
 .shelf-tools .choice-group.chips .choice {
   min-width: 44px;
-  min-height: 34px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  min-height: 32px;
+  padding: 4px 12px;
   font-size: 0.875rem;
 }
-/* The visible pills are 34px high with a 44px touch area. */
-.shelf-sections .choice::after,
 .shelf-tools .choice-group.chips .choice::after {
   position: absolute;
-  inset: -5px 0;
+  inset: -6px 0;
   content: "";
 }
-.shelf-tools { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
-.shelf-tools .choice-group.chips { gap: var(--space-2); row-gap: var(--space-3); }
-.shelf-toolbar { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.shelf-tools { display: grid; gap: 8px; margin-bottom: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
+.shelf-tools .choice-group.chips { gap: 2px; row-gap: 12px; }
+/* Search, sort and layout share one row and wrap before they shrink. */
+.shelf-toolbar { display: flex; flex-wrap: wrap; align-items: stretch; gap: 4px; padding-top: 8px; }
 
 .shelf-search,
 .shelf-sort,
@@ -61,9 +54,9 @@
   min-height: var(--target-min);
   padding-block: 0.4em;
   color: var(--color-text-primary);
-  background-color: var(--color-surface);
+  background-color: transparent;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font: inherit;
   /* 16px keeps iOS from zooming the page when the field takes focus. */
   font-size: 1rem;
@@ -74,9 +67,20 @@
 .shelf-search input::placeholder { color: var(--color-text-support); opacity: 1; }
 .shelf-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
 
-.shelf-sort { flex: 0 0 min(6.5rem, 100%); }
-.shelf-sort select { font-size: 1rem; padding-inline: 10px 26px; }
-.shelf-sort::after { right: 11px; }
+/* Sort and layout are text and icon controls on the page; the field above is the one bordered input. */
+.shelf-sort { flex: 0 0 auto; }
+.shelf-sort select {
+  /* As wide as the chosen sort, so the chevron sits beside "A–Z". */
+  field-sizing: content;
+  padding-inline: 8px 24px;
+  color: var(--color-brand-primary);
+  background: transparent;
+  border-color: transparent;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.shelf-sort select:hover { background: var(--color-surface-raised); }
+.shelf-sort::after { right: 9px; color: var(--color-brand-primary); }
 
 /* One button switches layout; it shows the layout it will switch to. */
 .shelf-layout-toggle {
@@ -87,10 +91,23 @@
   width: var(--target-min);
   padding: 0;
   color: var(--color-brand-primary);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+}
+.shelf-layout-toggle:hover { background: var(--color-surface-raised); }
+
+/* When search or a play filter narrows the shelf: how many show, and one way back to all of them. */
+.shelf-filter-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 0;
+  color: var(--color-text-support);
+  font-size: 0.875rem;
 }
 .shelf-layout-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
