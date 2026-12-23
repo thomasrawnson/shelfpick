@@ -1,7 +1,7 @@
 import type {
   PickerNoMatchGuidance,
 } from "../../api/client"
-import { pickerEmptyKind } from "../../ui-empty-state"
+import { pickerEmptyKind, pickerNoMatchMessage } from "../../ui-empty-state"
 
 
 type Props = {
@@ -73,12 +73,7 @@ function PickerNoMatch({
         <p className="subtitle">
           {emptyKind === "empty"
             ? "Picker chooses from the owned games on your shelf. Add a game, then come back to find a fit."
-            : <>
-                No owned game fits every choice for{" "}
-                {playerCount} player
-                {playerCount === 1 ? "" : "s"}
-                {" "}Adjust your choices or relax a limit below.
-              </>}
+            : pickerNoMatchMessage(playerCount)}
         </p>
       </header>
 

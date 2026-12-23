@@ -42,7 +42,8 @@ function sameTeam(a: string, b: string) {
 
 export type BuiltResult =
   | { ok: true; participants: PlayParticipant[]; result: PlayResult }
-  | { ok: false; error: string }
+  // players: the rows the error is about, so the form can mark them.
+  | { ok: false; error: string; players?: number[] }
 
 export function buildResult(
   outcomeType: OutcomeType,
@@ -66,12 +67,28 @@ export function buildResult(
       return { ok: false, error: "Give every player a place, or none." }
     }
     ranked = withRank.length > 0
-    const bad = withRank.some((draft) => {
-      const value = Number(draft.rank)
-      return !Number.isInteger(value) || value < 1 || value > 99
-    })
-    if (bad) {
-      return { ok: false, error: "Places must be whole numbers from 1." }
+    if (ranked) {
+      // Every player is in the table: places run from 1 to the number of players, ties such as
+      // 1, 1, 3 included, and someone finishes first. The server applies the same rule.
+      const count = drafts.length
+      const outside = drafts.flatMap((draft, index) => {
+        const value = Number(draft.rank)
+        return Number.isInteger(value) && value >= 1 && value <= count ? [] : [index]
+      })
+      if (outside.length > 0) {
+        return {
+          ok: false,
+          error: `Places must be whole numbers from 1 to ${count} for ${count} players.`,
+          players: outside,
+        }
+      }
+      if (!drafts.some((draft) => Number(draft.rank) === 1)) {
+        return {
+          ok: false,
+          error: "Someone must finish first. Give at least one player place 1.",
+          players: drafts.map((_, index) => index),
+        }
+      }
     }
   }
 
@@ -148,6 +165,47 @@ export function rematchPrefill(play: GamePlay): PlayPrefill {
   }
 }
 
+// --- Outcomes: win, loss, draw or unknown for each player ---
+
+type OutcomeParticipant = Pick<PlayParticipant, "is_winner" | "score" | "team" | "rank"> & {
+  outcome?: ParticipantOutcome
+}
+type OutcomePlay = PlayResult & { participants: OutcomeParticipant[] }
+
+// The same rules as the server's resolve_outcome (backend/services/play_results.py), for plays the
+// server has not answered for yet: one being saved, or one waiting offline. A competitive tie for
+// first, by places or by equal scores, is a draw and nobody's win. Winners chosen by hand without
+// scores share the win. The server's own answer, when a play carries one, always wins: only the
+// server knows whether a legacy play's game is co-operative.
+export function playOutcomes(play: OutcomePlay): ParticipantOutcome[] {
+  const { participants } = play
+  if (participants.every((participant) => participant.outcome !== undefined)) {
+    return participants.map((participant) => participant.outcome as ParticipantOutcome)
+  }
+  if (play.outcome_type === "cooperative" || play.outcome_type === "solo") {
+    const shared = play.coop_result === "won" ? "win" : play.coop_result === "lost" ? "loss" : "unknown"
+    return participants.map(() => shared)
+  }
+  const winners = participants.filter((participant) => participant.is_winner)
+  if (play.outcome_type === "team") {
+    const teams = new Set(winners.map((winner) => (winner.team ?? "").trim().toLowerCase()))
+    return participants.map((participant) => (
+      winners.length === 0 ? "unknown" : !participant.is_winner ? "loss" : teams.size > 1 ? "draw" : "win"
+    ))
+  }
+  if (participants.some((participant) => participant.rank != null)) {
+    const top = participants.filter((participant) => participant.rank === 1).length
+    return participants.map((participant) => (
+      participant.rank == null || top === 0 ? "unknown" : participant.rank !== 1 ? "loss" : top > 1 ? "draw" : "win"
+    ))
+  }
+  const scoredTie = winners.length > 1
+    && winners.every((winner) => winner.score !== null && winner.score === winners[0].score)
+  return participants.map((participant) => (
+    winners.length === 0 ? "unknown" : !participant.is_winner ? "loss" : scoredTie ? "draw" : "win"
+  ))
+}
+
 export function outcomeLabel(outcome: ParticipantOutcome): string | null {
   switch (outcome) {
     case "win":
@@ -155,7 +213,7 @@ export function outcomeLabel(outcome: ParticipantOutcome): string | null {
     case "loss":
       return "Lost"
     case "draw":
-      return "Draw"
+      return "Tied"
     default:
       return null
   }
@@ -304,7 +362,8 @@ export type SummaryRow = {
   score: number | null
   // Only when the play recorded places.
   place: number | null
-  isWinner: boolean
+  // Win, loss, draw or unknown, by the server's rules: a tie for first is a draw for each player in it.
+  outcome: ParticipantOutcome
   badge: SummaryBadge | null
 }
 
@@ -327,8 +386,10 @@ function listNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
 }
 
-function headlineFor(play: SummaryPlay): string {
-  const winners = play.participants.filter((participant) => participant.is_winner)
+function headlineFor(play: SummaryPlay, outcomes: ParticipantOutcome[]): string {
+  const named = (outcome: ParticipantOutcome) => play.participants.filter((_, index) => outcomes[index] === outcome)
+  const teamNames = (members: PlayParticipant[]) => Array.from(new Map(members.map((member) => member.team?.trim() ?? "")
+    .filter(Boolean).map((team) => [team.toLowerCase(), team] as const)).values())
   switch (play.outcome_type) {
     case "cooperative":
       return play.coop_result === "won" ? "The group won" : play.coop_result === "lost" ? "The group lost" : "Co-op play"
@@ -337,20 +398,26 @@ function headlineFor(play: SummaryPlay): string {
       return play.coop_result === "won" ? `${name} won` : play.coop_result === "lost" ? `${name} lost` : `${name} played solo`
     }
     case "team": {
-      const teams = Array.from(new Map(winners.map((winner) => winner.team?.trim() ?? "").filter(Boolean)
-        .map((team) => [team.toLowerCase(), team] as const)).values())
+      const drew = teamNames(named("draw"))
+      if (drew.length > 0) return `${listNames(drew)} tied`
+      const teams = teamNames(named("win"))
       return teams.length === 0 ? "No winner recorded" : `${listNames(teams)} won`
     }
-    default:
+    default: {
+      const drew = named("draw").map((participant) => participant.name)
+      if (drew.length > 0) {
+        return drew.length === play.participants.length ? `${listNames(drew)} tied` : `${listNames(drew)} tied for first`
+      }
+      const winners = named("win").map((participant) => participant.name)
       if (winners.length === 0) return "No winner recorded"
-      return winners.length === 1
-        ? `${winners[0].name} won`
-        : `${listNames(winners.map((winner) => winner.name))} shared the win`
+      return winners.length === 1 ? `${winners[0]} won` : `${listNames(winners)} shared the win`
+    }
   }
 }
 
 // Finishing order: recorded places first, then winners, then the better score, then as entered.
-function orderedRows(play: SummaryPlay, direction: ScoreDirection): SummaryRow[] {
+function orderedRows(play: SummaryPlay, outcomes: ParticipantOutcome[], direction: ScoreDirection): SummaryRow[] {
+  const top = (row: SummaryRow) => Number(row.outcome === "win" || row.outcome === "draw")
   const rows = play.participants.map((participant, index) => ({
     index,
     row: {
@@ -359,7 +426,7 @@ function orderedRows(play: SummaryPlay, direction: ScoreDirection): SummaryRow[]
       team: participant.team?.trim() || null,
       score: participant.score,
       place: participant.rank ?? null,
-      isWinner: participant.is_winner,
+      outcome: outcomes[index],
       badge: null,
     } satisfies SummaryRow,
   }))
@@ -367,7 +434,7 @@ function orderedRows(play: SummaryPlay, direction: ScoreDirection): SummaryRow[]
   const compare = better(direction)
   return rows.sort((a, b) => (
     (a.row.place ?? Infinity) - (b.row.place ?? Infinity)
-    || Number(b.row.isWinner) - Number(a.row.isWinner)
+    || top(b.row) - top(a.row)
     || (a.row.score === null || b.row.score === null
       ? Number(a.row.score === null) - Number(b.row.score === null)
       : compare(a.row.score, b.row.score))
@@ -396,8 +463,9 @@ export function playSummary(
   direction: ScoreDirection,
   history: GamePlay[] | null,
 ): PlaySummary {
-  const rows = orderedRows(play, direction)
-  const headline = headlineFor(play)
+  const outcomes = playOutcomes(play)
+  const rows = orderedRows(play, outcomes, direction)
+  const headline = headlineFor(play, outcomes)
   const outcomeType = play.outcome_type
   if (history === null) return { outcomeType, headline, rows, group: null, statsShown: false }
 
@@ -430,12 +498,18 @@ export function playSummary(
     group = {
       plays: plays.length,
       players: rows.map((row) => {
-        const entries = plays.flatMap((other) => other.participants.filter((participant) => nameKey(participant.name) === nameKey(row.name)))
+        const entries = plays.flatMap((other) => {
+          const resolved = playOutcomes(other)
+          return other.participants
+            .map((participant, index) => ({ ...participant, outcome: resolved[index] }))
+            .filter((participant) => nameKey(participant.name) === nameKey(row.name))
+        })
         const scores = entries.flatMap((entry) => (entry.score === null ? [] : [entry.score]))
         return {
           name: row.name,
-          // The server marks every player of a won co-op or solo play as a winner, and shared wins count.
-          wins: entries.filter((entry) => entry.is_winner).length,
+          // Wins as the player's stats count them: a won co-op or solo play is a win for everyone in
+          // it, and a tie for first is a draw, not a win.
+          wins: entries.filter((entry) => entry.outcome === "win").length,
           average: scores.length === 0 ? null : Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10,
           best: scores.length === 0 ? null : [...scores].sort(compare)[0],
         }

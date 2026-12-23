@@ -12,6 +12,7 @@ import {
   type LiveTimer,
 } from "./api/client"
 import { syncLiveActivity } from "./live-activity"
+import { usePlaySync } from "./offline/play-sync-context"
 
 type TimerContextValue = {
   enabled: boolean
@@ -22,7 +23,8 @@ type TimerContextValue = {
   start: (bggId: number, participantNames: string[], location: string) => Promise<void>
   pause: () => Promise<void>
   resume: () => Promise<void>
-  finish: () => Promise<void>
+  // The finished timer as the server returned it, or null when another timer action was still running.
+  finish: () => Promise<LiveTimer | null>
   discard: () => Promise<void>
   refresh: () => Promise<void>
 }
@@ -31,7 +33,7 @@ const LiveTimerContext = createContext<TimerContextValue | null>(null)
 const unavailable = async () => undefined
 const DISABLED_TIMER: TimerContextValue = {
   enabled: false, timer: null, loading: false, pending: false, error: "",
-  start: unavailable, pause: unavailable, resume: unavailable, finish: unavailable,
+  start: unavailable, pause: unavailable, resume: unavailable, finish: async () => null,
   discard: unavailable, refresh: unavailable,
 }
 
@@ -44,6 +46,7 @@ export function LiveTimerProvider({ enabled, children }: { enabled: boolean; chi
   // Lock Screen timer on a guess.
   const [confirmed, setConfirmed] = useState(false)
   const actionPending = useRef(false)
+  const { syncedVersion } = usePlaySync()
 
   const refresh = useCallback(async () => {
     try {
@@ -68,6 +71,14 @@ export function LiveTimerProvider({ enabled, children }: { enabled: boolean; chi
     return () => { void listener.then(registered => registered.remove()) }
   }, [refresh])
 
+  // A timed play that waited offline links its finished timer when it syncs, and the server then
+  // removes the timer: read it again so "Ready to save" does not linger.
+  useEffect(() => {
+    if (syncedVersion === 0) return
+    const id = window.setTimeout(() => { void refresh() }, 0)
+    return () => window.clearTimeout(id)
+  }, [syncedVersion, refresh])
+
   useEffect(() => {
     if (confirmed) void syncLiveActivity(timer, enabled)
   }, [confirmed, timer, enabled])
@@ -75,24 +86,29 @@ export function LiveTimerProvider({ enabled, children }: { enabled: boolean; chi
   // Signing out unmounts the provider: take the timer off the Lock Screen.
   useEffect(() => () => { void syncLiveActivity(null, false) }, [])
 
-  async function act(action: () => Promise<LiveTimer | null>) {
-    if (!enabled) return
-    if (actionPending.current) return
+  async function act(action: () => Promise<LiveTimer | null>): Promise<LiveTimer | null> {
+    if (!enabled) return null
+    if (actionPending.current) return null
     actionPending.current = true
     setPending(true)
     setError("")
-    try { setTimer(await action()); setConfirmed(true) }
+    try {
+      const next = await action()
+      setTimer(next)
+      setConfirmed(true)
+      return next
+    }
     catch (err) { setError(err instanceof Error ? err.message : "Couldn't update the live timer."); throw err }
     finally { actionPending.current = false; setPending(false) }
   }
 
   return <LiveTimerContext.Provider value={{
     enabled, timer, loading, pending, error,
-    start: (bggId, names, location) => act(() => startLiveTimer(bggId, names, location)),
-    pause: () => act(pauseLiveTimer),
-    resume: () => act(resumeLiveTimer),
+    start: async (bggId, names, location) => { await act(() => startLiveTimer(bggId, names, location)) },
+    pause: async () => { await act(pauseLiveTimer) },
+    resume: async () => { await act(resumeLiveTimer) },
     finish: () => act(finishLiveTimer),
-    discard: () => act(async () => { await discardLiveTimer(); return null }),
+    discard: async () => { await act(async () => { await discardLiveTimer(); return null }) },
     refresh,
   }}>{children}</LiveTimerContext.Provider>
 }

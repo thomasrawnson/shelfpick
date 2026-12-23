@@ -2,8 +2,8 @@ import type {
   GameHistory,
   GamePlay,
   GamePlayParticipant,
-  ParticipantOutcome,
 } from "../api/client"
+import { playOutcomes } from "../play-results"
 import type { QueuedPlay } from "./play-queue"
 
 // A queued play shown beside the plays the server has. It carries pending: true and its client_id.
@@ -14,20 +14,17 @@ function pendingId(clientId: string): number {
   return -(Math.abs(hash) + 1)
 }
 
-function participantOutcome(isWinner: boolean, outcomeType: GamePlay["outcome_type"]): ParticipantOutcome {
-  if (outcomeType === "cooperative" || outcomeType === "solo") return "unknown"
-  return isWinner ? "win" : "unknown"
-}
-
 export function queuedGamePlay(item: QueuedPlay): GamePlay {
   const { payload } = item
   const id = pendingId(item.clientId)
+  // Not saved yet, so the outcome follows the server's rules here: a tie for first is a draw.
+  const outcomes = playOutcomes(payload)
   const participants: GamePlayParticipant[] = payload.participants.map((participant, index) => ({
     ...participant,
     id: id * 100 - index,
     // Not saved yet, so not matched to a player.
     player_id: null,
-    outcome: participantOutcome(participant.is_winner, payload.outcome_type),
+    outcome: outcomes[index],
   }))
   return {
     id,

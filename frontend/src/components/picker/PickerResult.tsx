@@ -30,6 +30,9 @@ type Props = {
   onStartOver: () => void
   onLogPlay: () => void
   playSavedMessage?: string
+  onNotTonight: () => void
+  skippedText: string
+  onBringBack: () => void
 }
 
 
@@ -92,6 +95,9 @@ function PickerResult({
   onStartOver,
   onLogPlay,
   playSavedMessage = "",
+  onNotTonight,
+  skippedText,
+  onBringBack,
 }: Props) {
   const [shareMessage, setShareMessage] =
     useState("")
@@ -394,6 +400,27 @@ function PickerResult({
             ? "Try another"
             : "No more matches"}
         </button>
+      </div>
+
+      <div className="picker-not-tonight">
+        <button
+          type="button"
+          className="picker-not-tonight-button"
+          onClick={onNotTonight}
+          aria-label={`Not tonight: skip ${game.name} for tonight`}
+        >
+          Not tonight
+        </button>
+        <p className="picker-skipped-line" role="status">
+          {skippedText && (
+            <>
+              <span>{skippedText}</span>
+              <button type="button" className="picker-bring-back" onClick={onBringBack}>
+                Bring back
+              </button>
+            </>
+          )}
+        </p>
       </div>
 
       {shareMessage && (

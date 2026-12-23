@@ -2856,3 +2856,48 @@
   font-size: var(--text-meta);
   line-height: 1.4;
 }
+
+/* Not tonight (SP-GAME-NIGHT-02): a quiet skip under Try another, and the line to bring skipped games back. */
+.picker-not-tonight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.picker-not-tonight-button,
+.picker-bring-back {
+  min-height: var(--target-min);
+  padding: 0 12px;
+  color: var(--color-brand-primary);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: var(--text-support);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.picker-skipped-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+  margin: 0;
+  color: var(--color-text-support);
+  font-size: var(--text-support);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.picker-skipped-line:empty {
+  display: none;
+}
+
+.picker-not-tonight-button:focus-visible,
+.picker-bring-back:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}

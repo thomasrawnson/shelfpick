@@ -5,6 +5,7 @@ import {
   collectionEmptyKind,
   insightHistoryState,
   pickerEmptyKind,
+  pickerNoMatchMessage,
 } from "./ui-empty-state.ts"
 
 
@@ -43,4 +44,16 @@ test("Insights treats every recorded play as valid history", () => {
   assert.equal(insightHistoryState(0), "none")
   assert.equal(insightHistoryState(1), "ready")
   assert.equal(insightHistoryState(2), "ready")
+})
+
+
+test("the Picker no-match line ends its first sentence before the next step (SP-GAME-NIGHT-02)", () => {
+  assert.equal(
+    pickerNoMatchMessage(3),
+    "No owned game fits every choice for 3 players. Adjust your choices or relax a limit below.",
+  )
+  assert.equal(
+    pickerNoMatchMessage(1),
+    "No owned game fits every choice for 1 player. Adjust your choices or relax a limit below.",
+  )
 })
