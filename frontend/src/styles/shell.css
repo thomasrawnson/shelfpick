@@ -96,7 +96,7 @@
 .plays-rematch { display: grid; place-items: center; width: var(--target-min); min-height: var(--target-min); padding: 0; color: var(--color-brand-primary); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
 .plays-rematch .settings-icon { width: 20px; height: 20px; color: currentColor; }
 /* Each linked player opens their stats: its own 44px target beside, never inside, the edit button. */
-.plays-month .plays-card-players { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 0 2px; margin: -6px 0 0 -8px; padding: 0; list-style: none; border: 0; }
+.plays-month .plays-card-players { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0 2px; margin: -6px 0 0 -8px; padding: 0; list-style: none; border: 0; }
 .plays-player-link { display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 8px; color: var(--color-brand-primary); font-size: 0.8125rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; overflow-wrap: anywhere; border-radius: var(--radius-sm); }
 .plays-player-link:hover { text-decoration-color: currentColor; }
 .plays-state { display: grid; gap: 8px; justify-items: start; padding: 20px 4px; color: var(--color-text-support); }

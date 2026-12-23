@@ -285,7 +285,9 @@ panel fills, card shadows, nested outlines, decorative icons or pill tracks.
   recap moves below Recently played so Find a game stays above the fold.
 - **Shelf.** Tabs, flat toolbar, a "Showing N of M games · Reset" line when a
   search or play filter hides games.
-- **Plays.** Day number column, period tabs and Filters on one row.
+- **Plays.** Day number column, period tabs and Filters on one row. Player names
+  start under the cover, not the title, so five names usually fit one line
+  (owner decision 2026-12-23).
 - **Game detail.** Your history first, then About the game (rating, weight,
   categories, mechanics); typical time lives in the meta line.
 - **Stats.** Plays per month leads Overview; streak and H-index are flat
