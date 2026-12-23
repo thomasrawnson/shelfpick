@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { pickStartPlayer, shuffleSequence, type StartPlayerMark } from "../../start-player"
 
 const STEPS = 9
@@ -22,6 +22,7 @@ export function GoesFirstMark() {
 }
 
 export function StartPlayerPicker({ names, value, onChange, onHighlight }: Props) {
+  const hintId = useId()
   const [animating, setAnimating] = useState(false)
   const timer = useRef<number | null>(null)
   const highlight = useRef(onHighlight)
@@ -55,17 +56,19 @@ export function StartPlayerPicker({ names, value, onChange, onHighlight }: Props
   }
 
   return (
-    <>
+    <div className="start-player">
       <button
         type="button"
-        className="sheet-text-button"
+        className="secondary-button"
         disabled={named < 2 || animating}
         data-animating={animating ? "true" : undefined}
+        aria-describedby={named < 2 ? hintId : undefined}
         onClick={pick}
       >
         {value ? "Pick again" : "Pick start player"}
       </button>
+      {named < 2 && <p id={hintId} className="start-player-hint">Name two or more players to pick who goes first.</p>}
       <span className="sr-only" role="status">{value && !animating ? `${value.name.trim()} goes first.` : ""}</span>
-    </>
+    </div>
   )
 }

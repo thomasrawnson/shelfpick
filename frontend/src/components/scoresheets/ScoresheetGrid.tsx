@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import {
   cellProblem,
   cellValue,
+  entryOrder,
   roundByRound,
   sharedRoundCount,
   sheetRows,
@@ -61,7 +62,7 @@ export default function ScoresheetGrid({ sheet, columns, breakdowns, roundCounts
   }
   const [active, setActive] = useState<{ row: number; column: number } | null>(null)
   const cellRefs = useRef(new Map<string, HTMLButtonElement>())
-  const editable = rows.flatMap((row, rowIndex) => (row.category.type === "boolean" ? [] : [rowIndex]))
+  const order = entryOrder(rows, columns.length)
 
   function cellKey(row: number, column: number) {
     return `${row}:${column}`
@@ -73,10 +74,8 @@ export default function ScoresheetGrid({ sheet, columns, breakdowns, roundCounts
   }
 
   function nextCell(row: number, column: number) {
-    const position = editable.indexOf(row)
-    if (position >= 0 && position < editable.length - 1) return { row: editable[position + 1], column }
-    if (column < columns.length - 1 && editable.length > 0) return { row: editable[0], column: column + 1 }
-    return null
+    const position = order.findIndex((cell) => cell.row === row && cell.column === column)
+    return order[position + 1] ?? null
   }
 
   function close(row: number, column: number) {
@@ -86,7 +85,7 @@ export default function ScoresheetGrid({ sheet, columns, breakdowns, roundCounts
 
   const keyboardHost = useRef<HTMLDivElement>(null)
 
-  // Keep the cell being typed into visible just above the docked keyboard.
+  // Keep the cell being typed into visible: above the docked keyboard, and clear of the pinned labels.
   useEffect(() => {
     if (!active) return
     const cell = cellRefs.current.get(cellKey(active.row, active.column))
@@ -98,6 +97,13 @@ export default function ScoresheetGrid({ sheet, columns, breakdowns, roundCounts
     const top = scroller.getBoundingClientRect().top + 8
     const shift = cellBox.bottom > limit ? cellBox.bottom - limit : cellBox.top < top ? cellBox.top - top : 0
     if (shift !== 0) scroller.scrollBy({ top: shift, behavior: "smooth" })
+    const grid = cell.closest(".scoresheet-scroll")
+    const label = cell.closest("tr")?.querySelector(".scoresheet-category")
+    if (!grid || !label) return
+    const right = grid.getBoundingClientRect().right
+    const left = label.getBoundingClientRect().right
+    const across = cellBox.right > right ? cellBox.right - right : cellBox.left < left ? cellBox.left - left : 0
+    if (across !== 0) grid.scrollBy({ left: across, behavior: "smooth" })
   }, [active])
 
   const activeRow = active ? rows[active.row] : null

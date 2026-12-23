@@ -74,7 +74,10 @@ async function openLogForm(page: Page, gameName: string) {
 
 async function addPlayers(page: Page, players: [string, string?][]) {
   for (const [name] of players) {
-    await sheet(page).getByLabel("Add player").fill(name)
+    // Typed key by key, as a person would: text put in at once is lost if the saved players arrive
+    // in the same few milliseconds, just after the sheet opens.
+    await sheet(page).getByLabel("Add player").pressSequentially(name, { delay: 20 })
+    await expect(sheet(page).getByLabel("Add player")).toHaveValue(name)
     await sheet(page).getByLabel("Add player").press("Enter")
   }
   for (const [name, score] of players) {
@@ -276,7 +279,8 @@ test.describe("a tie for first shows as tied everywhere", () => {
     await expect(result.getByText("Tied", { exact: true })).toHaveCount(2)
     await expect(result.getByText("Won", { exact: true })).toHaveCount(0)
     await expect(result.locator(".play-result-place")).toHaveText(["Place 1", "Place 1"])
-    await expect(result.locator(".play-result-table tbody td:nth-child(2)")).toHaveText(["0", "0"])
+    // The group's first play has no table: the rows already say it all.
+    await expect(result.locator(".play-result-table")).toHaveCount(0)
     await page.screenshot({ path: `${SHOTS}/tie-confirmation-390.png` })
     await page.setViewportSize({ width: 375, height: 667 })
     await page.screenshot({ path: `${SHOTS}/tie-confirmation-375.png` })

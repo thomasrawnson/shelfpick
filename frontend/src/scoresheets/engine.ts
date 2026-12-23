@@ -301,6 +301,29 @@ export function sheetRows(sheet: ScoresheetSchema, roundCounts: Record<string, n
   })
 }
 
+export type GridCell = { row: number; column: number }
+
+// The order the keypad's Next follows. A round is filled in across the players
+// before the next one; end-of-game categories are filled in one player at a time.
+// Tick boxes have no keypad, so they are left out.
+export function entryOrder(rows: SheetRow[], columnCount: number): GridCell[] {
+  const columns = Array.from({ length: columnCount }, (_, column) => column)
+  const order: GridCell[] = []
+  let start = 0
+  while (start < rows.length) {
+    const perRound = rows[start].round !== null
+    let end = start + 1
+    while (end < rows.length && (rows[end].round !== null) === perRound) end += 1
+    const block = Array.from({ length: end - start }, (_, index) => start + index)
+      .filter((row) => rows[row].category.type !== "boolean")
+    order.push(...(perRound
+      ? block.flatMap((row) => columns.map((column) => ({ row, column })))
+      : columns.flatMap((column) => block.map((row) => ({ row, column })))))
+    start = end
+  }
+  return order
+}
+
 // The number of rounds shown for an open-ended per-round category.
 export function openRoundCount(breakdowns: Breakdown[], categoryId: string): number {
   const lengths = breakdowns.map((scores) => {

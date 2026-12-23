@@ -213,6 +213,36 @@ test("Hot Streak: the $10 start, a loss you can't cover, and a play saved offlin
   await expect(saved.locator(".history-player", { hasText: ana })).toContainText("Won")
 })
 
+test("Hot Streak: Next goes to the next player, keeps them in view, then starts the next round", async ({ page }) => {
+  await signIn(page)
+  const stamp = Date.now().toString(36)
+  const players = ["Al", "Bo", "Cy", "Di", "Ed", "Flo"].map((name) => `${name} ${stamp}`)
+  await openOwned(page, HOT_STREAK)
+  await page.getByRole("button", { name: "Log a play" }).click()
+  const form = await startSheet(page, players)
+
+  await cell(form, "Cash change · round 1", players[0]).click()
+  for (const [index, player] of players.entries()) {
+    await expect(keypad(page)).toContainText(`Cash change · round 1 for ${player}`)
+    // The whole cell sits between the pinned labels and the table's right edge.
+    await expect.poll(() => cell(form, "Cash change · round 1", player).evaluate((element) => {
+      const box = element.getBoundingClientRect()
+      const grid = element.closest(".scoresheet-scroll")!.getBoundingClientRect()
+      const label = element.closest("tr")!.querySelector(".scoresheet-category")!.getBoundingClientRect()
+      return box.left >= label.right - 1 && box.right <= grid.right + 1
+    })).toBe(true)
+    await keypad(page).getByRole("button", { name: String(index + 1), exact: true }).click()
+    if (index === players.length - 1) await page.screenshot({ path: test.info().outputPath("last-player.png") })
+    await keypad(page).getByRole("button", { name: "Next", exact: true }).click()
+  }
+  await expect(keypad(page)).toContainText(`Cash change · round 2 for ${players[0]}`)
+  await expect(cell(form, "Cash change · round 2", players[0])).toBeInViewport({ ratio: 1 })
+  await page.waitForTimeout(500)
+  await page.screenshot({ path: test.info().outputPath("next-round.png") })
+  await keypad(page).getByRole("button", { name: "Done", exact: true }).click()
+  await expect(total(form, players[5])).toHaveText("16")
+})
+
 test("Skull King from a borrowed copy: bids against cards dealt, the working per round, and the shelf untouched", async ({ page }) => {
   await page.route(/\/collection\/search\?/, async (route) => {
     await route.fulfill({

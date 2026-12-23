@@ -71,8 +71,13 @@ async function openFixtureSheet(page: Page) {
 
 async function addPlayers(page: Page, names: string[]) {
   for (const name of names) {
-    await sheet(page).getByLabel("Add player").fill(name)
+    // Typed key by key, as a person would: text put in at once is lost if the saved players arrive
+    // in the same few milliseconds, just after the sheet opens.
+    await sheet(page).getByLabel("Add player").pressSequentially(name, { delay: 20 })
+    await expect(sheet(page).getByLabel("Add player")).toHaveValue(name)
     await sheet(page).getByLabel("Add player").press("Enter")
+    await expect(sheet(page).getByLabel("Add player")).toHaveValue("")
+    await expect(sheet(page).getByLabel(`Score for ${name}`)).toBeVisible()
   }
 }
 
@@ -125,11 +130,12 @@ test.describe("Result after saving a play", () => {
       const result = sheet(page).getByRole("region", { name: "Result" })
       await expect(result.locator(".play-result-headline")).toHaveText(`${cy} won`)
       await expect(resultRows(page)).toHaveCount(4)
-      await expectRow(page, 0, cy, 45, "Top score")
+      await expectRow(page, 0, cy, 45, "All-time best")
       await expectRow(page, 1, di, 35, null)
       await expectRow(page, 2, bo, 18, null)
       await expectRow(page, 3, ana, 15, "Personal best")
-      await expect(resultRows(page).first().getByText("Won")).toBeVisible()
+      await expect(resultRows(page).nth(1)).toContainText("Best 40")
+      await expect(result.locator(".play-result-best")).toContainText(`New all-time best45${cy}previously 40 by ${di}`)
       await expect(result.getByRole("heading", { name: "This group" })).toBeVisible()
       await expect(result.getByText("2 plays")).toBeVisible()
 
@@ -320,6 +326,25 @@ test.describe("Pick start player", () => {
     await expect(marks(page)).toHaveCount(1)
     await sheet(page).locator(".play-row", { has: page.locator(".goes-first-mark") }).getByPlaceholder("Player name").fill(`Renamed ${stamp}`)
     await expect(marks(page)).toHaveCount(0)
+  })
+
+  test("the button is there before anyone is added, and works once two players are named", async ({ page }) => {
+    const stamp = Date.now().toString(36)
+    await openWithPlayers(page, [])
+    const pick = sheet(page).getByRole("button", { name: "Pick start player" })
+    const hint = sheet(page).getByText("Name two or more players to pick who goes first.")
+    await expect(pick).toBeDisabled()
+    await expect(hint).toBeVisible()
+    await pick.scrollIntoViewIfNeeded()
+    await page.screenshot({ path: test.info().outputPath("before-players.png") })
+    await addPlayers(page, [`Ana ${stamp}`])
+    await expect(pick).toBeDisabled()
+    await addPlayers(page, [`Bo ${stamp}`])
+    await expect(pick).toBeEnabled()
+    await expect(hint).toHaveCount(0)
+    await pick.click()
+    await expect(marks(page)).toHaveCount(1)
+    await page.screenshot({ path: test.info().outputPath("picked.png") })
   })
 
   test("with reduced motion the pick does not animate", async ({ page }) => {

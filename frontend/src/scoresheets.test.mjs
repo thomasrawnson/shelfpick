@@ -180,3 +180,24 @@ test("Skull King scores bids against cards dealt, shows its working and plays on
   const tie = engine.scorePlay(skull, [round(4, 2, 2), round(4, 2, 2), round(1, 0, 1)])
   assert.deepEqual([tie.tiedLead, tie.winners, tie.ranks], [true, [], null])
 })
+
+test("Next goes across the players in a round, and down the categories for end-of-game scores", () => {
+  const cells = (sheet, columns, counts = {}) => {
+    const rows = engine.sheetRows(sheet, counts)
+    return engine.entryOrder(rows, columns).map(({ row, column }) => `${rows[row].key}/${column}`)
+  }
+  assert.deepEqual(cells(templates.get(446497), 3), [
+    "cash:0/0", "cash:0/1", "cash:0/2", "cash:1/0", "cash:1/1", "cash:1/2", "cash:2/0", "cash:2/1", "cash:2/2",
+  ])
+  const wingspan = templates.get(266192).categories.map((category) => category.id)
+  assert.deepEqual(cells(templates.get(266192), 2), [0, 1].flatMap((column) => wingspan.map((id) => `${id}/${column}`)))
+  // A bid is entered for everyone before the tricks taken, one round at a time.
+  assert.deepEqual(cells(templates.get(150145), 2).slice(0, 4).map((cell) => cell.split("/")[1]), ["0", "1", "0", "1"])
+  // Every number cell is visited exactly once on every built-in sheet; ticks never are.
+  for (const sheet of templates.values()) {
+    const rows = engine.sheetRows(sheet, {})
+    const visited = engine.entryOrder(rows, 3).map(({ row, column }) => `${row}:${column}`)
+    const expected = rows.flatMap((row, index) => row.category.type === "boolean" ? [] : [0, 1, 2].map((column) => `${index}:${column}`))
+    assert.deepEqual([...visited].sort(), expected.sort(), sheet.name)
+  }
+})

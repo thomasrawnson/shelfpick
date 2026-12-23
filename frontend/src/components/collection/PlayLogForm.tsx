@@ -957,14 +957,6 @@ function PlayLogForm({
                 </select>
               </label>
             )}
-            {players.length > 1 && (
-              <StartPlayerPicker
-                names={players.map((player) => player.name)}
-                value={startPlayer}
-                onChange={setStartPlayer}
-                onHighlight={setShuffling}
-              />
-            )}
             {players.length > 0 && (
               <button type="button" className="sheet-text-button" aria-pressed={removing} onClick={() => setRemoving((value) => !value)}>
                 {removing ? "Done" : "Edit"}
@@ -1095,6 +1087,13 @@ function PlayLogForm({
               </div>
             </div>
           )}
+
+          <StartPlayerPicker
+            names={players.map((player) => player.name)}
+            value={startPlayer}
+            onChange={setStartPlayer}
+            onHighlight={setShuffling}
+          />
 
           {schema && sheet && scored ? (
             <section className="scoresheet-section" aria-label="Scoresheet">

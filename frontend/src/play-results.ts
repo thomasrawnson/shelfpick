@@ -365,23 +365,37 @@ export type SummaryRow = {
   // Win, loss, draw or unknown, by the server's rules: a tie for first is a draw for each player in it.
   outcome: ParticipantOutcome
   badge: SummaryBadge | null
+  // The player's best score at this game with any group, this play included.
+  best: number | null
+}
+
+// The best score anyone has recorded at this game, this play included.
+export type AllTimeBest = {
+  score: number
+  names: string[]
+  // This play set it; previous is the score it beat, when there was one.
+  isNew: boolean
+  previous: { score: number; names: string[] } | null
 }
 
 export type GroupFigures = {
   plays: number
-  players: { name: string; wins: number; average: number | null; best: number | null }[]
+  players: { name: string; wins: number; average: number | null }[]
 }
 
 export type PlaySummary = {
   outcomeType: OutcomeType
   headline: string
   rows: SummaryRow[]
-  // Null when the account's plays of this game are unavailable (offline, failed or incomplete).
+  // Null without scores, for co-op plays, and when the account's plays are unavailable.
+  allTimeBest: AllTimeBest | null
+  // Null when the account's plays of this game are unavailable (offline, failed or incomplete),
+  // and on the group's first play, which the rows already show in full.
   group: GroupFigures | null
   statsShown: boolean
 }
 
-function listNames(names: string[]): string {
+export function listNames(names: string[]): string {
   if (names.length <= 1) return names[0] ?? ""
   return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
 }
@@ -428,6 +442,7 @@ function orderedRows(play: SummaryPlay, outcomes: ParticipantOutcome[], directio
       place: participant.rank ?? null,
       outcome: outcomes[index],
       badge: null,
+      best: null,
     } satisfies SummaryRow,
   }))
   if (play.outcome_type === "cooperative" || play.outcome_type === "solo") return rows.map(({ row }) => row)
@@ -467,16 +482,17 @@ export function playSummary(
   const rows = orderedRows(play, outcomes, direction)
   const headline = headlineFor(play, outcomes)
   const outcomeType = play.outcome_type
-  if (history === null) return { outcomeType, headline, rows, group: null, statsShown: false }
+  if (history === null) return { outcomeType, headline, rows, allTimeBest: null, group: null, statsShown: false }
 
   const compare = better(direction)
   const beats = (score: number, others: number[]) => others.every((other) => compare(score, other) < 0)
   const sameKind = history.filter((other) => other.id !== play.id && other.outcome_type === play.outcome_type)
 
+  let allTimeBest: AllTimeBest | null = null
   if (play.outcome_type !== "cooperative") {
     const earlier = sameKind.flatMap((other) => other.participants
       .filter((participant) => participant.score !== null)
-      .map((participant) => ({ key: nameKey(participant.name), score: participant.score as number })))
+      .map((participant) => ({ key: nameKey(participant.name), name: participant.name.trim(), score: participant.score as number })))
     const inPlay = rows.flatMap((row) => (row.score === null ? [] : [row.score]))
     for (const row of rows) {
       if (row.score === null) continue
@@ -484,6 +500,19 @@ export function playSummary(
       const own = earlier.filter((entry) => entry.key === nameKey(row.name)).map((entry) => entry.score)
       const top = inPlay.every((other) => compare(score, other) <= 0) && beats(score, earlier.map((entry) => entry.score))
       row.badge = top ? "top" : beats(score, own) ? "personal" : null
+      row.best = [score, ...own].sort(compare)[0]
+    }
+    const holders = (entries: { key: string; name: string; score: number }[]) => {
+      if (entries.length === 0) return null
+      const best = entries.map((entry) => entry.score).sort(compare)[0]
+      const names = new Map(entries.filter((entry) => entry.score === best).map((entry) => [entry.key, entry.name] as const))
+      return { score: best, names: Array.from(names.values()) }
+    }
+    const current = rows.flatMap((row) => (row.score === null ? [] : [{ key: nameKey(row.name), name: row.name, score: row.score }]))
+    const best = current.length === 0 ? null : holders([...current, ...earlier])
+    if (best) {
+      const isNew = rows.some((row) => row.badge === "top")
+      allTimeBest = { ...best, isNew, previous: isNew ? holders(earlier) : null }
     }
   }
 
@@ -495,7 +524,7 @@ export function playSummary(
       ...(current ? [current] : [play]),
       ...sameKind.filter((other) => groupKey(other) === key),
     ]
-    group = {
+    if (plays.length > 1) group = {
       plays: plays.length,
       players: rows.map((row) => {
         const entries = plays.flatMap((other) => {
@@ -511,10 +540,9 @@ export function playSummary(
           // it, and a tie for first is a draw, not a win.
           wins: entries.filter((entry) => entry.outcome === "win").length,
           average: scores.length === 0 ? null : Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10,
-          best: scores.length === 0 ? null : [...scores].sort(compare)[0],
         }
       }),
     }
   }
-  return { outcomeType, headline, rows, group, statsShown: true }
+  return { outcomeType, headline, rows, allTimeBest, group, statsShown: true }
 }
