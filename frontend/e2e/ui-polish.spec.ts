@@ -220,9 +220,9 @@ for (const scheme of ["light", "dark"] as const) {
     const find = page.getByRole("button", { name: "Find a game" })
     await expect(find).toBeDisabled()
     await page.screenshot({ path: `${SHOTS}/${STAGE}/tonight-players-390-${scheme}.png` })
-    // SP-UI-03: the reason Find a game is off sits under the button, and goes once a count is chosen.
+    // SP-UI-03: Find a game tells screen readers why it is off; nothing extra shows under it.
     if (STAGE === "after") {
-      await expect(page.getByText("Choose how many are playing")).toBeVisible()
+      await expect(find).toHaveAccessibleDescription("Choose how many are playing")
       await expect(page.getByText("Choose your player count")).toHaveCount(0)
     }
     await page.getByRole("button", { name: "3 players" }).click()

@@ -377,9 +377,9 @@ new pattern. The rules below apply to it now and are the reference when other sc
 - **Selected-state pattern.** A chosen option is shown by a `primary-soft` fill, a 2px Forest edge and Forest text
   (`.tonight-choice.selected`; no drawn check, by owner decision 2026-12-08), with `aria-pressed`
   on the button and the options inside a labelled `role="group"`. The player count and complexity use the same control.
-- **One primary action.** "Find a game" is the only filled button. "Start a group vote" is a quiet Forest text action
-  with a trailing chevron. When Find a game is off, "Choose how many are playing" sits under it and is linked with
-  `aria-describedby`; it goes once a count is chosen.
+- **One primary action.** "Find a game" is the only filled button. "Group vote" is a quiet Forest text action with a
+  trailing chevron and no second line (owner decision 2026-12-23). When Find a game is off, "Choose how many are
+  playing" is read to screen readers only, linked with `aria-describedby`; it goes once a count is chosen.
 - **Fewer boxes.** Only tappable options (choices, the primary button) keep a fill. "Choose players by name" and
   Fine-tune are plain list rows between hairlines with the same trailing chevron (Fine-tune turns it down when open).
 - **One section label.** `.tonight-label`: 0.75rem, weight 700, 0.08em tracking, uppercase, `--color-text-support`. It is

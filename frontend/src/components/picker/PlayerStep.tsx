@@ -48,7 +48,6 @@ type Props = {
   onClearFineTune: () => void
   onContinue: () => void
   onGroupVote?: () => void
-  phoneVotingAvailable: boolean
   footer?: ReactNode
   // Shown after the footer: the seasonal recap sits below Recently played.
   recap?: ReactNode
@@ -150,7 +149,6 @@ function PlayerStep({
   onClearFineTune,
   onContinue,
   onGroupVote,
-  phoneVotingAvailable,
   footer,
   recap,
 }: Props) {
@@ -404,20 +402,16 @@ function PlayerStep({
             {loading ? "Searching the shelf…" : "Find a game"}
           </button>
           {players === null && (
-            <p className="tonight-hint" id={findHintId}>Choose how many are playing</p>
+            <p className="sr-only" id={findHintId}>Choose how many are playing</p>
           )}
           {onGroupVote && (
             <button
               type="button"
               className="tonight-vote-card"
               aria-label="Start a group vote"
-              aria-describedby={`${ids}-vote-copy`}
               onClick={onGroupVote}
             >
-              <span id={`${ids}-vote-copy`}>
-                <strong>Can’t agree on a game?</strong>
-                <small>{phoneVotingAvailable ? "Invite friends to vote. No app needed." : "Make a shortlist for your group."}</small>
-              </span>
+              <strong>Group vote</strong>
               <Chevron />
             </button>
           )}

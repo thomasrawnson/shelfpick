@@ -173,7 +173,6 @@
 
 .tonight-actions { display: grid; gap: var(--space-1); margin-top: 4px; }
 .tonight-actions .primary-button { min-height: 3.25rem; margin: 0; font-size: 1.0625rem; }
-.tonight-hint { margin: 0; color: var(--color-text-support); font-size: 0.875rem; line-height: 1.4; text-align: center; }
 /* Group vote: a text row under Find a game, not a second card. */
 .tonight-vote-card {
   display: grid;
@@ -189,9 +188,7 @@
   text-align: left;
   cursor: pointer;
 }
-.tonight-vote-card strong, .tonight-vote-card small { display: block; overflow-wrap: anywhere; }
-.tonight-vote-card strong { color: var(--color-brand-primary); font-weight: 700; }
-.tonight-vote-card small { color: var(--color-text-support); font-size: 0.875rem; }
+.tonight-vote-card strong { display: block; color: var(--color-brand-primary); font-weight: 700; overflow-wrap: anywhere; }
 .tonight-vote-card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Recently played: the row scrolls sideways and its right edge fades. */
