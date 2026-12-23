@@ -26,6 +26,7 @@ import { clearAllSavedCopies } from "./offline/cache";
 import { clearPlayQueue } from "./offline/play-queue";
 import { PlaySyncProvider } from "./offline/PlaySyncProvider";
 import { clearSessionUser, saveSessionUser, savedSessionUser } from "./offline/session-user";
+import { clearTonightSkips } from "./picker-skips";
 import { createDeviceStore } from "./offline/store";
 import NeedsConnection from "./components/offline/NeedsConnection";
 import PendingBanner from "./components/offline/PendingBanner";
@@ -415,6 +416,7 @@ function App() {
 
       resetCollectionUiState();
       clearSessionUser();
+      clearTonightSkips();
       clearAllSavedCopies();
       setUser(null);
 
@@ -460,6 +462,7 @@ function App() {
     setSessionExpired(false);
     resetCollectionUiState();
     clearSessionUser();
+    clearTonightSkips();
     clearAllSavedCopies();
     clearRememberedStats();
     setUser(null);

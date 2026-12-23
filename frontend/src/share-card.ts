@@ -1,4 +1,5 @@
 import { getExportCover, type Game, type GamePlay } from "./api/client"
+import { playOutcomes } from "./play-results"
 
 export type SharePrivacyOptions = {
   includePlayerNames: boolean
@@ -53,9 +54,14 @@ export function buildShareCardContent(
   const isCooperative = game.mechanics?.some(
     mechanic => mechanic.trim().toLowerCase() === "cooperative game",
   ) ?? false
-  const isScoredTie = winners.length > 1
-    && winners.every(winner => winner.score !== null)
-    && winners.every(winner => winner.score === winners[0].score)
+  // The same outcomes as history and stats: a tie for first, by places or equal scores, is a draw.
+  const outcomes = playOutcomes(play)
+  const drew = play.participants.filter((_, index) => outcomes[index] === "draw")
+  const isTie = drew.length > 1
+  const tieLabels = drew.map(player => shareParticipantLabel(
+    player.name,
+    play.participants.indexOf(player),
+  ))
   const winnerLabels = winners.map(player => shareParticipantLabel(
     player.name,
     play.participants.indexOf(player),
@@ -68,10 +74,10 @@ export function buildShareCardContent(
     && winners.length > 0
   ) {
     result = "Cooperative win"
-  } else if (isScoredTie) {
+  } else if (isTie) {
     result = privacy.includePlayerNames
-      ? `Tie: ${winnerLabels.join(", ")}`
-      : "Tie"
+      ? `Tied: ${tieLabels.join(", ")}`
+      : "Tied"
   } else if (winners.length > 1) {
     result = privacy.includePlayerNames
       ? `Shared win: ${winnerLabels.join(", ")}`

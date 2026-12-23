@@ -179,6 +179,7 @@ function PlayLogForm({
   const titleId = `${ids}-title`
   const detailsId = `${ids}-details`
   const locationId = `${ids}-location`
+  const errorId = `${ids}-error`
   const liveTimer = useLiveTimer()
   const sync = usePlaySync()
   const isEditing = editingPlay !== null
@@ -228,6 +229,10 @@ function PlayLogForm({
   const [removing, setRemoving] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
+  // Rows whose place made the last save fail; their inputs are marked and the first gets focus.
+  const [placeErrors, setPlaceErrors] = useState<number[]>([])
+  // The timer could not be finished: the message sits in the timer note at the top of the form.
+  const [finishFailed, setFinishFailed] = useState(false)
   const [saved, setSaved] = useState(false)
   // Logging never changes ownership; the confirmation offers it separately.
   const [owned, setOwned] = useState(game.owned)
@@ -262,6 +267,13 @@ function PlayLogForm({
   const completeNotified = useRef(editingSheetId !== null)
   const [, redrawTimer] = useState(0)
   const matchingTimer = liveTimer.timer?.game.bgg_id === game.bgg_id ? liveTimer.timer : null
+  // A new play of the game the timer is still running (or paused) for. Saving finishes that timer and
+  // records its time on this play, so one session is never saved twice: once untimed, then timed.
+  // Recovery after Pro access changed (timer controls off) and edits are left alone.
+  const timerToFinish = liveTimer.enabled && !isEditing && timerSessionId === null
+    && matchingTimer !== null && matchingTimer.status !== "finished"
+    ? matchingTimer
+    : null
 
   useEffect(() => {
     if (matchingTimer?.status !== "finished") return
@@ -276,6 +288,11 @@ function PlayLogForm({
     const id = window.setInterval(() => redrawTimer((value) => value + 1), 1000)
     return () => window.clearInterval(id)
   }, [matchingTimer?.public_id, matchingTimer?.status])
+
+  useEffect(() => {
+    if (placeErrors.length === 0) return
+    document.getElementById(`${ids}-place-${placeErrors[0]}`)?.focus()
+  }, [placeErrors, ids])
 
   useEffect(() => {
     getPlayers().then(setKnownPlayers).catch((err) => console.error(err))
@@ -392,6 +409,7 @@ function PlayLogForm({
     setPlayers(next)
     setStartPlayer((mark) => startPlayerAfterChange(mark, next.map((player) => player.name)))
     setError("")
+    setPlaceErrors([])
   }
 
   function addPlayer(name: string) {
@@ -557,6 +575,8 @@ function PlayLogForm({
   async function savePlay() {
     if (savePending.current) return
     if (saveBlocked) return
+    setPlaceErrors([])
+    setFinishFailed(false)
     const drafts = competitive || schema ? shown : players
     const names = drafts.map((player) => player.name.trim())
     if (drafts.length === 0) {
@@ -587,6 +607,7 @@ function PlayLogForm({
       const plain = buildResult(outcomeType, drafts, coopResult, winningTeam)
       if (!plain.ok) {
         setError(plain.error)
+        if (plain.players && manualPlaces) setPlaceErrors(plain.players)
         return
       }
       built = {
@@ -599,8 +620,9 @@ function PlayLogForm({
       }
     }
     const { participants, result, scoresheet } = built
-    const durationMinutes = duration.trim() === "" ? null : Number(duration)
-    if (durationMinutes !== null && (Number.isNaN(durationMinutes) || durationMinutes < 0)) {
+    let durationMinutes = duration.trim() === "" ? null : Number(duration)
+    const finishing = timerToFinish
+    if (finishing === null && durationMinutes !== null && (Number.isNaN(durationMinutes) || durationMinutes < 0)) {
       setError("Duration must be a valid number.")
       setDetailsOpen(true)
       return
@@ -609,6 +631,27 @@ function PlayLogForm({
     savePending.current = true
     setSaving(true)
     setError("")
+    // Everything above is checked first, so a play that could not be saved never finishes the timer.
+    let timerId = timerSessionId ?? (matchingTimer?.status === "finished" ? matchingTimer.public_id : null)
+    if (finishing !== null) {
+      let finished: Awaited<ReturnType<typeof liveTimer.finish>> = null
+      try {
+        finished = await liveTimer.finish()
+      } catch (err) {
+        console.error(err)
+      }
+      if (finished === null || finished.status !== "finished" || finished.public_id !== finishing.public_id) {
+        // Nothing was posted. If the finish did reach the server, the next Save sees a finished timer.
+        savePending.current = false
+        setSaving(false)
+        setFinishFailed(true)
+        setError("Couldn't finish the timer, so this play hasn't been saved. Your entries are still here. Check your connection and tap Save again.")
+        return
+      }
+      timerId = finished.public_id
+      durationMinutes = Math.max(0, Math.round(elapsedSeconds(finished) / 60))
+      setDuration(String(durationMinutes))
+    }
     let url: string | null = null
     let succeeded = false
     let queued = false
@@ -639,7 +682,7 @@ function PlayLogForm({
           participants,
           picker_session_id: pickerSessionId,
           location,
-          timer_session_id: timerSessionId ?? (matchingTimer?.status === "finished" ? matchingTimer.public_id : null),
+          timer_session_id: timerId,
           ...result,
           ...scoresheet,
         })
@@ -653,7 +696,11 @@ function PlayLogForm({
       succeeded = true
     } catch (err) {
       console.error(err)
-      setError(isEditing ? "Couldn't save your changes." : "Couldn't save this play.")
+      setError(isEditing
+        ? "Couldn't save your changes."
+        : timerId !== null
+          ? "Couldn't save this play. The timer is finished and its time is kept. Tap Save to try again."
+          : "Couldn't save this play.")
     } finally {
       savePending.current = false
       setSaving(false)
@@ -765,11 +812,11 @@ function PlayLogForm({
               type="submit"
               form={formId}
               className="sheet-save-button"
-              disabled={saving || saveBlocked}
+              disabled={saving || saveBlocked || (timerToFinish !== null && liveTimer.pending)}
               aria-busy={saving}
-              aria-label={isEditing ? "Save changes" : "Save play"}
+              aria-label={isEditing ? "Save changes" : timerToFinish ? "Finish timer and save play" : "Save play"}
             >
-              {saving ? "Saving…" : "Save"}
+              {saving ? "Saving…" : timerToFinish ? "Finish and save" : "Save"}
             </button>}
       </header>
 
@@ -831,6 +878,16 @@ function PlayLogForm({
             </label>}
           </div>
 
+          {timerToFinish && (
+            <div className="play-timer-note">
+              <p>
+                The timer for this game is {timerToFinish.status === "paused" ? "paused" : "running"}. Saving finishes it
+                and adds its time to this play.
+              </p>
+              {error && finishFailed && <p id={errorId} className="error-message" role="alert">{error}</p>}
+            </div>
+          )}
+
           {detailsOpen && (
             <div id={detailsId} className="play-details">
               <label>
@@ -880,7 +937,7 @@ function PlayLogForm({
                       Start timer · Pro
                     </button>
                   )}
-                  {liveTimer.error && <p className="error-message" role="alert">{liveTimer.error}</p>}
+                  {liveTimer.error && !finishFailed && <p className="error-message" role="alert">{liveTimer.error}</p>}
                 </div>
               )}
             </div>
@@ -941,13 +998,17 @@ function PlayLogForm({
                     )}
                     {competitive && manualPlaces && (
                       <input
+                        id={`${ids}-place-${index}`}
                         className="play-row-place"
                         type="number"
                         min="1"
-                        max="99"
+                        max={Math.max(1, players.length)}
+                        step="1"
                         inputMode="numeric"
                         placeholder="#"
                         aria-label={`Place for ${label}`}
+                        aria-invalid={error !== "" && placeErrors.includes(index) ? true : undefined}
+                        aria-describedby={error !== "" && placeErrors.includes(index) ? errorId : undefined}
                         value={player.rank}
                         onChange={(event) => updatePlayer(index, { rank: event.target.value })}
                       />
@@ -999,6 +1060,9 @@ function PlayLogForm({
               })}
             </ul>
           )}
+
+          {/* A place error sits under the places it is about; other errors stay at the end of the form. */}
+          {error && placeErrors.length > 0 && <p id={errorId} className="error-message" role="alert">{error}</p>}
 
           {canAdd && (
             <div className="play-add">
@@ -1161,7 +1225,7 @@ function PlayLogForm({
 
           {footer.length > 0 && <p className="play-records">{footer.join(" · ")}</p>}
 
-          {error && <p className="error-message" role="alert">{error}</p>}
+          {error && placeErrors.length === 0 && !(finishFailed && timerToFinish) && <p id={errorId} className="error-message" role="alert">{error}</p>}
         </form>
       )}
     </Sheet>

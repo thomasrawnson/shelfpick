@@ -87,6 +87,15 @@ def _normalize_competitive(rows: list[dict]) -> list[dict]:
         return rows
     if len(ranked) != len(rows):
         raise ValueError("Give every player a rank, or none.")
+    # Every player is in the table, so places run from 1 to the number of
+    # players (ties such as 1, 1, 3 included) and someone finishes first.
+    if any(row["rank"] > len(rows) for row in rows):
+        raise ValueError(
+            f"Each place must be from 1 to {len(rows)} "
+            f"for {len(rows)} players."
+        )
+    if not any(row["rank"] == 1 for row in rows):
+        raise ValueError("At least one player must finish in place 1.")
 
     for row in rows:
         derived = row["rank"] == 1

@@ -30,10 +30,25 @@ test("a queued play maps to a pending play with a negative id, its client_id and
   assert.equal(play.client_id, "11111111-1111-4111-8111-111111111111")
   assert.ok(play.id < 0)
   assert.equal(play.player_count, 2)
-  assert.deepEqual(play.participants.map((p) => [p.name, p.outcome]), [["Ana", "win"], ["Ben", "unknown"]])
+  // The same outcomes the server will give once it syncs.
+  assert.deepEqual(play.participants.map((p) => [p.name, p.outcome]), [["Ana", "win"], ["Ben", "loss"]])
   assert.equal(new Set(play.participants.map((p) => p.id)).size, 2)
   assert.equal(play.scoresheet_id, 4)
   assert.equal(play.sync_error, null)
+})
+
+test("a queued tie for first is a draw for both players, as the server will record it (SP-GAME-NIGHT-02)", () => {
+  const tie = { participants: [{ name: "Robyn", score: 10, is_winner: true }, { name: "Pip", score: 10, is_winner: true }] }
+  const scored = mapping.queuedGamePlay(item("55555555-5555-4555-8555-555555555555", tie))
+  assert.deepEqual(scored.participants.map((p) => p.outcome), ["draw", "draw"])
+  const ranked = { participants: [
+    { name: "Robyn", score: 10, is_winner: true, rank: 1 }, { name: "Pip", score: 10, is_winner: true, rank: 1 },
+    { name: "Sam", score: 7, is_winner: false, rank: 3 },
+  ] }
+  assert.deepEqual(mapping.queuedGamePlay(item("66666666-6666-4666-8666-666666666666", ranked)).participants.map((p) => p.outcome),
+    ["draw", "draw", "loss"])
+  const coop = { outcome_type: "cooperative", coop_result: "won", participants: [{ name: "Robyn", score: null, is_winner: false }, { name: "Pip", score: null, is_winner: false }] }
+  assert.deepEqual(mapping.queuedGamePlay(item("77777777-7777-4777-8777-777777777777", coop)).participants.map((p) => p.outcome), ["win", "win"])
 })
 
 test("a failed play carries the server's reason", () => {

@@ -23,7 +23,7 @@ function formatDate(value: string): string {
 const outcomeLabels = {
   win: "Win",
   loss: "Loss",
-  draw: "Draw",
+  draw: "Tied",
   unknown: "Not recorded",
 } as const
 

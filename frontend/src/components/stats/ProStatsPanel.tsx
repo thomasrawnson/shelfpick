@@ -116,7 +116,7 @@ function HeadToHeadResult({ playerA, playerB, names, filters }: {
                   : play.kind === "teammates" ? "Teammates"
                   : play.result === "a" ? `${nameA} won`
                   : play.result === "b" ? `${nameB} won`
-                  : play.result === "draw" ? "Draw" : "No result"}
+                  : play.result === "draw" ? "Tied" : "No result"}
               </small>
             </li>
           ))}
