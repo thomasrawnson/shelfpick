@@ -301,6 +301,7 @@ export function inferScoreDirection(plays: GamePlay[]): ScoreDirection {
 export type RecordContext = {
   // Best score per player name (lower-cased) in this game.
   playerBest: Map<string, number>
+  best: number | null
   bestAtCount: number | null
   average: number | null
   worstWin: number | null
@@ -341,7 +342,7 @@ export function recordContext(
   for (const [key, scores] of playerScores) playerBest.set(key, pick(scores) as number)
   const worst = wins.length === 0 ? null : [...wins].sort(better(direction)).at(-1) ?? null
   const average = all.length === 0 ? null : Math.round((all.reduce((a, b) => a + b, 0) / all.length) * 10) / 10
-  return { playerBest, bestAtCount: pick(atCount), average, worstWin: worst }
+  return { playerBest, best: pick(all), bestAtCount: pick(atCount), average, worstWin: worst }
 }
 
 // --- The results summary after saving (SP-PLAY-POLISH-01) ---

@@ -461,16 +461,12 @@
 }
 
 /* In a player row the ± button shows only while that score is being typed,
-   in the place of the "best" label, so the row keeps its width. */
+   to the left of the box, so the box stays where it is. */
 .signed-number-reveal .signed-number-sign {
   display: none;
-  width: 3.25rem;
+  order: -1;
 }
 
 .signed-number-reveal:focus-within .signed-number-sign {
   display: grid;
-}
-
-.play-row:has(.signed-number-reveal:focus-within) .play-row-best {
-  display: none;
 }

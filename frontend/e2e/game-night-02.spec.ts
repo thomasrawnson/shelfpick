@@ -86,7 +86,6 @@ async function addPlayers(page: Page, players: [string, string?][]) {
 }
 
 async function startTimer(page: Page) {
-  await sheet(page).getByRole("button", { name: /^Date, place and time/ }).click()
   await sheet(page).getByRole("button", { name: "Start timer · Pro" }).click()
   await expect(sheet(page).getByRole("button", { name: "Pause" })).toBeVisible()
 }
