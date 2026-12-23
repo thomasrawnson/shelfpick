@@ -37,6 +37,24 @@
     -webkit-line-clamp: unset;
     overflow-wrap: anywhere;
   }
+  /* Shelf rows at large text: the play count drops under the details so the
+     name gets the width, and at the largest sizes the cover goes above the
+     name too. The name is capped against the screen, as headings are, so
+     long single words such as "Cartographers" stay whole. Widths are in em,
+     so they follow the text size. */
+  :root[data-native-ios] .collection-list { container-type: inline-size; }
+  @container (max-width: 17em) {
+    :root[data-native-ios] .collection-game { grid-template-columns: 60px minmax(0, 1fr); }
+    :root[data-native-ios] .collection-plays { grid-column: 2; white-space: normal; }
+  }
+  @container (max-width: 10em) {
+    :root[data-native-ios] .collection-game { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+    :root[data-native-ios] .collection-plays { grid-column: 1; }
+    :root[data-native-ios] .collection-game-info strong {
+      font-size: min(1.058824rem, 8vw);
+      overflow-wrap: break-word;
+    }
+  }
 
   
   
