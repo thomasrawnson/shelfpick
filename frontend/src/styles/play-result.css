@@ -15,6 +15,39 @@
   overflow-wrap: anywhere;
 }
 
+/* The game's record, on one line until large text needs more. */
+.play-result-best {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--space-3);
+  margin: 0;
+  font-size: var(--text-support);
+}
+
+.play-result-best dt {
+  color: var(--color-text-support);
+}
+
+.play-result-best dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-2);
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.play-result-best strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.play-result-beaten {
+  color: var(--color-text-support);
+}
+
 .play-result-rows {
   margin: 0 calc(var(--space-4) * -1);
   padding: 0;
@@ -51,10 +84,14 @@
   font-size: 11px;
 }
 
+/* The name and its note share a line when they fit, so every row is the same height. */
 .play-result-who {
-  display: grid;
+  display: flex;
   flex: 1 1 auto;
-  gap: 2px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
   min-width: 0;
 }
 
@@ -67,16 +104,13 @@
 .play-result-player-link {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
   min-height: var(--target-min);
-  color: var(--color-brand-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 3px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .play-result-player-link:hover {
-  text-decoration-color: currentColor;
+  text-decoration: underline;
 }
 
 .play-result-meta {

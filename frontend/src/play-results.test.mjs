@@ -95,8 +95,9 @@ test("first-ever play: the top scorer gets Top score and everyone else a persona
   const summary = results.playSummary(play, "highest", [play])
   assert.equal(summary.headline, "Tom won")
   assert.deepEqual(badges(summary), { Dad: "personal", Mum: "personal", Sister: "personal", Tom: "top" })
-  assert.equal(summary.group.plays, 1)
-  assert.deepEqual(summary.group.players.find((player) => player.name === "Tom"), { name: "Tom", wins: 1, average: 64, best: 64 })
+  // The rows already say everything about a group's first play.
+  assert.equal(summary.group, null)
+  assert.deepEqual(summary.allTimeBest, { score: 64, names: ["Tom"], isNew: true, previous: null })
 })
 
 test("highest wins: only beaten scores are bests, and Top score needs the account record", () => {
@@ -115,13 +116,16 @@ test("lowest wins: best means lowest", () => {
   const summary = results.playSummary(play, "lowest", [before, play])
   assert.deepEqual(summary.rows.map((row) => row.name), ["Ben", "Ann"])
   assert.deepEqual(badges(summary), { Ben: "top", Ann: null })
-  assert.equal(summary.group.players.find((player) => player.name === "Ben").best, 11)
+  assert.deepEqual(summary.rows.map((row) => row.best), [11, 12])
+  assert.deepEqual(summary.allTimeBest, { score: 11, names: ["Ben"], isNew: true, previous: { score: 12, names: ["Ann"] } })
 })
 
 test("ties: equalling an earlier best is not a new one; players tied for a new record share Top score", () => {
   const before = played("competitive", [["Ann", 40, true], ["Ben", 30]])
   const equal = played("competitive", [["Ann", 40, true], ["Ben", 25]])
-  assert.deepEqual(badges(results.playSummary(equal, "highest", [before, equal])), { Ann: null, Ben: null })
+  const matched = results.playSummary(equal, "highest", [before, equal])
+  assert.deepEqual(badges(matched), { Ann: null, Ben: null })
+  assert.deepEqual(matched.allTimeBest, { score: 40, names: ["Ann"], isNew: false, previous: null })
   // The server records an equal top score as a draw for both (SP-GAME-NIGHT-02).
   const record = played("competitive", [["Ann", 45, true, { outcome: "draw" }], ["Ben", 45, true, { outcome: "draw" }]])
   const summary = results.playSummary(record, "highest", [before, record])
@@ -135,6 +139,7 @@ test("co-operative plays get the group result and no score marks", () => {
   const summary = results.playSummary(play, "highest", [before, play])
   assert.equal(summary.headline, "The group lost")
   assert.deepEqual(badges(summary), { Ann: null, Ben: null })
+  assert.equal(summary.allTimeBest, null)
   assert.equal(summary.group.plays, 2)
   assert.equal(summary.group.players[0].wins, 1)
 })
@@ -144,7 +149,7 @@ test("plain scores against other kinds: a team play's scores never count for a c
   const play = played("competitive", [["Ann", 50, true], ["Ben", 40]])
   const summary = results.playSummary(play, "highest", [team, play])
   assert.deepEqual(badges(summary), { Ann: "top", Ben: "personal" })
-  assert.equal(summary.group.plays, 1)
+  assert.equal(summary.group, null)
   assert.equal(results.playSummary(team, "highest", [team]).headline, "Red won")
 })
 
@@ -153,7 +158,9 @@ test("plays without scores show the result and order but no marks or averages", 
   const summary = results.playSummary(play, "highest", [play])
   assert.deepEqual(summary.rows.map((row) => row.name), ["Ben", "Ann"])
   assert.deepEqual(badges(summary), { Ann: null, Ben: null })
-  assert.deepEqual(summary.group.players.map((player) => [player.wins, player.average, player.best]), [[1, null, null], [0, null, null]])
+  assert.equal(summary.allTimeBest, null)
+  const again = results.playSummary(play, "highest", [play, played("competitive", [["Ann", null], ["Ben", null, true]])])
+  assert.deepEqual(again.group.players.map((player) => [player.wins, player.average]), [[2, null], [0, null]])
 })
 
 test("group figures use only this exact group of names, matched without case or spacing", () => {
@@ -163,11 +170,14 @@ test("group figures use only this exact group of names, matched without case or 
   const summary = results.playSummary(play, "highest", [otherGroup, sameGroup, play])
   assert.equal(summary.group.plays, 2)
   assert.deepEqual(summary.group.players, [
-    { name: "Tom", wins: 2, average: 25, best: 30 },
-    { name: "Mum", wins: 0, average: 17.5, best: 25 },
+    { name: "Tom", wins: 2, average: 25 },
+    { name: "Mum", wins: 0, average: 17.5 },
   ])
   // Tom's 99 in the bigger group still holds the game's top score.
   assert.deepEqual(badges(summary), { Tom: null, Mum: "personal" })
+  assert.deepEqual(summary.allTimeBest, { score: 99, names: ["Tom"], isNew: false, previous: null })
+  // Each player's own best counts every group they played with.
+  assert.deepEqual(summary.rows.map((row) => [row.name, row.best]), [["Tom", 99], ["Mum", 25]])
 })
 
 test("a player renamed between plays starts fresh under the new name", () => {
@@ -175,7 +185,7 @@ test("a player renamed between plays starts fresh under the new name", () => {
   const play = played("competitive", [["Mum", 40, true], ["Tom", 35]])
   const summary = results.playSummary(play, "highest", [before, play])
   assert.deepEqual(badges(summary), { Mum: "personal", Tom: "personal" })
-  assert.equal(summary.group.plays, 1)
+  assert.equal(summary.group, null)
 })
 
 test("without the account's plays, the summary keeps places and scores but hides stats", () => {

@@ -757,6 +757,26 @@
 
 /* Start player pick (nothing here is saved with the play) */
 
+.start-player {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.start-player .secondary-button {
+  width: 100%;
+}
+
+.start-player .secondary-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.start-player-hint {
+  margin: 0;
+  color: var(--color-text-support);
+  font-size: var(--text-support);
+}
+
 .play-players-head .sheet-text-button {
   white-space: nowrap;
 }
