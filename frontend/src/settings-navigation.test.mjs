@@ -78,8 +78,18 @@ test("Free users see the Pro upsell row; Pro users see a plan row, not the upsel
   assert.match(pro, /href="\/settings\/pro"[^>]*>.*Your Pro plan.*Restore, manage/)
 })
 
+test("Leave a review opens the store the app came from", async () => {
+  const { reviewLinkFor } = await server.ssrLoadModule("/src/store-links.ts")
+  const apple = { url: "https://apps.apple.com/app/id6833957995?action=write-review", opensIn: "opens the App Store" }
+  const google = { url: "https://play.google.com/store/apps/details?id=com.plutonightlabs.shelfpick", opensIn: "opens Google Play" }
+  assert.deepEqual(reviewLinkFor("android", "Mozilla/5.0 (Linux; Android 16)"), google)
+  assert.deepEqual(reviewLinkFor("web", "Mozilla/5.0 (Linux; Android 16; Pixel 7)"), google)
+  assert.deepEqual(reviewLinkFor("ios", "Mozilla/5.0 (iPhone)"), apple)
+  assert.deepEqual(reviewLinkFor("web", "Mozilla/5.0 (Macintosh)"), apple)
+})
+
 test("External rows come from SOCIAL_LINKS and say they open outside the app", async () => {
-  const { SOCIAL_LINKS, REVIEW_URL, CONTACT_URL } = await server.ssrLoadModule("/src/app-links.ts")
+  const { SOCIAL_LINKS, CONTACT_URL } = await server.ssrLoadModule("/src/app-links.ts")
   assert.equal(SOCIAL_LINKS.website.url, "https://plutonightlabs.com")
   assert.equal(SOCIAL_LINKS.youtube.url, "https://www.youtube.com/@shelfpick")
   const markup = render(SettingsView, { user, purchases: null })
@@ -87,7 +97,6 @@ test("External rows come from SOCIAL_LINKS and say they open outside the app", a
     const escaped = link.url.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")
     assert.match(markup, new RegExp(`href="${escaped}" target="_blank" rel="noopener noreferrer" aria-label="[^"]+, ${link.label.replace(".", "\\.")} \\(opens outside ShelfPick\\)"`))
   }
-  assert.equal(REVIEW_URL, "https://apps.apple.com/app/id6833957995?action=write-review")
   assert.match(markup, /href="https:\/\/apps\.apple\.com\/app\/id6833957995\?action=write-review" target="_blank"[^>]*aria-label="Leave a review \(opens the App Store\)"/)
   assert.match(markup, new RegExp(`href="${CONTACT_URL}" target="_blank"[^>]*aria-label="Contact, Email us \\(opens your email app\\)"`))
   // Every new-window link in the root says where it goes.

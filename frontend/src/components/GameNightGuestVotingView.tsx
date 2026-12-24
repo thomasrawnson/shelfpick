@@ -13,7 +13,7 @@ import BrandLogo from "./ui/BrandLogo"
 import RetryNotice from "./ui/RetryNotice"
 import { clearCredential, getCredential, isNativeApp, saveCredential } from "../native-secure-storage"
 import { PHONE_VOTING_V1_AVAILABLE } from "../game-night-availability"
-import { APP_STORE_URL } from "../app-store"
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../store-links"
 import { lightImpact } from "../haptics"
 import { useVisibleInterval } from "../use-visible-interval"
 
@@ -30,14 +30,15 @@ function credentialKey(joinToken: string) {
 }
 
 
-// Plain link to the public listing. No data is collected and nothing is tracked.
+// Plain links to the public listings. No data is collected and nothing is tracked.
 // Hidden inside the native app, where the guest already has ShelfPick.
 function GetShelfPickLink() {
   if (isNativeApp) return null
   return (
     <p className="game-night-get-app">
-      <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Get ShelfPick</a>
-      <span> to run your own game night.</span>
+      <span>Run your own game night with ShelfPick:</span>
+      <a href={APP_STORE_URL} aria-label="Get ShelfPick on the App Store" target="_blank" rel="noopener noreferrer">App Store</a>
+      <a href={GOOGLE_PLAY_URL} aria-label="Get ShelfPick on Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
     </p>
   )
 }
