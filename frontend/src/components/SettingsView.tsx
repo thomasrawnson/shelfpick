@@ -3,7 +3,8 @@ import { Link, useLocation } from "react-router-dom"
 
 import type { AuthUser } from "../auth"
 import { Analytics } from "../analytics"
-import { APP_BUILD, APP_VERSION, CONTACT_URL, REVIEW_URL, SOCIAL_LINKS } from "../app-links"
+import { APP_BUILD, APP_VERSION, CONTACT_URL, SOCIAL_LINKS } from "../app-links"
+import { REVIEW_LINK } from "../store-links"
 import { getPlaces } from "../api/client"
 import { placesSummary } from "../places"
 import { lastBggSync, relativeSyncTime } from "../bgg-sync-time"
@@ -210,7 +211,7 @@ function SettingsView({ user, purchases: injected }: Props) {
         id: "tips", label: "Tip jar", icon: "heart", onClick: () => openSheet("tips"),
         value: tips > 0 ? `${tips} ${tips === 1 ? "tip" : "tips"}` : undefined,
       })}
-      {externalRow({ id: "review", label: "Leave a review", icon: "star", href: REVIEW_URL, opensIn: "opens the App Store" })}
+      {externalRow({ id: "review", label: "Leave a review", icon: "star", href: REVIEW_LINK.url, opensIn: REVIEW_LINK.opensIn })}
     </SettingsGroup>
 
     <SettingsGroup title="Help and feedback">

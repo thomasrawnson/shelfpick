@@ -29,8 +29,9 @@ test("guest link opens the live voting page and no longer claims voting is unava
   delete globalThis.localStorage
 })
 
-test("the Get ShelfPick link is a plain App Store URL with no tracking", async () => {
-  const { APP_STORE_URL } = await server.ssrLoadModule("/src/app-store.ts")
+test("the store links are plain listing URLs with no tracking", async () => {
+  const { APP_STORE_URL, GOOGLE_PLAY_URL } = await server.ssrLoadModule("/src/store-links.ts")
+  assert.equal(GOOGLE_PLAY_URL, "https://play.google.com/store/apps/details?id=com.plutonightlabs.shelfpick")
   const url = new URL(APP_STORE_URL)
   assert.equal(url.origin, "https://apps.apple.com")
   assert.match(url.pathname, /^\/app\/id\d+$/)
