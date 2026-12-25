@@ -1,7 +1,7 @@
 .app-content { padding-top: calc(4px + env(safe-area-inset-top)); }
 
 .tab-screen { padding-top: 4px; }
-.tab-screen > header { min-height: 56px; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.tab-screen > header { min-height: 56px; margin-bottom: var(--space-2); display: flex; flex-direction: column; justify-content: center; text-align: left; }
 .tab-screen > header h1 { margin: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -0.015em; }
 .tab-screen > .tab-action-header {
   flex-flow: row wrap;
@@ -114,16 +114,10 @@
   display: grid; place-items: center;
 }
 .collection-detail.has-cover-accent .collection-detail-image img { width: auto; height: 100%; max-width: 100%; background: transparent; object-fit: contain; }
-.has-cover-accent .eyebrow, .has-cover-accent .picker-result-mode { color: var(--cover-accent-text); }
-.picker-result-card.has-cover-accent .picker-cover-wrap {
-  background: color-mix(in srgb, var(--cover-accent) 22%, var(--color-surface-raised));
-  border-radius: 22px; box-shadow: 0 18px 38px color-mix(in srgb, var(--cover-accent) 28%, transparent);
-}
-.picker-result-card.has-cover-accent .picker-result-score strong { color: var(--cover-accent-text); }
+.has-cover-accent .eyebrow { color: var(--cover-accent-text); }
 
 /* Pick reveal. */
 @media (prefers-reduced-motion: no-preference) {
-  .picker-result-card .picker-cover-wrap { animation: pick-reveal 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   @keyframes pick-reveal { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
 }
 

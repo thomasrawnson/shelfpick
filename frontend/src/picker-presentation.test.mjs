@@ -59,7 +59,7 @@ test("Picker result explains the fit outside the artwork, with the scale in More
 
   assert.match(
     markup,
-    /picker-cover-wrap[\s\S]*Cover art<\/div><\/div><div class="picker-result-status">/,
+    /picker-cover-wrap[\s\S]*Cover art<\/span><\/span><span class="picker-result-copy">/,
   )
   assert.match(markup, /<span class="picker-result-score">Great fit<\/span>/)
   assert.match(markup, /Great fit: 87 of 100\./)

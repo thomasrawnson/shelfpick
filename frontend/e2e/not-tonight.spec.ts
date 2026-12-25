@@ -18,7 +18,7 @@ const counter = (page: Page) => page.locator(".picker-result-counter")
 async function shot(page: Page, name: string, width: number) {
   await page.setViewportSize({ width, height: width === 375 ? 667 : 844 })
   await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)))
-  await page.locator(".picker-not-tonight, .picker-all-skipped").first().scrollIntoViewIfNeeded()
+  await page.locator(".picker-result-actions, .picker-all-skipped").first().scrollIntoViewIfNeeded()
   await page.screenshot({ path: `${SHOTS}/${name}-${width}.png` })
 }
 

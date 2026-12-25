@@ -25,5 +25,6 @@
 @import "./styles/controls.css";
 @import "./styles/shelf.css";
 @import "./styles/detail.css";
+@import "./styles/pick.css";
 @import "./styles/tonight.css";
 @import "./styles/offline.css";

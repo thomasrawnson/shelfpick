@@ -101,11 +101,6 @@
 
 /* Reveal */
 
-.reveal-screen {
-  justify-content: center;
-  align-items: center;
-}
-
 .game-card {
   position: relative;
 
@@ -461,22 +456,6 @@
   color: var(--color-brand-primary);
 }
 
-.picker-result-mode {
-  margin: 0 0 10px;
-  color: var(--color-accent-text);
-  font-size: var(--text-support);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.picker-exhausted {
-  margin: 10px 0 0;
-  color: var(--text-muted);
-  font-size: var(--text-support);
-  text-align: center;
-}
-
 /* Trustworthy no-match state */
 
 .picker-no-match-screen {
@@ -578,32 +557,10 @@
 
 /* Picker result actions */
 
-.picker-result-actions {
-  width: 100%;
-
-  margin-top: 18px;
-}
-
-.picker-result-actions .log-play-button {
-  width: 100%;
-  margin-top: 0;
-}
-
 .share-pick-button {
   width: 100%;
 
   margin-top: 10px;
-}
-
-.share-message {
-  margin: 9px 0 0;
-
-  color: var(--color-accent-text);
-
-  font-size: var(--text-support);
-  font-weight: 600;
-
-  text-align: center;
 }
 
 /* Dedicated Picker play entry */
@@ -1255,99 +1212,17 @@
    SHELFPICK RESULT
 ========================================= */
 
-.picker-result-stage {
-  width: 100%;
-
-  display: flex;
-  justify-content: center;
-
-  padding: 16px 14px 28px;
-}
-
 /* Main result card */
 
-.picker-result-card {
-  width: min(100%, 390px);
-
-  margin: 0 auto;
-
-  padding: 21px 18px 18px;
-
-  border: 1px solid var(--color-border);
-
-  border-radius: 28px;
-
-  background: linear-gradient(180deg, var(--color-surface-raised) 0%, var(--color-surface-raised) 100%);
-
-  box-shadow: var(--shadow-card);
-
-  overflow: visible;
-}
-
 /* Remove old screen layout constraints */
-
-.reveal-screen {
-  min-height: auto;
-}
 
 /* =========================================
    BEST MATCH LABEL
 ========================================= */
 
-.picker-result-mode {
-  margin: 0 0 15px;
-
-  text-align: center;
-
-  color: var(--shelfpick-green);
-
-  font-size: var(--text-support);
-  font-weight: 500;
-
-  letter-spacing: 0.02em;
-}
-
 /* =========================================
    COVER ART
 ========================================= */
-
-.picker-cover-wrap {
-  position: relative;
-
-  width: min(100%, 190px, 22dvh);
-
-  margin: 0 auto;
-}
-
-.picker-cover-image,
-.picker-cover-placeholder {
-  display: block;
-
-  width: 100%;
-
-  aspect-ratio: 0.78;
-
-  border-radius: 16px;
-
-  object-fit: cover;
-
-  background: var(--color-surface-raised);
-
-  box-shadow: 8px 9px 0 var(--color-shadow),
-    0 18px 32px var(--color-shadow);
-}
-
-.picker-cover-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: var(--color-brand-primary);
-
-  font-family: var(--font-display);
-
-  font-size: 19px;
-}
 
 /* =========================================
    MATCH SCORE
@@ -1384,44 +1259,6 @@
    GAME NAME + METADATA
 ========================================= */
 
-.picker-result-copy {
-  margin-top: 24px;
-
-  text-align: center;
-}
-
-.picker-result-title {
-  margin: 0;
-
-  color: var(--shelfpick-text);
-
-  font-family: var(--font-display);
-
-  font-size: clamp(23px, 6vw, 29px);
-
-  line-height: 1.08;
-
-  font-weight: 700;
-
-  letter-spacing: -0.025em;
-}
-
-.picker-result-meta {
-  margin-top: 8px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-
-  gap: 5px;
-
-  color: var(--shelfpick-green-soft);
-
-  font-size: var(--text-meta);
-  line-height: 1.45;
-}
-
 .picker-meta-dot {
   opacity: 0.6;
 }
@@ -1429,37 +1266,6 @@
 /* =========================================
    REASON CHIPS
 ========================================= */
-
-.picker-reason-chips {
-  margin-top: 17px;
-
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-
-  gap: 7px;
-}
-
-.picker-reason-chip {
-  display: inline-flex;
-
-  align-items: center;
-
-  padding: 7px 10px;
-
-  border: 1px solid var(--color-border);
-
-  border-radius: 9px;
-
-  background: var(--color-surface);
-
-  color: var(--color-text-primary);
-
-  font-size: var(--text-support);
-  font-weight: 600;
-
-  line-height: 1.1;
-}
 
 /* =========================================
    AI EXPLANATION
@@ -1507,38 +1313,12 @@
    LOG PLAY — PRIMARY CTA
 ========================================= */
 
-.picker-primary-action {
-  margin-top: 20px;
-}
-
 /*
  PlayLogForm already exists in the app.
 
  These selectors deliberately target the
  controls only while inside the result.
 */
-
-.picker-primary-action .primary-button {
-  width: 100%;
-
-  min-height: 44px;
-
-  border: 0;
-
-  border-radius: 11px;
-
-  background: var(--color-brand-primary);
-
-  color: var(--color-text-inverse);
-
-  font-weight: 750;
-
-  box-shadow: 0 7px 18px var(--color-shadow);
-}
-
-.picker-primary-action .primary-button:hover {
-  background: var(--color-brand-primary-hover);
-}
 
 /* =========================================
    VIEW + SHARE
@@ -1584,35 +1364,9 @@
    SHARE RESULT
 ========================================= */
 
-.share-message {
-  margin: 10px 0 0;
-
-  text-align: center;
-
-  color: var(--shelfpick-green-soft);
-
-  font-size: var(--text-support);
-}
-
 /* =========================================
    RESULT FOOTER
 ========================================= */
-
-.picker-result-footer {
-  margin-top: 17px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 12px;
-}
-
-.picker-result-count {
-  color: var(--shelfpick-green);
-
-  font-size: var(--text-meta);
-}
 
 .picker-try-another {
   padding: 5px;
@@ -1643,62 +1397,15 @@
    END OF MATCHES
 ========================================= */
 
-.picker-exhausted {
-  margin: 12px 0 0;
-
-  text-align: center;
-
-  color: var(--color-text-support);
-
-  font-size: var(--text-support);
-
-  line-height: 1.4;
-}
-
 /* =========================================
    START OVER
 ========================================= */
-
-.picker-start-over {
-  display: block;
-
-  margin: 12px auto 0;
-
-  padding: 6px 8px;
-
-  border: 0;
-
-  background: transparent;
-
-  color: var(--color-text-support);
-
-  font-size: var(--text-support);
-
-  cursor: pointer;
-}
-
-.picker-start-over:hover {
-  color: var(--color-text-support);
-}
 
 /* =========================================
    MOBILE
 ========================================= */
 
 @media (max-width: 420px) {
-  .picker-result-stage {
-    padding: 10px 10px 24px;
-  }
-
-  .picker-result-card {
-    padding: 18px 15px 17px;
-
-    border-radius: 24px;
-  }
-
-  .picker-cover-wrap {
-    width: min(100%, 180px, 22dvh);
-  }
 
   .picker-match-score {
     width: 48px;
@@ -1714,21 +1421,6 @@
    WIDER SCREENS
 ========================================= */
 
-@media (min-width: 760px) {
-  .picker-result-stage {
-    padding-top: 27px;
-  }
-
-  .picker-result-card {
-    width: 410px;
-
-    padding: 25px 21px 20px;
-  }
-
-  .picker-cover-wrap {
-    width: 220px;
-  }
-}
 
 /* Player step: use the reclaimed space for a quick complexity choice. */
 
@@ -1845,16 +1537,6 @@
 /* =========================================================
    Reveal polish: match badge, headline, roll and swipe
    ========================================================= */
-
-.picker-result-mode {
-  margin-bottom: 14px;
-  color: var(--sp-text);
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0;
-  text-transform: none;
-}
 
 .picker-match-score {
   flex-direction: column;
@@ -1978,61 +1660,9 @@
   }
 }
 
-.picker-result-stage {
-  flex-direction: column;
-  align-items: center;
-}
-
 /* =========================================================
    Reveal pass v3: share icon + stronger header + tighter badge
    ========================================================= */
-
-.picker-result-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.picker-result-topbar .picker-result-mode {
-  margin: 0;
-  font-size: 22px;
-  line-height: 1;
-}
-
-.picker-share-icon-button {
-  width: 38px;
-  height: 38px;
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  color: var(--sp-text);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    transform 120ms ease,
-    background 140ms ease,
-    border-color 140ms ease;
-}
-
-.picker-share-icon-button:hover {
-  background: var(--color-surface-raised);
-  border-color: var(--color-border);
-}
-
-.picker-share-icon-button:active {
-  transform: translateY(1px);
-}
-
-.picker-share-icon-button svg {
-  width: 16px;
-  height: 16px;
-}
 
 .picker-match-score {
   gap: 0 !important;
@@ -2051,69 +1681,11 @@
   text-transform: uppercase;
 }
 
-.picker-result-footer {
-  align-items: center;
-}
-
-.picker-result-links {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-@media (max-width: 420px) {
-  .picker-result-topbar .picker-result-mode {
-    font-size: 20px;
-  }
-}
-
 /* =========================================================
    Reveal hierarchy + accessibility pass
    ========================================================= */
 
-.picker-result-card {
-  position: relative;
-  padding-top: 24px;
-}
-
-.picker-result-mode {
-  margin: 0 0 18px;
-  color: var(--sp-text);
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.05;
-  text-align: center;
-}
-
 /* Share belongs to the screen edge, not beside the result heading. */
-.picker-share-icon-button {
-  position: absolute;
-  top: -50px;
-  right: 0;
-  width: 40px;
-  height: 40px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  color: var(--sp-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 6px 18px var(--color-shadow);
-}
-
-.picker-share-icon-button svg {
-  width: 17px;
-  height: 17px;
-}
-
-.picker-cover-wrap {
-  overflow: visible;
-}
 
 /* Anchor the score beside the cover rather than on top of the art. */
 .picker-match-score {
@@ -2147,58 +1719,8 @@
 }
 
 /* Secondary copy must remain readable on the dark result surface. */
-.picker-primary-reason,
-.picker-result-footer,
-.picker-result-count,
-.picker-start-over,
-.share-message,
-.picker-exhausted {
-  color: var(--sp-secondary) !important;
-}
-
-.picker-primary-reason {
-  margin-top: 17px;
-}
-
-.picker-reason-details {
-  margin-top: 10px !important;
-  padding-top: 8px !important;
-}
-
-.picker-reason-details > summary {
-  color: var(--sp-green) !important;
-  font-weight: 700;
-}
-
-.picker-primary-action {
-  margin-top: 24px;
-}
-
-.picker-result-footer {
-  margin-top: 21px;
-}
 
 /* One clear primary, one outlined secondary, then tertiary text. */
-.picker-result-links .try-another-link {
-  min-height: var(--target-min);
-  padding: 8px 13px;
-  color: var(--sp-text);
-  background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: 9px;
-  font-weight: 800;
-}
-
-.picker-result-links .try-another-link:hover:not(:disabled) {
-  background: var(--color-surface-raised);
-  border-color: var(--color-border);
-  text-decoration: none;
-}
-
-.picker-start-over {
-  margin-top: 15px;
-  font-weight: 650;
-}
 
 /* Swipe remains supported as a gesture but is no longer advertised. */
 .picker-swipe-hint {
@@ -2206,14 +1728,6 @@
 }
 
 @media (max-width: 420px) {
-  .picker-result-mode {
-    font-size: 22px;
-  }
-
-  .picker-share-icon-button {
-    top: -46px;
-    right: 2px;
-  }
 
   .picker-match-score {
     right: -24px;
@@ -2236,101 +1750,7 @@
     filter 170ms ease;
 }
 
-.picker-result-card {
-  padding-bottom: 26px;
-}
-
-.picker-result-mode {
-  margin: 0 0 22px;
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1;
-}
-
 /* Align reveal top actions with the screen edges. */
-.picker-share-icon-button {
-  top: -52px;
-  right: 0;
-  width: 42px;
-  height: 42px;
-  background: var(--color-surface);
-}
-
-.picker-share-icon-button:hover {
-  background: var(--color-surface);
-}
-
-.picker-share-icon-button svg {
-  width: 17px;
-  height: 17px;
-}
-
-.picker-result-meta,
-.picker-result-counter,
-.picker-primary-reason,
-.picker-start-over,
-.share-message,
-.picker-exhausted,
-.picker-reason-details > summary {
-  color: var(--color-text-primary) !important;
-}
-
-.picker-result-meta {
-  margin-top: 9px;
-}
-
-.picker-result-counter {
-  margin: 14px 0 0;
-  color: var(--color-text-support) !important;
-  font-size: var(--text-meta);
-  font-weight: 700;
-  text-align: center;
-}
-
-.picker-primary-reason {
-  margin-top: 18px;
-}
-
-.picker-reason-details {
-  margin-top: 8px !important;
-  padding-top: 8px !important;
-}
-
-.picker-reason-details > summary {
-  font-weight: 750;
-}
-
-.picker-primary-action {
-  margin-top: 18px;
-}
-
-.picker-result-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 14px;
-}
-
-.picker-result-footer .try-another-link {
-  min-width: 136px;
-}
-
-.picker-start-over {
-  display: block;
-  margin: 14px auto 0;
-  color: var(--color-text-support) !important;
-}
-
-@media (max-width: 420px) {
-  .picker-result-mode {
-    font-size: 26px;
-  }
-
-  .picker-share-icon-button {
-    top: -50px;
-    width: 40px;
-    height: 40px;
-  }
-}
 
 /* =========================================================
    Reveal polish v6: balanced actions and aligned top controls
@@ -2342,15 +1762,6 @@
 }
 
 /* Position the share button above the result. */
-.picker-share-icon-button {
-  top: -52px;
-  right: 0;
-  width: 40px;
-  height: 40px;
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  box-shadow: 0 6px 18px var(--color-shadow);
-}
 
 /* Pull the score badge in from the right edge while keeping it proud of the art. */
 .picker-match-score {
@@ -2358,79 +1769,10 @@
 }
 
 /* Give the page indicator its own rhythm between metadata and explanation. */
-.picker-result-counter {
-  margin: 17px 0 14px;
-  color: var(--color-text-primary) !important;
-}
-
-.picker-primary-reason {
-  margin-top: 14px;
-}
-
-.picker-reason-details {
-  margin-top: 9px !important;
-  padding-top: 7px !important;
-}
 
 /* Primary and secondary actions now form a consistent vertical pair. */
-.picker-primary-action,
-.picker-result-footer {
-  display: flex;
-  justify-content: center;
-}
-
-.picker-primary-action {
-  margin-top: 17px;
-}
-
-.picker-result-footer {
-  margin-top: 11px;
-}
-
-.picker-primary-action .primary-button,
-.picker-result-footer .try-another-link {
-  width: 142px;
-  min-width: 142px;
-  min-height: 44px;
-  box-sizing: border-box;
-  border-radius: 12px;
-  font: inherit;
-  font-size: var(--text-support);
-  font-weight: 800;
-}
-
-.picker-primary-action .primary-button {
-  border: 1px solid transparent;
-}
-
-.picker-result-footer .try-another-link {
-  padding: 9px 13px;
-  color: var(--sp-text);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  cursor: pointer;
-}
-
-.picker-result-footer .try-another-link:hover:not(:disabled) {
-  color: var(--sp-text);
-  background: var(--color-surface-raised);
-  border-color: var(--color-border);
-}
-
-.picker-result-footer .try-another-link:disabled {
-  opacity: 0.48;
-  cursor: default;
-}
-
-.picker-start-over {
-  margin-top: 15px;
-}
 
 @media (max-width: 420px) {
-  .picker-share-icon-button {
-    top: -50px;
-    right: 0;
-  }
 
   .picker-match-score {
     right: -10px;
@@ -2441,47 +1783,9 @@
    Reveal polish v7: stronger reveal title and cleaner flow
    ========================================================= */
 
-.picker-result-mode {
-  margin: 0 0 18px;
-  color: var(--sp-text);
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-}
-
 /* The progress counter belongs to the artwork, not the action area. */
-.picker-hero-link .picker-result-counter {
-  margin: 14px 0 0;
-  color: var(--color-text-primary) !important;
-  font-size: var(--text-meta);
-  font-weight: 750;
-  text-align: center;
-}
-
-.picker-result-copy {
-  margin-top: 11px;
-}
-
-.picker-result-meta {
-  color: var(--color-text-primary) !important;
-}
 
 /* Explanation sits with the metadata it explains. */
-.picker-reason-details {
-  margin-top: 13px !important;
-  padding-top: 0 !important;
-}
-
-.picker-reason-details > summary {
-  color: var(--color-text-primary) !important;
-  font-weight: 800;
-}
-
-.picker-primary-action {
-  margin-top: 17px;
-}
 
 /* Keep the badge safely inside the card while still proud of the artwork. */
 .picker-match-score {
@@ -2489,14 +1793,8 @@
 }
 
 /* Slightly quieter tertiary reset action. */
-.picker-start-over {
-  color: var(--color-text-support) !important;
-}
 
 @media (max-width: 420px) {
-  .picker-result-mode {
-    font-size: 23px;
-  }
 
   .picker-match-score {
     right: -6px;
@@ -2507,64 +1805,9 @@
    Reveal polish v8: final spacing and action hierarchy
    ========================================================= */
 
-.picker-result-card {
-  padding-bottom: 14px;
-}
-
-.picker-result-mode {
-  margin: 0 0 20px;
-  font-size: 24px;
-  font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-}
-
 /* Keep the progress indicator visually attached to the artwork. */
-.picker-hero-link .picker-result-counter {
-  margin: 16px 0 0;
-  color: var(--color-text-support) !important;
-  font-size: var(--text-meta);
-  font-weight: 700;
-}
-
-.picker-result-copy {
-  margin-top: 13px;
-}
-
-.picker-result-meta {
-  color: var(--color-text-primary) !important;
-}
 
 /* Explanation belongs directly with the game metadata. */
-.picker-reason-details {
-  margin-top: 10px !important;
-  padding-top: 0 !important;
-}
-
-.picker-reason-details > summary {
-  color: var(--color-text-primary) !important;
-  font-weight: 850;
-}
-
-.picker-primary-action {
-  margin-top: 15px;
-}
-
-.picker-result-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 11px;
-}
-
-.picker-result-footer .try-another-link {
-  width: 142px;
-  min-width: 142px;
-}
-
-.picker-start-over {
-  margin-top: 12px;
-  color: var(--color-text-support) !important;
-}
 
 /* Pull the score badge a little further inside the artwork edge. */
 .picker-match-score {
@@ -2572,9 +1815,6 @@
 }
 
 @media (max-width: 420px) {
-  .picker-result-mode {
-    font-size: 24px;
-  }
 
   .picker-match-score {
     right: 0;
@@ -2583,214 +1823,12 @@
 
 /* Reveal share-in-card fix:
    keep Share inside the result card so it cannot overlap Settings. */
-.picker-result-heading-row {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 20px;
-}
-
-.picker-result-heading-row .picker-result-mode {
-  grid-column: 2;
-  margin: 0;
-}
 
 /* Share sits on the left so it never meets the avatar in the top-right corner. */
-.picker-result-heading-row .picker-share-icon-button {
-  position: static;
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: start;
-  transform: none;
-}
-
-.picker-result-heading-row .picker-share-icon-button:active {
-  transform: translateY(1px);
-}
 
 /* =========================================================
    UI-2A: Picker result hierarchy
    ========================================================= */
-
-.picker-result-card {
-  padding: 24px 20px 20px;
-  border-radius: 24px;
-}
-
-.picker-result-heading-row {
-  margin-bottom: 18px;
-}
-
-.picker-result-mode {
-  font-size: 22px;
-  letter-spacing: -0.015em;
-}
-
-.picker-cover-image,
-.picker-cover-placeholder {
-  border-radius: 14px;
-  box-shadow:
-    6px 8px 0 var(--color-shadow),
-    0 16px 28px var(--color-shadow);
-}
-
-.picker-result-status {
-  width: min(100%, 300px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 16px auto 0;
-}
-
-.picker-result-score {
-  position: static;
-  width: auto;
-  height: auto;
-  display: inline-flex;
-  grid-template-rows: none;
-  align-items: baseline;
-  gap: 4px !important;
-  padding: 6px 10px;
-  color: var(--color-brand-primary);
-  background: var(--color-brand-primary-soft);
-  border: 0;
-  border-radius: 999px;
-  font-size: var(--text-meta);
-  font-weight: 800;
-  box-shadow: none;
-}
-
-.picker-result-score strong {
-  font-size: var(--text-support);
-  line-height: 1;
-}
-
-.picker-result-score span {
-  font-size: var(--text-meta);
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.picker-hero-link .picker-result-counter {
-  margin: 0;
-  color: var(--color-text-support) !important;
-  font-size: var(--text-meta);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.picker-result-copy {
-  margin-top: 16px;
-}
-
-.picker-result-title {
-  max-width: 18ch;
-  margin-inline: auto;
-  font-size: clamp(25px, 6vw, 31px);
-  line-height: 1.08;
-  text-wrap: balance;
-}
-
-.picker-view-game {
-  display: inline-block;
-  margin-top: 7px;
-  color: var(--color-brand-primary);
-  font-size: var(--text-meta);
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.picker-hero-link:hover .picker-view-game {
-}
-
-.picker-fit-summary {
-  width: min(100%, 300px);
-  margin: 18px auto 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-border);
-  text-align: center;
-}
-
-.picker-fit-label {
-  margin: 0 0 5px;
-  color: var(--color-brand-primary);
-  font-size: var(--text-meta);
-  font-weight: 800;
-}
-
-.picker-primary-reason {
-  margin: 0;
-  color: var(--color-text-primary) !important;
-  font-size: var(--text-support);
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-.picker-result-meta {
-  width: fit-content;
-  max-width: 100%;
-  margin: 12px auto 0;
-  padding: 8px 11px;
-  color: var(--color-text-support) !important;
-  background: var(--color-surface);
-  border-radius: 10px;
-  font-size: var(--text-meta);
-}
-
-.picker-reason-details {
-  width: min(100%, 300px);
-  margin: 12px auto 0 !important;
-}
-
-.picker-primary-action {
-  margin-top: 22px;
-}
-
-.picker-primary-action .primary-button,
-.picker-result-footer .try-another-link {
-  width: min(100%, 250px);
-  min-width: 0;
-  min-height: var(--target-min);
-}
-
-.picker-result-footer {
-  margin-top: 10px;
-}
-
-.picker-result-footer .try-another-link {
-  color: var(--color-brand-primary);
-  background: transparent;
-  border-color: var(--color-brand-primary);
-}
-
-.picker-result-footer .try-another-link:hover:not(:disabled) {
-  color: var(--color-brand-primary);
-  background: var(--color-brand-primary-soft);
-  border-color: var(--color-brand-primary);
-}
-
-.picker-start-over {
-  margin-top: 14px;
-}
-
-@media (max-width: 420px) {
-  .picker-result-card {
-    padding-inline: 18px;
-  }
-
-  .picker-result-mode {
-    font-size: 21px;
-  }
-
-  .picker-result-score {
-    width: auto;
-    height: auto;
-  }
-}
 
 .picker-add-player,
 .picker-add-player-button {
@@ -2850,54 +1888,4 @@
   stroke-linejoin: round;
 }
 
-.picker-fit-scale {
-  margin: 10px 0 0;
-  color: var(--color-text-support);
-  font-size: var(--text-meta);
-  line-height: 1.4;
-}
-
 /* Not tonight (SP-GAME-NIGHT-02): a quiet skip under Try another, and the line to bring skipped games back. */
-.picker-not-tonight {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 6px;
-}
-
-.picker-not-tonight-button,
-.picker-bring-back {
-  min-height: var(--target-min);
-  padding: 0 12px;
-  color: var(--color-brand-primary);
-  background: transparent;
-  border: 0;
-  font: inherit;
-  font-size: var(--text-support);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.picker-skipped-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 4px;
-  margin: 0;
-  color: var(--color-text-support);
-  font-size: var(--text-support);
-  line-height: 1.4;
-  text-align: center;
-}
-
-.picker-skipped-line:empty {
-  display: none;
-}
-
-.picker-not-tonight-button:focus-visible,
-.picker-bring-back:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
-  outline-offset: 2px;
-  border-radius: 8px;
-}

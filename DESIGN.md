@@ -649,3 +649,15 @@ fills, shadows, nested outlines and gold stay out.
   version on each device, never to someone who has just finished onboarding.
   Its text lives in `frontend/src/whats-new.ts`; a unit test fails when
   `APP_VERSION` has no notes, so each version bump needs an entry.
+
+## Screen review: 25 December 2026
+
+- Tonight's pick sits on the page background: cover beside the title, a ruled
+  row of facts, then Log a play with Try another and Not tonight side by side.
+  All of it fits one phone screen. It no longer says "Best at N", which only
+  repeated the chosen player count.
+- A player's figures use the ruled box. With no plays, the figures are hidden.
+- Shelf keeps one title and one tab position across Owned, Want to Play and
+  Ranking.
+- Settings pages use one ruled box on the page background, and their back link
+  has the same arrow as every other screen.

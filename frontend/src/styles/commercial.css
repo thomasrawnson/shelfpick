@@ -95,64 +95,8 @@ h1 {
 }
 
 /* Picker result */
-.picker-result-stage {
-  display: flex;
-  justify-content: center;
-  padding: 16px 0 22px;
-}
-
-.picker-result-card {
-  width: 100%;
-  max-width: 360px;
-  min-height: 0;
-  padding: 22px 18px 18px;
-  background: var(--sp-panel);
-  border: 0;
-  border-radius: 24px;
-  box-shadow: var(--shadow-card);
-}
-
-.picker-result-mode {
-  margin: 0 0 14px;
-  color: var(--sp-green);
-  font-size: var(--text-support);
-  text-align: center;
-}
-
-.picker-hero-link {
-  width: 100%;
-  padding: 0;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
 
 /* A smaller cover keeps the title, details and Log a play on one screen. */
-.picker-cover-wrap {
-  position: relative;
-  width: min(100%, 168px, 22dvh);
-  margin: 0 auto;
-}
-
-.picker-cover-image,
-.picker-cover-placeholder {
-  width: 100%;
-  aspect-ratio: 0.78;
-  display: block;
-  object-fit: cover;
-  border-radius: 14px;
-  background: var(--color-surface-raised);
-  box-shadow: 7px 8px 0 var(--color-shadow);
-}
-
-.picker-cover-placeholder {
-  display: grid;
-  place-items: center;
-  color: var(--color-brand-primary);
-  font-family: var(--font-display);
-  font-size: 18px;
-}
 
 .picker-match-score {
   position: absolute;
@@ -168,86 +112,6 @@ h1 {
   border-radius: 50%;
   font-size: var(--text-meta);
   font-weight: 800;
-}
-
-.picker-result-copy {
-  margin-top: 23px;
-  text-align: center;
-}
-
-.picker-result-title {
-  margin: 0;
-  color: var(--sp-text);
-  font-size: 25px;
-}
-
-.picker-result-meta {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 7px;
-  color: var(--sp-green);
-  font-size: var(--text-meta);
-}
-
-.picker-primary-action {
-  margin-top: 19px;
-}
-
-.picker-primary-action .primary-button {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 0;
-}
-
-.picker-result-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 15px;
-  color: var(--sp-muted);
-  font-size: var(--text-support);
-}
-
-.picker-result-links {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.picker-result-links button,
-.picker-start-over {
-  padding: 3px 0;
-  color: var(--sp-green);
-  background: transparent;
-  border: 0;
-  font-size: var(--text-support);
-  cursor: pointer;
-}
-
-.picker-result-links .try-another-link {
-  color: var(--color-accent-text);
-  font-weight: 700;
-}
-
-.picker-result-links button:disabled {
-  color: var(--sp-muted);
-  opacity: 0.5;
-}
-
-.share-message,
-.picker-exhausted {
-  margin: 9px 0 0;
-  color: var(--sp-muted);
-  font-size: var(--text-support);
-  text-align: center;
-}
-
-.picker-start-over {
-  margin: 10px auto 0;
-  color: var(--sp-muted);
 }
 
 /* Collection */
@@ -656,7 +520,6 @@ h1 {
 h1,
 h2,
 h3,
-.picker-result-title,
 .ranking-position,
 .player-stat strong {
   font-family: var(--font-display);
@@ -781,60 +644,9 @@ h3,
   white-space: nowrap;
 }
 
-.picker-reason-details {
-  color: var(--sp-green);
-  font-size: var(--text-support);
-}
-
-.picker-reason-details summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-.picker-reason-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.picker-reason-details summary::after {
-  content: " +";
-  color: var(--sp-muted);
-}
-
-.picker-reason-details[open] summary::after {
-  content: " −";
-}
-
 /* Picker result: score first, detailed reasoning only on demand. */
-.picker-reason-chips,
 .picker-ai-note {
   display: none !important;
-}
-
-.picker-reason-details {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--sp-line);
-  text-align: center;
-}
-
-.picker-reason-detail-body {
-  margin-top: 9px;
-  color: var(--sp-secondary);
-  text-align: left;
-  line-height: 1.45;
-}
-
-.picker-reason-detail-body p {
-  margin: 0 0 8px;
-}
-
-.picker-reason-detail-body ul {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.picker-reason-detail-body li {
-  margin: 4px 0;
 }
 
 /* Warmer selection surfaces across the app. */

@@ -97,13 +97,8 @@ function PlayerProfile({ playerId, profilePlayerId, onBack, onOpenGame }: Props)
         </div>
       </header>
 
-      <div className="insights-stat-grid player-profile-stats">
+      {stats.total_plays > 0 && <div className="player-profile-stats">
         <article className="stat-card"><strong>{stats.total_plays}</strong><span>Plays</span></article>
-        <article className="stat-card"><strong>{stats.unique_games}</strong><span>Games</span></article>
-        <article className="stat-card"><strong>{stats.wins}</strong><span>Wins</span></article>
-        <article className="stat-card"><strong>{stats.losses}</strong><span>Losses</span></article>
-        <article className="stat-card"><strong>{stats.draws}</strong><span>Draws</span></article>
-        <article className="stat-card"><strong>{stats.unknown_results}</strong><span>Outcome not recorded</span></article>
         <article className="stat-card">
           <strong>{winRateCopy(stats.win_rate)}</strong>
           <span>Win rate</span>
@@ -113,7 +108,12 @@ function PlayerProfile({ playerId, profilePlayerId, onBack, onOpenGame }: Props)
               : "No decided outcomes"}
           </small>
         </article>
-      </div>
+        <article className="stat-card"><strong>{stats.wins}</strong><span>Wins</span></article>
+        <article className="stat-card"><strong>{stats.losses}</strong><span>Losses</span></article>
+        <article className="stat-card"><strong>{stats.draws}</strong><span>Draws</span></article>
+        <article className="stat-card"><strong>{stats.unique_games}</strong><span>Games</span></article>
+        {stats.unknown_results > 0 && <article className="stat-card"><strong>{stats.unknown_results}</strong><span>Outcome not recorded</span></article>}
+      </div>}
 
       <article className="player-profile-section" aria-labelledby="player-games-title">
         <div className="player-profile-section-header">

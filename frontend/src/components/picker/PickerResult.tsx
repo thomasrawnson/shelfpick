@@ -1,8 +1,6 @@
 import {
   useEffect,
-  useRef,
   useState,
-  type TouchEvent,
 } from "react"
 
 import type {
@@ -11,7 +9,6 @@ import type {
 } from "../../api/client"
 
 import { lightImpact } from "../../haptics"
-import { useCoverAccent } from "../../use-cover-accent"
 import { formatPlayerCount } from "../../player-count"
 import { FIT_SCALE_NOTE, fitLabel } from "../../picker-fit"
 import Disclosure
@@ -102,9 +99,6 @@ function PickerResult({
   const [shareMessage, setShareMessage] =
     useState("")
 
-  const touchStartX =
-    useRef<number | null>(null)
-
   const game = match.game
 
   // Light tap each time a pick is revealed (first result and "try another").
@@ -113,8 +107,6 @@ function PickerResult({
   const coverUrl =
     game.image_url ?? game.thumbnail_url ?? null
 
-  const accentStyle = useCoverAccent(coverUrl, game.name)
-
   const playerText = formatPlayerCount(game.min_players, game.max_players)
 
   const timeText =
@@ -122,7 +114,9 @@ function PickerResult({
       ? game.min_play_time !== null
         && game.min_play_time === game.max_play_time
         ? `${game.max_play_time} min`
-        : `${game.min_play_time ?? "?"}–${game.max_play_time} min`
+        : game.min_play_time !== null
+          ? `${game.min_play_time}–${game.max_play_time} min`
+          : `${game.max_play_time} min`
       : null
 
   const weightText =
@@ -147,18 +141,11 @@ function PickerResult({
         : match.reasons[0] ?? null
     )
 
-  const bestAtText =
-    `Best at ${playerCount} player${
-      playerCount === 1 ? "" : "s"
-    }`
-
-  const contextualPlayerText =
-    game.min_players === playerCount
-    && game.max_players === playerCount
-      ? bestAtText
-      : playerText
-        ? `${playerText} · ${bestAtText}`
-        : bestAtText
+  const facts = [
+    playerText && { label: "Players", value: playerText.replace(/ players?$/, "") },
+    timeText && { label: "Time", value: timeText },
+    weightText && { label: "Weight", value: weightText },
+  ].filter((fact) => fact !== null && fact !== "")
 
   const additionalReasons = match.reasons
     .filter((reason) => reason !== primaryReason)
@@ -219,230 +206,71 @@ function PickerResult({
     }
   }
 
-  function handleTouchStart(
-    event: TouchEvent<HTMLElement>,
-  ) {
-    touchStartX.current =
-      event.changedTouches[0]?.clientX ?? null
-  }
-
-  function handleTouchEnd(
-    event: TouchEvent<HTMLElement>,
-  ) {
-    const startX = touchStartX.current
-    const endX =
-      event.changedTouches[0]?.clientX ?? null
-
-    touchStartX.current = null
-
-    if (
-      startX === null
-      || endX === null
-      || !hasMoreMatches
-    ) {
-      return
-    }
-
-    if (startX - endX > 70) {
-      onTryAnother()
-    }
-  }
-
 
   return (
-    <section
-      className="screen reveal-screen picker-result-card has-cover-accent"
-      style={accentStyle}
-      aria-labelledby="picker-result-title"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-    >
+    <section className="screen picker-result-card" aria-labelledby="picker-result-title">
       <div className="picker-result-heading-row">
-        <p className="picker-result-mode">
-          {modeLabel(mode)}
-        </p>
-
-        <button
-          type="button"
-          className="picker-share-icon-button"
-          onClick={sharePick}
-          aria-label={`Share ${game.name}`}
-          title="Share"
-        >
+        <p className="picker-result-mode">{modeLabel(mode)}</p>
+        <span className="picker-result-counter">Pick {matchIndex + 1} of {totalMatches}</span>
+        <button type="button" className="picker-share-icon-button" onClick={sharePick} aria-label={`Share ${game.name}`} title="Share">
           <ShareIcon />
         </button>
       </div>
 
-      <button
-        type="button"
-        className="picker-hero-link"
-        onClick={onViewGame}
-        aria-label={`View ${game.name}`}
-      >
-        <div className="picker-cover-wrap">
-          {coverUrl ? (
-            <img
-              className="picker-cover-image"
-              src={coverUrl}
-              alt=""
-            />
-          ) : (
-            <div
-              className="picker-cover-placeholder"
-              aria-hidden="true"
-            >
-              Cover art
-            </div>
-          )}
-        </div>
-
-        <div className="picker-result-status">
-          <span className="picker-result-score">
-            {fit}
-          </span>
-
-          <span className="picker-result-counter">
-            Pick {matchIndex + 1} of {totalMatches}
-          </span>
-        </div>
-
-        <div className="picker-result-copy">
-          <h2
-            id="picker-result-title"
-            className="picker-result-title"
-          >
-            {game.name}
-          </h2>
-
-          <span className="picker-view-game">
-            View game details
-          </span>
-        </div>
+      <button type="button" className="picker-hero-link" onClick={onViewGame} aria-label={`View ${game.name}`}>
+        <span className="picker-cover-wrap">
+          {coverUrl
+            ? <img className="picker-cover-image" src={coverUrl} alt="" />
+            : <span className="picker-cover-placeholder" aria-hidden="true">Cover art</span>}
+        </span>
+        <span className="picker-result-copy">
+          <span className="picker-result-score">{fit}</span>
+          <h2 id="picker-result-title" className="picker-result-title">{game.name}</h2>
+          <span className="picker-view-game">View game details</span>
+        </span>
       </button>
 
-      {primaryReason && (
-        <div className="picker-fit-summary">
-          <p className="picker-fit-label">
-            Why it fits
-          </p>
-          <p className="picker-primary-reason">
-            {primaryReason}
-          </p>
-        </div>
+      {facts.length > 0 && (
+        <dl className="picker-result-facts" aria-label="Game facts">
+          {facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+        </dl>
       )}
 
-      <div
-        className="picker-result-meta"
-        aria-label="Game fit"
-      >
-        {contextualPlayerText && (
-          <span>{contextualPlayerText}</span>
-        )}
-        {contextualPlayerText && timeText && <span>·</span>}
-        {timeText && <span>{timeText}</span>}
-        {(contextualPlayerText || timeText) && weightText && (
-          <span>·</span>
-        )}
-        {weightText && <span>{weightText}</span>}
-      </div>
-
-      <Disclosure
-          label="More reasons"
-          className="picker-reason-details"
-        >
+      <div className="picker-fit-summary">
+        <p className="picker-fit-label">Why it fits</p>
+        {primaryReason && <p className="picker-primary-reason">{primaryReason}</p>}
+        <Disclosure label="More reasons" className="picker-reason-details">
           <div className="picker-reason-detail-body">
-            {additionalAiReason && (
-              <p>
-                {additionalAiReason}
-              </p>
-            )}
-
-            {additionalReasons.length > 0 && (
-              <ul>
-                {additionalReasons.map((reason) => (
-                  <li key={reason}>
-                    {reason}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <p className="picker-fit-scale">
-              {fit}: {score} of 100. {FIT_SCALE_NOTE}
-            </p>
+            {additionalAiReason && <p>{additionalAiReason}</p>}
+            {additionalReasons.length > 0 && <ul>{additionalReasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
+            <p className="picker-fit-scale">{fit}: {score} of 100. {FIT_SCALE_NOTE}</p>
           </div>
         </Disclosure>
-
-      <div className="picker-primary-action">
-        <button
-          type="button"
-          className="primary-button log-play-button"
-          onClick={onLogPlay}
-        >
-          Log a play
-        </button>
       </div>
 
-      {playSavedMessage && (
-        <p className="play-confirmation" role="status">
-          {playSavedMessage}
-        </p>
-      )}
-
-      <div className="picker-result-footer">
-        <button
-          type="button"
-          className="try-another-link"
-          onClick={onTryAnother}
-          disabled={!hasMoreMatches}
-        >
-          {hasMoreMatches
-            ? "Try another"
-            : "No more matches"}
+      <div className="picker-result-actions">
+        <button type="button" className="primary-button" onClick={onLogPlay}>Log a play</button>
+        <button type="button" className="secondary-button" onClick={onTryAnother} disabled={!hasMoreMatches}>
+          {hasMoreMatches ? "Try another" : "No more matches"}
         </button>
-      </div>
-
-      <div className="picker-not-tonight">
-        <button
-          type="button"
-          className="picker-not-tonight-button"
-          onClick={onNotTonight}
-          aria-label={`Not tonight: skip ${game.name} for tonight`}
-        >
+        <button type="button" className="secondary-button" onClick={onNotTonight} aria-label={`Not tonight: skip ${game.name} for tonight`}>
           Not tonight
         </button>
-        <p className="picker-skipped-line" role="status">
-          {skippedText && (
-            <>
-              <span>{skippedText}</span>
-              <button type="button" className="picker-bring-back" onClick={onBringBack}>
-                Bring back
-              </button>
-            </>
-          )}
-        </p>
       </div>
 
-      {shareMessage && (
-        <p className="share-message" role="status">
-          {shareMessage}
-        </p>
-      )}
+      {playSavedMessage && <p className="play-confirmation" role="status">{playSavedMessage}</p>}
+      <p className="picker-skipped-line" role="status">
+        {skippedText && (
+          <>
+            <span>{skippedText}</span>
+            <button type="button" className="picker-bring-back" onClick={onBringBack}>Bring back</button>
+          </>
+        )}
+      </p>
+      {shareMessage && <p className="share-message" role="status">{shareMessage}</p>}
+      {!hasMoreMatches && totalMatches > 1 && <p className="picker-exhausted">You've seen every matching game.</p>}
 
-      {!hasMoreMatches
-        && totalMatches > 1 && (
-        <p className="picker-exhausted">
-          You've seen every matching game.
-        </p>
-      )}
-
-      <button
-        type="button"
-        className="picker-start-over"
-        onClick={onStartOver}
-      >
-        Start over
-      </button>
+      <button type="button" className="picker-start-over" onClick={onStartOver}>Start over</button>
     </section>
   )
 }
