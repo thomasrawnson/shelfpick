@@ -11,6 +11,7 @@ import SetupView from "./SetupView"
 import BggAttribution from "./ui/BggAttribution"
 import { deleteAccount } from "../api/client"
 import { APP_VERSION, SOCIAL_LINKS } from "../app-links"
+import { RELEASES } from "../whats-new"
 import { LEGAL_DRAFTS_ENABLED } from "../legal-drafts"
 import { PRIVACY_POLICY_URL, TERMS_URL, SUPPORT_EMAIL_URL } from "../public-legal-links"
 import { deleteAccountAndClearSession } from "../account-deletion-session"
@@ -134,15 +135,12 @@ function SettingsSectionView({ section, user, onUserChange, onAccountDeleted, on
       <SetupView compact part="import" />
       <p className="settings-attribution">Your collection, plays and players are stored in your ShelfPick account, so they come back when you sign in on another device.</p>
     </>}
-    {section === "whats-new" && <div className="settings-info-panel">
-      <h2>Version {APP_VERSION}</h2>
+    {section === "whats-new" && RELEASES.map((release) => <div className="settings-info-panel" key={release.version}>
+      <h2>Version {release.version}</h2>
       <ul className="settings-whats-new">
-        <li>ShelfPick Pro, an optional upgrade (Yearly or Lifetime): deeper statistics, custom scoresheets, For You suggestions and the live game timer. Everything that was free stays free.</li>
-        <li>Stats has new Trends, records and head-to-head views.</li>
-        <li>Monthly and yearly recaps, with a cover collage you can share.</li>
-        <li>Tonight puts Find a game and Start a group vote front and centre.</li>
+        {release.items.map((item) => <li key={item}>{item}</li>)}
       </ul>
-    </div>}
+    </div>)}
     {section === "help" && <div className="settings-info-panel">
       <h2>Using ShelfPick</h2>
       <p>Use Tonight to find a game, Shelf to manage your games, Plays to log what you played, and Stats to look back.</p>

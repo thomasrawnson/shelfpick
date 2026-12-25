@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 428280,
+  "name": "Final Titan",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "last_standing",
+      "label": "Last player standing",
+      "help": "When everyone else's Titans are defeated, tick the one player who still has a Titan.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Final Titan rulebook (English)",
+    "edition_or_year": "Nerdlab Games, 2026",
+    "url": "https://nerdlab-games.com/wp-content/uploads/2026/02/Final-Titan-Rulebook-ENG-compressed.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Final Titan has no points: a player is out when all their Titans are defeated, and the last player left wins. A win counts as 1 and everyone else as 0. The rulebook leaves exactly one winner, so a tie should not happen. The solo and co-op modes are out of scope: log those as a plain solo or co-op play. BoardGameGeek lists 1 to 5 players."
+}

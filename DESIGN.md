@@ -631,3 +631,21 @@ denominator and uses an unavailable state when no outcome is determinable.
 - **Don't** let branding compete with cover artwork or recommendation content.
 - **Don't** communicate success, warning, danger or info through brand color alone.
 - **Don't** invent new radii, spacing increments or typography roles when an established token fits.
+
+## Ruled grids and What's new: 25 December 2026
+
+Owner request: the game page and the saved-play screen needed more structure.
+This replaces the SP-UI-09 rule against outlined groups for these parts only;
+fills, shadows, nested outlines and gold stay out.
+
+- Facts on the game page (history, rating and weight) sit in one ruled box, two
+  equal columns, one column at large text. Last played is one of the facts.
+- Each recent play is one ruled box: date, a row per player with fixed columns
+  for place, name, outcome and score, then the actions. At large text the
+  outcome moves under the name.
+- The saved-play result uses the same box with a place column. A play saved from
+  the timer screen shows this result until Done.
+- What's new is a ruled card under the Tonight title. It shows once per app
+  version on each device, never to someone who has just finished onboarding.
+  Its text lives in `frontend/src/whats-new.ts`; a unit test fails when
+  `APP_VERSION` has no notes, so each version bump needs an entry.

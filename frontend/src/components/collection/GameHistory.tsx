@@ -69,6 +69,8 @@ type EntryProps = {
 function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRematch, onDelete }: EntryProps) {
   const [open, setOpen] = useState(true);
   const bodyId = useId();
+  // Without any recorded places there is no place column.
+  const placed = play.participants.some((participant) => participant.rank != null);
   const date = formatDate(play.played_at);
   const facts = [
     `${play.player_count} ${play.player_count === 1 ? "player" : "players"}`,
@@ -114,13 +116,14 @@ function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRemat
         )}
 
         {play.participants.length > 0 && (
-          <ul className="play-participants">
+          <ul className={placed ? "play-participants" : "play-participants no-places"}>
             {winnersFirst(play.participants).map((participant) => {
               const winner = participant.outcome === "win" || participant.outcome === "draw";
               const label = outcomeLabel(participant.outcome);
               const playerId = savedPlayerId(participant);
               return (
                 <li className={winner ? "history-player winner" : "history-player"} key={participant.id}>
+                  {placed && <span className="history-player-place">{participant.rank != null && `#${participant.rank}`}</span>}
                   <span className="history-player-name">
                     {playerId === null
                       ? participant.name
@@ -130,11 +133,9 @@ function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRemat
                           {participant.name}
                         </Link>
                       )}
-                    {participant.team && ` · ${participant.team}`}
-                    {participant.rank != null && ` · #${participant.rank}`}
-                    {!winner && label && ` · ${label}`}
+                    {participant.team && <span className="history-player-team">{participant.team}</span>}
                   </span>
-                  {winner && <span className="won"><CheckMark />{label}</span>}
+                  <span className={winner ? "won" : "history-player-outcome"}>{winner && <CheckMark />}{label}</span>
                   <strong>{participant.score ?? "—"}</strong>
                 </li>
               );
@@ -268,6 +269,11 @@ function GameHistory({
             </div>
 
             <div className="detail-metric">
+              <strong>{history.last_played_at ? formatDate(history.last_played_at) : "—"}</strong>
+              <span>Last played</span>
+            </div>
+
+            <div className="detail-metric">
               <strong>{history.average_players?.toFixed(1) ?? "—"}</strong>
               <span>Avg players</span>
             </div>
@@ -277,17 +283,6 @@ function GameHistory({
               <span>Avg time played</span>
             </div>
           </div>
-
-          {history.last_played_at && (
-            <p className="history-last-played">
-              Last played{" "}
-              {new Date(history.last_played_at).toLocaleDateString(undefined, {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })}
-            </p>
-          )}
 
           {history.recent_plays.length > 0 ? (
             <div className="recent-plays">

@@ -1,5 +1,5 @@
 /* SP-PLAY-POLISH-01: the result of the play just saved, in the Log play sheet.
-   Flat hairline rows like the form (SP-UI-02); Forest is the only accent (SP-UI-04). */
+   Rows sit in one ruled box with a column for places, as on the game page; Forest is the only accent (SP-UI-04). */
 
 .play-result {
   display: grid;
@@ -49,11 +49,11 @@
 }
 
 .play-result-rows {
-  margin: 0 calc(var(--space-4) * -1);
+  margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 .play-result-row {
@@ -61,7 +61,7 @@
   align-items: center;
   gap: var(--space-2);
   min-height: 56px;
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  padding: 0 var(--space-3) 0 0;
 }
 
 .play-result-row + .play-result-row {
@@ -69,7 +69,11 @@
 }
 
 .play-result-place {
-  flex: 0 0 2ch;
+  display: grid;
+  flex: 0 0 2.75em;
+  align-self: stretch;
+  place-items: center;
+  border-right: 1px solid var(--color-border);
   color: var(--color-text-support);
   font-size: var(--text-meta);
   font-weight: 700;

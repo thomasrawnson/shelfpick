@@ -1,0 +1,18 @@
+{
+  "bgg_id": 440540,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Team",
+      "scores": {
+        "clocks_passed": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Team": 3
+    },
+    "winner": []
+  }
+}

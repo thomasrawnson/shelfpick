@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "bgg_id": 440540,
+  "name": "Take Time",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "clocks_passed",
+      "label": "Clocks passed",
+      "help": "Count the clocks your team passed this session. Count each clock once, however many tries it took.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "source": {
+    "rulebook_title": "Take Time game rules (English)",
+    "edition_or_year": "Libellud, 2025",
+    "url": "https://cdn.svc.asmodee.net/production-libelludv2/uploads/2026/07/TT_RULES_PRINT_MASTER_EN_compressed.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A cooperative game with no printed score: the team passes or fails each clock, and a session can cover any number of the 40 clocks. The team score is the number of clocks passed, which is our way of recording a session, not a rulebook score. Whether the group won is chosen separately. Failed tries and clocks put in the Sleeve of Regrets are not counted."
+}

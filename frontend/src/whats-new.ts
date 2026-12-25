@@ -1,0 +1,55 @@
+import { APP_VERSION } from "./app-links"
+
+export interface Release {
+  version: string
+  items: readonly string[]
+}
+
+// What changed in each app version, newest first. The first entry must match APP_VERSION
+// (whats-new.test.mjs checks it), so a new version cannot ship without its notes.
+export const RELEASES: readonly Release[] = [
+  {
+    version: "1.3.4",
+    items: [
+      "See the full result after every play: who won, places, scores and new bests.",
+      "Tap a player to see their games, wins and averages.",
+      "Save the places you play and pick them when you log a game.",
+      "The live timer shows on your iPhone's Lock Screen.",
+      "Choose a random start player, and enter scores below zero.",
+      "New scoresheets, including Flip 7, Hot Streak and Quest.",
+      "Cleaner, more compact screens throughout.",
+    ],
+  },
+  {
+    version: "1.3",
+    items: [
+      "Log plays without a connection. They sync when you're back online.",
+    ],
+  },
+  {
+    version: "1.2",
+    items: [
+      "ShelfPick Pro, an optional upgrade: deeper statistics, custom scoresheets, For You suggestions and the live game timer. Everything that was free stays free.",
+      "Stats has Trends, records and head-to-head views.",
+      "Monthly and yearly recaps, with a cover collage you can share.",
+      "Tonight puts Find a game and Start a group vote front and centre.",
+    ],
+  },
+]
+
+export const WHATS_NEW_SEEN_KEY = "shelfpick-whats-new-seen"
+
+type Store = Pick<Storage, "getItem" | "setItem">
+
+// The current version's notes until they are dismissed on this device; null after that.
+export function unseenRelease(storage?: Store): Release | null {
+  try {
+    return (storage ?? localStorage).getItem(WHATS_NEW_SEEN_KEY) === APP_VERSION ? null : RELEASES[0]
+  } catch {
+    return null
+  }
+}
+
+export function markWhatsNewSeen(storage?: Store): void {
+  try { (storage ?? localStorage).setItem(WHATS_NEW_SEEN_KEY, APP_VERSION) } catch { /* Dismissal is best effort. */ }
+}
