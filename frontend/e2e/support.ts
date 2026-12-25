@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url"
 
 import { expect, type Page } from "@playwright/test"
 
+import { APP_VERSION } from "../src/app-links"
+
 const here = path.dirname(fileURLToPath(import.meta.url))
 
 export const FRONTEND_DIR = path.resolve(here, "..")
@@ -16,11 +18,15 @@ export const WEB_PORT = process.env.E2E_WEB_PORT ?? "5173"
 export const API_ORIGIN = `http://127.0.0.1:${API_PORT}`
 export const WEB_ORIGIN = `http://127.0.0.1:${WEB_PORT}`
 
-// A recorded answer to the first-launch analytics choice, so its sheet does not cover the screen under test.
+// A recorded answer to the first-launch analytics choice and a dismissed What's new card, so neither covers or
+// moves the screen under test.
 // Specs that exercise the choice itself start from { cookies: [], origins: [] } instead.
 export const ANALYTICS_ANSWERED = {
   cookies: [],
-  origins: [{ origin: WEB_ORIGIN, localStorage: [{ name: "shelfpick.analytics.enabled", value: "off" }] }],
+  origins: [{ origin: WEB_ORIGIN, localStorage: [
+    { name: "shelfpick.analytics.enabled", value: "off" },
+    { name: "shelfpick-whats-new-seen", value: APP_VERSION },
+  ] }],
 }
 
 // Local-only fixture credentials, documented in docs/local-free-pro-testing.md.

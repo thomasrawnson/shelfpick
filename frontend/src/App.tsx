@@ -62,6 +62,7 @@ import StatsTitle from "./components/stats/StatsTitle";
 import { clearRememberedStats } from "./components/stats/useStats";
 import LiveTimerIndicator from "./components/LiveTimerIndicator";
 import LiveTimerView from "./components/LiveTimerView";
+import { markWhatsNewSeen } from "./whats-new";
 import { LiveTimerProvider } from "./live-timer";
 
 import AppNavigation, { type AppView } from "./components/AppNavigation";
@@ -594,6 +595,8 @@ function App() {
           hidden={isAccountOptionsRoute}
           restoreAccountOptionsFocus={navigationState?.focusAccountOptions === true}
           onComplete={(updatedUser) => {
+            // Everything is new to a new account, so the update card waits for the next version.
+            markWhatsNewSeen();
             setUser(updatedUser);
             navigate(intendedRoute ?? APP_PATHS.tonight, { replace: true });
           }}

@@ -758,6 +758,10 @@
   gap: var(--space-2);
 }
 
+.play-saved-actions .bgstats-button {
+  justify-content: center;
+}
+
 .play-sheet-form input[type="number"] {
   appearance: textfield;
 }

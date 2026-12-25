@@ -908,10 +908,7 @@ function CollectionView({
     return (
       <section className="screen tab-screen collection-screen">
         <header>
-          <h1>Rank your games</h1>
-          <p className="subtitle">
-            Choose the game you'd rather play. Each choice sharpens your ranking.
-          </p>
+          <h1>Shelf</h1>
         </header>
 
         {sectionTabs}

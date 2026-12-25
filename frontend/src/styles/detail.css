@@ -11,7 +11,7 @@
   gap: var(--space-2);
   min-height: var(--target-min);
   margin-bottom: var(--space-3);
-  padding-right: 56px;
+  margin-right: -12px;
 }
 .detail-back { padding: 0; }
 
@@ -55,19 +55,21 @@
 .detail-about > .detail-metrics { margin-top: var(--space-2); }
 .detail-about > .detail-block { margin-top: var(--space-4); }
 
-/* Flat facts: left-aligned, primary-colour numbers with their scale, hairlines above and below. */
+/* Facts grid: two equal columns of left-aligned numbers, ruled like a scorepad. Each cell rules its right and bottom;
+   the outer pair sits under the frame. */
 .detail-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: var(--space-4) 0 0;
-  padding: var(--space-2) 0 var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
-.detail-metric { display: grid; align-content: start; gap: 2px; min-width: 0; text-align: left; }
-.detail-metric strong { color: var(--color-text-primary); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
+.detail-metric { display: grid; align-content: start; gap: 4px; min-width: 0; margin: 0 -1px -1px 0; padding: var(--space-3); text-align: left; border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.detail-metric strong { color: var(--color-text-primary); font-family: var(--font-display); font-size: min(1.5rem, 9vw); font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
 .detail-scale { color: var(--color-text-support); font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; }
 .detail-metric > span { color: var(--color-text-support); font-size: var(--text-meta); }
-.game-history > .detail-metrics { margin-top: 0; }
+.game-history > .detail-metrics { margin-top: var(--space-2); }
 
 /* Categories and Mechanics: plain secondary text, six at first. */
 .detail-block { display: grid; justify-items: start; gap: var(--space-2); margin-top: var(--space-5); }
@@ -85,12 +87,11 @@
 
 /* History */
 .game-history { justify-items: stretch; gap: var(--space-1); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
-.history-last-played,
 .history-empty { margin: 0; color: var(--color-text-support); font-size: var(--text-support); }
-.recent-plays { display: grid; justify-items: stretch; gap: 0; margin-top: var(--space-3); }
-.recent-plays > .section-label { padding-bottom: var(--space-2); }
-.recent-play-detail { padding: var(--space-1) 0 var(--space-2); border-top: 1px solid var(--color-border); }
-.recent-play-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.recent-plays { display: grid; justify-items: stretch; gap: var(--space-2); margin-top: var(--space-3); }
+/* One ruled box per play: when, then a row per player in fixed columns, then the actions. */
+.recent-play-detail { border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.recent-play-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-1) var(--space-2) var(--space-3); }
 .recent-play-when { display: grid; gap: 2px; min-width: 0; }
 .recent-play-when strong { font-size: 1rem; }
 .recent-play-when span { color: var(--color-text-support); font-size: var(--text-support); }
@@ -110,20 +111,34 @@
 .entry-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 140ms ease; }
 .entry-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .recent-play-location,
-.recent-play-type { margin: 6px 0 0; color: var(--color-text-support); font-size: var(--text-support); }
+.recent-play-type { margin: 0; padding: 0 var(--space-3) var(--space-2); color: var(--color-text-support); font-size: var(--text-support); }
 
-.play-participants { display: grid; gap: 0; margin: var(--space-1) 0 0; padding: 0; list-style: none; }
-.history-player { display: flex; align-items: center; gap: var(--space-2); min-height: 28px; padding: 2px 0; font-size: var(--text-support); }
-.history-player-name { flex: 1 1 auto; min-width: 0; color: var(--color-text-support); overflow-wrap: anywhere; }
+.play-participants { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border); }
+.history-player {
+  display: grid;
+  grid-template-columns: 2.25em minmax(0, 1fr) auto minmax(3em, auto);
+  align-items: stretch;
+  min-height: 48px;
+  color: var(--color-text-support);
+  font-size: var(--text-support);
+}
+.no-places .history-player { grid-template-columns: minmax(0, 1fr) auto minmax(3em, auto); }
+.history-player + .history-player { border-top: 1px solid var(--color-border); }
+.history-player > * { display: flex; align-items: center; }
+.history-player-place { justify-content: center; border-right: 1px solid var(--color-border); font-weight: 700; font-variant-numeric: tabular-nums; }
+.history-player-name { flex-wrap: wrap; gap: 0 var(--space-2); min-width: 0; padding-inline: var(--space-3); overflow-wrap: anywhere; }
 .history-player.winner .history-player-name { color: var(--color-text-primary); font-weight: 700; }
-.history-player-link { display: inline-flex; align-items: center; min-height: var(--target-min); color: inherit; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; }
+.history-player-team { color: var(--color-text-support); font-weight: 500; }
+.history-player-outcome,
+.history-player .won { padding-right: var(--space-3); }
+.history-player-link { display: inline-flex; align-items: center; min-width: 0; min-height: var(--target-min); color: inherit; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; }
 .history-player-link:hover { text-decoration-color: currentColor; }
-.history-player strong { min-width: 2ch; font-variant-numeric: tabular-nums; text-align: right; }
+.history-player strong { justify-content: flex-end; padding-inline: var(--space-2) var(--space-3); color: var(--color-text-primary); font-variant-numeric: tabular-nums; border-left: 1px solid var(--color-border); }
 .won { display: inline-flex; align-items: center; gap: 4px; color: var(--color-brand-primary); font-weight: 700; white-space: nowrap; }
 .won-check { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Rematch is the main action (a Forest outline pill with room around its label); Share and Edit are quiet text. */
-.recent-play-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-3); margin-top: var(--space-1); }
+.recent-play-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-3); padding: var(--space-2) var(--space-1) var(--space-2) var(--space-3); border-top: 1px solid var(--color-border); }
 .rematch-action {
   min-height: var(--target-min);
   padding: 0 var(--space-4);
@@ -144,6 +159,15 @@
 @container (max-width: 20em) {
   .detail-hero { grid-template-columns: minmax(0, 1fr); }
   .detail-metrics { grid-template-columns: minmax(0, 1fr); }
+  /* The outcome drops under the name, so long names keep their width. */
+  .history-player { grid-template-columns: 2.25em minmax(0, 1fr) auto; }
+  .no-places .history-player { grid-template-columns: minmax(0, 1fr) auto; }
+  .history-player-place { grid-row: 1 / span 2; }
+  .history-player-outcome,
+  .history-player .won { grid-area: 2 / 2; padding: 0 var(--space-3) var(--space-2); }
+  .history-player strong { grid-area: 1 / 3 / span 2; }
+  .no-places :is(.history-player-outcome, .won) { grid-area: 2 / 1; }
+  .no-places .history-player strong { grid-area: 1 / 2 / span 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

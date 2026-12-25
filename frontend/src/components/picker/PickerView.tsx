@@ -29,6 +29,7 @@ import PickerResult from "./PickerResult";
 import PickerNoMatch from "./PickerNoMatch";
 import PickerPlayEntry from "./PickerPlayEntry";
 import YearRecapBanner from "../insights/YearRecapBanner";
+import WhatsNewCard from "../tonight/WhatsNewCard";
 import { Analytics, timeBand } from "../../analytics";
 import {
   activeSkips,
@@ -401,6 +402,7 @@ function PickerView({
           onContinue={revealGame}
           onGroupVote={onGroupVote}
           footer={playerStepFooter}
+          notice={<WhatsNewCard />}
           recap={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
         />
       )}

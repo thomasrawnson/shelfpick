@@ -1,0 +1,34 @@
+{
+  "bgg_id": 428280,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "last_standing": false
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "last_standing": true
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "last_standing": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 0,
+      "Ben": 1,
+      "Cy": 0
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

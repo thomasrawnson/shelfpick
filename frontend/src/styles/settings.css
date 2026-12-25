@@ -366,11 +366,18 @@ button.settings-row {
   font-weight: 700;
 }
 
-.settings-info-panel {
+.settings-back-link::before {
+  margin-right: var(--space-1);
+  content: "←" / "";
+}
+
+/* Every settings page uses the same ruled box on the page background. */
+.settings-info-panel,
+.settings-detail-screen .setup-card {
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: transparent;
 }
 
 .settings-info-panel h2,

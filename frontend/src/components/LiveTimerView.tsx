@@ -17,9 +17,10 @@ type RecoveryProps = {
   onBack: () => void
   playSaved: boolean
   onPlaySaved: () => Promise<void>
+  onDone?: () => void
 }
 
-export function LiveTimerRecovery({ timer, onBack, playSaved, onPlaySaved }: RecoveryProps) {
+export function LiveTimerRecovery({ timer, onBack, playSaved, onPlaySaved, onDone }: RecoveryProps) {
   const elapsed = elapsedSeconds(timer)
   const wasActive = timer.status !== "finished"
   const statusDescription = timer.status === "running"
@@ -58,17 +59,22 @@ export function LiveTimerRecovery({ timer, onBack, playSaved, onPlaySaved }: Rec
       initialPlayerNames={timer.draft.participant_names ?? []}
       initialDurationMinutes={Math.max(0, Math.round(elapsed / 60))}
       initialLocation={timer.draft.location ?? ""}
-      timerSessionId={timer.status === "finished" ? timer.public_id : null}
+      timerSessionId={timer.status === "finished" && !playSaved ? timer.public_id : null}
       onSaved={onPlaySaved}
+      onDone={onDone}
     />
   </section>
 }
 
 function LiveTimerView({ onBack }: { onBack: () => void }) {
-  const { enabled, timer, loading, pending, error, pause, resume, finish, discard } = useLiveTimer()
+  const { enabled, timer: liveTimer, loading, pending, error, pause, resume, finish, discard } = useLiveTimer()
   const [, redraw] = useState(0)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
-  const [playSaved, setPlaySaved] = useState(false)
+  // Saving a finished timer removes it from the server. Its details stay here so the result stays on
+  // screen until Done.
+  const [savedTimer, setSavedTimer] = useState<typeof liveTimer>(null)
+  const timer = savedTimer ?? liveTimer
+  const playSaved = savedTimer !== null
   useEffect(() => {
     if (!enabled || timer?.status !== "running") return
     const id = window.setInterval(() => redraw(value => value + 1), 1000)
@@ -76,13 +82,14 @@ function LiveTimerView({ onBack }: { onBack: () => void }) {
   }, [enabled, timer?.public_id, timer?.status])
 
   if (loading) return <section className="screen live-timer-screen"><h1>Live timer</h1><p role="status">Restoring timer...</p></section>
-  if (!timer) return <section className="screen live-timer-screen"><button className="collection-back" onClick={onBack}>← Back</button>{playSaved ? <><h1>Play saved</h1><p role="status">Your timed play was saved.</p></> : <><h1>No retained timer</h1>{error && <p className="error-message" role="alert">{error}</p>}<p>{enabled ? "Start one from a game's play form." : "Manual play logging remains available from any game in Collection."}</p></>}</section>
+  if (!timer) return <section className="screen live-timer-screen"><button className="collection-back" onClick={onBack}>← Back</button><h1>No retained timer</h1>{error && <p className="error-message" role="alert">{error}</p>}<p>{enabled ? "Start one from a game's play form." : "Manual play logging remains available from any game in Collection."}</p></section>
 
   if (!enabled) return <LiveTimerRecovery
     timer={timer}
     onBack={onBack}
     playSaved={playSaved}
-    onPlaySaved={async () => { setPlaySaved(true) }}
+    onPlaySaved={async () => { setSavedTimer(timer) }}
+    onDone={timer.status === "finished" ? onBack : undefined}
   />
 
   const elapsed = elapsedSeconds(timer)
@@ -106,16 +113,17 @@ function LiveTimerView({ onBack }: { onBack: () => void }) {
       initialPlayerNames={timer.draft.participant_names ?? []}
       initialDurationMinutes={Math.max(0, Math.round(elapsed / 60))}
       initialLocation={timer.draft.location ?? ""}
-      timerSessionId={timer.public_id}
-      onSaved={async () => { setPlaySaved(true) }}
+      timerSessionId={playSaved ? null : timer.public_id}
+      onSaved={async () => { setSavedTimer(timer) }}
+      onDone={onBack}
     />}
-    <div className="live-timer-discard">
+    {!playSaved && <div className="live-timer-discard">
       {!confirmDiscard ? <button type="button" className="ghost-button" onClick={() => setConfirmDiscard(true)}>Discard timer</button> : <div className="live-timer-discard-confirm" role="group" aria-label="Confirm timer discard">
         <p>Discard this timer and its unsaved duration?</p>
         <button type="button" className="danger-button" disabled={pending} onClick={() => void discard()}>Yes, discard</button>
         <button type="button" className="ghost-button" onClick={() => setConfirmDiscard(false)}>Keep timer</button>
       </div>}
-    </div>
+    </div>}
   </section>
 }
 

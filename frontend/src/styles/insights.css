@@ -288,7 +288,7 @@
   color: var(--text-primary);
 }
 
-.insights-screen > header p, .insights-screen > header span, .insights-screen > header small {
+.insights-screen > header p, .insights-screen > header small {
   color: var(--text-secondary);
 }
 
@@ -592,16 +592,16 @@ ul.player-profile-list {
   font-size: var(--text-support);
 }
 
-.player-profile-stats {
-  margin-bottom: 22px;
-}
+/* One ruled box, two columns, as on the game page; a last odd cell fills its row. */
+.player-profile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 22px; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.player-profile-stats .stat-card { margin: 0 -1px -1px 0; padding: var(--space-3); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.player-profile-stats .stat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.player-profile-stats .stat-card strong { font-size: min(1.5rem, 9vw); }
 
 .player-profile-section {
   margin-top: 22px;
-  padding: 18px;
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .player-profile-section-header {
@@ -1355,13 +1355,11 @@ ul.player-profile-list {
 
 /* Icon-only share treatment keeps sharing consistent across ShelfPick. */
 .rank-insight-share {
-  width: 38px;
-  height: 38px;
   min-height: var(--target-min);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 0 var(--space-3);
   color: var(--sp-text);
   background: transparent;
   border: 1px solid var(--sp-line);

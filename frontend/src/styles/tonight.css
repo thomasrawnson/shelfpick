@@ -49,6 +49,14 @@
 }
 .tonight-group { display: grid; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
 
+/* What's new: one ruled card under the title, once per app version. */
+.whats-new-card { padding: var(--space-3) var(--space-3) 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.whats-new-card h2 { margin: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.2; }
+.whats-new-card ul { display: grid; gap: 4px; margin: var(--space-2) 0; padding-left: 1.1em; color: var(--color-text-support); font-size: var(--text-support); }
+.whats-new-card-actions { display: flex; flex-wrap: wrap; margin-inline: calc(var(--space-3) * -1); border-top: 1px solid var(--color-border); }
+.tonight-screen .whats-new-card-actions > * { display: grid; flex: 1 1 8em; place-items: center; min-height: 44px; margin: 0; padding: 0 var(--space-2); color: var(--color-brand-primary); background: transparent; border: 0; border-radius: 0; font: inherit; font-size: var(--text-support); font-weight: 700; text-decoration: none; cursor: pointer; }
+.tonight-screen .whats-new-card-actions > * + * { border-left: 1px solid var(--color-border); }
+
 /* Year in Review: a quiet text row under Recently played. */
 .year-recap-banner {
   display: flex;

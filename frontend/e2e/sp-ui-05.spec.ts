@@ -96,7 +96,7 @@ for (const scheme of ["light", "dark"] as const) {
     test("the hero is one left-aligned column with Back to shelf", async ({ page }) => {
       await openDetail(page, scheme)
       const left = async (selector: string) => Math.round((await page.locator(selector).first().boundingBox())!.x)
-      expect(await left(".detail-cover")).toBe(await left(".detail-metric"))
+      expect(await left(".detail-cover")).toBe(await left(".detail-metrics"))
       expect(await left(".detail-cover")).toBe(await left(".section-label"))
       expect(await page.locator(".detail-title h1").evaluate((element) => getComputedStyle(element).textAlign)).toMatch(/left|start/)
       await expect(page.getByRole("button", { name: /Back to shelf/ })).toBeVisible()
@@ -201,7 +201,7 @@ for (const scheme of ["light", "dark"] as const) {
       await openDetail(page, scheme)
       const tiles = await page.locator(".detail-metrics .detail-metric").evaluateAll((nodes) => nodes.map((node) => (node.textContent ?? "").replace(/\s+/g, " ").trim()))
       // SP-UI-09: your history leads; the catalogue facts follow under About the game, and typical time lives in the meta line.
-      expect(tiles).toEqual(["3plays", "2.7Avg players", "47 minAvg time played", "8.1 / 10Rating", "2.2 / 5Weight"])
+      expect(tiles).toEqual(["3plays", expect.stringMatching(/^\d{1,2} \w+ \d{4}Last played$|^\w+ \d{1,2}, \d{4}Last played$/), "2.7Avg players", "47 minAvg time played", "8.1 / 10Rating", "2.2 / 5Weight"])
       const metric = page.locator(".detail-metric").first()
       expect(await metric.evaluate((node) => { const style = getComputedStyle(node); return [style.textAlign, style.borderTopWidth, style.backgroundColor] })).toEqual(["left", "0px", "rgba(0, 0, 0, 0)"])
       const primary = await page.evaluate(() => { const probe = document.createElement("i"); probe.style.color = "var(--color-text-primary)"; document.body.append(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
@@ -212,8 +212,8 @@ for (const scheme of ["light", "dark"] as const) {
       await openDetail(page, scheme, { onePlay: true, noAverages: true })
       const history = page.locator(".game-history .detail-metric")
       await expect(history.nth(0)).toHaveText(/^1\s*play$/)
-      await expect(history.nth(1)).toHaveText(/^—\s*Avg players$/)
-      await expect(history.nth(2)).toHaveText(/^—\s*Avg time played$/)
+      await expect(history.nth(2)).toHaveText(/^—\s*Avg players$/)
+      await expect(history.nth(3)).toHaveText(/^—\s*Avg time played$/)
       await expect(page.locator(".game-history").getByText(/^0$/)).toHaveCount(0)
     })
 
@@ -224,7 +224,7 @@ for (const scheme of ["light", "dark"] as const) {
       await page.route(/\/games\/1000\/plays/, (route) => route.fulfill({ json: { bgg_id: 1000, play_count: 2, last_played_at: null, average_players: 2, average_duration_minutes: 0, recent_plays: [] } }))
       await page.goto("/shelf")
       await page.getByRole("button", { name: /^Clockwork Market/ }).click()
-      await expect(page.locator(".game-history .detail-metric").nth(2)).toHaveText(/^—\s*Avg time played$/)
+      await expect(page.locator(".game-history .detail-metric").nth(3)).toHaveText(/^—\s*Avg time played$/)
     })
 
     test("Remove from collection is in the nav-row menu and needs a confirmation sheet that names the game", async ({ page }) => {

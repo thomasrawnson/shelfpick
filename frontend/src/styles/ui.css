@@ -101,15 +101,6 @@
   font-weight: 700;
 }
 
-.picker-primary-reason {
-  max-width: 280px;
-  margin: 14px auto 0;
-  color: var(--sp-secondary);
-  font-size: var(--text-support);
-  line-height: 1.45;
-  text-align: center;
-}
-
 .picker-match-score {
   flex-direction: column;
   gap: 0;
@@ -126,21 +117,6 @@
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-}
-
-.picker-reason-details {
-  margin-top: 4px;
-}
-
-.picker-reason-details > summary {
-  justify-content: center;
-  padding: 10px 0 4px;
-  color: var(--sp-green);
-  font-size: var(--text-support);
-}
-
-.picker-reason-details .ui-disclosure-chevron {
-  display: none;
 }
 
 /* Collection now uses the same primitives as the picker. */
@@ -366,21 +342,6 @@
 
 .fine-tune-clear:hover {
   color: var(--color-brand-primary-hover);
-}
-
-.picker-result-card > .picker-primary-reason {
-  max-width: 300px;
-  margin: var(--space-4) auto 0;
-  color: var(--color-text-primary) !important;
-  font-size: var(--text-support);
-  font-weight: 650;
-  line-height: 1.5;
-}
-
-.picker-result-card > .picker-result-meta {
-  margin-top: var(--space-2);
-  color: var(--color-text-support) !important;
-  font-weight: 700;
 }
 
 :root[data-native-ios] input:not([type="checkbox"]):not([type="radio"]),
