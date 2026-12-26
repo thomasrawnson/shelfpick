@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "bgg_id": 429845,
+  "name": "Jisogi: Anime Studio Tycoon",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "points",
+      "label": "Points",
+      "help": "Your points at the end, 29 at most.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "debt",
+      "label": "Unpaid Debt cards",
+      "help": "Each takes off 2.",
+      "type": "count",
+      "points_per": -2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money",
+      "label": "Money left",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "money",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Jisogi rulebook, edition 1.5",
+    "edition_or_year": "Good Games Publishing",
+    "url": "https://prd.goodgamespublishing.com/wp-content/uploads/2026/08/Jisogi_Rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In solo you must meet a Challenge card's goal; the sheet then only adds up your score. Totals are hand-worked with made-up players."
+}

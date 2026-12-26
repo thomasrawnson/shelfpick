@@ -1,0 +1,43 @@
+{
+  "bgg_id": 96913,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 41,
+        "knights": 8,
+        "extensions": 4,
+        "nobles": 10
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 44,
+        "knights": 4,
+        "extensions": 8,
+        "nobles": 6
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 39,
+        "knights": 0,
+        "extensions": 0,
+        "nobles": 21
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 63,
+      "Ben": 62,
+      "Cy": 60
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

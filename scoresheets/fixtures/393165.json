@@ -1,0 +1,37 @@
+{
+  "bgg_id": 393165,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 41,
+        "fraud": 6,
+        "diplomas": 28,
+        "loans": 2,
+        "reputation": 7,
+        "diploma_count": 4
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 38,
+        "fraud": 4,
+        "diplomas": 34,
+        "loans": 0,
+        "reputation": 4,
+        "diploma_count": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 80,
+      "Ben": 80
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

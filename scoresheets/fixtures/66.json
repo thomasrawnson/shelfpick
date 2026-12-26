@@ -1,0 +1,43 @@
+{
+  "bgg_id": 66,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 44,
+        "hills": 5,
+        "parchment": 6,
+        "ducats": 11
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 47,
+        "hills": 3,
+        "parchment": 5,
+        "ducats": 18
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 39,
+        "hills": 4,
+        "parchment": 2,
+        "ducats": 20
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 55,
+      "Ben": 55,
+      "Cy": 45
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

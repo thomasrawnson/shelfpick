@@ -1,0 +1,107 @@
+{
+  "format_version": 1,
+  "bgg_id": 284378,
+  "name": "Kanban EV",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your production points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goals",
+      "label": "Final goals",
+      "help": "Points for goals you met and spent a speech token on.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "shifts",
+      "label": "Banked shifts",
+      "help": "1 point each. The most breaks a tie after cars and tested designs.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "tokens",
+      "label": "Speech tokens, books and vouchers",
+      "help": "1 point each for those left on your board.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cars",
+      "label": "Cars",
+      "help": "City car 2, SUV 3, truck 4, sports car 5, concept car 6. Enter the total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "training",
+      "label": "Training tracks",
+      "help": "In each department: first 5, second 3, third 1. Enter the total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "designs",
+      "label": "Tested designs",
+      "help": "For each one, the value of the part it shows.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "car_count",
+      "label": "Number of cars",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "design_count",
+      "label": "Number of tested designs",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "car_count",
+    "design_count",
+    "shifts",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Kanban EV rulebook",
+    "edition_or_year": "Eagle-Gryphon Games",
+    "url": "https://board-game-rules.com/wp-content/uploads/2025/01/kanban-ev_Official-Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Purple's 13 for cars and 15 for tested designs are the rulebook's examples; the rest is made up. The solo rules were not checked, so for a solo game the sheet only adds up a total."
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": 1,
+  "bgg_id": 66,
+  "name": "Löwenherz",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your power points when the King dies.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "hills",
+      "label": "Hills",
+      "help": "1 point for each hill space in your regions.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "parchment",
+      "label": "Parchment cards",
+      "help": "Points on your parchment cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "ducats",
+      "label": "Ducats",
+      "help": "Count treasure cards too. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "ducats",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Löwenherz rulebook",
+    "edition_or_year": "Goldsieber, copy hosted by RulesPal",
+    "url": "https://www.rulespal.com/lowenherz/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Checked against the translation on The Game Cabinet, which agrees. Totals are hand-worked with made-up players."
+}

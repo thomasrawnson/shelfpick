@@ -1,0 +1,45 @@
+{
+  "bgg_id": 177478,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Anaïs",
+      "scores": {
+        "track": 28,
+        "variety": 16,
+        "fish": 18,
+        "tobacco": 16,
+        "buildings": 18,
+        "koban": 1,
+        "wood": 0,
+        "mon": 1,
+        "fire": 4,
+        "fire_top": false
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 35,
+        "variety": 9,
+        "fish": 11,
+        "tobacco": 5,
+        "buildings": 12,
+        "koban": 3,
+        "wood": 2,
+        "mon": 2,
+        "fire": 6,
+        "fire_top": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Anaïs": 100,
+      "Ben": 85
+    },
+    "winner": [
+      "Anaïs"
+    ]
+  }
+}

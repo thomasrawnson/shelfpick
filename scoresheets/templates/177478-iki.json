@@ -1,0 +1,114 @@
+{
+  "format_version": 1,
+  "bgg_id": 177478,
+  "name": "IKI",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your IKI before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "variety",
+      "label": "Character types",
+      "help": "1, 4, 9, 16 or 25 points for 1 to 5 different types. Buildings do not count.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fish",
+      "label": "Fish",
+      "help": "3, 6, 10 or 15 points for fish from 1 to 4 seasons, plus the bonus printed on each fish.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "tobacco",
+      "label": "Tobacco pouches",
+      "help": "Points from your pouches. Double them if you own a pipe.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Buildings",
+      "help": "Points from your buildings.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "koban",
+      "label": "Koban",
+      "help": "3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "wood",
+      "label": "Wood",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "mon",
+      "label": "Mon",
+      "help": "1 point for every 4. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fire",
+      "label": "Firefighting power",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fire_top",
+      "label": "Higher in the stack",
+      "help": "Used only if still tied: tick whoever's firefighting marker is on top.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "fire",
+    "fire_top"
+  ],
+  "source": {
+    "rulebook_title": "IKI rules (English)",
+    "edition_or_year": "Sorry We Are French, 2021",
+    "url": "https://medias.sorryweare.fr/wp-content/uploads/2021/09/RULES_IKI_EN_Web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Rice and sandals are worth nothing. Anaïs's 100 is the rulebook's example; Ben is made up."
+}

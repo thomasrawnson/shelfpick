@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 855,
+  "name": "Java",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before your own final scoring, plus any festival points you win after it.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "palaces",
+      "label": "Final palace points",
+      "help": "For each city: the palace's full value if your developers rank highest, half if they rank second. Ties count in full.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Java rulebook",
+    "edition_or_year": "Copy hosted by RulesPal",
+    "url": "https://www.rulespal.com/java/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "We found no tie-break in the rules, so a tie is shared. Totals are hand-worked with made-up players."
+}
