@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 285774,
+  "name": "Marvel Champions: The Card Game",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "villain_defeated",
+      "label": "Villain defeated",
+      "help": "Tick if you beat the villain's final stage.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "The villain won"
+    },
+    {
+      "min_total": 1,
+      "label": "Villain defeated"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Marvel Champions Rules Reference",
+    "edition_or_year": "Fantasy Flight Games, file version 14.2",
+    "url": "https://images-cdn.fantasyflightgames.com/filer_public/a3/76/a376cbb4-0440-4082-995b-975dac4f82cf/mc_rulesreference_v14_2_compressed_1.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op game with no points: the tick counts 1 and is our way of recording it. You lose if the villain finishes the last stage of the main scheme or every player is out. A player who was knocked out still wins or loses with the group. Some scenarios have their own win or loss rules. Choose Won or Lost for the group as well."
+}

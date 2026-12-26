@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "bgg_id": 398,
+  "name": "Botswana",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "animals",
+      "label": "Animals",
+      "help": "Each animal you took is worth the top card on its stack. Add them up.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "play_on"
+  ],
+  "source": {
+    "rulebook_title": "Botswana rulebook",
+    "edition_or_year": "Edition not stated in the copy",
+    "url": "https://www.rulespal.com/botswana/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Play one round per player. If the lead is tied, everyone plays one more round; if it is still tied, share the win. An animal with no cards on its stack is worth 0. Read on RulesPal's copy of the rulebook and checked against the Wildlife Safari rules, an earlier edition, which score the same way. Britta's 18 and Weberson's 13 are the rulebook's example of one round."
+}

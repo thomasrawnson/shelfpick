@@ -1,0 +1,43 @@
+{
+  "bgg_id": 391913,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "glory": 52,
+        "goods": 9,
+        "money": 34,
+        "money_points": 3,
+        "imports": 38,
+        "exports": 12,
+        "settlements": 12,
+        "award": 6,
+        "train": 13
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "glory": 47,
+        "goods": 6,
+        "money": 21,
+        "money_points": 2,
+        "imports": 31,
+        "exports": 6,
+        "settlements": 18,
+        "award": 12,
+        "train": 9
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 145,
+      "Ben": 131
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

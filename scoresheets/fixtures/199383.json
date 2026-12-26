@@ -1,0 +1,40 @@
+{
+  "bgg_id": 199383,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 31,
+        "cards": 9,
+        "council": 4
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 34,
+        "cards": 6,
+        "council": 6
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 27,
+        "cards": 8,
+        "council": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 40,
+      "Ben": 40,
+      "Cy": 35
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}
