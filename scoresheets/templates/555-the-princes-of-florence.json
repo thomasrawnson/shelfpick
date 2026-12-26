@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "bgg_id": 555,
+  "name": "The Princes of Florence",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your prestige points after round 7.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "prestige_cards",
+      "label": "Prestige cards",
+      "help": "Points for each card whose goal you met. Many give half if you tie.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money",
+      "label": "Money",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "money",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Princes of Florence rules",
+    "edition_or_year": "Rulebook with solo rules",
+    "url": "https://www.boardgamesbot.com/assets/games-library/the-princes-of-florence/manual_eng.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In solo you play against Wolfgang; compare your totals. The Rio Grande rules score the same way. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

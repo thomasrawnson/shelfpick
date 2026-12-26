@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "bgg_id": 126163,
+  "name": "Tzolk'in: The Mayan Calendar",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points after the fourth Food Day. It can be below zero.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "corn",
+      "label": "Corn",
+      "help": "Swap resources for corn first, then a quarter point each. Enter the points: 9 corn is 2.25.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "skulls",
+      "label": "Crystal skulls left",
+      "help": "3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "monuments",
+      "label": "Monuments",
+      "help": "Points from your monuments.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "workers",
+      "label": "Workers on the gears",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "workers",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Tzolk'in rules (English)",
+    "edition_or_year": "Czech Games Edition, October 2012",
+    "url": "https://filemanager.czechgames.com/storage/files/tzolkin-the-mayan-calendar/rules/TZ_rules_EN_13.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Quarter points count. The expansion is not covered. Totals are hand-worked with made-up players."
+}

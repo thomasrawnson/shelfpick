@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 326937,
+  "name": "Unmatched: For King and Country",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the player whose hero is still standing. In a team game, tick both players on the winning team.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Unmatched: For King and Country rules (English)",
+    "edition_or_year": "Restoration Games",
+    "url": "https://restorationgames.com/wp-content/uploads/2023/04/UM-KingandCountry_Rules_Pages-sm.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "There are no points, so a win counts as 1 and a loss as 0. The box has 3 heroes; a fourth player or a team game needs a hero from another set. With 3 or 4 players in a free-for-all, the last hero standing wins."
+}

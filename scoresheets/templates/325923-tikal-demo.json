@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 325923,
+  "name": "Tikal Demo",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": 2,
+  "categories": [
+    {
+      "id": "temples",
+      "label": "Temples",
+      "help": "Values of the temples where you have the most explorers. Your leader counts as 3. A tie scores nothing.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "treasures",
+      "label": "Treasures",
+      "help": "1 point for each treasure you hold at this scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Tikal Demo rules",
+    "edition_or_year": "Copy hosted by RulesPal",
+    "url": "https://www.rulespal.com/tikal-demo/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "The demo has two scorings, so round 1 is the volcano and round 2 is the end of the game. It gives no tie-break, so a tie is shared. We found one copy of the demo rules; the scoring matches full Tikal except that treasures are worth 1 each. Totals are hand-worked with made-up players."
+}

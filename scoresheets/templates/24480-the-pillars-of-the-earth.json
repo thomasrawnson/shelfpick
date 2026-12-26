@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 24480,
+  "name": "The Pillars of the Earth",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your victory points after the sixth round.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "gold",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Pillars of the Earth rulebook",
+    "edition_or_year": "Kosmos, 2006; copy hosted by RulesPal",
+    "url": "https://www.rulespal.com/the-pillars-of-the-earth/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "All points are scored during play, so gold and resources left over are worth nothing. Checked against a second copy on UltraBoardGames, which agrees. Totals are hand-worked with made-up players."
+}

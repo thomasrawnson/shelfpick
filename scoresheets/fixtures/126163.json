@@ -1,0 +1,46 @@
+{
+  "bgg_id": 126163,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 52,
+        "corn": 2.25,
+        "skulls": 1,
+        "monuments": 12,
+        "workers": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 47,
+        "corn": 4.25,
+        "skulls": 0,
+        "monuments": 18,
+        "workers": 4
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 44,
+        "corn": 1.5,
+        "skulls": 2,
+        "monuments": 6,
+        "workers": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 69.25,
+      "Ben": 69.25,
+      "Cy": 57.5
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

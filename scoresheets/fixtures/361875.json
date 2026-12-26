@@ -1,0 +1,47 @@
+{
+  "bgg_id": 361875,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 38,
+        "gold": 2,
+        "gems": 1,
+        "liquor": 1,
+        "badges": 2,
+        "wine": 1,
+        "paintings": 1,
+        "friends": 5,
+        "thieves": 3,
+        "goods": 17,
+        "last_tie": false
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 41,
+        "gold": 1,
+        "gems": 2,
+        "liquor": 0,
+        "badges": 1,
+        "wine": 2,
+        "paintings": 0,
+        "friends": 6,
+        "thieves": 3,
+        "goods": 13,
+        "last_tie": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 56,
+      "Ben": 56
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

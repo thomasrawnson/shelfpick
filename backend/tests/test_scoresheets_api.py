@@ -25,7 +25,7 @@ TEMPLATES = {
 }
 FIXTURES = sorted((SCORESHEETS_DIR / "fixtures").glob("*.json"))
 WINGSPAN, SKYJO, HANABI, CATAN = 266192, 204135, 98778, 13
-CUSTOM_GAME = 555
+CUSTOM_GAME = 999_999_999  # not a real BGG id, so no built-in sheet can clash
 
 
 @pytest.fixture()

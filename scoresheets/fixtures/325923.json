@@ -1,0 +1,41 @@
+{
+  "bgg_id": 325923,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "temples": [
+          9,
+          14
+        ],
+        "treasures": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "temples": [
+          11,
+          10
+        ],
+        "treasures": [
+          3,
+          6
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 29,
+      "Ben": 30
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

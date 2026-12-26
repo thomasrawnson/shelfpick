@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 159 built.
+174 games, 169 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -172,16 +172,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 158 | Sylla | 35761 | Built, batch 16 | [Sylla rules](https://www.rulespal.com/sylla/rulebook) |
 | 159 | Tekhenu: Obelisk of the Sun | 297030 | Built, batch 16 | [Tekhenu rules, player aid by Keith Rudolph](https://playeraid.net/modules/tekhenu/en) |
 | 160 | The Crew: The Quest for Planet Nine | 284083 | Built, batch 16 | [The Crew rulebook](https://www.thamesandkosmos.co.uk/wp-content/uploads/2020/04/691868_Crew_Manual.pdf) |
-| 161 | The Palaces of Carrara | 129948 | To do |  |
-| 162 | The Pillars of the Earth | 24480 | To do |  |
-| 163 | The Princes of Florence | 555 | To do |  |
-| 164 | Thiefdom | 361875 | To do |  |
-| 165 | Tikal Demo | 325923 | To do |  |
-| 166 | Tobago | 42215 | To do |  |
-| 167 | Troyes: The Ladies of Troyes (expansion) | 127061 | To do |  |
-| 168 | Tzolk'in: The Mayan Calendar | 126163 | To do |  |
-| 169 | Unmatched: Brains and Brawn | 383467 | To do |  |
-| 170 | Unmatched: For King and Country | 326937 | To do |  |
+| 161 | The Palaces of Carrara | 129948 | Built, batch 17 | [The Palaces of Carrara rulebook (English)](https://cdn.1j1ju.com/medias/52/6c/f9-the-palaces-of-carrara-rulebook.pdf) |
+| 162 | The Pillars of the Earth | 24480 | Built, batch 17 | [The Pillars of the Earth rulebook](https://www.rulespal.com/the-pillars-of-the-earth/rulebook) |
+| 163 | The Princes of Florence | 555 | Built, batch 17 | [The Princes of Florence rules](https://www.boardgamesbot.com/assets/games-library/the-princes-of-florence/manual_eng.pdf) |
+| 164 | Thiefdom | 361875 | Built, batch 17 | [Thiefdom rulebook](https://www.rulespal.com/thiefdom/rulebook) |
+| 165 | Tikal Demo | 325923 | Built, batch 17 | [Tikal Demo rules](https://www.rulespal.com/tikal-demo/rulebook) |
+| 166 | Tobago | 42215 | Built, batch 17 | [Tobago rules (English)](https://www.riograndegames.com/wp-content/uploads/2025/03/601105152_Tobago-USRules_ENsmall.pdf) |
+| 167 | Troyes: The Ladies of Troyes (expansion) | 127061 | Built, batch 17 | [The Ladies of Troyes rules (English)](https://www.pearlgames.be/downloads/TROYES_EXPANSION_RULES_ENG_19_11_12_short.pdf) |
+| 168 | Tzolk'in: The Mayan Calendar | 126163 | Built, batch 17 | [Tzolk'in rules (English)](https://filemanager.czechgames.com/storage/files/tzolkin-the-mayan-calendar/rules/TZ_rules_EN_13.pdf) |
+| 169 | Unmatched: Brains and Brawn | 383467 | Built, batch 17 | [Unmatched: Brains and Brawn rules (English)](https://restorationgames.com/wp-content/uploads/2023/05/UM-M-BaB-Rulebook.pdf) |
+| 170 | Unmatched: For King and Country | 326937 | Built, batch 17 | [Unmatched: For King and Country rules (English)](https://restorationgames.com/wp-content/uploads/2023/04/UM-KingandCountry_Rules_Pages-sm.pdf) |
 | 171 | Unmatched: Robin Hood vs. Bigfoot | 274638 | To do |  |
 | 172 | Valka | 337113 | To do |  |
 | 173 | Vanuatu (Second Edition) | 193927 | To do |  |
