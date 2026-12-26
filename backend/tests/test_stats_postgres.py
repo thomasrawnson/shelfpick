@@ -1,6 +1,7 @@
 """SP-STATS-01 aggregates against PostgreSQL: charts, streaks, records,
 head-to-head, filters, entitlements and the 10,000-play budget."""
 
+import gc
 import uuid
 from datetime import date, datetime, timedelta, timezone
 from time import perf_counter
@@ -585,9 +586,16 @@ def test_ten_thousand_plays_answer_each_endpoint_under_500_ms(world):
     }
     for name, call in calls.items():
         call()  # warm the plan cache
-        started = perf_counter()
-        result = call()
-        elapsed = (perf_counter() - started) * 1000
+        # A full collection of the whole suite's objects takes over 500 ms in CI.
+        # Run it before the clock starts so only the endpoint is timed.
+        gc.collect()
+        gc.disable()
+        try:
+            started = perf_counter()
+            result = call()
+            elapsed = (perf_counter() - started) * 1000
+        finally:
+            gc.enable()
         print(f"stats-perf {name}: {elapsed:.0f} ms")
         assert elapsed < 500, f"{name} took {elapsed:.0f} ms"
         assert result is not None
