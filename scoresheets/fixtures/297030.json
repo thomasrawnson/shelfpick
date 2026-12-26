@@ -1,0 +1,46 @@
+{
+  "bgg_id": 297030,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 71,
+        "decrees": 14,
+        "turn_bonus": 3,
+        "scribes": 2,
+        "order": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 74,
+        "decrees": 12,
+        "turn_bonus": 2,
+        "scribes": 4,
+        "order": 2
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 66,
+        "decrees": 9,
+        "turn_bonus": 0,
+        "scribes": 5,
+        "order": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 88,
+      "Ben": 88,
+      "Cy": 75
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

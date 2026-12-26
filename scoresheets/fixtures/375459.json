@@ -1,0 +1,39 @@
+{
+  "bgg_id": 375459,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Blue",
+      "scores": {
+        "cash": 270,
+        "buildings": 95,
+        "helpers": 45,
+        "protected": 6,
+        "all_buildings": 7,
+        "books": 4,
+        "family": 5
+      }
+    },
+    {
+      "name": "Red",
+      "scores": {
+        "cash": 305,
+        "buildings": 70,
+        "helpers": 30,
+        "protected": 5,
+        "all_buildings": 6,
+        "books": 5,
+        "family": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Blue": 410,
+      "Red": 405
+    },
+    "winner": [
+      "Blue"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "bgg_id": 408180,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Matthieu",
+      "scores": {
+        "track": 41,
+        "projects": 10,
+        "labs": 12,
+        "reputation": 8,
+        "corporations": 3
+      }
+    },
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 38,
+        "projects": 14,
+        "labs": 7,
+        "reputation": 11,
+        "corporations": 4
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Matthieu": 74,
+      "Ana": 74
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

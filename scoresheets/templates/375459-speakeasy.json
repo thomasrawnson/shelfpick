@@ -1,0 +1,90 @@
+{
+  "format_version": 1,
+  "bgg_id": 375459,
+  "name": "Speakeasy",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "cash",
+      "label": "Cash and safe",
+      "help": "All the money you hold, in dollars.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Operating buildings",
+      "help": "Money from each of your protected buildings.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "helpers",
+      "label": "Helper cards",
+      "help": "Money for each different bottle. A repeated bottle adds nothing.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "protected",
+      "label": "Protected buildings",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "all_buildings",
+      "label": "All buildings",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "books",
+      "label": "Books placed",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "family",
+      "label": "Family members placed",
+      "help": "On the main board, docks and your board. Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "protected",
+    "all_buildings",
+    "books",
+    "family",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Speakeasy rules",
+    "edition_or_year": "Eagle-Gryphon Games, 2025",
+    "url": "https://board-game-rules.com/wp-content/uploads/2026/10/speakeasy-2025_Official-Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "If every tie-break is level the rules say to play again; the sheet shows a shared win. Blue's 410 is the rulebook's example; the tie-break entries and Red are made up. The solo rules were not checked, so for a solo game the sheet only adds up a total."
+}

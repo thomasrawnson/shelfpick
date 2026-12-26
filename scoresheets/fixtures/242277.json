@@ -1,0 +1,49 @@
+{
+  "bgg_id": 242277,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "star_coins": 20,
+        "territory_coins": 18,
+        "resource_coins": 6,
+        "structure_bonus": 4,
+        "coins": 22,
+        "campaign_bonus": 95,
+        "units_total": 11,
+        "power": 6,
+        "popularity": 9,
+        "resources_controlled": 6,
+        "territories_controlled": 6,
+        "stars_placed": 5
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "star_coins": 24,
+        "territory_coins": 20,
+        "resource_coins": 8,
+        "structure_bonus": 3,
+        "coins": 20,
+        "campaign_bonus": 75,
+        "units_total": 13,
+        "power": 4,
+        "popularity": 10,
+        "resources_controlled": 8,
+        "territories_controlled": 7,
+        "stars_placed": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 165,
+      "Ben": 150
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

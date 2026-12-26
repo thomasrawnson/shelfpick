@@ -1,0 +1,137 @@
+{
+  "format_version": 1,
+  "bgg_id": 242277,
+  "name": "Scythe: The Rise of Fenris",
+  "supported_players": [
+    2,
+    7
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "star_coins",
+      "label": "Stars",
+      "help": "Coins from stars you placed, at the rate set by your popularity.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "territory_coins",
+      "label": "Territories",
+      "help": "Coins from territories you control, at your popularity rate. Include Albion's scoring flags and Togawa's armed traps.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "resource_coins",
+      "label": "Resources",
+      "help": "Coins from resource pairs you control, at your popularity rate.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "structure_bonus",
+      "label": "Structure bonus",
+      "help": "Bonus coins from your structure bonus tile.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins",
+      "help": "Coins you hold.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "campaign_bonus",
+      "label": "Final campaign game",
+      "help": "Only in the last episode: your coins for this game again, plus 25 for each full row or column in your Triumph Log.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "units_total",
+      "label": "Workers, mechs and structures",
+      "help": "Total units you have on the board; first tie-break.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "power",
+      "label": "Power",
+      "help": "Your power; second tie-break.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "popularity",
+      "label": "Popularity",
+      "help": "Your popularity; third tie-break.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "resources_controlled",
+      "label": "Resources controlled",
+      "help": "Resource tokens you control; fourth tie-break.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "territories_controlled",
+      "label": "Territories controlled",
+      "help": "Territories you control; fifth tie-break.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "stars_placed",
+      "label": "Stars placed",
+      "help": "Star tokens you placed; sixth tie-break.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "units_total",
+    "power",
+    "popularity",
+    "resources_controlled",
+    "territories_controlled",
+    "stars_placed",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Scythe: The Rise of Fenris rulebook",
+    "edition_or_year": "Stonemaier Games",
+    "url": "https://c.tabletopia.com/games/scythe-the-rise-of-fenris/rules/scytherisefenrisrules-r19/en",
+    "checked_against_rulebook": true
+  },
+  "notes": "Use one sheet per episode. Coins won in episodes 1 to 7 do not count towards the campaign, and a tie for the campaign is shared. If an episode or module gives extra end-game coins, add them to Coins. More than 5 players needs Invaders from Afar. The co-op module and Automa games are not covered. Totals are hand-worked with made-up players."
+}

@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "bgg_id": 35761,
+  "name": "Sylla",
+  "supported_players": [
+    3,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Prestige in play",
+      "help": "Your prestige before the end-game scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "christians",
+      "label": "Christian characters",
+      "help": "2 points for each face-up one.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "slaves",
+      "label": "Freed slaves",
+      "help": "3 points each. Freeing one costs 2 deniers.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "civic",
+      "label": "Civic Spirit tokens",
+      "help": "Your tokens multiplied by their value on the ladder.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "health",
+      "label": "Health tokens",
+      "help": "Your tokens multiplied by their value on the ladder.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "leisure",
+      "label": "Leisure tokens",
+      "help": "Your tokens multiplied by their value on the ladder.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Sylla rules",
+    "edition_or_year": "Ystari Games, 2008",
+    "url": "https://www.rulespal.com/sylla/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tied players all win. Read on RulesPal's copy and checked against the publisher's French rules, which agree. Red's end-game points are the rulebook's example; prestige in play and Blue are made up."
+}

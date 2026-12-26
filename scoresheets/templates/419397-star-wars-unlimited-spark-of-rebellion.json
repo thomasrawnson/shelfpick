@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 419397,
+  "name": "Star Wars: Unlimited – Spark of Rebellion",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the player whose base survived. In Twin Suns, tick whoever has the most HP left on their base. If both bases fall together, tick nobody.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Star Wars: Unlimited comprehensive rules, version 9.0",
+    "edition_or_year": "Fantasy Flight Games, October 2026",
+    "url": "https://cdn.svc.asmodee.net/production-payload-swu/media/SWH_Comp_Rules_v9_0.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A win counts as 1 and a loss as 0. With 2 players, a base at 0 HP loses, and both at once is a draw. Twin Suns, for 3 or 4 players, ends after the phase in which someone is knocked out; players tied for the most HP share the win, so tick each of them. This sheet records one game, not a best-of-three match. This set plays by the same rules as the rest of the game, so it is the same sheet as our Star Wars: Unlimited one."
+}
