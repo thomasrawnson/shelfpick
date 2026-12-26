@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "bgg_id": 375651,
+  "name": "That's Not a Hat",
+  "supported_players": [
+    2,
+    8
+  ],
+  "win_condition": "lowest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "penalties",
+      "label": "Penalty cards",
+      "help": "Cards in your own discard pile when the round ends.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "That's Not a Hat rules",
+    "edition_or_year": "Ravensburger, 2024",
+    "url": "https://product-files.ravensburger.cloud/manuals/663871.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A round ends when someone has 3 penalty cards, and the fewest wins. One round is a full game; the rules also allow as many rounds as there are players, adding the penalties up. The rulebook gives no tie-break, so a tie is shared. BoardGameGeek lists 3 to 8 players; the rulebook has a harder version for 2."
+}

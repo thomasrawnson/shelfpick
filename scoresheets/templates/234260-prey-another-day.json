@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 234260,
+  "name": "Prey Another Day",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 5,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "food",
+      "label": "Food markers",
+      "help": "Food markers gained this round: 2, 1 or 0.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "play_on"
+  ],
+  "source": {
+    "rulebook_title": "Prey Another Day rulebook (English)",
+    "edition_or_year": "Edition Spielwiese, 2023",
+    "url": "https://kubix.com.ua/upload/iblock/ef4/04ucxqqhvfbklfkvcwexz1kkw5co4rv8.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A round gives 2 markers to a lone survivor. With several survivors, the highest animal total takes 2 (every tied player does) and the other survivors take 1. The game ends when someone has 5 or more. If several do, the most markers wins, and a tie for the lead plays another round. Read from a retailer's copy of the publisher PDF."
+}

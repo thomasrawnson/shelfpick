@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 123570,
+  "name": "Strike",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Last player with dice",
+      "help": "Tick the one player who still has dice when everyone else has run out.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Strike Dice Game rulebook",
+    "edition_or_year": "Ravensburger, 2020",
+    "url": "https://product-files.ravensburger.cloud/manuals/664511.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Strike has no points in a single game: the last player with dice wins, so a win counts as 1 and everyone else as 0. The tournament variant, where each game gives points for the players still in and the fewest points win, is out of scope: log each game on its own."
+}

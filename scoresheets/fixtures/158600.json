@@ -1,0 +1,29 @@
+{
+  "bgg_id": 158600,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "won_11_charm": false,
+        "won_4_geisha": true
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "won_11_charm": true,
+        "won_4_geisha": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 1,
+      "Ben": 2
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

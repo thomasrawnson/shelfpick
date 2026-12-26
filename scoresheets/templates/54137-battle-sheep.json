@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 54137,
+  "name": "Battle Sheep",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "pastures",
+      "label": "Pastures",
+      "help": "Spaces your sheep occupy at the end.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "largest_herd",
+      "label": "Largest herd",
+      "help": "Spaces in your biggest group of touching sheep; the most wins a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "largest_herd",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Battle Sheep rules",
+    "edition_or_year": "Blue Orange Games, 2014",
+    "url": "https://www.gokids.com.tw/tsaiss/gokids/rules/BATTLE%20SHEEP%20US_RULES_170x140mm_PROD.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Most pastures wins; a tie goes to the largest connected herd. The worked example uses the totals pictured in the European rulebook, with the two smaller herds made up. Read from a distributor's copy of the publisher PDF."
+}

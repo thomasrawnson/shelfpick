@@ -1,0 +1,55 @@
+{
+  "bgg_id": 220,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Rahul",
+      "scores": {
+        "status": [
+          14
+        ],
+        "cast_out": [
+          false
+        ],
+        "money_left": 12,
+        "best_luxury": 9
+      }
+    },
+    {
+      "name": "Ana",
+      "scores": {
+        "status": [
+          20
+        ],
+        "cast_out": [
+          true
+        ],
+        "money_left": 5,
+        "best_luxury": 10
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "status": [
+          14
+        ],
+        "cast_out": [
+          false
+        ],
+        "money_left": 15,
+        "best_luxury": 8
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Rahul": 14,
+      "Ana": 0,
+      "Ben": 14
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

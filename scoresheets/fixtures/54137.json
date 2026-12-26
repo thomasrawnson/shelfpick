@@ -1,0 +1,45 @@
+{
+  "bgg_id": 54137,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Red",
+      "scores": {
+        "pastures": 15,
+        "largest_herd": 10
+      }
+    },
+    {
+      "name": "White",
+      "scores": {
+        "pastures": 15,
+        "largest_herd": 9
+      }
+    },
+    {
+      "name": "Blue",
+      "scores": {
+        "pastures": 14,
+        "largest_herd": 8
+      }
+    },
+    {
+      "name": "Black",
+      "scores": {
+        "pastures": 13,
+        "largest_herd": 7
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Red": 15,
+      "White": 15,
+      "Blue": 14,
+      "Black": 13
+    },
+    "winner": [
+      "Red"
+    ]
+  }
+}

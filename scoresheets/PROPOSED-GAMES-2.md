@@ -44,7 +44,7 @@ BGG ids are the ids used in the owner's export, so they match the owner's plays.
 
 ## Outcome
 
-- High Society (220) was not written. The rulebook eliminates the player with the least money, doubles and halves status with cards, and applies a -5 card before the doubling. The schema has no eligibility rule or multiplicative scoring, and the task bars game-specific special cases. Supporting it needs a schema change, which is the owner's decision.
+- High Society (220) was not written. The rulebook eliminates the player with the least money, doubles and halves status with cards, and applies a -5 card before the doubling. The schema has no eligibility rule or multiplicative scoring, and the task bars game-specific special cases. Supporting it needs a schema change, which is the owner's decision. Written on 2026-12-26 after `zeroed_by` was added: the player enters their final status, and a "Cast out" tick sets it to 0.
 - Some rulebooks were read from mirrors, translations (Castles of Burgundy Special Edition from Hungarian, Concordia Venus and Caylus 1303 from German) or by OCR; each template's `notes` says which.
 
 ## Decision (original)

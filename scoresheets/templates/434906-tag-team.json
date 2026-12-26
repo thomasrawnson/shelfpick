@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 434906,
+  "name": "Tag Team",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the player who knocked out an opposing Fighter. If the fight is a draw, tick nobody.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Tag Team fight rules (English)",
+    "edition_or_year": "Le Scorpion Masqué, 2025",
+    "url": "https://gamers-hq.de/media/pdf/81/2d/2c/TT_Rules_01_EN_06may2025.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tag Team has no points, so a win counts as 1 and a loss as 0. Fighters from both teams knocked out in the same turn, or a Build Deck with too few cards to draw, is a draw. Read from a retailer's copy of the publisher PDF."
+}
