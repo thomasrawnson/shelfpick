@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 80 built.
+174 games, 90 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -92,16 +92,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 78 | Arkadia | 25643 | Built, batch 8 | [Arkadia rulebook](https://www.rulespal.com/arkadia/rulebook) |
 | 79 | Bus | 552 | Built, batch 8 | [Bus rules (English)](https://capstone-games.com/cdn/shop/files/BUS-CompleteEdition-Rules-web.pdf?v=9104348074537066582) |
 | 80 | Clans of Caledonia & Industria | 458332 | Built, batch 8 | [Clans of Caledonia rules and Industria rules (English)](https://karma-games.com/wp-content/uploads/2019/08/Caledonia_Rules_EN_v63_3mmBleed-min.pdf) |
-| 81 | Cosmic Frog | 295905 | To do |  |
-| 82 | Fishing | 419195 | To do |  |
-| 83 | Hive Pocket | 154597 | To do |  |
-| 84 | Huang | 371688 | To do |  |
-| 85 | Inis | 155821 | To do |  |
-| 86 | Keep the Heroes Out! | 333255 | To do |  |
-| 87 | Lisboa | 161533 | To do |  |
-| 88 | Nidavellir | 293014 | To do |  |
-| 89 | Nippon: Zaibatsu | 434367 | To do |  |
-| 90 | Regicide | 307002 | To do |  |
+| 81 | Cosmic Frog | 295905 | Built, batch 9 | [Cosmic Frog rules, 2020](https://gamers-hq.de/media/pdf/99/12/07/Cosmic-Frog-Rules-2020.pdf) |
+| 82 | Fishing | 419195 | Built, batch 9 | [Fischen rules (German)](https://2f-spiele.de/pdf/2f_fischen_anleitung_de_web.pdf) |
+| 83 | Hive Pocket | 154597 | Built, batch 9 | [Hive Pocket rules (English)](https://www.gen42.com/wp-content/uploads/Hive_Pocket_English_Rules.pdf) |
+| 84 | Huang | 371688 | Built, batch 9 | [Huang rules (English)](https://phalanx.co.uk/wp-content/uploads/2023/04/HUANG_rules.pdf) |
+| 85 | Inis | 155821 | Built, batch 9 | [Inis rules](https://www.ultraboardgames.com/inis/game-rules.php) |
+| 86 | Keep the Heroes Out! | 333255 | Built, batch 9 | [Keep the Heroes Out! rulebook (English)](https://www.spiele-offensive.de/gfx/cf/keep_the_heroes_out/KTHO_Rulebook_EN.pdf) |
+| 87 | Lisboa | 161533 | Built, batch 9 | [Lisboa rulebook (English)](https://c.tabletopia.com/games/lisboa/rules/lisboa-rulebook-final/en) |
+| 88 | Nidavellir | 293014 | Built, batch 9 | [Nidavellir rules (English)](https://www.boardgamesbot.com/assets/games-library/nidavellir/manual_eng.pdf) |
+| 89 | Nippon: Zaibatsu | 434367 | Built, batch 9 | [Nippon: Zaibatsu rulebook (English)](https://www.rulespal.com/nippon-zaibatsu/rulebook) |
+| 90 | Regicide | 307002 | Built, batch 9 | [Regicide rules (English)](https://regicidegame.com/site_files/33132/upload_files/RegicideRulesA4.pdf) |
 | 91 | Skulls of Sedlec | 303553 | To do |  |
 | 92 | Sol: Last Days of a Star | 174837 | To do |  |
 | 93 | Steam Power: Deluxe Edition | 448043 | To do |  |

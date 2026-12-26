@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "bgg_id": 434367,
+  "name": "Nippon: Zaibatsu",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points from the three influence scorings and anything else in play.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "objectives",
+      "label": "Personal objectives",
+      "help": "Points for your favour tokens and how far you got with each objective.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods",
+      "label": "Leftover goods",
+      "help": "1 point for every 3 goods, coal, silk and iron together. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money",
+      "label": "Leftover money",
+      "help": "1 point for every 5 money. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "turn",
+      "label": "Turn position",
+      "help": "Your place in turn order in the last round. Used only for a tie: whoever went later wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "turn",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Nippon: Zaibatsu rulebook (English)",
+    "edition_or_year": "Edition not stated in the copy",
+    "url": "https://www.rulespal.com/nippon-zaibatsu/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Everyone consolidates once more before final scoring. In solo you must meet every solo goal to win; the sheet then only adds up your score. Purple's 188 is the rulebook's example; Pink is made up. Read on RulesPal's copy of the rulebook."
+}

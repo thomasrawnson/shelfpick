@@ -1,0 +1,62 @@
+{
+  "bgg_id": 419195,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "cards": [
+          12,
+          9,
+          15
+        ],
+        "minus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "cards": [
+          9,
+          12,
+          12
+        ],
+        "minus": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "cards": [
+          9,
+          12,
+          9
+        ],
+        "minus": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 33,
+      "Ben": 33,
+      "Cy": 27
+    },
+    "winner": [
+      "Ana",
+      "Ben"
+    ]
+  }
+}

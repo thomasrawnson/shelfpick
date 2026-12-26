@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 419195,
+  "name": "Fishing",
+  "supported_players": [
+    3,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "cards",
+      "label": "Cards caught",
+      "help": "Cards on your fisher this round, 1 point each. Count -3 cards here too.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "minus",
+      "label": "-3 cards caught",
+      "help": "Each takes off 3.",
+      "type": "count",
+      "points_per": -3,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Fischen rules (German)",
+    "edition_or_year": "2F-Spiele, 2024",
+    "url": "https://2f-spiele.de/pdf/2f_fischen_anleitung_de_web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Played over 8 rounds; the example shows three. It ends early if the sea stack cannot refill every hand. Tied players share the win. Totals are hand-worked with made-up players."
+}

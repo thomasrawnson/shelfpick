@@ -1,0 +1,47 @@
+{
+  "bgg_id": 161533,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Green",
+      "scores": {
+        "track": 61,
+        "ships": 8,
+        "rubble": 2,
+        "majorities": 6,
+        "money_points": 3,
+        "decrees": 9,
+        "officials": 7,
+        "favours": 2,
+        "stores": 7,
+        "plans": 2,
+        "money": 17
+      }
+    },
+    {
+      "name": "Orange",
+      "scores": {
+        "track": 57,
+        "ships": 4,
+        "rubble": 3,
+        "majorities": 9,
+        "money_points": 2,
+        "decrees": 6,
+        "officials": 15,
+        "favours": 1,
+        "stores": 6,
+        "plans": 3,
+        "money": 12
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Green": 104,
+      "Orange": 104
+    },
+    "winner": [
+      "Orange"
+    ]
+  }
+}

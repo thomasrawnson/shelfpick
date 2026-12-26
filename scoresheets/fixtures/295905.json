@@ -1,0 +1,31 @@
+{
+  "bgg_id": 295905,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "placement": 21,
+        "diversity": 5,
+        "variant": 0
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "placement": 18,
+        "diversity": 5,
+        "variant": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 26,
+      "Ben": 23
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

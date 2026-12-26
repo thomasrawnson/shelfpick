@@ -1,0 +1,19 @@
+{
+  "bgg_id": 333255,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Team",
+      "scores": {
+        "survived": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Team": 1
+    },
+    "winner": [],
+    "result_band": "Treasure kept safe"
+  }
+}

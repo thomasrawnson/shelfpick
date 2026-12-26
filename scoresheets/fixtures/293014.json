@@ -1,0 +1,39 @@
+{
+  "bgg_id": 293014,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Serge",
+      "scores": {
+        "blacksmiths": 12,
+        "hunters": 16,
+        "explorers": 34,
+        "miners": 20,
+        "warriors": 52,
+        "heroes": 17,
+        "coins": 53
+      }
+    },
+    {
+      "name": "Anne",
+      "scores": {
+        "blacksmiths": 25,
+        "hunters": 9,
+        "explorers": 41,
+        "miners": 33,
+        "warriors": 21,
+        "heroes": 0,
+        "coins": 61
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Serge": 204,
+      "Anne": 190
+    },
+    "winner": [
+      "Serge"
+    ]
+  }
+}
