@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "bgg_id": 494,
+  "name": "Ave Caesar",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "race",
+      "label": "Race points",
+      "help": "Newer edition, from first to sixth: 8, 6, 4, 3, 2, 1. Older edition: 6, 4, 3, 2, 1, 0. Enter 0 if you did not finish.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "wins",
+      "label": "Races won",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "seconds",
+      "label": "Second places",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "wins",
+    "seconds",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Ave Caesar rules (English)",
+    "edition_or_year": "2022 edition",
+    "url": "https://dicetreegames.com/home/web/products/AVE_rules_EN.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Each round is one race; a full game is four. The tie-break is from the newer edition. Totals are hand-worked with made-up players, using the newer points."
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 294484,
+  "name": "Unmatched: Cobble & Fog",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the player whose hero is still standing. In a team game, tick both players on the winning team.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Unmatched: Cobble & Fog rules (English)",
+    "edition_or_year": "Restoration Games",
+    "url": "https://restorationgames.com/wp-content/uploads/2020/05/UM-Cobble_and_Fog-rules-two-page.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "You win when the opposing hero is defeated; sidekicks do not matter. A team wins when both opposing heroes are defeated. There are no points, so a win counts as 1 and a loss as 0."
+}

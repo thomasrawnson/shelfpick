@@ -1,0 +1,45 @@
+{
+  "bgg_id": 429653,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 52,
+        "progress": 18,
+        "developments": 17,
+        "damaged": 1,
+        "vault": 4,
+        "modules": 6,
+        "leaders": 2,
+        "other": 0,
+        "module_count": 9,
+        "resources": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 47,
+        "progress": 21,
+        "developments": 20,
+        "damaged": 0,
+        "vault": 3,
+        "modules": 5,
+        "leaders": 1,
+        "other": 0,
+        "module_count": 9,
+        "resources": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 97,
+      "Ben": 97
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

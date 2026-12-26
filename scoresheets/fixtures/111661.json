@@ -1,0 +1,61 @@
+{
+  "bgg_id": 111661,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "military": 6,
+        "coin_sets": 2,
+        "wonder": 10,
+        "civilian": 12,
+        "commercial": 3,
+        "guilds": 5,
+        "science": 10,
+        "black": 8,
+        "debt": 2,
+        "coins_left": 7
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "military": -2,
+        "coin_sets": 3,
+        "wonder": 7,
+        "civilian": 18,
+        "commercial": 0,
+        "guilds": 9,
+        "science": 9,
+        "black": 11,
+        "debt": 1,
+        "coins_left": 9
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "military": 11,
+        "coin_sets": 1,
+        "wonder": 5,
+        "civilian": 9,
+        "commercial": 4,
+        "guilds": 0,
+        "science": 16,
+        "black": 6,
+        "debt": 4,
+        "coins_left": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 54,
+      "Ben": 54,
+      "Cy": 48
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

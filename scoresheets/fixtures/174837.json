@@ -1,0 +1,35 @@
+{
+  "bgg_id": 174837,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "momentum": 41
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "momentum": 36
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "momentum": 41
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 41,
+      "Ben": 36,
+      "Cy": 41
+    },
+    "winner": [
+      "Ana",
+      "Cy"
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "format_version": 1,
+  "bgg_id": 303553,
+  "name": "Skulls of Sedlec",
+  "supported_players": [
+    2,
+    3
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "royals",
+      "label": "Royals",
+      "help": "Points from your royals.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "peasants",
+      "label": "Peasants",
+      "help": "Skulls that are peasants, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "priests",
+      "label": "Priests",
+      "help": "2 points for each level of your stack with a priest. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "romantics",
+      "label": "Romantics",
+      "help": "Pairs of romantics next to each other, 6 points each.",
+      "type": "count",
+      "points_per": 6,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "criminals",
+      "label": "Criminals",
+      "help": "Criminals next to a priest, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "best_type",
+      "label": "Your best type",
+      "help": "Points from your highest-scoring type. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "second_type",
+      "label": "Your second-best type",
+      "help": "Used only if still tied.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "best_type",
+    "second_type",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Skulls of Sedlec rules",
+    "edition_or_year": "Button Shy",
+    "url": "https://www.rulespal.com/skulls-of-sedlec/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Base game only; the small expansions are not covered. The rules keep comparing types until the tie breaks; the sheet stops after two. Read on RulesPal's copy of the rules and checked against theboardgamedb.com. Totals are hand-worked with made-up players."
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 285967,
+  "name": "Ankh: Gods of Egypt",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the god who reached the top of the devotion track, was the only one left, or had the most devotion at the end. Merged gods win together, so tick both.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Ankh: Gods of Egypt rulebook",
+    "edition_or_year": "CMON",
+    "url": "https://www.cmon.com/wp-content/uploads/2023/06/Ankh_Rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A win counts as 1 and a loss as 0. If every god is forgotten, nobody wins: tick nobody."
+}

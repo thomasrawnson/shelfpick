@@ -1,0 +1,35 @@
+{
+  "bgg_id": 448043,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "money": 6,
+        "contracts": 31,
+        "factories": 14,
+        "cities": 5,
+        "contract_count": 7
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "money": 9,
+        "contracts": 28,
+        "factories": 11,
+        "cities": 8,
+        "contract_count": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 56,
+      "Ben": 56
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 90 built.
+174 games, 100 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -102,16 +102,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 88 | Nidavellir | 293014 | Built, batch 9 | [Nidavellir rules (English)](https://www.boardgamesbot.com/assets/games-library/nidavellir/manual_eng.pdf) |
 | 89 | Nippon: Zaibatsu | 434367 | Built, batch 9 | [Nippon: Zaibatsu rulebook (English)](https://www.rulespal.com/nippon-zaibatsu/rulebook) |
 | 90 | Regicide | 307002 | Built, batch 9 | [Regicide rules (English)](https://regicidegame.com/site_files/33132/upload_files/RegicideRulesA4.pdf) |
-| 91 | Skulls of Sedlec | 303553 | To do |  |
-| 92 | Sol: Last Days of a Star | 174837 | To do |  |
-| 93 | Steam Power: Deluxe Edition | 448043 | To do |  |
-| 94 | Unmatched: Cobble & Fog | 294484 | To do |  |
-| 95 | 7 Wonders: Cities (expansion) | 111661 | To do |  |
-| 96 | A Gest of Robin Hood | 338376 | To do |  |
-| 97 | A Study in Emerald (Second Edition) | 178054 | To do |  |
-| 98 | Andromeda's Edge: Deluxe Edition | 429653 | To do |  |
-| 99 | Ankh: Gods of Egypt | 285967 | To do |  |
-| 100 | Ave Caesar | 494 | To do |  |
+| 91 | Skulls of Sedlec | 303553 | Built, batch 10 | [Skulls of Sedlec rules](https://www.rulespal.com/skulls-of-sedlec/rulebook) |
+| 92 | Sol: Last Days of a Star | 174837 | Built, batch 10 | [Sol rulebook](https://elephantlaboratories.com/sol-rulebook.pdf) |
+| 93 | Steam Power: Deluxe Edition | 448043 | Built, batch 10 | [Steam Power rules (English)](https://madeincamelot.co.uk/cdn/shop/files/Steam_Power_rules_v26h_R_web.pdf.pdf?v=14102271207257351209) |
+| 94 | Unmatched: Cobble & Fog | 294484 | Built, batch 10 | [Unmatched: Cobble & Fog rules (English)](https://restorationgames.com/wp-content/uploads/2020/05/UM-Cobble_and_Fog-rules-two-page.pdf) |
+| 95 | 7 Wonders: Cities (expansion) | 111661 | Built, batch 10 | [7 Wonders: Cities rules (English)](https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-cities/en/7ci-en02-rules-1598902741Hvn9n.pdf) |
+| 96 | A Gest of Robin Hood | 338376 | Built, batch 10 | [A Gest of Robin Hood rules](https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/AGestOfRobinHood/AGoRH_booklet_rules_v4_WEB.pdf) |
+| 97 | A Study in Emerald (Second Edition) | 178054 | Built, batch 10 | [A Study in Emerald second edition rules](https://tesera.ru/images/items/910220/asie-rules_2ed_eng.pdf) |
+| 98 | Andromeda's Edge: Deluxe Edition | 429653 | Built, batch 10 | [Andromeda's Edge rulebook](https://cardboardalchemy.com/downloads/AndromedasEdge_Rulebook_sm.pdf) |
+| 99 | Ankh: Gods of Egypt | 285967 | Built, batch 10 | [Ankh: Gods of Egypt rulebook](https://www.cmon.com/wp-content/uploads/2023/06/Ankh_Rulebook.pdf) |
+| 100 | Ave Caesar | 494 | Built, batch 10 | [Ave Caesar rules (English)](https://dicetreegames.com/home/web/products/AVE_rules_EN.pdf) |
 | 101 | Ayar: Children of the Sun | 429438 | To do |  |
 | 102 | Barrage: Duel (expansion) | 397438 | To do |  |
 | 103 | Bonfire | 304420 | To do |  |

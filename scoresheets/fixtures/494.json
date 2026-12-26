@@ -1,0 +1,56 @@
+{
+  "bgg_id": 494,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "race": [
+          8,
+          4,
+          6,
+          3
+        ],
+        "wins": 1,
+        "seconds": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "race": [
+          6,
+          8,
+          3,
+          4
+        ],
+        "wins": 1,
+        "seconds": 1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "race": [
+          4,
+          3,
+          4,
+          8
+        ],
+        "wins": 1,
+        "seconds": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 21,
+      "Ben": 21,
+      "Cy": 19
+    },
+    "winner": [
+      "Ana",
+      "Ben"
+    ]
+  }
+}

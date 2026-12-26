@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 338376,
+  "name": "A Gest of Robin Hood",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the winner: whoever has 5 or more on their own side of the Order and Justice track when Unrest is checked, or whose side it is on when King Richard returns.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "A Gest of Robin Hood rules",
+    "edition_or_year": "GMT Games, version 4",
+    "url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/AGestOfRobinHood/AGoRH_booklet_rules_v4_WEB.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The Order and Justice track is a tug of war, so there is no score to add up. A win counts as 1 and a loss as 0."
+}

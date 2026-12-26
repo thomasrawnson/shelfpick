@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "bgg_id": 178054,
+  "name": "A Study in Emerald (Second Edition)",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "points",
+      "label": "Points",
+      "help": "Your points once roles are shown, leaving out any that only the other side can score.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "last_side",
+      "label": "On the losing side",
+      "help": "Tick everyone on the same side as the player with the fewest points. It takes off 5.",
+      "type": "boolean",
+      "points_per": -5,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "restorationist",
+      "label": "Restorationist",
+      "help": "Tick if you are a Restorationist. Used only for a tie: they win it.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "restorationist",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "A Study in Emerald second edition rules",
+    "edition_or_year": "Treefrog Games",
+    "url": "https://tesera.ru/images/items/910220/asie-rules_2ed_eng.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Take off the other side's points before you find who is last. If the tied players are all on one side, they share the win. Totals are hand-worked with made-up players."
+}

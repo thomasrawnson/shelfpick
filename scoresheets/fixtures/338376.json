@@ -1,0 +1,27 @@
+{
+  "bgg_id": 338376,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Robin",
+      "scores": {
+        "winner": true
+      }
+    },
+    {
+      "name": "Sheriff",
+      "scores": {
+        "winner": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Robin": 1,
+      "Sheriff": 0
+    },
+    "winner": [
+      "Robin"
+    ]
+  }
+}
