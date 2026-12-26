@@ -50,10 +50,10 @@ test("a host chooses their own games and guests vote on exactly those", async ({
   }
   const use = page.getByRole("button", { name: "Use these 3 games" })
   await expect(use).toBeInViewport({ ratio: 1 })
-  // The pinned bar rests on the tab bar: no game shows between them.
+  // The bar follows a short list and rests on the tab bar under a long one; it never goes behind the tabs.
   const bar = (await page.locator(".vote-games-footer").boundingBox())!
   const tabs = (await page.locator(".app-nav").boundingBox())!
-  expect(Math.abs(bar.y + bar.height - tabs.y)).toBeLessThanOrEqual(1)
+  expect(bar.y + bar.height).toBeLessThanOrEqual(tabs.y + 1)
   await shot(page, "choose-three")
   await use.click()
   await expect(page.locator(".game-night-shortlist h2")).toHaveText(names)
