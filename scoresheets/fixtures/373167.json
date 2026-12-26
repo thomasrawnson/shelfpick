@@ -1,0 +1,18 @@
+{
+  "bgg_id": 373167,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "winner": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 0
+    },
+    "winner": []
+  }
+}

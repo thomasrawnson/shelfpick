@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "bgg_id": 5782,
+  "name": "Coloretto",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "plus_colours",
+      "label": "Your three plus colours",
+      "help": "Points for the three colours you chose. For 1 to 6 cards: 1, 3, 6, 10, 15, 21.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "minus_colours",
+      "label": "All other colours",
+      "help": "Points for your other colours, from the same table. They count against you.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "plus_two_cards",
+      "label": "+2 cards",
+      "help": "How many +2 cards you have, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Coloretto rules (English)",
+    "edition_or_year": "Abacusspiele, 2003",
+    "url": "https://www.riograndegames.com/wp-content/uploads/2013/02/Coloretto-Rules_USA.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "One round is a full game. The first Rio Grande edition adds up four games, so add a round for each. The violet side of the scoring card uses another table (1, 4, 8, 7, 6, 5); enter points from the side you play. Jokers count as the colour you give them. No tie-break is given, so a tie is shared. Andreas is the Rio Grande rulebook's example; Britta is made up."
+}

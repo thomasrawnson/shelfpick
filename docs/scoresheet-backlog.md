@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 10 built.
+174 games, 20 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -22,16 +22,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 8 | Agricola | 31260 | Built, batch 1 | [Agricola rules](https://www.lookout-spiele.de/upload/en_agricola.html_Rules_Agricola_EN.pdf) |
 | 9 | Battle Sheep | 54137 | Built, batch 1 | [Battle Sheep rules](https://www.gokids.com.tw/tsaiss/gokids/rules/BATTLE%20SHEEP%20US_RULES_170x140mm_PROD.pdf) |
 | 10 | High Society | 220 | Built, batch 1 | [High Society rulebook](https://www.ospreypublishing.com/media/1fohbutt/hisoc_rulebook_for_web.pdf) |
-| 11 | Caper: Europe | 328565 | To do |  |
-| 12 | Forks: 2nd Edition | 404233 | To do |  |
-| 13 | 20 Strong | 373167 | To do |  |
-| 14 | Can't Stop | 41 | To do |  |
-| 15 | Coloretto | 5782 | To do |  |
-| 16 | Dungeon Petz | 97207 | To do |  |
-| 17 | Grimcoven | 415845 | To do |  |
-| 18 | Caesar!: Seize Rome in 20 Minutes! | 338957 | To do |  |
-| 19 | Cockroach Poker Royal | 129736 | To do |  |
-| 20 | Great Western Trail | 193738 | To do |  |
+| 11 | Caper: Europe | 328565 | Built, batch 2 | [Caper: Europe rulebook](https://keymastergames.com/cdn/shop/files/Caper-Europe-Rulebook-MAIN-vFeb2022.pdf?v=2957187770985408336) |
+| 12 | Forks: 2nd Edition | 404233 | Built, batch 2 | [Forks 2nd Edition rules](https://radical8games.com/wp-content/uploads/2024/02/rules-v2_compressed.pdf) |
+| 13 | 20 Strong | 373167 | Built, batch 2 | [20 Strong general rules of play, version 1.0](https://portalgames.blob.core.windows.net/20-strong/20-Strong_Rulebook.pdf) |
+| 14 | Can't Stop | 41 | Built, batch 2 | [Can't Stop rules](https://www.hasbro.com/common/instruct/Can%27t_Stop.pdf) |
+| 15 | Coloretto | 5782 | Built, batch 2 | [Coloretto rules (English)](https://www.riograndegames.com/wp-content/uploads/2013/02/Coloretto-Rules_USA.pdf) |
+| 16 | Dungeon Petz | 97207 | Built, batch 2 | [Dungeon Petz rulebook (English)](https://filemanager.czechgames.com/storage/files/dungeon-petz/rules/dungeon-petz-rules-en.pdf) |
+| 17 | Grimcoven | 415845 | Built, batch 2 | [Grimcoven rulebook (English)](https://awakenrealms.com/images/download/Grimcoven/ENG/GC_Rulebook_280x280mm_bleed3mm%20%5B36%20pages%5D_%5Blowres%5D_compressed.pdf) |
+| 18 | Caesar!: Seize Rome in 20 Minutes! | 338957 | Built, batch 2 | [Caesar! rulebook](https://www.rulespal.com/rulebooks/caesar.pdf) |
+| 19 | Cockroach Poker Royal | 129736 | Built, batch 2 | [Kakerlakenpoker Royal rules (German and English)](https://www.dreimagier.de/files/Produkte/4/40866%20-%20Kakerlakenpoker%20Royal/40866_Kakerlakenpoker_Royal_DE_GB_FR_IT.pdf) |
+| 20 | Great Western Trail | 193738 | Built, batch 2 | [Great Western Trail rulebook (English)](https://berndwinkler.de/pdfs/GreatWesternTrail-Spielanleitung(Englisch).pdf) |
 | 21 | Heaven & Ale | 227789 | To do |  |
 | 22 | Le Havre | 35677 | To do |  |
 | 23 | The Great Zimbabwe | 111341 | To do |  |

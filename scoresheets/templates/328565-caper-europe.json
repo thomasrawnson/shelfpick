@@ -1,0 +1,97 @@
+{
+  "format_version": 1,
+  "bgg_id": 328565,
+  "name": "Caper: Europe",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "locations",
+      "label": "Locations",
+      "help": "Points and bonuses from the locations you won.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "thieves",
+      "label": "Thieves",
+      "help": "Points from the Thief cards in your crews.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gear",
+      "label": "Gear",
+      "help": "Points from the Gear cards in your crews.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods_sets_of_3",
+      "label": "Stolen goods: all three types",
+      "help": "Sets with one of each type, 9 points each.",
+      "type": "count",
+      "points_per": 9,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods_pairs",
+      "label": "Stolen goods: two types",
+      "help": "Sets of two different types, 5 points each.",
+      "type": "count",
+      "points_per": 5,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods_singles",
+      "label": "Stolen goods: single",
+      "help": "Goods left over on their own, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins left",
+      "help": "Coins you still have; the most wins a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods_total",
+      "label": "Stolen goods in all",
+      "help": "Every stolen good you took; the most breaks a tie on coins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "coins",
+    "goods_total",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Caper: Europe rulebook",
+    "edition_or_year": "Keymaster Games, February 2022",
+    "url": "https://keymastergames.com/cdn/shop/files/Caper-Europe-Rulebook-MAIN-vFeb2022.pdf?v=2957187770985408336",
+    "checked_against_rulebook": true
+  },
+  "notes": "Each stolen good counts in one set only. A tie goes to the most coins, then the most stolen goods; after that the rulebook asks for a rematch, recorded here as a shared win."
+}

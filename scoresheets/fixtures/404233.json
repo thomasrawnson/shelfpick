@@ -1,0 +1,29 @@
+{
+  "bgg_id": 404233,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "top_three": 19,
+        "bottom_two": 16
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "top_three": 11,
+        "bottom_two": 15
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 3,
+      "Ben": -4
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

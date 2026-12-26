@@ -1,0 +1,43 @@
+{
+  "bgg_id": 5782,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Andreas",
+      "scores": {
+        "plus_colours": [
+          42
+        ],
+        "minus_colours": [
+          3
+        ],
+        "plus_two_cards": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "Britta",
+      "scores": {
+        "plus_colours": [
+          31
+        ],
+        "minus_colours": [
+          7
+        ],
+        "plus_two_cards": [
+          2
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Andreas": 41,
+      "Britta": 28
+    },
+    "winner": [
+      "Andreas"
+    ]
+  }
+}

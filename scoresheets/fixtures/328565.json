@@ -1,0 +1,41 @@
+{
+  "bgg_id": 328565,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "locations": 14,
+        "thieves": 9,
+        "gear": 7,
+        "goods_sets_of_3": 1,
+        "goods_pairs": 1,
+        "goods_singles": 0,
+        "coins": 2,
+        "goods_total": 5
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "locations": 11,
+        "thieves": 12,
+        "gear": 9,
+        "goods_sets_of_3": 0,
+        "goods_pairs": 2,
+        "goods_singles": 1,
+        "coins": 3,
+        "goods_total": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 44,
+      "Ben": 44
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

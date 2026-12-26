@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 373167,
+  "name": "20 Strong",
+  "supported_players": [
+    1,
+    1
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Boss defeated",
+      "help": "Tick if you beat the boss. Leave it blank if your Health dropped below 1.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "20 Strong general rules of play, version 1.0",
+    "edition_or_year": "Chip Theory Games, 2023",
+    "url": "https://portalgames.blob.core.windows.net/20-strong/20-Strong_Rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A solo game that is won or lost, so a win counts as 1 and a loss as 0. This covers the general rules and the Solar Sentinels deck in the box. Other decks can set their own way to win: tick the box if you met it."
+}
