@@ -1,0 +1,40 @@
+{
+  "bgg_id": 15817,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "cash": 42,
+        "shares": 90,
+        "loans": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "cash": 61,
+        "shares": 50,
+        "loans": 0
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "cash": 18,
+        "shares": 100,
+        "loans": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 117,
+      "Ben": 111,
+      "Cy": 88
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

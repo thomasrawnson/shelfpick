@@ -1,0 +1,104 @@
+{
+  "format_version": 1,
+  "bgg_id": 356883,
+  "name": "Millennia: Tracks of Time",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "tracks",
+      "label": "Prosperity, population and culture",
+      "help": "The highest points you reached on each of the three tracks. Enter the total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "influence",
+      "label": "Influence and politics",
+      "help": "Your influence position multiplied by your politics position.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "war",
+      "label": "War track",
+      "help": "Your position, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "wonders",
+      "label": "Wonders",
+      "help": "Points on your wonders.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "yellow",
+      "label": "Yellow buildings",
+      "help": "Points on each one whose condition you met.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "diplomacy",
+      "label": "Unused diplomacy cards",
+      "help": "3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "automa",
+      "label": "Automa points",
+      "help": "Solo only: its points from the war track, taken off yours.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "order",
+      "label": "First-age turn order",
+      "help": "Your place in turn order in age 1. Used only for a tie: whoever went later wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "order"
+  ],
+  "source": {
+    "rulebook_title": "Millennia: Tracks of Time rulebook",
+    "edition_or_year": "Karma Games",
+    "url": "https://www.rulespal.com/millennia-tracks-of-time/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "In solo, compare your final score with the table in the rules, which starts at 150. Read on RulesPal's copy of the rulebook. Totals are hand-worked with made-up players."
+}

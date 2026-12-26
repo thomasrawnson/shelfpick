@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "bgg_id": 416079,
+  "name": "March of the Ants: Evolved Edition",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Colony Points",
+      "help": "Your points after the last Slumber.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "awards",
+      "label": "Endgame awards",
+      "help": "Points for the most larvae, most food and most cards. You cannot win one if you left ants unfed in Autumn.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "ants",
+      "label": "Ants in the meadow",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "ants",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "March of the Ants: Evolved Edition rulebook",
+    "edition_or_year": "Weird City Games",
+    "url": "https://www.spiele-offensive.de/gfx/cf/march_of_the_ants/MotA_Evolved_Rulebook_EN.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In solo or co-op you play against the Horde, with rules on a separate sheet we did not check; compare your total with the Horde's. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

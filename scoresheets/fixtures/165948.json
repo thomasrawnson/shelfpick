@@ -1,0 +1,46 @@
+{
+  "bgg_id": 165948,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 38,
+        "paths": 34,
+        "stone": 21,
+        "pole": 6,
+        "amulets": 12
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 44,
+        "paths": 40,
+        "stone": 14,
+        "pole": 12,
+        "amulets": 1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 41,
+        "paths": 28,
+        "stone": 14,
+        "pole": 0,
+        "amulets": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 111,
+      "Ben": 111,
+      "Cy": 89
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

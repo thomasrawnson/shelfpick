@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 25554,
+  "name": "Notre Dame",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "prestige",
+      "label": "Prestige points",
+      "help": "Your prestige tokens after the last Notre Dame scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "supply",
+      "label": "Gold and markers",
+      "help": "Gold coins plus influence markers in your personal supply. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "supply",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Notre Dame 10th Anniversary rulebook",
+    "edition_or_year": "alea / Ravensburger, 2017",
+    "url": "https://cdn.1j1ju.com/medias/e7/73/16-notre-dame-10th-anniversary-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

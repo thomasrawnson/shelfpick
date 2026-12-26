@@ -1,0 +1,40 @@
+{
+  "bgg_id": 9440,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "palaces": 7,
+        "gold": 4,
+        "character": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "palaces": 7,
+        "gold": 4,
+        "character": 1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "palaces": 6,
+        "gold": 19,
+        "character": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 7,
+      "Ben": 7,
+      "Cy": 6
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

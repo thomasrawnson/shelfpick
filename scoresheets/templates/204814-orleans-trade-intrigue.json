@@ -1,0 +1,114 @@
+{
+  "format_version": 1,
+  "bgg_id": 204814,
+  "name": "Orléans: Trade & Intrigue",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "coins",
+      "label": "Coins",
+      "help": "Coins left in your purse at the end (1 point each).",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "brocade",
+      "label": "Brocade",
+      "help": "Brocade goods tiles you own (5 points each).",
+      "type": "count",
+      "points_per": 5,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "wool",
+      "label": "Wool",
+      "help": "Wool goods tiles you own (4 points each).",
+      "type": "count",
+      "points_per": 4,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "wine",
+      "label": "Wine",
+      "help": "Wine goods tiles you own (3 points each).",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cheese",
+      "label": "Cheese",
+      "help": "Cheese goods tiles you own (2 points each).",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "grain",
+      "label": "Grain",
+      "help": "Grain goods tiles you own (1 point each).",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "stations_and_citizens",
+      "label": "Trading stations and citizens",
+      "help": "Add your built trading stations to your collected citizen tiles (include the leftover citizen tile if you won it), then multiply by your development status. Enter the result.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "orders",
+      "label": "Order cards",
+      "help": "Points on the orders you fulfilled.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "merchant_house",
+      "label": "Merchant House",
+      "help": "Goods you have the most of, 4 points each, only if you own that tile.",
+      "type": "count",
+      "points_per": 4,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "development_position",
+      "label": "Development track position",
+      "help": "How far along the development track your marker is. Scores nothing; the player further ahead wins a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "development_position",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Orléans: Trade & Intrigue rules (English)",
+    "edition_or_year": "dlp games, 2016",
+    "url": "https://c.tabletopia.com/games/trade-and-intrigue/rules/eng-rulebook/en",
+    "checked_against_rulebook": true
+  },
+  "notes": "The base game's score plus the lines this expansion adds. Leave a line at 0 if you did not use that part. The base lines and tie-break match our Orléans sheet. Five players need the 5-player upgrade. Totals are hand-worked with made-up players."
+}

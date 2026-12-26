@@ -1,0 +1,40 @@
+{
+  "bgg_id": 416079,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 33,
+        "awards": 3,
+        "ants": 9
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 35,
+        "awards": 1,
+        "ants": 12
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 28,
+        "awards": 5,
+        "ants": 14
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 36,
+      "Ben": 36,
+      "Cy": 33
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

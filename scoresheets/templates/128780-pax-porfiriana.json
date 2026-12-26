@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 128780,
+  "name": "Pax Porfiriana",
+  "supported_players": [
+    1,
+    6
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick whoever toppled Díaz. If several did, or nobody did by the end, tick the one with the most gold; if gold is level, the most income per turn.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Pax Porfiriana living rules",
+    "edition_or_year": "Sierra Madre Games",
+    "url": "https://bghub.org/r/pax-porfiriana.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "There are no points, so a win counts as 1 and a loss as 0. In solo you win only by toppling Díaz. Read from a copy of the rules and checked against the living rules on hexagonia.com, which agree."
+}

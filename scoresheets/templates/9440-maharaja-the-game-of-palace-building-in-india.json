@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "bgg_id": 9440,
+  "name": "Maharaja: The Game of Palace Building in India",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "palaces",
+      "label": "Palaces built",
+      "help": "How many you have built, 7 at most.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gold",
+      "label": "Gold left",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "character",
+      "label": "Character number",
+      "help": "The number on your character card. Used only if still tied: the lowest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "gold",
+    "character"
+  ],
+  "source": {
+    "rulebook_title": "Maharaja rulebook",
+    "edition_or_year": "Phalanx Games, 2004",
+    "url": "https://cdn.1j1ju.com/medias/f6/ea/9f-maharaja-the-game-of-palace-building-in-india-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Read from a copy of the rulebook. Totals are hand-worked with made-up players."
+}
