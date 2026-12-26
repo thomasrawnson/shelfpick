@@ -189,7 +189,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Rest of the catalogue
 
-16 games, 10 built.
+16 games, 16 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -203,9 +203,9 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 8 | Final Titan: Ultimate Edition | 470525 | Built, batch 19 | [Final Titan rulebook (English)](https://nerdlab-games.com/wp-content/uploads/2026/02/Final-Titan-Rulebook-ENG-compressed.pdf) |
 | 9 | For the Gods! | 444234 | Built, batch 19 | [For the Gods! rulebook, version 1](https://uploads.comparajogos.com.br/original/3X/8/6/867f31c1235cb87764d64e63c9ccb81180edc749.pdf) |
 | 10 | Forbidden Stars | 175155 | Built, batch 19 | [Forbidden Stars Rules Reference](https://tesera.ru/images/items/731504/Forbidden%20Stars%20-%20Rules%20Reference.pdf) |
-| 11 | Greenwood | 469383 | To do |  |
-| 12 | Kingdom Come: Deliverance – The Board Game | 473897 | To do |  |
-| 13 | Lairs | 404883 | To do |  |
-| 14 | Magical Athlete | 454103 | To do |  |
-| 15 | Schadenfreude | 324711 | To do |  |
-| 16 | The Book Women | 474888 | To do |  |
+| 11 | Greenwood | 469383 | Built, batch 20 | [Greenwood rules (English)](https://capstone-games.com/cdn/shop/files/Greenwood-Rules_EN_Capstone_V1_web.pdf) |
+| 12 | Kingdom Come: Deliverance – The Board Game | 473897 | Built, batch 20 | [Kingdom Come: Deliverance – The Board Game rulebook](https://tabletopinfo.com/wp-content/uploads/2026/10/kingdom-come-deliverance-rulebook-en.pdf) |
+| 13 | Lairs | 404883 | Built, batch 20 | [Lairs base game rulebook](https://www.kidstablebg.com/_files/ugd/69e02c_1d9103e6b9d049e2ab142a8f1892b607.pdf) |
+| 14 | Magical Athlete | 454103 | Built, batch 20 | [Magical Athlete rulebook](https://board-game-rules.com/wp-content/uploads/2026/10/magical-athlete-2025_Official-Rules.pdf) |
+| 15 | Schadenfreude | 324711 | Built, batch 20 | [Schadenfreude official English rules](https://www.goldenmeeple.be/wp-content/uploads/2024/03/Schadenfreude_Official_English_Rules.pdf) |
+| 16 | The Book Women | 474888 | Built, batch 20 | [The Book Women rulebook (English)](https://uploads.comparajogos.com.br/original/3X/2/e/2e5fbbc260b4934de864bcf546fc45e443cb289c.pdf) |

@@ -1,0 +1,29 @@
+{
+  "bgg_id": 469383,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 87,
+        "rescued": 6
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 87,
+        "rescued": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 87,
+      "Ben": 87
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

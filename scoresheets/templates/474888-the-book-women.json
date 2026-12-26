@@ -1,0 +1,87 @@
+{
+  "format_version": 1,
+  "bgg_id": 474888,
+  "name": "The Book Women",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "rondel",
+      "label": "Completed rondel numbers",
+      "help": "5 points for each number with its 3 spaces filled.",
+      "type": "count",
+      "points_per": 5,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "libraries",
+      "label": "Libraries",
+      "help": "Points for the libraries you built.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "objectives",
+      "label": "Objective cards",
+      "help": "Points from your objective cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gifts",
+      "label": "Gift card",
+      "help": "Points for each full row and column. Crossed-out spaces count as full.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "final_cards",
+      "label": "Final scoring cards",
+      "help": "Points for cards where you met every requirement.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "deliveries",
+      "label": "Deliveries",
+      "help": "Medals you placed. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "deliveries",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Book Women rulebook (English)",
+    "edition_or_year": "Salt and Pepper Games",
+    "url": "https://uploads.comparajogos.com.br/original/3X/2/e/2e5fbbc260b4934de864bcf546fc45e443cb289c.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The solo rules were not checked, so for a solo game the sheet only adds up a total. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}
