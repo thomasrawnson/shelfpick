@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 155821,
+  "name": "Inis",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "conditions",
+      "label": "Victory conditions met",
+      "help": "0 to 3, at the last check. Enter 0 for a player with no pretender token.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "brenn",
+      "label": "Brenn",
+      "help": "Tick the player who is the Brenn. The Brenn wins a tie.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "brenn",
+    "play_on"
+  ],
+  "source": {
+    "rulebook_title": "Inis rules",
+    "edition_or_year": "Matagot, 2016",
+    "url": "https://www.ultraboardgames.com/inis/game-rules.php",
+    "checked_against_rulebook": true
+  },
+  "notes": "The conditions are: chieftain over 6 or more opposing clans, present with 6 or more sanctuaries, and present in 6 or more territories. Each deed adds 1 to one of them. If the lead is tied without the Brenn, nobody wins yet and the game goes on. The Seasons expansion is not covered. Read on UltraBoardGames and checked against the Esoteric Order of Gamers summary, which agree. Totals are hand-worked with made-up players."
+}

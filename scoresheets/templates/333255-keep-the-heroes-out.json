@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 333255,
+  "name": "Keep the Heroes Out!",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "survived",
+      "label": "Treasure kept safe",
+      "help": "Tick if you got through the last guild deck with the value 4 treasure still safe.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "The heroes got in"
+    },
+    {
+      "min_total": 1,
+      "label": "Treasure kept safe"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Keep the Heroes Out! rulebook (English)",
+    "edition_or_year": "Brueh Games",
+    "url": "https://www.spiele-offensive.de/gfx/cf/keep_the_heroes_out/KTHO_Rulebook_EN.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op game with no points: the tick counts 1 and is our way of recording it. You lose at once if the value 4 treasure is plundered. Some scenarios add their own rules. Choose Won or Lost for the group as well. Read from a copy of the publisher PDF."
+}

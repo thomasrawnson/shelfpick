@@ -1,0 +1,46 @@
+{
+  "bgg_id": 371688,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "lowest": 8,
+        "second": 9,
+        "third": 12,
+        "highest": 15,
+        "white": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "lowest": 8,
+        "second": 10,
+        "third": 10,
+        "highest": 11,
+        "white": 4
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "lowest": 6,
+        "second": 14,
+        "third": 15,
+        "highest": 17,
+        "white": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 8,
+      "Ben": 8,
+      "Cy": 6
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

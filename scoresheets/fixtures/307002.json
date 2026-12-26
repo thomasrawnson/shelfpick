@@ -1,0 +1,19 @@
+{
+  "bgg_id": 307002,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Team",
+      "scores": {
+        "kings_defeated": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Team": 1
+    },
+    "winner": [],
+    "result_band": "Last King defeated"
+  }
+}

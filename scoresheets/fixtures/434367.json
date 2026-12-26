@@ -1,0 +1,35 @@
+{
+  "bgg_id": 434367,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Purple",
+      "scores": {
+        "track": 109,
+        "objectives": 73,
+        "goods": 4,
+        "money": 2,
+        "turn": 1
+      }
+    },
+    {
+      "name": "Pink",
+      "scores": {
+        "track": 118,
+        "objectives": 58,
+        "goods": 3,
+        "money": 3,
+        "turn": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Purple": 188,
+      "Pink": 182
+    },
+    "winner": [
+      "Purple"
+    ]
+  }
+}

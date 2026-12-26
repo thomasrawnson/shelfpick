@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "bgg_id": 371688,
+  "name": "Huang",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "lowest",
+      "label": "Lowest colour",
+      "help": "Add your white points to any colours you like first. Then enter the points in your lowest colour.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "second",
+      "label": "Second lowest colour",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "third",
+      "label": "Third lowest colour",
+      "help": "Used only if still tied.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "highest",
+      "label": "Highest colour",
+      "help": "Used only if still tied.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "white",
+      "label": "White points",
+      "help": "Used only if all four colours are level: the fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "second",
+    "third",
+    "highest",
+    "white",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Huang rules (English)",
+    "edition_or_year": "Phalanx, 2023",
+    "url": "https://phalanx.co.uk/wp-content/uploads/2023/04/HUANG_rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Your score is your weakest of yellow, red, blue and green. If everything is level, the rules say nobody wins; the sheet shows that as shared. The five-player expansion is not covered. Totals are hand-worked with made-up players."
+}

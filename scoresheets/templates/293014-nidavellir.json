@@ -1,0 +1,86 @@
+{
+  "format_version": 1,
+  "bgg_id": 293014,
+  "name": "Nidavellir",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "blacksmiths",
+      "label": "Blacksmiths",
+      "help": "Points shown on your board for your number of blacksmith ranks.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "hunters",
+      "label": "Hunters",
+      "help": "Your number of hunter ranks, multiplied by itself.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "explorers",
+      "label": "Explorers",
+      "help": "Add up their bravery points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "miners",
+      "label": "Miners",
+      "help": "Add up their bravery points, then multiply by your number of miner ranks.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "warriors",
+      "label": "Warriors",
+      "help": "Add up their bravery points. If you have the most ranks, or tie for it, add your best coin.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "heroes",
+      "label": "Neutral heroes",
+      "help": "Bravery points of heroes in your command zone.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins",
+      "help": "Add up all your coins, plus 3 if you hold the special gem 6.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Nidavellir rules (English)",
+    "edition_or_year": "GRRRE Games",
+    "url": "https://www.boardgamesbot.com/assets/games-library/nidavellir/manual_eng.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Your best coin can count twice: under Warriors and under Coins. Tied players share the win. Serge's 204 is the rulebook's example; Anne is made up. Expansions are not covered. Read from a copy of the publisher PDF."
+}

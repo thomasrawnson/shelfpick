@@ -1,0 +1,126 @@
+{
+  "format_version": 1,
+  "bgg_id": 161533,
+  "name": "Lisboa",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Wigs on the track",
+      "help": "Your wigs before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "ships",
+      "label": "Ships",
+      "help": "Add up the hull sizes of your ships.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "rubble",
+      "label": "Rubble sets",
+      "help": "Completed sets, 3 wigs each. The most wins a tie.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "majorities",
+      "label": "Store majorities",
+      "help": "Wigs for having the most, second most or third most stores of each type.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money_points",
+      "label": "Money wigs",
+      "help": "Turn influence into réis first, then 1 wig for every 5.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "decrees",
+      "label": "Decrees",
+      "help": "Wigs from decree cards you fulfilled.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "officials",
+      "label": "State officials",
+      "help": "Most 15 wigs, second 10, third 5. With 2 players: 15 and 5.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "favours",
+      "label": "Royal favours",
+      "help": "Royal favour tiles, 2 wigs each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "stores",
+      "label": "Stores",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "plans",
+      "label": "Completed plans",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money",
+      "label": "Réis left",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "rubble",
+    "stores",
+    "plans",
+    "money",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Lisboa rulebook (English)",
+    "edition_or_year": "Eagle-Gryphon Games",
+    "url": "https://c.tabletopia.com/games/lisboa/rules/lisboa-rulebook-final/en",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tied places share their wigs, rounded down. The solo rules were not checked, so for a solo game the sheet only adds up a total. Green's 8 for ships, 6 for gold and tool stores and 4 for favours are from the rulebook's examples; the rest is made up."
+}

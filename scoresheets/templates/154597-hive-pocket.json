@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 154597,
+  "name": "Hive Pocket",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the player whose opponent's Queen Bee is surrounded. If both are surrounded by the same piece, or you agree a draw, tick both.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Hive Pocket rules (English)",
+    "edition_or_year": "Gen42 Games",
+    "url": "https://www.gen42.com/wp-content/uploads/Hive_Pocket_English_Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "There are no points, so a win counts as 1 and a loss as 0. A draw is recorded as a shared win."
+}

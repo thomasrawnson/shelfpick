@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "bgg_id": 295905,
+  "name": "Cosmic Frog",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "placement",
+      "label": "Land in your vault",
+      "help": "Points for straight lines of exposed land of one type. Take each scored line away before scoring what is under it.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "diversity",
+      "label": "Diversity",
+      "help": "Points for how many of the four land domains are in your vault, from the table in the rules.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "variant",
+      "label": "Abundant and Harmonious",
+      "help": "Bonus points from the land backs, only if you play that variant.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Cosmic Frog rules, 2020",
+    "edition_or_year": "Devious Weasel Games",
+    "url": "https://gamers-hq.de/media/pdf/99/12/07/Cosmic-Frog-Rules-2020.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Only land in your vault counts. The rules have no tie-break, so a tie is a shared win. Ana's 21 and 5 are the rulebook's example; Ben is made up. Read from a copy of the publisher PDF."
+}

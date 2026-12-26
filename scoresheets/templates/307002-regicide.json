@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 307002,
+  "name": "Regicide",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "kings_defeated",
+      "label": "Last King defeated",
+      "help": "Tick if you beat all 12 enemies.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "The enemies won"
+    },
+    {
+      "min_total": 1,
+      "label": "Last King defeated"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Regicide rules (English)",
+    "edition_or_year": "Badgers From Mars",
+    "url": "https://regicidegame.com/site_files/33132/upload_files/RegicideRulesA4.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op game with no points: the tick counts 1 and is our way of recording it. You lose if someone cannot discard enough cards, or cannot play or yield. A solo win is Gold with no Jesters used, Silver with one and Bronze with both; note that in the play if you like. Choose Won or Lost for the group as well."
+}
