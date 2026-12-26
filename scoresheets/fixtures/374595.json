@@ -1,0 +1,27 @@
+{
+  "bgg_id": 374595,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Shark",
+      "scores": {
+        "winner": false
+      }
+    },
+    {
+      "name": "Octopus",
+      "scores": {
+        "winner": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Shark": 0,
+      "Octopus": 1
+    },
+    "winner": [
+      "Octopus"
+    ]
+  }
+}

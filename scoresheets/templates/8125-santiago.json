@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 8125,
+  "name": "Santiago",
+  "supported_players": [
+    3,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "cash",
+      "label": "Escudos in hand",
+      "help": "Money you have when the game ends.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "plantations",
+      "label": "Plantations",
+      "help": "For each area: its number of tiles times your farmers in it. Add them all up.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Santiago rules (English)",
+    "edition_or_year": "Amigo, 2003",
+    "url": "https://www.themindcafe.sg/wp-content/uploads/2018/05/Santiago.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Turn dry plantations to desert before scoring. In the later edition a palm tree on your tile counts as one more farmer. Tied players share the win, as the later edition says. Players: 3 to 5 in both rulebooks. Bernd's 70 is the rulebook's example; the others are made up. Read from a copy of the publisher PDF."
+}

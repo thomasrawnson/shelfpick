@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "bgg_id": 396790,
+  "name": "Nucleum",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "milestones",
+      "label": "Milestones",
+      "help": "Points for each of your Milestone markers, times its multiplier. Take off 3 for a marker on the 0 space.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "technology",
+      "label": "Eighth technology",
+      "help": "Points from your ultimate goal technology, if you unlocked it.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "leftovers",
+      "label": "Leftover resources",
+      "help": "1 point for every 2 uranium, 2 workers and 5 thaler. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Powered buildings",
+      "help": "Points on your energised buildings. Double for those in Praha.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "income",
+      "label": "Income tracks",
+      "help": "3, 6 or 10 points for each track that reached one of its last three spaces.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Nucleum rulebook (English)",
+    "edition_or_year": "Board&Dice, 2023",
+    "url": "https://gamers-hq.de/media/pdf/39/47/1a/nucleum_rulebook_ENG_web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tied players share the win. Blue's 13 for income and 30 for buildings are the rulebook's examples; the rest is made up. The solo rules were not checked, so the sheet only adds up a solo total. Read from a copy of the publisher PDF."
+}

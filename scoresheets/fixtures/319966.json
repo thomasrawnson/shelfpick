@@ -1,0 +1,40 @@
+{
+  "bgg_id": 319966,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "main": 4,
+        "second_faction": 2,
+        "card_order": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "main": 4,
+        "second_faction": 3,
+        "card_order": 3
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "main": 1,
+        "second_faction": 5,
+        "card_order": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 4,
+      "Ben": 4,
+      "Cy": 1
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

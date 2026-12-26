@@ -1,0 +1,37 @@
+{
+  "bgg_id": 277597,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "leaves": 8,
+        "movement_left": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "leaves": 8,
+        "movement_left": 6
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "leaves": 6,
+        "movement_left": 9
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 8,
+      "Ben": 8,
+      "Cy": 6
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

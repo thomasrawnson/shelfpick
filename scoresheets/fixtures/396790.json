@@ -1,0 +1,37 @@
+{
+  "bgg_id": 396790,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Blue",
+      "scores": {
+        "track": 62,
+        "milestones": 28,
+        "technology": 8,
+        "leftovers": 4,
+        "buildings": 30,
+        "income": 13
+      }
+    },
+    {
+      "name": "Teal",
+      "scores": {
+        "track": 71,
+        "milestones": 17,
+        "technology": 0,
+        "leftovers": 6,
+        "buildings": 26,
+        "income": 9
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Blue": 145,
+      "Teal": 129
+    },
+    "winner": [
+      "Blue"
+    ]
+  }
+}

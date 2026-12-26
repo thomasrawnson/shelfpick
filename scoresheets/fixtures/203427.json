@@ -1,0 +1,37 @@
+{
+  "bgg_id": 203427,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "juices": 4,
+        "fruit_left": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "juices": 4,
+        "fruit_left": 5
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "juices": 2,
+        "fruit_left": 7
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 4,
+      "Ben": 4,
+      "Cy": 2
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

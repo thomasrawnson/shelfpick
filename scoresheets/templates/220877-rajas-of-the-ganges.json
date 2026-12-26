@@ -1,0 +1,44 @@
+{
+  "format_version": 1,
+  "bgg_id": 220877,
+  "name": "Rajas of the Ganges",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "target",
+  "target_score": 0,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "lead",
+      "label": "Fame lead",
+      "help": "How many fame points your two markers have passed each other by. If they have not met, enter the gap as a minus number.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "crossed",
+      "label": "Order of crossing",
+      "help": "1 for the first player whose markers met or passed, 2 for the next. Used only for a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "crossed",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Rajas of the Ganges rules (English)",
+    "edition_or_year": "HUCH! / R&R Games, 2017",
+    "url": "https://rnrgames.com/Content/RRGames/images/productrules/RajasoftheGanges_rules_english.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "You win by getting your fame and money markers to meet (0) or pass. If several players do it, the biggest overlap in fame points wins, then whoever crossed first. Rajesh and Leila are the rulebook's example; Cy is made up."
+}
