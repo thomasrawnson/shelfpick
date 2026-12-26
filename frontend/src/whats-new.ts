@@ -9,6 +9,15 @@ export interface Release {
 // (whats-new.test.mjs checks it), so a new version cannot ship without its notes.
 export const RELEASES: readonly Release[] = [
   {
+    version: "1.3.5",
+    items: [
+      "New scoresheets for Final Titan and Take Time.",
+      "Tonight's pick fits on one screen, with every choice in view.",
+      "Game, player and saved play screens are easier to read, with facts and scores in a grid.",
+      "Timed plays keep the full result on screen until you tap Done.",
+    ],
+  },
+  {
     version: "1.3.4",
     items: [
       "See the full result after every play: who won, places, scores and new bests.",
