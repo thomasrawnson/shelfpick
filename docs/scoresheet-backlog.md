@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 110 built.
+174 games, 120 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -122,16 +122,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 108 | Cyclades: Legendary Edition | 380619 | Built, batch 11 | [Cyclades: Legendary Edition rulebook](https://cdn.meepletron.com/rulebooks/cyclades-legendary-edition/cycldes-legendary-edition-rulebook.pdf) |
 | 109 | Deus | 162082 | Built, batch 11 | [Deus rules (English)](https://pearlgames.be/wp-content/uploads/2017/10/DEUS_RULES_ENG_08_08_16LD.pdf) |
 | 110 | EXIT: The Game – Prison Break | 383479 | Built, batch 11 | [EXIT: Der Gefängnisausbruch rules (German)](https://www.kosmos.de/cdn/shop/files/4002051683924_EXIT_Der_Gefaengnisausbruch_Manual_DE_070723_3a34dbc9-0c9f-41a5-910f-71a0faed5d72.pdf?v=17127207591085154675) |
-| 111 | El Grande | 93 | To do |  |
-| 112 | Eldertide: A Thousand Lights | 446825 | To do |  |
-| 113 | Endeavor: Age of Sail | 233398 | To do |  |
-| 114 | Etherstone | 412086 | To do |  |
-| 115 | Feya's Swamp | 438442 | To do |  |
-| 116 | Food Chain Magnate | 175914 | To do |  |
-| 117 | Forbidden Island | 65244 | To do |  |
-| 118 | Galactic Cruise | 391137 | To do |  |
-| 119 | Grimcoven: Hunters Expansion (expansion) | 458299 | To do |  |
-| 120 | Hellas | 207330 | To do |  |
+| 111 | El Grande | 93 | Built, batch 12 | [El Grande rules (English)](https://www.hans-im-glueck.de/wp-content/uploads/2023/07/ElGrande_2023_rule_EN_20-07-23-komprimiert.pdf) |
+| 112 | Eldertide: A Thousand Lights | 446825 | Built, batch 12 | [Eldertide rulebook](https://www.rulespal.com/eldertide/rulebook) |
+| 113 | Endeavor: Age of Sail | 233398 | Built, batch 12 | [Endeavor: Age of Sail rulebook, pages 8 to 11](https://www.meepletron.com/games/endeavor-age-of-sail) |
+| 114 | Etherstone | 412086 | Built, batch 12 | [Etherstone rulebook](https://bghub.org/r/etherstone.pdf) |
+| 115 | Feya's Swamp | 438442 | Built, batch 12 | [Feya's Swamp rulebook](https://fractaljuegos.com/wp-content/uploads/2026/04/Feyas_Swamp_Rulebook.pdf) |
+| 116 | Food Chain Magnate | 175914 | Built, batch 12 | [Food Chain Magnate rules (English)](https://boardgamehelpers.com/FoodChainMagnate/Images/FCM_Rules_EN_v3.pdf) |
+| 117 | Forbidden Island | 65244 | Built, batch 12 | [Forbidden Island rules](https://gamewright.com/pdfs/Rules/ForbiddenIslandTM-RULES.pdf) |
+| 118 | Galactic Cruise | 391137 | Built, batch 12 | [Galactic Cruise rulebook](https://board-game-rules.com/wp-content/uploads/2026/10/galactic-cruise_Official-Rules.pdf) |
+| 119 | Grimcoven: Hunters Expansion (expansion) | 458299 | Built, batch 12 | [Grimcoven: Hunters Expansion rules](https://www.rulespal.com/grimcoven-hunters-expansion/rulebook) |
+| 120 | Hellas | 207330 | Built, batch 12 | [Hellas rules (English)](https://tesera.ru/images/items/877788/HELLAS_rules_GB_web.pdf) |
 | 121 | IKI | 177478 | To do |  |
 | 122 | Inferno | 393165 | To do |  |
 | 123 | Istanbul | 148949 | To do |  |

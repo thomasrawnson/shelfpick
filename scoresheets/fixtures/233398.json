@@ -1,0 +1,37 @@
+{
+  "bgg_id": 233398,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "tracks": 22,
+        "cities": 19,
+        "buildings": 7,
+        "governor": false,
+        "harbour": 1,
+        "slavery": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "tracks": 25,
+        "cities": 15,
+        "buildings": 5,
+        "governor": true,
+        "harbour": 2,
+        "slavery": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 47,
+      "Ben": 50
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

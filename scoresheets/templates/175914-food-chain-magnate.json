@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "bgg_id": 175914,
+  "name": "Food Chain Magnate",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "cash",
+      "label": "Cash",
+      "help": "All your money when the bank breaks for the second time, with anything the bank still owes you.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "order",
+      "label": "Turn order",
+      "help": "Your place in turn order: 1 for first. Used only for a tie: the lowest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "order",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Food Chain Magnate rules (English)",
+    "edition_or_year": "Splotter Spellen, 3rd printing",
+    "url": "https://boardgamehelpers.com/FoodChainMagnate/Images/FCM_Rules_EN_v3.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Do not pay salaries in the last round. Checked against the newer Special Edition rulebook, which agrees. Totals are hand-worked with made-up players."
+}

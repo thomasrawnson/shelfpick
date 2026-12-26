@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 65244,
+  "name": "Forbidden Island",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "escaped",
+      "label": "Escaped with all four treasures",
+      "help": "Tick if everyone flew off from Fools' Landing with all four treasures.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "Lost to the sea"
+    },
+    {
+      "min_total": 1,
+      "label": "Escaped"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Forbidden Island rules",
+    "edition_or_year": "Gamewright",
+    "url": "https://gamewright.com/pdfs/Rules/ForbiddenIslandTM-RULES.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op game with no points: the tick counts 1 and is our way of recording it. You lose if a treasure can no longer be reached, Fools' Landing sinks, someone drowns or the water hits the skull. Choose Won or Lost for the group as well."
+}

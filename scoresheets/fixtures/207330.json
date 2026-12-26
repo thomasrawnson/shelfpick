@@ -1,0 +1,37 @@
+{
+  "bgg_id": 207330,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Red",
+      "scores": {
+        "city": 10,
+        "temples": 15,
+        "statues": 9,
+        "rings": 1,
+        "most_rings": false,
+        "marble": 3
+      }
+    },
+    {
+      "name": "Green",
+      "scores": {
+        "city": 8,
+        "temples": 12,
+        "statues": 3,
+        "rings": 2,
+        "most_rings": false,
+        "marble": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Red": 39,
+      "Green": 28
+    },
+    "winner": [
+      "Red"
+    ]
+  }
+}

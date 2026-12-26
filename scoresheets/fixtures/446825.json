@@ -1,0 +1,33 @@
+{
+  "bgg_id": 446825,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 88,
+        "specialisation": 15,
+        "beacons": 18,
+        "perks": 8
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 95,
+        "specialisation": 10,
+        "beacons": 12,
+        "perks": 16
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 129,
+      "Ben": 133
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

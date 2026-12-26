@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "bgg_id": 93,
+  "name": "El Grande",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points after the third general scoring, including special scorings and bonuses.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "El Grande rules (English)",
+    "edition_or_year": "Hans im Glück, 2023",
+    "url": "https://www.hans-im-glueck.de/wp-content/uploads/2023/07/ElGrande_2023_rule_EN_20-07-23-komprimiert.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Everything is scored on the track as you play. Tied players share the win. The same rule is in the older edition's text on UltraBoardGames. Totals are hand-worked with made-up players."
+}

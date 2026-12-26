@@ -1,0 +1,126 @@
+{
+  "format_version": 1,
+  "bgg_id": 412086,
+  "name": "Etherstone",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "tokens",
+      "label": "Point tokens",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "trigger",
+      "label": "Endgame Trigger token",
+      "help": "Tick if you have it: 2 points.",
+      "type": "boolean",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "entities",
+      "label": "Entity cards",
+      "help": "Points in the top right corner of your cards in play.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "abilities",
+      "label": "Endgame abilities",
+      "help": "Points from endgame abilities on your cards in play.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "threats",
+      "label": "Threats",
+      "help": "Points in the top left corner of the threats you beat.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "life",
+      "label": "Life",
+      "help": "1 point for every 2 life left. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "pacts",
+      "label": "Void Pact tokens",
+      "help": "Each takes off 7.",
+      "type": "count",
+      "points_per": -7,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "corrupted",
+      "label": "Corrupted",
+      "help": "Tick if you are corrupted: takes off 3.",
+      "type": "boolean",
+      "points_per": -3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "hand",
+      "label": "Cards in hand",
+      "help": "Used only for a tie: the fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    },
+    {
+      "id": "etherstones",
+      "label": "Etherstones",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "life_left",
+      "label": "Life left",
+      "help": "The number on your dial. Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "hand",
+    "etherstones",
+    "life_left",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Etherstone rulebook",
+    "edition_or_year": "Copy hosted by bghub.org",
+    "url": "https://bghub.org/r/etherstone.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Totals are hand-worked with made-up players."
+}

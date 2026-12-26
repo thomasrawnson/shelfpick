@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "bgg_id": 233398,
+  "name": "Endeavor: Age of Sail",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "tracks",
+      "label": "Attribute tracks",
+      "help": "Slide each marker down to a space with a symbol, then add up the four positions.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cities",
+      "label": "Cities and links",
+      "help": "Glory on cities you control and on links where you have both ends.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Buildings and cards",
+      "help": "Glory on your buildings and on cards in your slots, including City Hall.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "governor",
+      "label": "Empty free governor slot",
+      "help": "Tick if it is still empty: 3 glory.",
+      "type": "boolean",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "harbour",
+      "label": "Harbour",
+      "help": "1 glory for every 3 discs left there. Enter the glory.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "slavery",
+      "label": "Set-aside Slavery cards",
+      "help": "Each takes off 1.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Endeavor: Age of Sail rulebook, pages 8 to 11",
+    "edition_or_year": "Burnt Island Games, 2018",
+    "url": "https://www.meepletron.com/games/endeavor-age-of-sail",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tied players share the win. Read from rulebook extracts on Meepletron and checked against Board Game Blob's summary, which agree. Totals are hand-worked with made-up players."
+}
