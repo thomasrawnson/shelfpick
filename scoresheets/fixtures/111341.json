@@ -1,0 +1,40 @@
+{
+  "bgg_id": 111341,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "points": 31,
+        "requirement": 29,
+        "turn_order": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "points": 28,
+        "requirement": 26,
+        "turn_order": 1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "points": 33,
+        "requirement": 36,
+        "turn_order": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 2,
+      "Ben": 2,
+      "Cy": -3
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

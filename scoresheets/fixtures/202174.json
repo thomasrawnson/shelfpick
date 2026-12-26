@@ -1,0 +1,40 @@
+{
+  "bgg_id": 202174,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 25,
+        "influence_map": 3,
+        "lira": 4
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 26,
+        "influence_map": 2,
+        "lira": 7
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 19,
+        "influence_map": 1,
+        "lira": 9
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 28,
+      "Ben": 28,
+      "Cy": 20
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

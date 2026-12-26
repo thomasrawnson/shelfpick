@@ -1,0 +1,53 @@
+{
+  "format_version": 1,
+  "bgg_id": 368061,
+  "name": "Zoo Vadis",
+  "supported_players": [
+    3,
+    7
+  ],
+  "win_condition": "highest",
+  "rounds": 1,
+  "categories": [
+    {
+      "id": "laurels",
+      "label": "Laurels",
+      "help": "Add up all your laurel tokens.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round",
+      "zeroed_by": "missed_star"
+    },
+    {
+      "id": "missed_star",
+      "label": "Not in the Star Exhibit",
+      "help": "Tick if none of your animals reached the Star Exhibit. You cannot win, so your laurels count as 0.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "star_space",
+      "label": "Star Exhibit space",
+      "help": "The lowest-numbered Star Exhibit space you hold. The lowest wins a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "star_space",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Zoo Vadis rulebook",
+    "edition_or_year": "Bitewing Games, 2023",
+    "url": "https://bghub.org/r/zoo-vadis.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "One scoring round. Spaces in the Star Exhibit fill in number order, so the lowest number got there first. The worked example is the rulebook's, with the space numbers filled in. Read from a copy of the publisher rules."
+}

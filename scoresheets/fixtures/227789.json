@@ -1,0 +1,35 @@
+{
+  "bgg_id": 227789,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Peter",
+      "scores": {
+        "production": 36,
+        "large_barrels": 1,
+        "small_barrels": 1,
+        "barrel_card": 0,
+        "next_start_player": true
+      }
+    },
+    {
+      "name": "Ana",
+      "scores": {
+        "production": 28,
+        "large_barrels": 2,
+        "small_barrels": 1,
+        "barrel_card": 3,
+        "next_start_player": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Peter": 43,
+      "Ana": 41
+    },
+    "winner": [
+      "Peter"
+    ]
+  }
+}

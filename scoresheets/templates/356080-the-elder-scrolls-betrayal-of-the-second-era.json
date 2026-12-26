@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 356080,
+  "name": "The Elder Scrolls: Betrayal of the Second Era",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "quest_completed",
+      "label": "Quest completed",
+      "help": "Tick if your party completed this session's guild quest or, in the last session, the endgame.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "Quest failed"
+    },
+    {
+      "min_total": 1,
+      "label": "Quest completed"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Betrayal of the Second Era rulebook, version 1.0",
+    "edition_or_year": "Chip Theory Games, 2024",
+    "url": "https://bghub.org/r/the-elder-scrolls-betrayal-of-the-second-era.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op campaign of three sessions with no points. Log each session as its own play: the tick counts 1 and is our way of recording it. Failing a guild quest or the endgame loses the campaign. Choose Won or Lost for the group as well. Read from a copy of the publisher PDF."
+}

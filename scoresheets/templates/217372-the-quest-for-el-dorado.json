@@ -1,0 +1,64 @@
+{
+  "format_version": 1,
+  "bgg_id": 217372,
+  "name": "The Quest for El Dorado",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "reached",
+      "label": "Reached El Dorado",
+      "help": "Tick if you reached El Dorado by the end of the final round. With 2 players, both of your pieces must be there.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "blockades",
+      "label": "Blockades",
+      "help": "Blockades you collected; the most wins a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "best_blockade",
+      "label": "Highest blockade",
+      "help": "The highest number on your blockades. It breaks a tie on blockades.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "arrival",
+      "label": "Order of arrival",
+      "help": "1 for the first to arrive, 2 for the next. Used only if tied players have no blockades.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "blockades",
+    "best_blockade",
+    "arrival",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Quest for El Dorado rules (English)",
+    "edition_or_year": "Ravensburger, article 27456",
+    "url": "https://product-files.ravensburger.cloud/manuals/665012.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game has no points: a player who reaches El Dorado counts as 1 and anyone else as 0. The first arrival starts the final round. If more than one player gets there, the most blockades wins, then the highest-numbered blockade."
+}

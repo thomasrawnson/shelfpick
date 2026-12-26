@@ -1,0 +1,43 @@
+{
+  "bgg_id": 217372,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "reached": true,
+        "blockades": 1,
+        "best_blockade": 3,
+        "arrival": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "reached": true,
+        "blockades": 2,
+        "best_blockade": 4,
+        "arrival": 2
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "reached": false,
+        "blockades": 2,
+        "best_blockade": 6,
+        "arrival": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 1,
+      "Ben": 1,
+      "Cy": 0
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

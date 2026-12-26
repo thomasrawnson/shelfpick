@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "bgg_id": 227789,
+  "name": "Heaven & Ale",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "production",
+      "label": "Production value",
+      "help": "After trading, multiply the space of your rearmost resource marker by your brewmaster's factor.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "large_barrels",
+      "label": "Large barrels",
+      "help": "Large barrels you collected, 4 points each.",
+      "type": "count",
+      "points_per": 4,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "small_barrels",
+      "label": "Small barrels",
+      "help": "Small barrels you collected, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "barrel_card",
+      "label": "Barrel privilege card",
+      "help": "If you have this card, enter how many barrels you collected: 1 more point each. Otherwise 0.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "next_start_player",
+      "label": "Next start player",
+      "help": "Tick if your figure ended on the next start player space.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Heaven & Ale rules (German)",
+    "edition_or_year": "eggertspiele, 2017",
+    "url": "https://www.spielen.de/uploads/files/3564/5a246159eb592.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Move your resource markers by the brewmaster's exchange rate, then for 10 ducats a space, before working out production. It is 0 if your rearmost marker never reached a numbered space. Ties are shared. Checked against the German rulebook; the English one was not read. Peter's 36 is the rulebook's example, the rest is made up."
+}

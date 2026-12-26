@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 20 built.
+174 games, 30 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -32,16 +32,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 18 | Caesar!: Seize Rome in 20 Minutes! | 338957 | Built, batch 2 | [Caesar! rulebook](https://www.rulespal.com/rulebooks/caesar.pdf) |
 | 19 | Cockroach Poker Royal | 129736 | Built, batch 2 | [Kakerlakenpoker Royal rules (German and English)](https://www.dreimagier.de/files/Produkte/4/40866%20-%20Kakerlakenpoker%20Royal/40866_Kakerlakenpoker_Royal_DE_GB_FR_IT.pdf) |
 | 20 | Great Western Trail | 193738 | Built, batch 2 | [Great Western Trail rulebook (English)](https://berndwinkler.de/pdfs/GreatWesternTrail-Spielanleitung(Englisch).pdf) |
-| 21 | Heaven & Ale | 227789 | To do |  |
-| 22 | Le Havre | 35677 | To do |  |
-| 23 | The Great Zimbabwe | 111341 | To do |  |
-| 24 | The Quest for El Dorado | 217372 | To do |  |
-| 25 | Viticulture: Tuscany Essential Edition (expansion) | 202174 | To do |  |
-| 26 | Zoo Vadis | 368061 | To do |  |
-| 27 | Mind MGMT: The Psychic Espionage Game | 284653 | To do |  |
-| 28 | Star Wars: Unlimited | 387866 | To do |  |
-| 29 | The Elder Scrolls: Betrayal of the Second Era | 356080 | To do |  |
-| 30 | Undaunted: Normandy | 268864 | To do |  |
+| 21 | Heaven & Ale | 227789 | Built, batch 3 | [Heaven & Ale rules (German)](https://www.spielen.de/uploads/files/3564/5a246159eb592.pdf) |
+| 22 | Le Havre | 35677 | Built, batch 3 | [Le Havre rulebook (English)](https://www.lookout-spiele.de/upload/en_lehavre.html_Rules_LeHavre-2016_EN.pdf) |
+| 23 | The Great Zimbabwe | 111341 | Built, batch 3 | [The Great Zimbabwe rules](https://files.cardboardappendix.com/the-great-zimbabwe/the-great-zimbabwe-rulebook.pdf) |
+| 24 | The Quest for El Dorado | 217372 | Built, batch 3 | [The Quest for El Dorado rules (English)](https://product-files.ravensburger.cloud/manuals/665012.pdf) |
+| 25 | Viticulture: Tuscany Essential Edition (expansion) | 202174 | Built, batch 3 | [Tuscany Essential Edition rules](https://c.tabletopia.com/games/tuscany-essential-edition/rules/tuscanyessrules-r5-panda/en) |
+| 26 | Zoo Vadis | 368061 | Built, batch 3 | [Zoo Vadis rulebook](https://bghub.org/r/zoo-vadis.pdf) |
+| 27 | Mind MGMT: The Psychic Espionage Game | 284653 | Built, batch 3 | [Mind MGMT rulebook, version 6](https://offthepagegames.com/wp-content/uploads/2020/10/mm-RULEBOOK-v6.pdf) |
+| 28 | Star Wars: Unlimited | 387866 | Built, batch 3 | [Star Wars: Unlimited comprehensive rules, version 9.0](https://cdn.svc.asmodee.net/production-payload-swu/media/SWH_Comp_Rules_v9_0.pdf) |
+| 29 | The Elder Scrolls: Betrayal of the Second Era | 356080 | Built, batch 3 | [Betrayal of the Second Era rulebook, version 1.0](https://bghub.org/r/the-elder-scrolls-betrayal-of-the-second-era.pdf) |
+| 30 | Undaunted: Normandy | 268864 | Built, batch 3 | [Undaunted: Normandy rulebook](https://www.ospreypublishing.com/media/nb5javdo/lr_undaunted_normandy_rulebook.pdf) |
 | 31 | A Feast for Odin | 177736 | To do |  |
 | 32 | Compile: Main 1 | 406652 | To do |  |
 | 33 | Courtisans | 402283 | To do |  |

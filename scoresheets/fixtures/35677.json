@@ -1,0 +1,33 @@
+{
+  "bgg_id": 35677,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "buildings": 86,
+        "ships": 22,
+        "cash": 31,
+        "loans": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "buildings": 94,
+        "ships": 10,
+        "cash": 35,
+        "loans": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 132,
+      "Ben": 139
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 268864,
+  "name": "Undaunted: Normandy",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the player who met their scenario goal first: enough objective points, or no enemy Riflemen left on the board.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Undaunted: Normandy rulebook",
+    "edition_or_year": "Osprey Games, 2019",
+    "url": "https://www.ospreypublishing.com/media/nb5javdo/lr_undaunted_normandy_rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Each scenario sets its own goal, so a win counts as 1 and a loss as 0. If both sides are pinned with no winner, the most objective points wins, then whoever holds the initiative marker. Log each scenario as its own play."
+}

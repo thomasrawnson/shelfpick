@@ -1,0 +1,54 @@
+{
+  "format_version": 1,
+  "bgg_id": 111341,
+  "name": "The Great Zimbabwe",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 0,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "points",
+      "label": "Victory points",
+      "help": "Your victory points from monuments and craftsmen.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "requirement",
+      "label": "Victory requirement",
+      "help": "Your own victory requirement: 20 at the start, changed by the cards and god you took.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "turn_order",
+      "label": "Place in turn order",
+      "help": "Your place in this round's turn order, 1 for first. Used only for a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "points",
+    "turn_order",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Great Zimbabwe rules",
+    "edition_or_year": "Splotter Spellen, 2012",
+    "url": "https://files.cardboardappendix.com/the-great-zimbabwe/the-great-zimbabwe-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The total is how far you are past your own requirement, so 0 or more means you reached it. If several players do so in one round, the biggest margin wins, then the most points, then the earlier place in turn order. Xango wins ties when several players reach their requirement: choose that winner by hand. Read from a copy of the publisher PDF."
+}

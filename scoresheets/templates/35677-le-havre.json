@@ -1,0 +1,59 @@
+{
+  "format_version": 1,
+  "bgg_id": 35677,
+  "name": "Le Havre",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "buildings",
+      "label": "Buildings",
+      "help": "Value of your buildings, with the extra value of any that carry a plus sign.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "ships",
+      "label": "Ships",
+      "help": "Value of your ships.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cash",
+      "label": "Cash",
+      "help": "Francs you have in hand.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "loans",
+      "label": "Loans",
+      "help": "Loans you have not paid back, 7 francs off for each.",
+      "type": "count",
+      "points_per": -7,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Le Havre rulebook (English)",
+    "edition_or_year": "Lookout Games, 2016 edition (game 2008)",
+    "url": "https://www.lookout-spiele.de/upload/en_lehavre.html_Rules_LeHavre-2016_EN.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The richest player wins and ties are shared. Goods are worth nothing unless you own the Storehouse, whose bonus goes under Buildings. The 2008 and 2012 rulebooks score the same way."
+}
