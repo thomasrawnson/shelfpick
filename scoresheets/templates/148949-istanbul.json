@@ -1,0 +1,62 @@
+{
+  "format_version": 1,
+  "bgg_id": 148949,
+  "name": "Istanbul",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "rubies",
+      "label": "Rubies",
+      "help": "How many you have at the end.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "lira",
+      "label": "Lira left",
+      "help": "Play your last bonus cards first. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods",
+      "label": "Goods left",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cards",
+      "label": "Bonus cards left",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "lira",
+    "goods",
+    "cards",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Istanbul rules (English)",
+    "edition_or_year": "Pegasus Spiele / AEG, 2014",
+    "url": "https://www.alderac.com/wp-content/uploads/2014/03/Istanbul_rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Someone's fifth ruby (sixth with 2 players or an expansion) starts the last round, and the most rubies wins. Totals are hand-worked with made-up players."
+}

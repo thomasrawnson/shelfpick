@@ -1,0 +1,27 @@
+{
+  "bgg_id": 251442,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Dynasty",
+      "scores": {
+        "winner": false
+      }
+    },
+    {
+      "name": "Liberation",
+      "scores": {
+        "winner": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Dynasty": 0,
+      "Liberation": 1
+    },
+    "winner": [
+      "Liberation"
+    ]
+  }
+}

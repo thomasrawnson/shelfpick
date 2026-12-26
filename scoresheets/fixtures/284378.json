@@ -1,0 +1,43 @@
+{
+  "bgg_id": 284378,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Purple",
+      "scores": {
+        "track": 52,
+        "goals": 9,
+        "shifts": 2,
+        "tokens": 3,
+        "cars": 13,
+        "training": 9,
+        "designs": 15,
+        "car_count": 4,
+        "design_count": 3
+      }
+    },
+    {
+      "name": "Orange",
+      "scores": {
+        "track": 47,
+        "goals": 15,
+        "shifts": 0,
+        "tokens": 2,
+        "cars": 14,
+        "training": 13,
+        "designs": 12,
+        "car_count": 3,
+        "design_count": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Purple": 103,
+      "Orange": 103
+    },
+    "winner": [
+      "Purple"
+    ]
+  }
+}

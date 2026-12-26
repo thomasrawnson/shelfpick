@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 251442,
+  "name": "Liberation",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the Dynasty if they attacked the secret base. Tick the Liberation if they lasted until the third reshuffle.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Liberation rules",
+    "edition_or_year": "Button Shy, 2019",
+    "url": "https://www.rulespal.com/liberation/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "There are no points, so a win counts as 1 and a loss as 0. Read on RulesPal's copy of the rules and checked against boardgameguys.com, which agrees."
+}

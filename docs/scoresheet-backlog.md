@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 120 built.
+174 games, 130 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -132,16 +132,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 118 | Galactic Cruise | 391137 | Built, batch 12 | [Galactic Cruise rulebook](https://board-game-rules.com/wp-content/uploads/2026/10/galactic-cruise_Official-Rules.pdf) |
 | 119 | Grimcoven: Hunters Expansion (expansion) | 458299 | Built, batch 12 | [Grimcoven: Hunters Expansion rules](https://www.rulespal.com/grimcoven-hunters-expansion/rulebook) |
 | 120 | Hellas | 207330 | Built, batch 12 | [Hellas rules (English)](https://tesera.ru/images/items/877788/HELLAS_rules_GB_web.pdf) |
-| 121 | IKI | 177478 | To do |  |
-| 122 | Inferno | 393165 | To do |  |
-| 123 | Istanbul | 148949 | To do |  |
-| 124 | Java | 855 | To do |  |
-| 125 | Jisogi: Anime Studio Tycoon | 429845 | To do |  |
-| 126 | Kanban EV | 284378 | To do |  |
-| 127 | Lancaster | 96913 | To do |  |
-| 128 | Liberation | 251442 | To do |  |
-| 129 | Lorenzo il Magnifico: Big Box | 338476 | To do |  |
-| 130 | Löwenherz | 66 | To do |  |
+| 121 | IKI | 177478 | Built, batch 13 | [IKI rules (English)](https://medias.sorryweare.fr/wp-content/uploads/2021/09/RULES_IKI_EN_Web.pdf) |
+| 122 | Inferno | 393165 | Built, batch 13 | [Inferno rulebook (English), version 7](https://nastol.io/storage/games/files/inferno_6/933421/Inferno_Rulebook_EN_V7.pdf) |
+| 123 | Istanbul | 148949 | Built, batch 13 | [Istanbul rules (English)](https://www.alderac.com/wp-content/uploads/2014/03/Istanbul_rulebook.pdf) |
+| 124 | Java | 855 | Built, batch 13 | [Java rulebook](https://www.rulespal.com/java/rulebook) |
+| 125 | Jisogi: Anime Studio Tycoon | 429845 | Built, batch 13 | [Jisogi rulebook, edition 1.5](https://prd.goodgamespublishing.com/wp-content/uploads/2026/08/Jisogi_Rulebook.pdf) |
+| 126 | Kanban EV | 284378 | Built, batch 13 | [Kanban EV rulebook](https://board-game-rules.com/wp-content/uploads/2025/01/kanban-ev_Official-Rules.pdf) |
+| 127 | Lancaster | 96913 | Built, batch 13 | [Lancaster rules (English)](https://rules.queen-games.com/lancaster_bigbox_en.pdf) |
+| 128 | Liberation | 251442 | Built, batch 13 | [Liberation rules](https://www.rulespal.com/liberation/rulebook) |
+| 129 | Lorenzo il Magnifico: Big Box | 338476 | Built, batch 13 | [Lorenzo il Magnifico rules (English), with Houses of Renaissance](https://storage.craniocreations.it/media/product_downloads/26/431/Lorenzo_Rules_ENG-1.pdf) |
+| 130 | Löwenherz | 66 | Built, batch 13 | [Löwenherz rulebook](https://www.rulespal.com/lowenherz/rulebook) |
 | 131 | Maharaja: The Game of Palace Building in India | 9440 | To do |  |
 | 132 | Mangrovia | 165948 | To do |  |
 | 133 | Manila | 15817 | To do |  |

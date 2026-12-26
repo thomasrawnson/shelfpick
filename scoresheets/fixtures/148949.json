@@ -1,0 +1,43 @@
+{
+  "bgg_id": 148949,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "rubies": 5,
+        "lira": 7,
+        "goods": 2,
+        "cards": 0
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "rubies": 5,
+        "lira": 7,
+        "goods": 4,
+        "cards": 1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "rubies": 4,
+        "lira": 15,
+        "goods": 6,
+        "cards": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 5,
+      "Ben": 5,
+      "Cy": 4
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

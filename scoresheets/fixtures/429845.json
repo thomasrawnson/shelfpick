@@ -1,0 +1,40 @@
+{
+  "bgg_id": 429845,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "points": 27,
+        "debt": 1,
+        "money": 9
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "points": 25,
+        "debt": 0,
+        "money": 14
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "points": 29,
+        "debt": 3,
+        "money": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 25,
+      "Ben": 25,
+      "Cy": 23
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

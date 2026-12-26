@@ -1,0 +1,39 @@
+{
+  "bgg_id": 338476,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 33,
+        "territories": 10,
+        "characters": 6,
+        "ventures": 9,
+        "military": 5,
+        "resources": 3,
+        "order": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 28,
+        "territories": 4,
+        "characters": 15,
+        "ventures": 14,
+        "military": 2,
+        "resources": 3,
+        "order": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 66,
+      "Ben": 66
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

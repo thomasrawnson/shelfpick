@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "bgg_id": 393165,
+  "name": "Inferno",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your Infamy before final scoring. It can be below zero.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "fraud",
+      "label": "Fraud cards",
+      "help": "Points from played cards that score at the end.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "diplomas",
+      "label": "Diplomas",
+      "help": "For each one, multiply your level on that sin track by the river score for that circle.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "loans",
+      "label": "Charon's loans",
+      "help": "Points you lose for your boat on the loan track. Enter 0, 2 or 4.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "reputation",
+      "label": "Reputation in Florence",
+      "help": "Points for the highest tower, most guests, most florins and most family at home.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "diploma_count",
+      "label": "Number of diplomas",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "diploma_count",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Inferno rulebook (English), version 7",
+    "edition_or_year": "Red Mojo",
+    "url": "https://nastol.io/storage/games/files/inferno_6/933421/Inferno_Rulebook_EN_V7.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The solo rules were not checked, so for a solo game the sheet only adds up a total. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

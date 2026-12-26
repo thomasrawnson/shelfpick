@@ -1,0 +1,37 @@
+{
+  "bgg_id": 855,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 46,
+        "palaces": 38
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 52,
+        "palaces": 29
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 40,
+        "palaces": 35
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 84,
+      "Ben": 81,
+      "Cy": 75
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

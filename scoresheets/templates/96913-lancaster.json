@@ -1,0 +1,59 @@
+{
+  "format_version": 1,
+  "bgg_id": 96913,
+  "name": "Lancaster",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your power points after round 5.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "knights",
+      "label": "Knighthood",
+      "help": "8 points for the strongest knights, 4 for second. With 2 players only first scores.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "extensions",
+      "label": "Castle extensions",
+      "help": "8 points for the most, 4 for second. With 2 players only first scores.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "nobles",
+      "label": "Noblemen",
+      "help": "0, 1, 3, 6, 10, 15, 21, 28 or 36 points for 1 to 9 tiles.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Lancaster rules (English)",
+    "edition_or_year": "Queen Games, 2015 Big Box",
+    "url": "https://rules.queen-games.com/lancaster_bigbox_en.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tied knights: more squires goes first. Tied extensions: more gold goes first. Tied players share the win. Expansion scoring is not covered. Totals are hand-worked with made-up players."
+}
