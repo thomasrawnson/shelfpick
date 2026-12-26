@@ -132,7 +132,9 @@ class CollectionInsights:
     total_duration_minutes: int | None
     duration_plays: int
     average_duration_minutes: int | None
+    # Read by app versions up to 1.3.5; newer ones use most_played_games.
     most_played: GamePlaySummary | None
+    most_played_games: list[GamePlaySummary]
     last_played: LastPlayedGame | None
     never_played_count: int
     frequent_players: list[PlayerSummary]

@@ -355,3 +355,51 @@
   bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
   z-index: 1;
 }
+
+/* Hand-picking the vote: the count and button stay in view above the tab bar. */
+.vote-games-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vote-games-text small {
+  color: var(--color-text-support);
+  font-size: var(--text-meta);
+}
+
+.vote-games-screen .picker-selection-check {
+  flex: none;
+}
+
+.vote-games-screen .picker-selection-list {
+  overflow: visible;
+}
+
+/* The scroller's bottom padding already clears the tab bar and running timer, plus 24px of air this cancels. */
+.vote-games-screen .vote-games-footer {
+  position: sticky;
+  bottom: -24px;
+  z-index: 1;
+  padding: var(--space-2) 0;
+  background: var(--shelfpick-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.vote-games-screen .vote-games-footer > span {
+  display: -webkit-box;
+  margin-bottom: 4px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.vote-games-screen .vote-games-footer .primary-button {
+  margin-top: 4px;
+}
+
+.vote-games-screen .picker-selection-row:disabled {
+  cursor: default;
+  opacity: 0.5;
+}

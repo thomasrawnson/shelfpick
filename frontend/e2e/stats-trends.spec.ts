@@ -31,7 +31,7 @@ test.beforeEach(({ browserName }, testInfo) => { test.skip(browserName !== "webk
 const INSIGHTS = {
   total_games: 64, total_plays: 839, played_games_count: 41, historical_played_games_count: 58,
   collection_played_percentage: 64, total_duration_minutes: 41_220, duration_plays: 612, average_duration_minutes: 67,
-  most_played: { bgg_id: 1, name: "Clockwork Market", play_count: 61 },
+  most_played_games: [{ bgg_id: 1, name: "Clockwork Market", play_count: 61 }, { bgg_id: 2, name: "Lantern Grove", play_count: 44 }],
   last_played: { bgg_id: 2, name: "Lantern Grove", played_at: "2026-11-14T19:00:00Z" },
   never_played_count: 23, frequent_players: [], monthly_activity: { plays: 12, unique_games: 7, new_games: 1, repeat_plays: 5, recent_plays: [] },
   neglected_games: [], top_games_by_player: [], common_groups: [],

@@ -11,6 +11,8 @@ export const RELEASES: readonly Release[] = [
   {
     version: "1.3.5",
     items: [
+      "Choose your own list of games for a group vote.",
+      "See your 10 most played games in Stats.",
       "New scoresheets for Final Titan and Take Time.",
       "Tonight's pick fits on one screen, with every choice in view.",
       "Game, player and saved play screens are easier to read, with facts and scores in a grid.",
