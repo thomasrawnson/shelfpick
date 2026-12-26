@@ -1,0 +1,105 @@
+{
+  "format_version": 1,
+  "bgg_id": 458332,
+  "name": "Clans of Caledonia & Industria",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "glory",
+      "label": "Glory",
+      "help": "1 point for each step on the Glory track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods",
+      "label": "Goods in stock",
+      "help": "1 point for each basic good and 2 for each processed good.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money",
+      "label": "Money",
+      "help": "Pounds you have left. Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money_points",
+      "label": "Money points",
+      "help": "1 point for every £10 left.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "imports",
+      "label": "Hops and imports",
+      "help": "1 point per hops. Cotton, tobacco and sugar cane score 3, 4 or 5 each, the rarest being worth 5. With 2 players they score 4 each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "exports",
+      "label": "Export contracts",
+      "help": "Most contracts 12 points, second 6. With 2 players: most 8, second 0.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "settlements",
+      "label": "Settlements",
+      "help": "Most connected settlements 18 points, then 12, then 6. With 2 players: most 12, second 0.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "award",
+      "label": "Award tile",
+      "help": "If used: best 12 points, second 6. With 2 players: best 8, second 0.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "train",
+      "label": "Train module",
+      "help": "If used: 2, 5, 9, 14 or 20 points for 1 to 5 deliveries, plus your milestones.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "money",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Clans of Caledonia rules and Industria rules (English)",
+    "edition_or_year": "Karma Games",
+    "url": "https://karma-games.com/wp-content/uploads/2019/08/Caledonia_Rules_EN_v63_3mmBleed-min.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Covers the base game with any Industria modules; leave unused lines at 0. Tied places share their points, rounded down, and leftover money breaks a tie for the win. The Industria rules were read from a copy of the publisher PDF. The solo and Automa rules score some parts differently, so for a solo game use this only to add up. Totals are hand-worked with made-up players."
+}

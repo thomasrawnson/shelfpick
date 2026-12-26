@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 70 built.
+174 games, 80 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -82,16 +82,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 68 | Keyflower | 122515 | Built, batch 7 | [Keyflower rules (English)](https://board-game-rules.com/wp-content/uploads/2025/01/keyflower_Official-Rules.pdf) |
 | 69 | London (Second Edition) | 236191 | Built, batch 7 | [London rulebook (Second Edition)](https://www.ospreypublishing.com/media/hgkdrmhp/london_rulebook_web.pdf) |
 | 70 | Marvel Champions: The Card Game | 285774 | Built, batch 7 | [Marvel Champions Rules Reference](https://images-cdn.fantasyflightgames.com/filer_public/a3/76/a376cbb4-0440-4082-995b-975dac4f82cf/mc_rulesreference_v14_2_compressed_1.pdf) |
-| 71 | Nusfjord: Big Box | 378979 | To do |  |
-| 72 | Portobello Market | 27356 | To do |  |
-| 73 | Scales of Fate | 437356 | To do |  |
-| 74 | Wroth | 414117 | To do |  |
-| 75 | 7 Wonders Duel | 173346 | To do |  |
-| 76 | Age of Steam | 4098 | To do |  |
-| 77 | Arcs | 359871 | To do |  |
-| 78 | Arkadia | 25643 | To do |  |
-| 79 | Bus | 552 | To do |  |
-| 80 | Clans of Caledonia & Industria | 458332 | To do |  |
+| 71 | Nusfjord: Big Box | 378979 | Built, batch 8 | [Nusfjord Big Box rules (English)](https://www.lookout-spiele.de/upload/en_nusfjordbigbox.html_Nusfjord_BigBox_169_Rules_EN_WEB_240109_compressed.pdf) |
+| 72 | Portobello Market | 27356 | Built, batch 8 | [Portobello Market rulebook](https://www.rulespal.com/portobello-market/rulebook) |
+| 73 | Scales of Fate | 437356 | Built, batch 8 | [Scales of Fate rulebook, version 1.00](https://madeincamelot.co.uk/cdn/shop/files/Scales-of-Fate-board-game-rulebook.pdf?v=5059950574097846119) |
+| 74 | Wroth | 414117 | Built, batch 8 | [Wroth rules on Dized](https://rules.dized.com/game/UQmJ5KgKTKadOoGUYjJG7A/Gq9_HdKTS0O_kGsGGO6nUQ/phase-6-victory-points) |
+| 75 | 7 Wonders Duel | 173346 | Built, batch 8 | [7 Wonders Duel rules (English)](https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel/en/7du-rules-us-15990558193s5I6.pdf) |
+| 76 | Age of Steam | 4098 | Built, batch 8 | [Age of Steam: Deluxe Edition rulebook](https://cdn.1j1ju.com/medias/fe/42/15-age-of-steam-deluxe-edition-rulebook.pdf) |
+| 77 | Arcs | 359871 | Built, batch 8 | [Arcs base game rulebook, March 2026](https://buriedgiant.com/arcs/Arcs_Base_Rulebook.pdf) |
+| 78 | Arkadia | 25643 | Built, batch 8 | [Arkadia rulebook](https://www.rulespal.com/arkadia/rulebook) |
+| 79 | Bus | 552 | Built, batch 8 | [Bus rules (English)](https://capstone-games.com/cdn/shop/files/BUS-CompleteEdition-Rules-web.pdf?v=9104348074537066582) |
+| 80 | Clans of Caledonia & Industria | 458332 | Built, batch 8 | [Clans of Caledonia rules and Industria rules (English)](https://karma-games.com/wp-content/uploads/2019/08/Caledonia_Rules_EN_v63_3mmBleed-min.pdf) |
 | 81 | Cosmic Frog | 295905 | To do |  |
 | 82 | Fishing | 419195 | To do |  |
 | 83 | Hive Pocket | 154597 | To do |  |

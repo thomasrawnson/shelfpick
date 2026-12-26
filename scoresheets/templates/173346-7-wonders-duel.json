@@ -1,0 +1,96 @@
+{
+  "format_version": 1,
+  "bgg_id": 173346,
+  "name": "7 Wonders Duel",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "supremacy",
+      "label": "Won by supremacy",
+      "help": "Tick for a military or scientific win, and leave every other line empty for both players.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "blue",
+      "label": "Blue buildings",
+      "help": "Points on your blue cards. The most wins a tie.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "other",
+      "label": "Green and yellow buildings",
+      "help": "Points on your green and yellow cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "guilds",
+      "label": "Guilds",
+      "help": "Points from your purple cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "wonders",
+      "label": "Wonders",
+      "help": "Points on the wonders you built.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "progress",
+      "label": "Progress tokens",
+      "help": "Points from your progress tokens.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins",
+      "help": "1 point for every 3 coins. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "military",
+      "label": "Military",
+      "help": "0, 2, 5 or 10 points, by where the conflict pawn stands.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "blue",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "7 Wonders Duel rules (English)",
+    "edition_or_year": "Repos Production",
+    "url": "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel/en/7du-rules-us-15990558193s5I6.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Reaching the rival capital or collecting 6 different science symbols wins at once, whatever the points, so the supremacy tick counts 1 on an otherwise empty sheet. If nobody does, add up points after Age III. The Pantheon and Agora expansions are not covered. Totals are hand-worked with made-up players."
+}

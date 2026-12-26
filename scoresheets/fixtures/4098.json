@@ -1,0 +1,40 @@
+{
+  "bgg_id": 4098,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "income": 24,
+        "track": 31,
+        "shares": 7
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "income": 27,
+        "track": 26,
+        "shares": 11
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "income": 18,
+        "track": 35,
+        "shares": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 82,
+      "Ben": 74,
+      "Cy": 74
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

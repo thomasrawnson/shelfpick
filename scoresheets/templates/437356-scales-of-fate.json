@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "bgg_id": 437356,
+  "name": "Scales of Fate",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "demigods",
+      "label": "Demigods",
+      "help": "The gap in renown between your two demigods. If they share a space, score that renown instead.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "guess",
+      "label": "Final guess",
+      "help": "Both rival demigods right: 3 points. One right: 0. None right: enter -1.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "powers",
+      "label": "God powers used",
+      "help": "Each takes off 1. The fewest wins a tie if guesses are level.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    },
+    {
+      "id": "correct",
+      "label": "Demigods guessed right",
+      "help": "0, 1 or 2. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "first_player",
+      "label": "First player marker",
+      "help": "Tick whoever has it. Used only if still tied.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "correct",
+    "powers",
+    "first_player"
+  ],
+  "source": {
+    "rulebook_title": "Scales of Fate rulebook, version 1.00",
+    "edition_or_year": "Edition not stated in the copy",
+    "url": "https://madeincamelot.co.uk/cdn/shop/files/Scales-of-Fate-board-game-rulebook.pdf?v=5059950574097846119",
+    "checked_against_rulebook": true
+  },
+  "notes": "Score after the third Age. A tie goes to the most demigods guessed right, then the fewest god powers used, then the first player marker. Totals are hand-worked with made-up players."
+}

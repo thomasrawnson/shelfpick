@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 414117,
+  "name": "Wroth",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "points",
+      "label": "Victory points",
+      "help": "Your points on the tracker.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "regions",
+      "label": "Regions controlled",
+      "help": "Not counting the Shores. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "regions",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Wroth rules on Dized",
+    "edition_or_year": "Chip Theory Games",
+    "url": "https://rules.dized.com/game/UQmJ5KgKTKadOoGUYjJG7A/Gq9_HdKTS0O_kGsGGO6nUQ/phase-6-victory-points",
+    "checked_against_rulebook": true
+  },
+  "notes": "For competitive games: the game ends in the scoring phase when someone has 30 points, and the most points wins. After regions, the rules let tied players play rock paper scissors or share the win. Solo and co-op scenarios have their own goals on the scenario card, so there the sheet only records points. Totals are hand-worked with made-up players."
+}

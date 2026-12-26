@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "bgg_id": 359871,
+  "name": "Arcs",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "power",
+      "label": "Power",
+      "help": "Power you gained from ambitions this chapter, with any bonus for cities.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "order",
+      "label": "Turn order",
+      "help": "At the end: 1 for the player with initiative, then clockwise. Enter it in the last chapter. Used only for a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "order",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Arcs base game rulebook, March 2026",
+    "edition_or_year": "Leder Games",
+    "url": "https://buriedgiant.com/arcs/Arcs_Base_Rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Each round here is one chapter. The game ends after a chapter in which someone has 27 power with 4 players, 30 with 3 or 33 with 2, or after chapter 5. The most power wins, and a tie goes to the player earliest in turn order. The campaign expansion is not covered. Totals are hand-worked with made-up players."
+}

@@ -1,0 +1,37 @@
+{
+  "bgg_id": 27356,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Red",
+      "scores": {
+        "track": 71,
+        "baron": 9
+      }
+    },
+    {
+      "name": "Yellow",
+      "scores": {
+        "track": 64,
+        "baron": 13
+      }
+    },
+    {
+      "name": "Green",
+      "scores": {
+        "track": 66,
+        "baron": 16
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Red": 80,
+      "Yellow": 77,
+      "Green": 82
+    },
+    "winner": [
+      "Green"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "bgg_id": 359871,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "power": [
+          7,
+          9,
+          15
+        ],
+        "order": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "power": [
+          4,
+          12,
+          15
+        ],
+        "order": 1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "power": [
+          5,
+          3,
+          6
+        ],
+        "order": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 31,
+      "Ben": 31,
+      "Cy": 14
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

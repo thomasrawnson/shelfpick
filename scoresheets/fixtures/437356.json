@@ -1,0 +1,35 @@
+{
+  "bgg_id": 437356,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "demigods": 4,
+        "guess": 3,
+        "powers": 2,
+        "correct": 2,
+        "first_player": true
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "demigods": 6,
+        "guess": 0,
+        "powers": 1,
+        "correct": 1,
+        "first_player": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 5,
+      "Ben": 5
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}
