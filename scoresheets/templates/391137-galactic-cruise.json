@@ -1,0 +1,125 @@
+{
+  "format_version": 1,
+  "bgg_id": 391137,
+  "name": "Galactic Cruise",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before the third general meeting.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cockpits",
+      "label": "Cockpits",
+      "help": "Points for each cockpit's goal. Take off 5 for each ship you did not launch.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "developments",
+      "label": "Developments",
+      "help": "Points on your rightmost empty column.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "segments",
+      "label": "Ship segments",
+      "help": "Points printed on your segments.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "progress",
+      "label": "Section 3 progress",
+      "help": "Your cubes there, plus 1 if you have the most reputation, multiplied by your wings.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "reputation",
+      "label": "Reputation",
+      "help": "The highest points space you reached.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "supplies",
+      "label": "Leftover supplies",
+      "help": "1 point for every 3. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cubes",
+      "label": "Progress cubes",
+      "help": "How many you have on the whole track. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "rep_level",
+      "label": "Reputation level",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cockpit_tie",
+      "label": "Cockpit points again",
+      "help": "Enter the same number as above. Used only if still tied: the most wins.",
+      "type": "number",
+      "points_per": 0,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "turn",
+      "label": "Turn order",
+      "help": "Your place in turn order. Used only if still tied: whoever goes later wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "cubes",
+    "rep_level",
+    "cockpit_tie",
+    "turn"
+  ],
+  "source": {
+    "rulebook_title": "Galactic Cruise rulebook",
+    "edition_or_year": "Version 1.2.5",
+    "url": "https://board-game-rules.com/wp-content/uploads/2026/10/galactic-cruise_Official-Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Section 1 and 2 meetings are already on the track. In solo you play against Rachel, who scores a little differently; compare your total with hers. Totals are hand-worked with made-up players."
+}

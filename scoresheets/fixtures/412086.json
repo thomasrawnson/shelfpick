@@ -1,0 +1,47 @@
+{
+  "bgg_id": 412086,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "tokens": 9,
+        "trigger": true,
+        "entities": 11,
+        "abilities": 6,
+        "threats": 5,
+        "life": 4,
+        "pacts": 0,
+        "corrupted": false,
+        "hand": 0,
+        "etherstones": 3,
+        "life_left": 8
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "tokens": 14,
+        "trigger": false,
+        "entities": 13,
+        "abilities": 8,
+        "threats": 7,
+        "life": 5,
+        "pacts": 1,
+        "corrupted": true,
+        "hand": 1,
+        "etherstones": 5,
+        "life_left": 10
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 37,
+      "Ben": 37
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

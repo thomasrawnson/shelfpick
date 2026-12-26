@@ -1,0 +1,19 @@
+{
+  "bgg_id": 65244,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Team",
+      "scores": {
+        "escaped": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Team": 1
+    },
+    "winner": [],
+    "result_band": "Escaped"
+  }
+}

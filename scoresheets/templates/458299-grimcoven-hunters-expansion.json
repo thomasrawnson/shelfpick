@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 458299,
+  "name": "Grimcoven: Hunters Expansion",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "griefbound_killed",
+      "label": "Griefbound killed",
+      "help": "Tick if your team killed the Griefbound, or won another way the scenario allows.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "Hunt lost"
+    },
+    {
+      "min_total": 1,
+      "label": "Hunt won"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Grimcoven: Hunters Expansion rules",
+    "edition_or_year": "Awaken Realms",
+    "url": "https://www.rulespal.com/grimcoven-hunters-expansion/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Adds the Clockwork Giant and the Twins. Winning and losing work as in the base game, so this is the same sheet. There are no points: the tick counts 1 and is our way of recording it. Choose Won or Lost for the group as well. Read on RulesPal's copy of the rules."
+}

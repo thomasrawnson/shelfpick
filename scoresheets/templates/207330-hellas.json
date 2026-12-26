@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "bgg_id": 207330,
+  "name": "Hellas",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "city",
+      "label": "Largest city",
+      "help": "Houses, squares and palaces in your largest city, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "temples",
+      "label": "Temples",
+      "help": "For each of your cities next to a temple, 1 point per pillar.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "statues",
+      "label": "Statues",
+      "help": "For each of your cities next to a statue, 3 points per statue.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "rings",
+      "label": "Rings",
+      "help": "2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "most_rings",
+      "label": "Most rings",
+      "help": "Tick if you have the most, or tie for it: 3 points.",
+      "type": "boolean",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "marble",
+      "label": "Marble",
+      "help": "1 point for every 5 marble. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Hellas rules (English)",
+    "edition_or_year": "White Goblin Games, 2016",
+    "url": "https://tesera.ru/images/items/877788/HELLAS_rules_GB_web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tied players share the win. Red's city, temple, statue and marble points are the rulebook's examples; its rings and Green are made up apart from Green's temples and rings. Read from a copy of the publisher PDF."
+}

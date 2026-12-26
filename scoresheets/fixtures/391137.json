@@ -1,0 +1,47 @@
+{
+  "bgg_id": 391137,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 115,
+        "cockpits": 22,
+        "developments": 10,
+        "segments": 14,
+        "progress": 9,
+        "reputation": 8,
+        "supplies": 2,
+        "cubes": 9,
+        "rep_level": 12,
+        "cockpit_tie": 22,
+        "turn": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 108,
+        "cockpits": 29,
+        "developments": 12,
+        "segments": 11,
+        "progress": 12,
+        "reputation": 5,
+        "supplies": 3,
+        "cubes": 10,
+        "rep_level": 9,
+        "cockpit_tie": 29,
+        "turn": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 180,
+      "Ben": 180
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

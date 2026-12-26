@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "bgg_id": 438442,
+  "name": "Feya's Swamp",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points after round 4.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "islands",
+      "label": "Islands",
+      "help": "On each island, multiply your settlements by its spirit spaces. Enter the total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cards",
+      "label": "Score cards",
+      "help": "Points from the 2 score cards on the round board.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fish",
+      "label": "Fish on your settlements",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "mana",
+      "label": "Mana gems",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "help": "1 point for every 10. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Feya's Swamp rulebook",
+    "edition_or_year": "Copy hosted by Fractal Juegos",
+    "url": "https://fractaljuegos.com/wp-content/uploads/2026/04/Feyas_Swamp_Rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tied players share the win. Totals are hand-worked with made-up players."
+}

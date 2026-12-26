@@ -1,0 +1,38 @@
+{
+  "bgg_id": 438442,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 54,
+        "islands": 26,
+        "cards": 15,
+        "fish": 4,
+        "mana": 3,
+        "gold": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 61,
+        "islands": 20,
+        "cards": 16,
+        "fish": 2,
+        "mana": 1,
+        "gold": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 103,
+      "Ben": 103
+    },
+    "winner": [
+      "Ana",
+      "Ben"
+    ]
+  }
+}
