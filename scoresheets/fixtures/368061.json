@@ -1,0 +1,65 @@
+{
+  "bgg_id": 368061,
+  "provenance": "rulebook-example",
+  "players": [
+    {
+      "name": "Rhino",
+      "scores": {
+        "laurels": [
+          24
+        ],
+        "missed_star": [
+          false
+        ],
+        "star_space": 1
+      }
+    },
+    {
+      "name": "Crocodile",
+      "scores": {
+        "laurels": [
+          28
+        ],
+        "missed_star": [
+          false
+        ],
+        "star_space": 3
+      }
+    },
+    {
+      "name": "Tiger",
+      "scores": {
+        "laurels": [
+          28
+        ],
+        "missed_star": [
+          false
+        ],
+        "star_space": 5
+      }
+    },
+    {
+      "name": "Armadillo",
+      "scores": {
+        "laurels": [
+          31
+        ],
+        "missed_star": [
+          true
+        ],
+        "star_space": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Rhino": 24,
+      "Crocodile": 28,
+      "Tiger": 28,
+      "Armadillo": 0
+    },
+    "winner": [
+      "Crocodile"
+    ]
+  }
+}

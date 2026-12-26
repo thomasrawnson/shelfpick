@@ -1,0 +1,19 @@
+{
+  "bgg_id": 356080,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Team",
+      "scores": {
+        "quest_completed": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Team": 1
+    },
+    "winner": [],
+    "result_band": "Quest completed"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "bgg_id": 202174,
+  "name": "Viticulture: Tuscany Essential Edition",
+  "supported_players": [
+    1,
+    6
+  ],
+  "win_condition": "highest",
+  "target_score": 25,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Victory point track",
+      "help": "Your place on the track when the last year ends. This can be below 0.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "influence_map",
+      "label": "Influence map",
+      "help": "Points for each region where you have more stars than every other player. A tied region scores nothing.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "lira",
+      "label": "Lira left",
+      "help": "Lira you still have; the most wins a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "lira",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Tuscany Essential Edition rules",
+    "edition_or_year": "Stonemaier Games, 2016",
+    "url": "https://c.tabletopia.com/games/tuscany-essential-edition/rules/tuscanyessrules-r5-panda/en",
+    "checked_against_rulebook": true
+  },
+  "notes": "For games on the extended board, which end after the year in which someone reaches 25 points (20 in the base game). Players may agree not to score the influence map: leave it at 0. Playing solo, compare your total with the Automa's by hand. Read on Tabletopia, which hosts the publisher's rules."
+}

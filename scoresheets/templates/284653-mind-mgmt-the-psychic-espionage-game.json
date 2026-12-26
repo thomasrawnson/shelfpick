@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 284653,
+  "name": "Mind MGMT: The Psychic Espionage Game",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "On the winning side",
+      "help": "Tick the Recruiter if they got away or found enough recruits. If the Recruiter was caught, tick every Rogue Agent.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Mind MGMT rulebook, version 6",
+    "edition_or_year": "Off the Page Games, 2020",
+    "url": "https://offthepagegames.com/wp-content/uploads/2020/10/mm-RULEBOOK-v6.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "One side wins and there are no points, so a win counts as 1 and a loss as 0. The Recruiter needs 12 recruits or to last until 16:00 (9 recruits or 14:00 in the training mission). Rogue Agents also win if the Recruiter cannot make a legal move. For the app's solo and co-op modes, tick everyone if you won."
+}
