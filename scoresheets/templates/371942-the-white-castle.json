@@ -1,0 +1,97 @@
+{
+  "format_version": 1,
+  "bgg_id": 371942,
+  "name": "The White Castle",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Clan points in play",
+      "help": "Your place on the Clan Points track before final scoring, with any +40 or +80 tile.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins and seals",
+      "help": "1 point for every 5 coins and Daimyo Seals together. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "resources",
+      "label": "Resources",
+      "help": "For each kind: 1 point if you have 3 to 6 left, 2 points if you have 7.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "time",
+      "label": "Passage of Time",
+      "help": "3 points in the second season, 6 in the third, or the number on your space in the fourth.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "courtiers",
+      "label": "Courtiers",
+      "help": "1 point at the gate, 3 on the first floor, 6 on the second and 10 on the third, for each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "warriors",
+      "label": "Warriors",
+      "help": "Add up your warriors' yard values, then multiply by your courtiers inside the castle.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gardeners",
+      "label": "Gardeners",
+      "help": "Points on the card under each gardener.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "turn_order",
+      "label": "Place in turn order",
+      "help": "1 for first, using the order set at the end of the last round. Used only for a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "turn_order",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The White Castle rulebook (English)",
+    "edition_or_year": "Devir / Thames & Kosmos, 2023",
+    "url": "https://www.thamesandkosmos.co.uk/wp-content/uploads/2023/07/WHITE_CASTLE_ENG.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Courtiers at the gate do not count when you multiply warriors. Blue's 76 is the rulebook's example; Red is made up. The solo rules were not checked, so the sheet only adds up a solo total."
+}

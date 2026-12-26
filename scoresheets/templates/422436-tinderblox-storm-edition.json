@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 422436,
+  "name": "Tinderblox: Storm Edition",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the last player still in the game. If the cards run out first, tick everyone who is still in.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Tinderblox: Storm Edition rules",
+    "edition_or_year": "Alley Cat Games, 2024",
+    "url": "https://www.boardgamesbot.com/assets/games-library/tinderblox-storm-edition/manual_eng.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A last-one-standing game with no points, so a win counts as 1 and a loss as 0. You are out if you make pieces fall off the fire. Players left when the cards run out share the win. Read from a copy of the publisher PDF."
+}

@@ -1,0 +1,37 @@
+{
+  "bgg_id": 118048,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Blue",
+      "scores": {
+        "tokens": 3,
+        "cards": 21,
+        "card_bonuses": 3,
+        "rows": 6,
+        "gold": 1,
+        "goods": 2
+      }
+    },
+    {
+      "name": "White",
+      "scores": {
+        "tokens": 8,
+        "cards": 19,
+        "card_bonuses": 2,
+        "rows": 2,
+        "gold": 0,
+        "goods": 4
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Blue": 33,
+      "White": 31
+    },
+    "winner": [
+      "Blue"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 274364,
+  "name": "Watergate",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick Nixon for a fifth momentum token, or if none are left to place. Tick the Editor for linking two informants to Nixon.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Watergate rulebook (English)",
+    "edition_or_year": "Capstone Games, 2019",
+    "url": "https://capstone-games.com/cdn/shop/files/Wategate-EN-rules-lr.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "One side wins and there are no points, so a win counts as 1 and a loss as 0. The game stops as soon as either side meets its goal, so it cannot be tied."
+}

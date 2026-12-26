@@ -1,0 +1,37 @@
+{
+  "bgg_id": 440941,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "renown": [
+          5,
+          -1,
+          6
+        ],
+        "pillars": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "renown": [
+          3,
+          4,
+          3
+        ],
+        "pillars": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 10,
+      "Ben": 10
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

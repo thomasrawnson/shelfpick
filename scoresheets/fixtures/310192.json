@@ -1,0 +1,35 @@
+{
+  "bgg_id": 310192,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Croak",
+      "scores": {
+        "tiles": 28,
+        "bands": 9,
+        "matching": 3,
+        "minibosses": 1,
+        "crystals": 4
+      }
+    },
+    {
+      "name": "Xyzax",
+      "scores": {
+        "tiles": 26,
+        "bands": 7,
+        "matching": 4,
+        "minibosses": 2,
+        "crystals": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Croak": 46,
+      "Xyzax": 43
+    },
+    "winner": [
+      "Croak"
+    ]
+  }
+}

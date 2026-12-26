@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 440941,
+  "name": "Pillars of Fate",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": 3,
+  "categories": [
+    {
+      "id": "renown",
+      "label": "Renown",
+      "help": "Points from the quests you won this Age. Sickles are negative.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "per_round"
+    },
+    {
+      "id": "pillars",
+      "label": "Pillars in the last Age",
+      "help": "Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "pillars",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Pillars of Fate rulebook, version 1.0",
+    "edition_or_year": "Publisher PDF hosted by a retailer",
+    "url": "https://gamers-hq.de/media/pdf/5d/d7/64/PoF_Rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "One round for each of the three Ages. The rules do not cover a tie on pillars too, so that is shared. Totals are hand-worked with made-up players."
+}

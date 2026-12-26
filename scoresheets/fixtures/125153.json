@@ -1,0 +1,47 @@
+{
+  "bgg_id": 125153,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Blue",
+      "scores": {
+        "money": 48,
+        "market": 18,
+        "auction": 14,
+        "curator": 10,
+        "reputation": 6,
+        "exhibition": 42,
+        "dealer": 15,
+        "influence": 12,
+        "works": 6,
+        "visitors": 5,
+        "assistants": 8
+      }
+    },
+    {
+      "name": "Yellow",
+      "scores": {
+        "money": 61,
+        "market": 10,
+        "auction": 11,
+        "curator": 20,
+        "reputation": 9,
+        "exhibition": 30,
+        "dealer": 5,
+        "influence": 9,
+        "works": 5,
+        "visitors": 6,
+        "assistants": 7
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Blue": 165,
+      "Yellow": 155
+    },
+    "winner": [
+      "Blue"
+    ]
+  }
+}

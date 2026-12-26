@@ -1,0 +1,40 @@
+{
+  "bgg_id": 181796,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "highest_score": 6,
+        "second_score": 4,
+        "third_score": 0
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "highest_score": 6,
+        "second_score": 2,
+        "third_score": -1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "highest_score": 11,
+        "second_score": 0,
+        "third_score": -3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 6,
+      "Ben": 6,
+      "Cy": 11
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "format_version": 1,
+  "bgg_id": 310192,
+  "name": "Overboss: A Boss Monster Adventure",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "tiles",
+      "label": "Terrain tiles",
+      "help": "Points from every tile on your map, dungeons included. The most wins a tie.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bands",
+      "label": "Bands of monsters",
+      "help": "Lines of the same monster: 2 in a row scores 2, 3 scores 5 and 4 scores 7.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "matching",
+      "label": "Matching monsters",
+      "help": "Monsters on their own terrain, 1 point each. The most wins if tiles are tied too.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "minibosses",
+      "label": "Minibosses",
+      "help": "Minibosses on your map, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "crystals",
+      "label": "Crystals",
+      "help": "For each crystal, 1 point for every tile of its terrain on your map.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "tiles",
+    "matching",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Overboss rulebook, December 2020",
+    "edition_or_year": "Brotherwise Games, 2020",
+    "url": "https://gamers-hq.de/media/pdf/41/70/8b/Overboss-Rulebook-Dec-2020.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Portals score nothing. Boss cards were not checked. Croak's 46 is the rulebook's example; Xyzax is made up. The solo rules were not checked, so the sheet only adds up a solo total. Read from a copy of the publisher PDF."
+}

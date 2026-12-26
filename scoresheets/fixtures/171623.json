@@ -1,0 +1,39 @@
+{
+  "bgg_id": 171623,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 38,
+        "goal_cards": 16,
+        "coins": 1,
+        "beijing": 10,
+        "goods": 2,
+        "most_contracts": false,
+        "camels": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 47,
+        "goal_cards": 11,
+        "coins": 2,
+        "beijing": 0,
+        "goods": 0,
+        "most_contracts": true,
+        "camels": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 67,
+      "Ben": 67
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 298047,
+  "name": "Marvel United",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "villain_defeated",
+      "label": "Villain defeated",
+      "help": "Tick if the heroes took the villain's last Health token.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "The villain got away"
+    },
+    {
+      "min_total": 1,
+      "label": "Villain defeated"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Marvel United rulebook",
+    "edition_or_year": "CMON, 2020",
+    "url": "https://www.cmon.com/wp-content/uploads/2023/06/Marvel_United_Rulebook-1.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op game with no points: the tick counts 1 and is our way of recording it. Heroes lose if the villain's plot succeeds, the Master Plan deck runs out, or a hero starts a turn with no cards. Solo games win and lose the same way, and also lose if you are knocked out. Choose Won or Lost for the group as well."
+}
