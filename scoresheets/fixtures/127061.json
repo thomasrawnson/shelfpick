@@ -1,0 +1,37 @@
+{
+  "bgg_id": 127061,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "vp_tokens": 47,
+        "events": 4,
+        "tradesmen": 12,
+        "empty_cathedral_levels": 1,
+        "characters": 13,
+        "outdoor": 9
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "vp_tokens": 52,
+        "events": 3,
+        "tradesmen": 9,
+        "empty_cathedral_levels": 0,
+        "characters": 11,
+        "outdoor": 4
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 83,
+      "Ben": 79
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

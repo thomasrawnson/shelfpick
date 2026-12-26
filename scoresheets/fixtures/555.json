@@ -1,0 +1,40 @@
+{
+  "bgg_id": 555,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 51,
+        "prestige_cards": 11,
+        "money": 400
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 56,
+        "prestige_cards": 6,
+        "money": 900
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 49,
+        "prestige_cards": 8,
+        "money": 1200
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 62,
+      "Ben": 62,
+      "Cy": 57
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

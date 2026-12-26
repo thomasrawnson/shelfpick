@@ -1,0 +1,34 @@
+{
+  "bgg_id": 42215,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "gold": 38
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "gold": 44
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "gold": 31
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 38,
+      "Ben": 44,
+      "Cy": 31
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

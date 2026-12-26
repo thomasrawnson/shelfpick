@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "bgg_id": 127061,
+  "name": "Troyes: The Ladies of Troyes",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "vp_tokens",
+      "label": "Victory points gained in play",
+      "help": "Total of the victory point tokens you collected during the game.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "events",
+      "label": "Events you are present on",
+      "help": "Un-countered event cards (including Marauding) where you have a cube; 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "tradesmen",
+      "label": "Tradesmen on activity cards",
+      "help": "Total of the points printed on the spaces your citizens occupy on activity cards.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "empty_cathedral_levels",
+      "label": "Cathedral levels with no cubes",
+      "help": "How many of the 3 cathedral levels you have no cubes on (lose 2 points each).",
+      "type": "count",
+      "points_per": -2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "characters",
+      "label": "Character cards",
+      "help": "Points you score from all the revealed character cards, including other players' characters.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "outdoor",
+      "label": "Outdoor activities",
+      "help": "End-game points from your cubes on the tiles outside the city gates.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Ladies of Troyes rules (English)",
+    "edition_or_year": "Pearl Games, 2012",
+    "url": "https://www.pearlgames.be/downloads/TROYES_EXPANSION_RULES_ENG_19_11_12_short.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The base game's score plus the rampart guards' activities. Leave that line at 0 if you did not use them. Points you gain during play go in the first line. Printings differ on the points for most cubes, so follow your tile. The rules give no tie-break, so a tie is shared. Totals are hand-worked with made-up players."
+}

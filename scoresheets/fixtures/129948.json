@@ -1,0 +1,46 @@
+{
+  "bgg_id": 129948,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 52,
+        "objects": 7,
+        "buildings": 26,
+        "coins": 2,
+        "blocks": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 58,
+        "objects": 5,
+        "buildings": 27,
+        "coins": 1,
+        "blocks": 5
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 49,
+        "objects": 6,
+        "buildings": 21,
+        "coins": 0,
+        "blocks": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 101,
+      "Ben": 101,
+      "Cy": 88
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

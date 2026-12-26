@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "bgg_id": 129948,
+  "name": "The Palaces of Carrara",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "objects",
+      "label": "Objects",
+      "help": "3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Buildings",
+      "help": "1 point for each block your buildings cost.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins",
+      "help": "1 point for every 5. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "blocks",
+      "label": "Blocks left",
+      "help": "Any colour. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "blocks",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Palaces of Carrara rulebook (English)",
+    "edition_or_year": "Hans im Glück / Z-Man Games, 2012",
+    "url": "https://cdn.1j1ju.com/medias/52/6c/f9-the-palaces-of-carrara-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "This is the basic game. The advanced game swaps in other objective and bonus cards, which were not checked. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

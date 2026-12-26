@@ -1,0 +1,124 @@
+{
+  "format_version": 1,
+  "bgg_id": 361875,
+  "name": "Thiefdom",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gold",
+      "label": "Sets of 4 gold",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gems",
+      "label": "Sets of 2 gems",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "liquor",
+      "label": "Sets of 2 liquor",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "badges",
+      "label": "Badges",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "wine",
+      "label": "Wine",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "paintings",
+      "label": "Undelivered paintings",
+      "help": "3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "friends",
+      "label": "Friends",
+      "help": "End-game bonuses from your friends.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "thieves",
+      "label": "Thieves in your hideout",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods",
+      "label": "All goods tokens",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "last_tie",
+      "label": "Wins the last tie-break",
+      "help": "Used only if still tied. Compare badges, then gems, then liquor and wine, then who went last in round 1. Tick the winner.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "goods",
+    "last_tie",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Thiefdom rulebook",
+    "edition_or_year": "Karma Games",
+    "url": "https://www.rulespal.com/thiefdom/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Count goods in your hideout and with your thieves. In solo, compare your score with the table on the player board. Read on RulesPal's copy of the rulebook. Totals are hand-worked with made-up players."
+}

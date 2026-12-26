@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "bgg_id": 42215,
+  "name": "Tobago",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "gold",
+      "label": "Gold coins",
+      "help": "Coins on all your treasure cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Tobago rules (English)",
+    "edition_or_year": "Zoch / Rio Grande Games",
+    "url": "https://www.riograndegames.com/wp-content/uploads/2025/03/601105152_Tobago-USRules_ENsmall.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Amulets left over are worth nothing. The rules give no tie-break, so a tie is shared. Totals are hand-worked with made-up players."
+}
