@@ -1,0 +1,41 @@
+{
+  "bgg_id": 296100,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 14,
+        "livre_points": 2,
+        "employees": 9,
+        "halls": 13,
+        "fireworks": 3,
+        "statues": 8,
+        "trademarks": 41,
+        "livre": 6
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 17,
+        "livre_points": 1,
+        "employees": 6,
+        "halls": 9,
+        "fireworks": 7,
+        "statues": 12,
+        "trademarks": 38,
+        "livre": 8
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 90,
+      "Ben": 90
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

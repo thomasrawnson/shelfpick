@@ -1,0 +1,39 @@
+{
+  "bgg_id": 448159,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Red",
+      "scores": {
+        "track": 55,
+        "objectives": 60,
+        "resources": 3,
+        "railway": 10,
+        "tokens": 19,
+        "resource_total": 7,
+        "auction": 2
+      }
+    },
+    {
+      "name": "Blue",
+      "scores": {
+        "track": 61,
+        "objectives": 54,
+        "resources": 2,
+        "railway": 8,
+        "tokens": 22,
+        "resource_total": 5,
+        "auction": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Red": 138,
+      "Blue": 133
+    },
+    "winner": [
+      "Red"
+    ]
+  }
+}

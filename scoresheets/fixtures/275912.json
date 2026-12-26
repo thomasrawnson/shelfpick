@@ -1,0 +1,39 @@
+{
+  "bgg_id": 275912,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Christophe",
+      "scores": {
+        "economy": 43,
+        "trophies": 30,
+        "development": 33,
+        "plains": 8,
+        "sea": 7,
+        "forest": 4,
+        "mountain": 0
+      }
+    },
+    {
+      "name": "Ana",
+      "scores": {
+        "economy": 38,
+        "trophies": 20,
+        "development": 29,
+        "plains": 6,
+        "sea": 5,
+        "forest": 3,
+        "mountain": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Christophe": 140,
+      "Ana": 136
+    },
+    "winner": [
+      "Christophe"
+    ]
+  }
+}

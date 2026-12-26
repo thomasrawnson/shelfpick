@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 140 built.
+174 games, 149 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -152,16 +152,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 138 | Orléans: Trade & Intrigue (expansion) | 204814 | Built, batch 14 | [Orléans: Trade & Intrigue rules (English)](https://c.tabletopia.com/games/trade-and-intrigue/rules/eng-rulebook/en) |
 | 139 | Pax Porfiriana | 128780 | Built, batch 14 | [Pax Porfiriana living rules](https://bghub.org/r/pax-porfiriana.pdf) |
 | 140 | Pergamon | 90040 | Built, batch 14 | [Pergamon rules (English)](https://www.world-of-board-games.com.sg/docs/Pergamon.pdf) |
-| 141 | Railway Boom | 448159 | To do |  |
-| 142 | Renature | 300001 | To do |  |
-| 143 | Res Arcana: Lux et Tenebrae (expansion) | 288168 | To do |  |
-| 144 | Res Arcana: Perlae Imperii (expansion) | 340375 | To do |  |
-| 145 | Rise & Fall | 275912 | To do |  |
-| 146 | Rococo: Deluxe Edition | 296100 | To do |  |
-| 147 | Rome & Conquer | 392479 | To do |  |
-| 148 | Sankoré: The Pride of Mansa Musa | 382518 | To do |  |
-| 149 | Santa Maria | 229220 | To do |  |
-| 150 | Sardegna | 15600 | To do |  |
+| 141 | Railway Boom | 448159 | Built, batch 15 | [Railway Boom rulebook, version 1.0](https://storage.craniocreations.it/media/product_downloads/195/2283/Railway-Boom_low.pdf) |
+| 142 | Renature | 300001 | Built, batch 15 | [Renature rules (English)](https://www.deep-print-games.com/wp-content/uploads/2025/01/Renature_Rules_US_12.pdf) |
+| 143 | Res Arcana: Lux et Tenebrae (expansion) | 288168 | Built, batch 15 | [Res Arcana: Lux et Tenebrae rules (English)](https://sandcastle-games.com/assets/PDFs/LuxEtTenebraeRulesEN20200309.pdf) |
+| 144 | Res Arcana: Perlae Imperii (expansion) | 340375 | Built, batch 15 | [Res Arcana: Perlae Imperii rules (English), version 1.0](https://sandcastle-games.com/assets/PDFs/PerlaeImperiiRulesEN20210903.pdf) |
+| 145 | Rise & Fall | 275912 | Built, batch 15 | [Rise & Fall rules (English), July 2022](https://www.ludically.com/wp-content/uploads/2022/07/Rise_and_Fall_Rules_EN_07_29_2022.pdf) |
+| 146 | Rococo: Deluxe Edition | 296100 | Built, batch 15 | [Rococo: Deluxe Edition rulebook, version 25](https://gamers-hq.de/media/pdf/89/04/6b/Rococo-Deluxe-Rules-v25.pdf) |
+| 147 | Rome & Conquer | 392479 | Needs rules | Needs rules: no rulebook or reliable scoring summary found online (Kickstarter print and play, 2023). |
+| 148 | Sankoré: The Pride of Mansa Musa | 382518 | Built, batch 15 | [Sankoré rulebook](https://www.ospreypublishing.com/media/xvehd34j/sankor%C3%A9-rulebook.pdf) |
+| 149 | Santa Maria | 229220 | Built, batch 15 | [Santa Maria rules (English)](https://www.ihrysko.sk/files/product_pdf/SantaMaria-ENG-RULES-small.pdf) |
+| 150 | Sardegna | 15600 | Built, batch 15 | [Sardegna rules (English)](https://gamers-hq.de/media/pdf/2e/1e/e2/Sardegna_rule_EN_booklet.pdf) |
 | 151 | Scythe: Invaders from Afar (expansion) | 199727 | To do |  |
 | 152 | Scythe: The Rise of Fenris (expansion) | 242277 | To do |  |
 | 153 | Shackleton Base: A Journey to the Moon | 408180 | To do |  |

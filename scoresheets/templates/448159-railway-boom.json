@@ -1,0 +1,89 @@
+{
+  "format_version": 1,
+  "bgg_id": 448159,
+  "name": "Railway Boom",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your base score before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "objectives",
+      "label": "Objective cards",
+      "help": "For each of the 4 cards, the conditions you met multiplied by your multiplier.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "resources",
+      "label": "Resources left",
+      "help": "1 point for every 2 resources. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "railway",
+      "label": "Best railway",
+      "help": "2 points for each railway token on one of your railways.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "tokens",
+      "label": "Railway tokens on the board",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "resource_total",
+      "label": "Resource tiles",
+      "help": "Count those on locomotives and carriages too. Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "auction",
+      "label": "Auction track place",
+      "help": "1 for the player furthest to the right. Used only if still tied. The fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "tokens",
+    "resource_total",
+    "auction"
+  ],
+  "source": {
+    "rulebook_title": "Railway Boom rulebook, version 1.0",
+    "edition_or_year": "Arclight Games, 2025",
+    "url": "https://storage.craniocreations.it/media/product_downloads/195/2283/Railway-Boom_low.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Red's 138 is the rulebook's example; the tie-break entries and Blue are made up."
+}

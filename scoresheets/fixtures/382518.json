@@ -1,0 +1,37 @@
+{
+  "bgg_id": 382518,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Blue",
+      "scores": {
+        "theology": 26,
+        "astronomy": 8,
+        "mathematics": 18,
+        "law": 6,
+        "favour": 1,
+        "tokens": 11
+      }
+    },
+    {
+      "name": "Red",
+      "scores": {
+        "theology": 14,
+        "astronomy": 6,
+        "mathematics": 21,
+        "law": 12,
+        "favour": 0,
+        "tokens": 10
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Blue": 58,
+      "Red": 53
+    },
+    "winner": [
+      "Blue"
+    ]
+  }
+}

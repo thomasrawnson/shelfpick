@@ -1,0 +1,41 @@
+{
+  "bgg_id": 229220,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 21,
+        "coins": 2,
+        "colonists": 14,
+        "scholars": 3,
+        "bishops": 5,
+        "harbours": 2,
+        "shipments": 19,
+        "retire": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 26,
+        "coins": 3,
+        "colonists": 11,
+        "scholars": 4,
+        "bishops": -2,
+        "harbours": 2,
+        "shipments": 22,
+        "retire": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 70,
+      "Ben": 70
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

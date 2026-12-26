@@ -1,0 +1,79 @@
+{
+  "format_version": 1,
+  "bgg_id": 340375,
+  "name": "Res Arcana: Perlae Imperii",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 13,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "artifact_points",
+      "label": "Artifacts",
+      "help": "Points printed on the artifacts you have placed, including any on turned (tapped) ones.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "monument_points",
+      "label": "Monuments",
+      "help": "Points from the monuments you have claimed.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "place_of_power_points",
+      "label": "Places of Power",
+      "help": "Points from the Places of Power you have claimed. Count the pearls on them in the pearls line as well.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "first_player_token",
+      "label": "First Player token",
+      "help": "Tick if you hold the First Player token when victory is checked; it is worth 1 point.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "pearls",
+      "label": "Pearls",
+      "help": "1 point for every pearl in your pool or on your cards and places.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "pool_essences",
+      "label": "Essences in pool",
+      "help": "Essences in your pool, counting each Gold as two. Leave pearls out. The most breaks a tie among leaders.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "pool_essences",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Res Arcana: Perlae Imperii rules (English), version 1.0",
+    "edition_or_year": "Sand Castle Games, September 2021",
+    "url": "https://sandcastle-games.com/assets/PDFs/PerlaeImperiiRulesEN20210903.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "With this expansion the game ends at 13 points instead of 10. Enter totals at the end-of-round check. The other lines match our Res Arcana sheet. Totals are hand-worked with made-up players."
+}
