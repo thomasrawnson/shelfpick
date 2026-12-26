@@ -1,0 +1,49 @@
+{
+  "bgg_id": 366013,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "race_points": [
+          9,
+          4,
+          6
+        ],
+        "last_place": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "race_points": [
+          6,
+          9,
+          4
+        ],
+        "last_place": 3
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "race_points": [
+          4,
+          6,
+          9
+        ],
+        "last_place": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 19,
+      "Ben": 19,
+      "Cy": 19
+    },
+    "winner": [
+      "Cy"
+    ]
+  }
+}

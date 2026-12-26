@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 459928,
+  "name": "Dungeon Crawler Carl: Unstoppable",
+  "supported_players": [
+    1,
+    2
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "stairs",
+      "label": "Down the stairs",
+      "help": "Tick if every crawler made it down the stairs alive.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "Defeated by the floor"
+    },
+    {
+      "min_total": 1,
+      "label": "Floor cleared"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Dungeon Crawler Carl: Unstoppable rulebook",
+    "edition_or_year": "Renegade Game Studios",
+    "url": "https://renegadegamestudios.com/content/File%20Storage%20for%20site/Rulebooks/Unstoppable/Unstoppable_DCC_Rulebook_WEB.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "One sheet is one floor. You lose if a crawler reaches zero health or the danger level reaches the skull. Keep XP and the campaign score on the game's own campaign sheet. There are no points: the tick counts 1 and is our way of recording it. Choose Won or Lost for the group as well."
+}

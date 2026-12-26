@@ -1,0 +1,38 @@
+{
+  "bgg_id": 43015,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 21,
+        "abilities": 2,
+        "bonus_markers": 6,
+        "coellen": 8,
+        "cities": 4,
+        "network": 18
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 17,
+        "abilities": 3,
+        "bonus_markers": 10,
+        "coellen": 0,
+        "cities": 5,
+        "network": 20
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 69,
+      "Ben": 69
+    },
+    "winner": [
+      "Ana",
+      "Ben"
+    ]
+  }
+}

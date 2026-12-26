@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 462945,
+  "name": "Dino Racer",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": 3,
+  "categories": [
+    {
+      "id": "race",
+      "label": "Race points",
+      "help": "Add up your Race cards: each scores the points shown for that dino's place. 4th and 5th score nothing.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "best_race",
+      "label": "Best single race",
+      "help": "Your highest score in one race. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "best_race",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Dino Racer rulebook",
+    "edition_or_year": "Underdog Games, 2026",
+    "url": "https://uploads.comparajogos.com.br/original/3X/f/2/f23d1127ce9a284821eb34f1f735188d2ec7e146.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "If the Race End card stops the game early, leave the races you did not run blank. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

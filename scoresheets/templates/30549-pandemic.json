@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 30549,
+  "name": "Pandemic",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "cured",
+      "label": "All four diseases cured",
+      "help": "Tick if the team discovered all four cures. You do not need to clear the board.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "The diseases won"
+    },
+    {
+      "min_total": 1,
+      "label": "Humanity saved"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Pandemic rulebook",
+    "edition_or_year": "Z-Man Games, 2013",
+    "url": "https://cdn.svc.asmodee.net/production-zman/uploads/2024/09/Pandemic_Rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "You lose if the outbreaks marker reaches the end, you run out of cubes you need, or a player cannot draw 2 cards. There are no points: the tick counts 1 and is our way of recording it. Choose Won or Lost for the group as well."
+}

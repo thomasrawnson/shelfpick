@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "bgg_id": 43015,
+  "name": "Hansa Teutonica",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your prestige points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "abilities",
+      "label": "Fully developed abilities",
+      "help": "4 points each. Leave out the town keys.",
+      "type": "count",
+      "points_per": 4,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bonus_markers",
+      "label": "Bonus markers",
+      "help": "Used or not: 1 marker is 1 point, 2 or 3 are 3, 4 or 5 are 6, 6 or 7 are 10, 8 or 9 are 15, 10 or more are 21. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coellen",
+      "label": "Coellen table",
+      "help": "Points on the spaces your merchants hold.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cities",
+      "label": "Cities you control",
+      "help": "2 points each. The most offices controls a city; if tied, the one furthest right.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "network",
+      "label": "Largest network",
+      "help": "Offices in your largest connected network, multiplied by your town key value.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Hansa Teutonica rulebook (English)",
+    "edition_or_year": "Argentum Verlag, 2009",
+    "url": "https://cdn.meepletron.com/rulebooks/hansa-teutonica/hansa-teutonica-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "That rulebook copy gives no tie rule; two other rules texts say tied players share the win. Expansion maps were not checked. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

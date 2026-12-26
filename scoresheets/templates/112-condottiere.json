@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 112,
+  "name": "Condottiere",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the first player to control 3 regions next to each other, or 5 regions anywhere.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Condottiere rules",
+    "edition_or_year": "Z-Man Games, 2018",
+    "url": "https://images-cdn.zmangames.com/us-east-1/filer_public/4f/7a/4f7a025d-9de0-4984-ba1a-f57e81464886/condottiere_rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In the 2007 Fantasy Flight edition, a 2 or 3 player game needs 4 next to each other or 6 anywhere. If no empty region is left, the most regions wins; tick everyone tied. There are no points, so a win counts as 1 and a loss as 0."
+}

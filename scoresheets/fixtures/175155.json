@@ -1,0 +1,40 @@
+{
+  "bgg_id": 175155,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "objectives": 2,
+        "worlds": 5,
+        "units": 11
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "objectives": 2,
+        "worlds": 5,
+        "units": 14
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "objectives": 1,
+        "worlds": 6,
+        "units": 9
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 2,
+      "Ben": 2,
+      "Cy": 1
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "bgg_id": 462945,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "race": [
+          12,
+          15,
+          9
+        ],
+        "best_race": 15
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "race": [
+          10,
+          8,
+          18
+        ],
+        "best_race": 18
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "race": [
+          7,
+          11,
+          13
+        ],
+        "best_race": 13
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 36,
+      "Ben": 36,
+      "Cy": 31
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

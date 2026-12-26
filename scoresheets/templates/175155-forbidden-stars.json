@@ -1,0 +1,52 @@
+{
+  "format_version": 1,
+  "bgg_id": 175155,
+  "name": "Forbidden Stars",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "objectives",
+      "label": "Objective tokens",
+      "help": "Your own objective tokens that you collected.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "worlds",
+      "label": "Friendly worlds",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "units",
+      "label": "Units on the board",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "worlds",
+    "units",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Forbidden Stars Rules Reference",
+    "edition_or_year": "Fantasy Flight Games, 2015",
+    "url": "https://tesera.ru/images/items/731504/Forbidden%20Stars%20-%20Rules%20Reference.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game ends when someone has as many objective tokens as there are players, or after round 8. A player with no worlds is out and cannot win, so enter 0 for them on every line. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

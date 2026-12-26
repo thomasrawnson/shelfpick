@@ -1,0 +1,43 @@
+{
+  "bgg_id": 444234,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "gold": 24,
+        "silver": 1,
+        "bronze": 2,
+        "last_turn": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "gold": 30,
+        "silver": 1,
+        "bronze": 0,
+        "last_turn": 3
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "gold": 19,
+        "silver": 0,
+        "bronze": 3,
+        "last_turn": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 36,
+      "Ben": 36,
+      "Cy": 28
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

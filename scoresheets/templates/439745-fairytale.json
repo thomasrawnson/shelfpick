@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 439745,
+  "name": "Fairytale",
+  "supported_players": [
+    1,
+    6
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "story_completed",
+      "label": "Story completed",
+      "help": "Tick if the heroes finished the story without meeting a loss condition. In Story Twist, tick if you met a win condition.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "Story lost"
+    },
+    {
+      "min_total": 1,
+      "label": "Story completed"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Fairytale rulebook",
+    "edition_or_year": "Smartup",
+    "url": "https://www.meepletron.com/api/rulebooks/b656a2bd-3c73-48a5-aab7-495f1126af7f/pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In Story Twist you win with a boss defeated and 10 unspent Evergems between you, or by beating the Wolf and the Fox together. The core box is for up to 4; a fifth and sixth player need expansion heroes. Read from a copy of the rulebook. There are no points: the tick counts 1 and is our way of recording it. Choose Won or Lost for the group as well."
+}
