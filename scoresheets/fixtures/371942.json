@@ -1,0 +1,41 @@
+{
+  "bgg_id": 371942,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Blue",
+      "scores": {
+        "track": 8,
+        "coins": 1,
+        "resources": 3,
+        "time": 6,
+        "courtiers": 25,
+        "warriors": 18,
+        "gardeners": 15,
+        "turn_order": 2
+      }
+    },
+    {
+      "name": "Red",
+      "scores": {
+        "track": 14,
+        "coins": 2,
+        "resources": 2,
+        "time": 11,
+        "courtiers": 12,
+        "warriors": 16,
+        "gardeners": 10,
+        "turn_order": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Blue": 76,
+      "Red": 67
+    },
+    "winner": [
+      "Blue"
+    ]
+  }
+}

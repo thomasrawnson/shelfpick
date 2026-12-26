@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 40 built.
+174 games, 50 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -52,16 +52,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 38 | The Red Cathedral | 227224 | Built, batch 4 | [The Red Cathedral rulebook (English), 2021](https://cdn.1j1ju.com/medias/66/d1/30-the-red-cathedral-rulebook.pdf) |
 | 39 | Tussie Mussie | 257614 | Built, batch 4 | [Tussie Mussie rules](https://board-game-rules.com/boardgames/tussie-mussie/) |
 | 40 | Carnegie | 310873 | Built, batch 4 | [Carnegie rulebook (English)](https://www.quined.nl/wp-content/uploads/2022/05/Carnegie-rules-EN-WEB.pdf) |
-| 41 | Marvel United | 298047 | To do |  |
-| 42 | Overboss: A Boss Monster Adventure | 310192 | To do |  |
-| 43 | Pillars of Fate | 440941 | To do |  |
-| 44 | Targi | 118048 | To do |  |
-| 45 | The Gallerist | 125153 | To do |  |
-| 46 | The Prodigals Club | 181796 | To do |  |
-| 47 | The Voyages of Marco Polo | 171623 | To do |  |
-| 48 | The White Castle | 371942 | To do |  |
-| 49 | Tinderblox: Storm Edition | 422436 | To do |  |
-| 50 | Watergate | 274364 | To do |  |
+| 41 | Marvel United | 298047 | Built, batch 5 | [Marvel United rulebook](https://www.cmon.com/wp-content/uploads/2023/06/Marvel_United_Rulebook-1.pdf) |
+| 42 | Overboss: A Boss Monster Adventure | 310192 | Built, batch 5 | [Overboss rulebook, December 2020](https://gamers-hq.de/media/pdf/41/70/8b/Overboss-Rulebook-Dec-2020.pdf) |
+| 43 | Pillars of Fate | 440941 | Built, batch 5 | [Pillars of Fate rulebook, version 1.0](https://gamers-hq.de/media/pdf/5d/d7/64/PoF_Rulebook.pdf) |
+| 44 | Targi | 118048 | Built, batch 5 | [Targi manual (English)](https://www.thamesandkosmos.co.uk/wp-content/uploads/2020/05/691479_Targi-Manual.pdf) |
+| 45 | The Gallerist | 125153 | Built, batch 5 | [The Gallerist rulebook (English)](https://www.skellig-rules.de/rules/0073-0001/The_Gallerist_rulebook_English%2072dpi.pdf) |
+| 46 | The Prodigals Club | 181796 | Built, batch 5 | [The Prodigals Club rules (English)](https://filemanager.czechgames.com/storage/files/the-prodigals-club/rules/the-prodigals-club-rules-en.pdf) |
+| 47 | The Voyages of Marco Polo | 171623 | Built, batch 5 | [The Voyages of Marco Polo rules (English)](https://board-game-rules.com/wp-content/uploads/2025/01/the-voyages-of-marco-polo_Official-Rules.pdf) |
+| 48 | The White Castle | 371942 | Built, batch 5 | [The White Castle rulebook (English)](https://www.thamesandkosmos.co.uk/wp-content/uploads/2023/07/WHITE_CASTLE_ENG.pdf) |
+| 49 | Tinderblox: Storm Edition | 422436 | Built, batch 5 | [Tinderblox: Storm Edition rules](https://www.boardgamesbot.com/assets/games-library/tinderblox-storm-edition/manual_eng.pdf) |
+| 50 | Watergate | 274364 | Built, batch 5 | [Watergate rulebook (English)](https://capstone-games.com/cdn/shop/files/Wategate-EN-rules-lr.pdf) |
 | 51 | Fabled Fruit | 203427 | To do |  |
 | 52 | Fast Sloths | 277597 | To do |  |
 | 53 | Fresh Fish | 164698 | To do |  |

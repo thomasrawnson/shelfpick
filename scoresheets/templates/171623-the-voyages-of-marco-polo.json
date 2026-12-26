@@ -1,0 +1,87 @@
+{
+  "format_version": 1,
+  "bgg_id": 171623,
+  "name": "The Voyages of Marco Polo",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points when the fifth round ends.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goal_cards",
+      "label": "Goal cards",
+      "help": "Points for the city pairs you reached, plus the table for how many different goal cities you reached.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins",
+      "help": "1 point for every 10 coins left. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "beijing",
+      "label": "Beijing trading post",
+      "help": "Points on your space in Beijing, or 0 if you are not there.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods",
+      "label": "Goods left",
+      "help": "Only if you are in Beijing: 1 point for every 2 goods. Camels are not goods. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "most_contracts",
+      "label": "Most contracts",
+      "help": "Tick if you completed the most contracts, for 7 points. Everyone tied for most gets it.",
+      "type": "boolean",
+      "points_per": 7,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "camels",
+      "label": "Camels left",
+      "help": "Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "camels",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Voyages of Marco Polo rules (English)",
+    "edition_or_year": "Z-Man Games, 2015",
+    "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-voyages-of-marco-polo_Official-Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Players still tied on camels share the win. Totals are hand-worked with made-up players. Read from a copy of the publisher PDF."
+}

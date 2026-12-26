@@ -1,0 +1,125 @@
+{
+  "format_version": 1,
+  "bgg_id": 125153,
+  "name": "The Gallerist",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "money",
+      "label": "Money in hand",
+      "help": "Your money when the game ends, before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "market",
+      "label": "International Market",
+      "help": "Money for most, second and third most assistants in each of the three columns.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "auction",
+      "label": "Renowned work",
+      "help": "Money for the work you won in the final auction.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "curator",
+      "label": "Curator card",
+      "help": "Money for finished collections on your Curator card.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "reputation",
+      "label": "Reputation tiles",
+      "help": "Money from your reputation tiles. Influence they give goes in before you score influence.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "exhibition",
+      "label": "Works on show",
+      "help": "The value of each work in your gallery.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "dealer",
+      "label": "Art Dealer card",
+      "help": "Money for finished sets of works you sold.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "influence",
+      "label": "Influence",
+      "help": "Money for your place on the influence track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "works",
+      "label": "Works acquired",
+      "help": "On show and sold. Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "visitors",
+      "label": "Visitors in your gallery",
+      "help": "Used only if works are tied too: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "assistants",
+      "label": "Assistants in play",
+      "help": "Used only if visitors are tied too: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "works",
+    "visitors",
+    "assistants",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Gallerist rulebook (English)",
+    "edition_or_year": "Eagle-Gryphon Games, 2015",
+    "url": "https://www.skellig-rules.de/rules/0073-0001/The_Gallerist_rulebook_English%2072dpi.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Money is the score. Blue's market, Curator, influence and works-on-show amounts are taken from the rulebook's examples; the rest is made up. The solo rules were not checked, so the sheet only adds up a solo total. Read from a copy of the publisher PDF."
+}

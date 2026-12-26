@@ -1,0 +1,79 @@
+{
+  "format_version": 1,
+  "bgg_id": 118048,
+  "name": "Targi",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "tokens",
+      "label": "Victory point tokens",
+      "help": "Points on the silver cross tokens you hold.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cards",
+      "label": "Tribe cards",
+      "help": "Silver crosses printed on your tribe cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "card_bonuses",
+      "label": "Tribe card bonuses",
+      "help": "Extra points from the text on your tribe cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "rows",
+      "label": "Complete rows",
+      "help": "4 points for a row of four matching symbols, 2 for a row of four different ones.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gold",
+      "label": "Gold left",
+      "help": "Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goods",
+      "label": "Goods left",
+      "help": "Used only if gold is tied too: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "gold",
+    "goods",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Targi manual (English)",
+    "edition_or_year": "Thames & Kosmos, game by Kosmos 2012",
+    "url": "https://www.thamesandkosmos.co.uk/wp-content/uploads/2020/05/691479_Targi-Manual.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Unfinished rows give no bonus. If gold and goods are both tied, the game is a draw. Blue's 33 is the rulebook's example; White is made up."
+}

@@ -1,0 +1,27 @@
+{
+  "bgg_id": 274364,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Nixon",
+      "scores": {
+        "winner": false
+      }
+    },
+    {
+      "name": "Editor",
+      "scores": {
+        "winner": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Nixon": 0,
+      "Editor": 1
+    },
+    "winner": [
+      "Editor"
+    ]
+  }
+}

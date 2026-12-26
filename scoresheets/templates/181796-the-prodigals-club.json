@@ -1,0 +1,54 @@
+{
+  "format_version": 1,
+  "bgg_id": 181796,
+  "name": "The Prodigals Club",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "lowest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "highest_score",
+      "label": "Highest score",
+      "help": "Your worst result: the highest of your scores in the competitions you played. This is your final score.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "second_score",
+      "label": "Second-highest score",
+      "help": "Used only to break a tie: the lowest wins.",
+      "type": "number",
+      "points_per": 0,
+      "allow_negative": true,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    },
+    {
+      "id": "third_score",
+      "label": "Third-highest score",
+      "help": "Used only if you played all three competitions and are still tied: the lowest wins.",
+      "type": "number",
+      "points_per": 0,
+      "allow_negative": true,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "second_score",
+    "third_score",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Prodigals Club rules (English)",
+    "edition_or_year": "Czech Games Edition, 2015",
+    "url": "https://filemanager.czechgames.com/storage/files/the-prodigals-club/rules/the-prodigals-club-rules-en.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "You play two or three competitions and only your highest score counts; the lowest of those wins. Possessions: your money, plus each tile's value and 3 more for any you still own. Election: your votes. Society: the numbers under your four markers. Scores can go below 0."
+}
