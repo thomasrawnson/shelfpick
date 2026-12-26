@@ -146,7 +146,7 @@
 .scoresheet-tick[aria-pressed="true"] .scoresheet-tick-box {
   border-color: var(--color-brand-primary);
   background: var(--color-brand-primary);
-  color: var(--color-on-accent);
+  color: var(--color-text-inverse);
 }
 
 .scoresheet-computed th,
