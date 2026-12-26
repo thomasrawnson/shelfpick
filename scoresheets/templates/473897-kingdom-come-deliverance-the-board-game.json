@@ -1,0 +1,140 @@
+{
+  "format_version": 1,
+  "bgg_id": 473897,
+  "name": "Kingdom Come: Deliverance – The Board Game",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "storylines",
+      "label": "Storylines",
+      "help": "Points from every town's storyline, as the storybook says, plus any extra goals.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "quests",
+      "label": "Side quests and treasures",
+      "help": "Points on the quests you completed and treasures you found.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "beds",
+      "label": "Beds",
+      "help": "Points on your empty bed spaces.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "retired",
+      "label": "Retired skills",
+      "help": "Skill cards tucked under your board, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced skills",
+      "help": "Every advanced skill you learned, retired ones too, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "experience",
+      "label": "Leftover experience",
+      "help": "1 point for every 4 cards. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "good_bad",
+      "label": "Good and bad cards",
+      "help": "Each good card cancels a bad one. Half a point for each good left over, minus half for each bad.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "equipment",
+      "label": "Equipment",
+      "help": "After the show-off step, 1 point for every 2 on what you have equipped and your talismans. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "groschen",
+      "label": "Groschen",
+      "help": "1 point for every 10. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "hunger",
+      "label": "Hunger",
+      "help": "1 if a bit hungry, 2 if very hungry. Taken off.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "wounds",
+      "label": "Active wounds",
+      "help": "2 points off each.",
+      "type": "count",
+      "points_per": -2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "injuries",
+      "label": "Minor injuries",
+      "help": "1 point off each.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "dirt",
+      "label": "Pairs of dirt",
+      "help": "1 point off for every 2 dirt tokens.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Kingdom Come: Deliverance – The Board Game rulebook",
+    "edition_or_year": "Czech Games Edition",
+    "url": "https://tabletopinfo.com/wp-content/uploads/2026/10/kingdom-come-deliverance-rulebook-en.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The rulebook gives no tie-break, so a tie is shared. This is individual scoring; optional team scoring works differently. The solo rules were not checked, so for a solo game the sheet only adds up a total. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

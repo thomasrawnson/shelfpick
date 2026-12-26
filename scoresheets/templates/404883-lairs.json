@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "bgg_id": 404883,
+  "name": "Lairs",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "treasures",
+      "label": "Face-up treasures",
+      "help": "Base points plus bonuses on up to 4 treasures you keep face up.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "face_down",
+      "label": "Face-down treasures",
+      "help": "Treasures beyond those 4, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "monsters",
+      "label": "Defeated monsters",
+      "help": "2 points for 2 monsters, 6 for 3. One alone scores nothing.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "exited_first",
+      "label": "Left the lair first",
+      "help": "Tick for 4 points. Also wins a tie.",
+      "type": "boolean",
+      "points_per": 4,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "exited_second",
+      "label": "Left the lair second",
+      "help": "Tick for 2 points if you got out after your rival.",
+      "type": "boolean",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "other",
+      "label": "Other scoring",
+      "help": "Only with the Adventurer's Pack or other extras.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "exited_first",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Lairs base game rulebook",
+    "edition_or_year": "KTBG, 2025",
+    "url": "https://www.kidstablebg.com/_files/ugd/69e02c_1d9103e6b9d049e2ab142a8f1892b607.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Expansion scoring was not checked; put it on the last line. Totals are hand-worked with made-up players."
+}

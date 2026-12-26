@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 454103,
+  "name": "Magical Athlete",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": 4,
+  "categories": [
+    {
+      "id": "places",
+      "label": "Trophy or rosette",
+      "help": "The number on the gold or silver chip you won in this race. 0 if you won neither.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "bonus",
+      "label": "Bronze chips",
+      "help": "Bronze points you gained in this race, minus any you lost.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Magical Athlete rulebook",
+    "edition_or_year": "CMYK, 2025",
+    "url": "https://board-game-rules.com/wp-content/uploads/2026/10/magical-athlete-2025_Official-Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Four races, one round each. With 2 players, add up the chips of both your racers. A tie is shared. These lines follow the CMYK edition; older editions were not checked. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 324711,
+  "name": "Schadenfreude",
+  "supported_players": [
+    3,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Once someone passes 40, tick the highest score of 40 or less. If players tie for it, they are all out: tick the next highest.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Schadenfreude official English rules",
+    "edition_or_year": "Studio Turbine",
+    "url": "https://www.goldenmeeple.be/wp-content/uploads/2024/03/Schadenfreude_Official_English_Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Keep the running scores on the game's own scoreboard: the sheet cannot rule out scores over 40 or tied scores by itself. In the newer Office Dog edition, if everyone passes 40 in the same round, the highest score wins. A win counts as 1 and a loss as 0."
+}

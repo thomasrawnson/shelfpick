@@ -1,0 +1,51 @@
+{
+  "bgg_id": 473897,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "storylines": 24,
+        "quests": 9,
+        "beds": 4,
+        "retired": 3,
+        "advanced": 6,
+        "experience": 2,
+        "good_bad": 1.5,
+        "equipment": 11,
+        "groschen": 7,
+        "hunger": 1,
+        "wounds": 1,
+        "injuries": 0,
+        "dirt": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "storylines": 28,
+        "quests": 6,
+        "beds": 2,
+        "retired": 1,
+        "advanced": 8,
+        "experience": 1,
+        "good_bad": -0.5,
+        "equipment": 13,
+        "groschen": 4,
+        "hunger": 0,
+        "wounds": 0,
+        "injuries": 2,
+        "dirt": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 63.5,
+      "Ben": 60.5
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

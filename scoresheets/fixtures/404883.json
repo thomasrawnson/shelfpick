@@ -1,0 +1,37 @@
+{
+  "bgg_id": 404883,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "treasures": 10,
+        "face_down": 2,
+        "monsters": 6,
+        "exited_first": true,
+        "exited_second": false,
+        "other": 0
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "treasures": 12,
+        "face_down": 2,
+        "monsters": 6,
+        "exited_first": false,
+        "exited_second": true,
+        "other": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 22,
+      "Ben": 22
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

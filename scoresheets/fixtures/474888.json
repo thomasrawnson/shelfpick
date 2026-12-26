@@ -1,0 +1,39 @@
+{
+  "bgg_id": 474888,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 31,
+        "rondel": 2,
+        "libraries": 20,
+        "objectives": 10,
+        "gifts": 12,
+        "final_cards": 7,
+        "deliveries": 5
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 35,
+        "rondel": 1,
+        "libraries": 24,
+        "objectives": 8,
+        "gifts": 9,
+        "final_cards": 9,
+        "deliveries": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 90,
+      "Ben": 90
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

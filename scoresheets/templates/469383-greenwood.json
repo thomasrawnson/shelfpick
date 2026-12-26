@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 469383,
+  "name": "Greenwood",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "All points are scored during play, so enter your final place on the track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "rescued",
+      "label": "Rescued creatures",
+      "help": "Count the captive creature tiles at the top of your submarine, not Lumen Sprites. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "rescued",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Greenwood rules (English)",
+    "edition_or_year": "Capstone Games, version 1",
+    "url": "https://capstone-games.com/cdn/shop/files/Greenwood-Rules_EN_Capstone_V1_web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "There is no final scoring round. The sheet is the same with or without clans. The solo rules were not checked, so for a solo game the sheet only adds up a total. Totals are hand-worked with made-up players."
+}
