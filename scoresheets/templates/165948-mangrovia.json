@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "bgg_id": 165948,
+  "name": "Mangrovia",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your chief's points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "paths",
+      "label": "Divine paths",
+      "help": "Points for the most and second most huts on each of the 8 paths.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "stone",
+      "label": "Stone area",
+      "help": "Your huts there multiplied by all the huts there.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "pole",
+      "label": "Pole area",
+      "help": "12 points for the most huts, 6 for second.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "amulets",
+      "label": "Amulets left",
+      "help": "Their total value. The most also wins a tie.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "amulets",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Mangrovia rules (English)",
+    "edition_or_year": "Zoch Verlag, 2014",
+    "url": "https://tesera.ru/images/items/487008/601105076_Regel_Mangrovia_EN-online.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "With 2 or 3 players, neutral huts count when you compare. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

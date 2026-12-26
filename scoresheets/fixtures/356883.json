@@ -1,0 +1,43 @@
+{
+  "bgg_id": 356883,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 41,
+        "tracks": 30,
+        "influence": 24,
+        "war": 5,
+        "wonders": 36,
+        "yellow": 12,
+        "diplomacy": 1,
+        "automa": 0,
+        "order": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 52,
+        "tracks": 24,
+        "influence": 20,
+        "war": 7,
+        "wonders": 28,
+        "yellow": 15,
+        "diplomacy": 1,
+        "automa": 0,
+        "order": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 156,
+      "Ben": 156
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "bgg_id": 25554,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "prestige": 58,
+        "supply": 4
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "prestige": 58,
+        "supply": 7
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "prestige": 49,
+        "supply": 9
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 58,
+      "Ben": 58,
+      "Cy": 49
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

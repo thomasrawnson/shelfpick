@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "bgg_id": 15817,
+  "name": "Manila",
+  "supported_players": [
+    3,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "cash",
+      "label": "Cash",
+      "help": "Pesos you hold.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "shares",
+      "label": "Shares",
+      "help": "Add up the black market value of all your shares, including any you borrowed on.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "loans",
+      "label": "Unpaid loans",
+      "help": "Shares still pledged for a loan. Each takes off 15.",
+      "type": "count",
+      "points_per": -15,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Manila rules (English)",
+    "edition_or_year": "Zoch Verlag, 2005",
+    "url": "https://api.theboardgamedb.com/v1/media/rulebooks/21502b2e-b402-4012-b132-09d06e916ef4/7baad630-7f3e-41d5-b8ff-c4341881c0dc/1.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game ends when any ware reaches 30. The rules give no tie-break, so a tie is shared. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

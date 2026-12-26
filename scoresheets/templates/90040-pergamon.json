@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "bgg_id": 90040,
+  "name": "Pergamon",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "tickets",
+      "label": "Admission tickets",
+      "help": "Points on your tickets, including the scoring after turn 12.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "oldest",
+      "label": "Oldest exhibits",
+      "help": "3, 2 and 1 points for the three oldest exhibits still in the museum.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "oldest_find",
+      "label": "Oldest find",
+      "help": "Used only for a tie: tick the tied player whose exhibits include the oldest find.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "oldest_find",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Pergamon rules (English)",
+    "edition_or_year": "eggertspiele, 2011",
+    "url": "https://www.world-of-board-games.com.sg/docs/Pergamon.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "One player can win more than one of the oldest-exhibit bonuses. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

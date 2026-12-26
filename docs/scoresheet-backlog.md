@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 130 built.
+174 games, 140 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -142,16 +142,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 128 | Liberation | 251442 | Built, batch 13 | [Liberation rules](https://www.rulespal.com/liberation/rulebook) |
 | 129 | Lorenzo il Magnifico: Big Box | 338476 | Built, batch 13 | [Lorenzo il Magnifico rules (English), with Houses of Renaissance](https://storage.craniocreations.it/media/product_downloads/26/431/Lorenzo_Rules_ENG-1.pdf) |
 | 130 | Löwenherz | 66 | Built, batch 13 | [Löwenherz rulebook](https://www.rulespal.com/lowenherz/rulebook) |
-| 131 | Maharaja: The Game of Palace Building in India | 9440 | To do |  |
-| 132 | Mangrovia | 165948 | To do |  |
-| 133 | Manila | 15817 | To do |  |
-| 134 | March of the Ants: Evolved Edition | 416079 | To do |  |
-| 135 | Marvel United: Enter the Spider-Verse (expansion) | 303600 | To do |  |
-| 136 | Millennia: Tracks of Time | 356883 | To do |  |
-| 137 | Notre Dame | 25554 | To do |  |
-| 138 | Orléans: Trade & Intrigue (expansion) | 204814 | To do |  |
-| 139 | Pax Porfiriana | 128780 | To do |  |
-| 140 | Pergamon | 90040 | To do |  |
+| 131 | Maharaja: The Game of Palace Building in India | 9440 | Built, batch 14 | [Maharaja rulebook](https://cdn.1j1ju.com/medias/f6/ea/9f-maharaja-the-game-of-palace-building-in-india-rulebook.pdf) |
+| 132 | Mangrovia | 165948 | Built, batch 14 | [Mangrovia rules (English)](https://tesera.ru/images/items/487008/601105076_Regel_Mangrovia_EN-online.pdf) |
+| 133 | Manila | 15817 | Built, batch 14 | [Manila rules (English)](https://api.theboardgamedb.com/v1/media/rulebooks/21502b2e-b402-4012-b132-09d06e916ef4/7baad630-7f3e-41d5-b8ff-c4341881c0dc/1.pdf) |
+| 134 | March of the Ants: Evolved Edition | 416079 | Built, batch 14 | [March of the Ants: Evolved Edition rulebook](https://www.spiele-offensive.de/gfx/cf/march_of_the_ants/MotA_Evolved_Rulebook_EN.pdf) |
+| 135 | Marvel United: Enter the Spider-Verse (expansion) | 303600 | Built, batch 14 | [Marvel United rulebook](https://www.cmon.com/wp-content/uploads/2023/06/Marvel_United_Rulebook-1.pdf) |
+| 136 | Millennia: Tracks of Time | 356883 | Built, batch 14 | [Millennia: Tracks of Time rulebook](https://www.rulespal.com/millennia-tracks-of-time/rulebook) |
+| 137 | Notre Dame | 25554 | Built, batch 14 | [Notre Dame 10th Anniversary rulebook](https://cdn.1j1ju.com/medias/e7/73/16-notre-dame-10th-anniversary-rulebook.pdf) |
+| 138 | Orléans: Trade & Intrigue (expansion) | 204814 | Built, batch 14 | [Orléans: Trade & Intrigue rules (English)](https://c.tabletopia.com/games/trade-and-intrigue/rules/eng-rulebook/en) |
+| 139 | Pax Porfiriana | 128780 | Built, batch 14 | [Pax Porfiriana living rules](https://bghub.org/r/pax-porfiriana.pdf) |
+| 140 | Pergamon | 90040 | Built, batch 14 | [Pergamon rules (English)](https://www.world-of-board-games.com.sg/docs/Pergamon.pdf) |
 | 141 | Railway Boom | 448159 | To do |  |
 | 142 | Renature | 300001 | To do |  |
 | 143 | Res Arcana: Lux et Tenebrae (expansion) | 288168 | To do |  |

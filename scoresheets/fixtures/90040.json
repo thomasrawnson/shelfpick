@@ -1,0 +1,40 @@
+{
+  "bgg_id": 90040,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "tickets": 31,
+        "oldest": 3,
+        "oldest_find": true
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "tickets": 32,
+        "oldest": 2,
+        "oldest_find": false
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "tickets": 27,
+        "oldest": 1,
+        "oldest_find": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 34,
+      "Ben": 34,
+      "Cy": 28
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}
