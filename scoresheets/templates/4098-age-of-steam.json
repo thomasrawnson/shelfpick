@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "bgg_id": 4098,
+  "name": "Age of Steam",
+  "supported_players": [
+    1,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "income",
+      "label": "Income",
+      "help": "Your place on the income track, 3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "track",
+      "label": "Track sections",
+      "help": "Sections of track in your completed links, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "shares",
+      "label": "Shares issued",
+      "help": "Your place on the shares track. Each takes off 3.",
+      "type": "count",
+      "points_per": -3,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Age of Steam: Deluxe Edition rulebook",
+    "edition_or_year": "Eagle-Gryphon Games",
+    "url": "https://cdn.1j1ju.com/medias/fe/42/15-age-of-steam-deluxe-edition-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Money is worth nothing at the end. A total below 0 is possible and can still win. A player who went bankrupt is out: leave them off the sheet or enter 0 and pick the winner by hand. The base rules allow ties; some maps have their own tie-breaks and solo rules. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

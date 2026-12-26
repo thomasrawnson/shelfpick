@@ -1,0 +1,37 @@
+{
+  "bgg_id": 414117,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "points": 32,
+        "regions": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "points": 32,
+        "regions": 3
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "points": 24,
+        "regions": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 32,
+      "Ben": 32,
+      "Cy": 24
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

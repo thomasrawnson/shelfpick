@@ -1,0 +1,29 @@
+{
+  "bgg_id": 25643,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Green",
+      "scores": {
+        "gold": 41,
+        "seals": 22
+      }
+    },
+    {
+      "name": "Red",
+      "scores": {
+        "gold": 37,
+        "seals": 19
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Green": 63,
+      "Red": 56
+    },
+    "winner": [
+      "Green"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "bgg_id": 378979,
+  "name": "Nusfjord: Big Box",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "ships",
+      "label": "Ships",
+      "help": "Points on your ships.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Buildings",
+      "help": "Points on your buildings, with those that depend on a condition. Some are worth less than 0.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "shares",
+      "label": "Shares",
+      "help": "Issued shares you hold, of any colour, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "help": "Gold left, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "unissued",
+      "label": "Unissued shares",
+      "help": "Your own shares still not issued. Each takes off 1.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "spaces",
+      "label": "Empty building spaces",
+      "help": "Free building spaces on your harbour board. Each takes off 1.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Nusfjord Big Box rules (English)",
+    "edition_or_year": "Lookout Games, 2024",
+    "url": "https://www.lookout-spiele.de/upload/en_nusfjordbigbox.html_Nusfjord_BigBox_169_Rules_EN_WEB_240109_compressed.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Played over 7 rounds; tied players share the win. Ana's result is the rulebook's example, with its 21 for shares and gold split by us. If you built the Bank, it doubles your minus points: add the extra loss under Buildings."
+}

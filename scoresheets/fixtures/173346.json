@@ -1,0 +1,41 @@
+{
+  "bgg_id": 173346,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "supremacy": false,
+        "blue": 21,
+        "other": 9,
+        "guilds": 5,
+        "wonders": 12,
+        "progress": 4,
+        "coins": 3,
+        "military": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "supremacy": false,
+        "blue": 24,
+        "other": 6,
+        "guilds": 8,
+        "wonders": 9,
+        "progress": 7,
+        "coins": 2,
+        "military": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 56,
+      "Ben": 56
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}
