@@ -197,13 +197,15 @@ class InsightsRepository:
 
         return round(float(result))
 
-    def get_most_played(
+    # Every logged game counts, including games no longer on the shelf.
+    def get_most_played_games(
         self,
-    ) -> GamePlaySummary | None:
+        limit: int = 10,
+    ) -> list[GamePlaySummary]:
         if self.user_id is None:
-            return None
+            return []
 
-        result = (
+        results = (
             self.db.query(
                 Game.bgg_id,
                 Game.name,
@@ -233,17 +235,18 @@ class InsightsRepository:
                 ).asc(),
                 Game.bgg_id.asc(),
             )
-            .first()
+            .limit(limit)
+            .all()
         )
 
-        if result is None:
-            return None
-
-        return GamePlaySummary(
-            bgg_id=result.bgg_id,
-            name=result.name,
-            play_count=result.play_count,
-        )
+        return [
+            GamePlaySummary(
+                bgg_id=result.bgg_id,
+                name=result.name,
+                play_count=result.play_count,
+            )
+            for result in results
+        ]
 
     def get_last_played(
         self,

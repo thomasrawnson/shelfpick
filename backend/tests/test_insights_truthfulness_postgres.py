@@ -108,8 +108,12 @@ def test_insights_separate_collection_coverage_from_account_history():
         assert owner_repository.total_duration_minutes() == 60
         assert owner_repository.duration_plays() == 2
         assert owner_repository.average_duration_minutes() == 30
-        assert owner_repository.get_most_played().name == "Alpha"
-        assert owner_repository.get_most_played().play_count == 2
+        most_played = owner_repository.get_most_played_games()
+        assert (most_played[0].name, most_played[0].play_count) == ("Alpha", 2)
+        # Games no longer owned still count, and other accounts' plays do not.
+        assert len(most_played) == 4
+        assert sum(game.play_count for game in most_played) == 5
+        assert [game.name for game in owner_repository.get_most_played_games(limit=1)] == ["Alpha"]
         assert owner_repository.get_last_played().name == "Gamma"
 
         assert other_repository.total_plays() == 1

@@ -12,11 +12,13 @@ import {
 import { LogPlayButton } from "./collection/PlayLogForm"
 import PlayerSelectionStep from "./picker/PlayerSelectionStep"
 import TimeStep from "./picker/TimeStep"
+import VoteGamesStep from "./picker/VoteGamesStep"
 import { Analytics, timeBand } from "../analytics"
 import { PHONE_VOTING_V1_AVAILABLE } from "../game-night-availability"
 import { requestReviewAfter } from "../review-prompt"
 import { useVisibleInterval } from "../use-visible-interval"
 import { voteCount } from "../game-night-candidate"
+import { sameGames } from "../game-night-list"
 
 
 type Props = {
@@ -28,7 +30,7 @@ type Props = {
   onUnlockPro: () => void
 }
 
-type Step = "players" | "player_selection" | "time" | "shortlist" | "voting" | "reveal"
+type Step = "players" | "player_selection" | "time" | "choose_games" | "shortlist" | "voting" | "reveal"
 
 
 type GameNightPlayLogProps = {
@@ -63,6 +65,8 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
   const [selectedPlayerNames, setSelectedPlayerNames] = useState<string[]>([])
   const [maxPlayTime, setMaxPlayTime] = useState<number | null>(defaultTime)
   const [matches, setMatches] = useState<PickerMatch[]>([])
+  const [handPicked, setHandPicked] = useState(false)
+  const [chooseFrom, setChooseFrom] = useState<Step>("players")
   const [selectedMatch, setSelectedMatch] = useState<PickerMatch | null>(null)
   const [votingSession, setVotingSession] = useState<GameNightVotingHostState | null>(null)
   const [loading, setLoading] = useState(false)
@@ -89,6 +93,25 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
     step === "voting" && !!votingSessionId && votingStatus === "open",
   )
 
+  // A vote belongs to the games it opened with, so a different list ends it.
+  function showShortlist(next: PickerMatch[], chosenByHand: boolean) {
+    if (votingSession && !sameGames(matches, next)) {
+      if (votingSession.status === "open") void closeGameNightVoting(votingSession.session_id).catch(() => {})
+      setVotingSession(null)
+    }
+    setMatches(next)
+    setHandPicked(chosenByHand)
+    setError("")
+    completionTracked.current = false
+    setStep("shortlist")
+  }
+
+  function chooseGames() {
+    setChooseFrom(step)
+    setError("")
+    setStep("choose_games")
+  }
+
   async function findGames() {
     setLoading(true)
     setError("")
@@ -98,9 +121,7 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
         selectedPlayerIds,
         maxPlayTime,
       )
-      setMatches(result)
-      completionTracked.current = false
-      setStep("shortlist")
+      showShortlist(result, false)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't build this shortlist.")
     } finally {
@@ -114,6 +135,7 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
     setSelectedPlayerNames([])
     setMaxPlayTime(defaultTime)
     setMatches([])
+    setHandPicked(false)
     setSelectedMatch(null)
     setVotingSession(null)
     setError("")
@@ -125,7 +147,7 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
       completionTracked.current = true
       Analytics.track("game_night_completed", {
         source: "game_night", player_count: selectedPlayerIds.length,
-        time_band: timeBand(maxPlayTime), result_count: matches.length,
+        time_band: timeBand(handPicked ? null : maxPlayTime), result_count: matches.length,
       })
     }
     setSelectedMatch(match)
@@ -203,6 +225,17 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
     )
   }
 
+  if (step === "choose_games") {
+    return (
+      <VoteGamesStep
+        initialGameIds={chooseFrom === "shortlist" ? matches.map((match) => match.game.bgg_id) : []}
+        voteOpen={votingSession?.status === "open"}
+        onBack={() => setStep(chooseFrom)}
+        onDone={(chosen) => showShortlist(chosen, true)}
+      />
+    )
+  }
+
   if (step === "shortlist") {
     return (
       <section className="screen game-night-screen">
@@ -226,7 +259,7 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
                 {match.game.thumbnail_url && <img src={match.game.thumbnail_url} alt="" />}
                 <div>
                   <h2>{match.game.name}</h2>
-                  <p>{match.reasons[1] ?? match.reasons[0]}</p>
+                  <p>{handPicked ? match.reasons[0] : match.reasons[1] ?? match.reasons[0]}</p>
                 </div>
                 <button type="button" className="game-night-choose" aria-label={`Choose ${match.game.name}`}
                   onClick={() => chooseMatch(match)}>Choose</button>
@@ -254,6 +287,9 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
         )}
         {error && <p className="form-error" role="alert">{error}</p>}
 
+        <button type="button" className="ghost-button" onClick={chooseGames}>
+          {matches.length === 0 ? "Choose the games myself" : "Change the games"}
+        </button>
         <button type="button" className="ghost-button" onClick={() => setStep("players")}>
           Change players
         </button>
@@ -421,6 +457,14 @@ function GameNightView({ enabled, votingEnabled, defaultTime = null, onBack, onV
           onClick={() => setStep("time")}
         >
           Continue with {selectedPlayerIds.length || ""} {selectedPlayerIds.length === 1 ? "player" : "players"}
+        </button>
+        <button
+          type="button"
+          className="ghost-button"
+          disabled={selectedPlayerIds.length === 0}
+          onClick={chooseGames}
+        >
+          Choose the games myself
         </button>
       </div>
     </section>

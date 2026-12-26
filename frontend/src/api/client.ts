@@ -27,6 +27,7 @@ export interface Game {
   complexity: number | null
   rating: number | null
   owned: boolean
+  is_expansion?: boolean
   image_url: string | null
   thumbnail_url: string | null
   categories: string[]
@@ -332,8 +333,7 @@ export interface CollectionInsights {
   duration_plays: number
   average_duration_minutes:
     number | null
-  most_played:
-    GamePlaySummary | null
+  most_played_games: GamePlaySummary[]
   last_played:
     LastPlayedGame | null
   never_played_count: number

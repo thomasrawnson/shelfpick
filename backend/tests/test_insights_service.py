@@ -36,12 +36,11 @@ class FakeInsightsRepository:
     def average_duration_minutes(self):
         return 60
 
-    def get_most_played(self):
-        return GamePlaySummary(
-            bgg_id=167791,
-            name="Terraforming Mars",
-            play_count=4,
-        )
+    def get_most_played_games(self):
+        return [
+            GamePlaySummary(bgg_id=167791, name="Terraforming Mars", play_count=4),
+            GamePlaySummary(bgg_id=266192, name="Wingspan", play_count=2),
+        ]
 
     def get_last_played(self):
         return LastPlayedGame(
@@ -158,6 +157,7 @@ def test_get_collection_insights():
     )
 
     assert insights.most_played is not None
+    assert [game.name for game in insights.most_played_games] == ["Terraforming Mars", "Wingspan"]
 
     assert (
         insights.most_played.name

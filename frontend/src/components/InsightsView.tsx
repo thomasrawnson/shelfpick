@@ -445,49 +445,6 @@ function InsightsView({
       <div className="insight-feature-list">
         <article className="insight-feature">
           <p className="insight-label">
-            Most played
-          </p>
-
-          {
-            insights.most_played
-              ? (
-                <>
-                  <h2>
-                    {
-                      insights
-                        .most_played
-                        .name
-                    }
-                  </h2>
-
-                  <p className="insight-detail">
-                    {
-                      insights
-                        .most_played
-                        .play_count
-                    }{" "}
-                    {
-                      insights
-                        .most_played
-                        .play_count
-                      === 1
-                        ? "play"
-                        : "plays"
-                    }
-                  </p>
-                </>
-              )
-              : (
-                <p className="insight-empty">
-                  No plays recorded yet.
-                </p>
-              )
-          }
-        </article>
-
-
-        <article className="insight-feature">
-          <p className="insight-label">
             Last played
           </p>
 
@@ -523,6 +480,35 @@ function InsightsView({
           }
         </article>
       </div>
+      )}
+
+
+      {activeSection === "play" && insights.most_played_games.length > 0 && (
+        <article className="players-card" aria-labelledby="stats-most-played-title">
+          <div className="players-card-header">
+            <h2 id="stats-most-played-title">Most played games</h2>
+          </div>
+          <table className="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">Game</th>
+                <th scope="col">Plays</th>
+              </tr>
+            </thead>
+            <tbody>
+              {insights.most_played_games.map((game, index) => (
+                <tr key={game.bgg_id}>
+                  <th scope="row">
+                    <button type="button" className="stats-row-link" onClick={() => onOpenGame(game.bgg_id)}>
+                      {index + 1}. {game.name}
+                    </button>
+                  </th>
+                  <td>{game.play_count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </article>
       )}
 
 

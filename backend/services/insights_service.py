@@ -44,6 +44,8 @@ class InsightsService:
         else:
             collection_played_percentage = 0
 
+        most_played_games = self.repository.get_most_played_games()
+
         return CollectionInsights(
             total_games=total_games,
             total_plays=(
@@ -72,10 +74,8 @@ class InsightsService:
                 self.repository
                 .average_duration_minutes()
             ),
-            most_played=(
-                self.repository
-                .get_most_played()
-            ),
+            most_played=most_played_games[0] if most_played_games else None,
+            most_played_games=most_played_games,
             last_played=(
                 self.repository
                 .get_last_played()
