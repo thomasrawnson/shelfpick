@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 284083,
+  "name": "The Crew: The Quest for Planet Nine",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "mission_complete",
+      "label": "Mission complete",
+      "help": "Tick if every task and special rule of the mission was met.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "Mission failed"
+    },
+    {
+      "min_total": 1,
+      "label": "Mission complete"
+    }
+  ],
+  "source": {
+    "rulebook_title": "The Crew rulebook",
+    "edition_or_year": "Thames & Kosmos, 2020",
+    "url": "https://www.thamesandkosmos.co.uk/wp-content/uploads/2020/04/691868_Crew_Manual.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op game with no points: the tick counts 1 and is our way of recording it. Record one mission, or one attempt, per play. The attempts you log in the logbook are not kept here. Choose Won or Lost for the group as well."
+}

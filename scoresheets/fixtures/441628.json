@@ -1,0 +1,46 @@
+{
+  "bgg_id": 441628,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 51,
+        "structures": 12,
+        "most": 4,
+        "money": 2,
+        "great": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 55,
+        "structures": 11,
+        "most": 2,
+        "money": 1,
+        "great": 3
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 48,
+        "structures": 9,
+        "most": 0,
+        "money": 3,
+        "great": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 69,
+      "Ben": 69,
+      "Cy": 60
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

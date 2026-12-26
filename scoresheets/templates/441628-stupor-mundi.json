@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "bgg_id": 441628,
+  "name": "Stupor Mundi",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "structures",
+      "label": "Castle structures",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "most",
+      "label": "Most structures",
+      "help": "4 points for the most, 2 for second. Tied players all score. With 2 players only first scores.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money",
+      "label": "Augustales",
+      "help": "Swap grain and stone for 2 each, then 1 point for every 6. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "great",
+      "label": "Great Structures",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "great",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Stupor Mundi rules (English)",
+    "edition_or_year": "Quined Games, 2024",
+    "url": "https://www.quined.nl/wp-content/uploads/2024/11/Stupor-Mundi-Rules-MASTER-PRINT-EN-WEB.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In solo your score gives a title: Knight from 30, Feudal lord from 50, Duke from 80. Totals are hand-worked with made-up players."
+}

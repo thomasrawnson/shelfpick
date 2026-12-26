@@ -1,0 +1,49 @@
+{
+  "bgg_id": 35761,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Red",
+      "scores": {
+        "track": 22,
+        "christians": 3,
+        "slaves": 2,
+        "civic": 3,
+        "health": 24,
+        "leisure": 15
+      }
+    },
+    {
+      "name": "Blue",
+      "scores": {
+        "track": 31,
+        "christians": 1,
+        "slaves": 1,
+        "civic": 5,
+        "health": 12,
+        "leisure": 18
+      }
+    },
+    {
+      "name": "White",
+      "scores": {
+        "track": 27,
+        "christians": 2,
+        "slaves": 0,
+        "civic": 4,
+        "health": 15,
+        "leisure": 9
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Red": 76,
+      "Blue": 71,
+      "White": 59
+    },
+    "winner": [
+      "Red"
+    ]
+  }
+}

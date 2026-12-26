@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 149 built.
+174 games, 159 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -162,16 +162,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 148 | Sankoré: The Pride of Mansa Musa | 382518 | Built, batch 15 | [Sankoré rulebook](https://www.ospreypublishing.com/media/xvehd34j/sankor%C3%A9-rulebook.pdf) |
 | 149 | Santa Maria | 229220 | Built, batch 15 | [Santa Maria rules (English)](https://www.ihrysko.sk/files/product_pdf/SantaMaria-ENG-RULES-small.pdf) |
 | 150 | Sardegna | 15600 | Built, batch 15 | [Sardegna rules (English)](https://gamers-hq.de/media/pdf/2e/1e/e2/Sardegna_rule_EN_booklet.pdf) |
-| 151 | Scythe: Invaders from Afar (expansion) | 199727 | To do |  |
-| 152 | Scythe: The Rise of Fenris (expansion) | 242277 | To do |  |
-| 153 | Shackleton Base: A Journey to the Moon | 408180 | To do |  |
-| 154 | Speakeasy | 375459 | To do |  |
-| 155 | Star Wars: Unlimited – Shadows of the Galaxy (expansion) | 419398 | To do |  |
-| 156 | Star Wars: Unlimited – Spark of Rebellion (expansion) | 419397 | To do |  |
-| 157 | Stupor Mundi: Master Print Edition | 441628 | To do |  |
-| 158 | Sylla | 35761 | To do |  |
-| 159 | Tekhenu: Obelisk of the Sun | 297030 | To do |  |
-| 160 | The Crew: The Quest for Planet Nine | 284083 | To do |  |
+| 151 | Scythe: Invaders from Afar (expansion) | 199727 | Built, batch 16 | [Scythe: Invaders from Afar rules, in the Scythe rulebook set](https://spelvinden.nl/wp-content/uploads/2021/03/Scythe-Spelregels-EN.pdf) |
+| 152 | Scythe: The Rise of Fenris (expansion) | 242277 | Built, batch 16 | [Scythe: The Rise of Fenris rulebook](https://c.tabletopia.com/games/scythe-the-rise-of-fenris/rules/scytherisefenrisrules-r19/en) |
+| 153 | Shackleton Base: A Journey to the Moon | 408180 | Built, batch 16 | [Shackleton Base rules (English)](https://medias.sorryweare.fr/wp-content/uploads/2024/04/RULES-Shackleton_EN.pdf) |
+| 154 | Speakeasy | 375459 | Built, batch 16 | [Speakeasy rules](https://board-game-rules.com/wp-content/uploads/2026/10/speakeasy-2025_Official-Rules.pdf) |
+| 155 | Star Wars: Unlimited – Shadows of the Galaxy (expansion) | 419398 | Built, batch 16 | [Star Wars: Unlimited comprehensive rules, version 9.0](https://cdn.svc.asmodee.net/production-payload-swu/media/SWH_Comp_Rules_v9_0.pdf) |
+| 156 | Star Wars: Unlimited – Spark of Rebellion (expansion) | 419397 | Built, batch 16 | [Star Wars: Unlimited comprehensive rules, version 9.0](https://cdn.svc.asmodee.net/production-payload-swu/media/SWH_Comp_Rules_v9_0.pdf) |
+| 157 | Stupor Mundi: Master Print Edition | 441628 | Built, batch 16 | [Stupor Mundi rules (English)](https://www.quined.nl/wp-content/uploads/2024/11/Stupor-Mundi-Rules-MASTER-PRINT-EN-WEB.pdf) |
+| 158 | Sylla | 35761 | Built, batch 16 | [Sylla rules](https://www.rulespal.com/sylla/rulebook) |
+| 159 | Tekhenu: Obelisk of the Sun | 297030 | Built, batch 16 | [Tekhenu rules, player aid by Keith Rudolph](https://playeraid.net/modules/tekhenu/en) |
+| 160 | The Crew: The Quest for Planet Nine | 284083 | Built, batch 16 | [The Crew rulebook](https://www.thamesandkosmos.co.uk/wp-content/uploads/2020/04/691868_Crew_Manual.pdf) |
 | 161 | The Palaces of Carrara | 129948 | To do |  |
 | 162 | The Pillars of the Earth | 24480 | To do |  |
 | 163 | The Princes of Florence | 555 | To do |  |

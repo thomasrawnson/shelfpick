@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "bgg_id": 408180,
+  "name": "Shackleton Base: A Journey to the Moon",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "projects",
+      "label": "Funded projects",
+      "help": "Points from the projects you funded.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "labs",
+      "label": "Laboratories",
+      "help": "2, 5 or 10 points for 1, 2 or 3 matching astronauts in each laboratory.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "reputation",
+      "label": "Reputation",
+      "help": "1 point for each level. The most also wins a tie.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "corporations",
+      "label": "Corporations",
+      "help": "End-game points from the 3 corporations in play.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "reputation",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Shackleton Base rules (English)",
+    "edition_or_year": "Sorry We Are French, 2024",
+    "url": "https://medias.sorryweare.fr/wp-content/uploads/2024/04/RULES-Shackleton_EN.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In solo, AstroBot scores too; compare your totals. Matthieu's end-game points (10, 12, 8 and 3) are the rulebook's example; the rest is made up."
+}

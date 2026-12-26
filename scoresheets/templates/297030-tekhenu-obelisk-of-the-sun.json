@@ -1,0 +1,70 @@
+{
+  "format_version": 1,
+  "bgg_id": 297030,
+  "name": "Tekhenu: Obelisk of the Sun",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points after the second Scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "decrees",
+      "label": "Decrees",
+      "help": "Points from up to 3 decrees, each with a different icon.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "turn_bonus",
+      "label": "Turn order bonus",
+      "help": "3 points for first. With 3 or 4 players, 2 for second.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "scribes",
+      "label": "Scribes",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "order",
+      "label": "Turn order",
+      "help": "Your place, 1 for first. Used only if still tied. The fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "scribes",
+    "order"
+  ],
+  "source": {
+    "rulebook_title": "Tekhenu rules, player aid by Keith Rudolph",
+    "edition_or_year": "Board&Dice, 2020 game",
+    "url": "https://playeraid.net/modules/tekhenu/en",
+    "checked_against_rulebook": true
+  },
+  "notes": "The publisher's rulebook could not be opened. This follows a full player aid, checked against two other summaries of the rulebook (Board Game Blob and The BGDB), which agree. In solo, Botankhamun scores too; compare your totals. Totals are hand-worked with made-up players."
+}
