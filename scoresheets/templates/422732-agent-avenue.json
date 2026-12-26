@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 422732,
+  "name": "Agent Avenue",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick whoever won: they caught the other meeple, got three Codebreakers, or saw the other side take three Daredevils. In a team game, tick both teammates.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Agent Avenue rulebook (English)",
+    "edition_or_year": "Nerdlab Games, 2024",
+    "url": "https://nerdlab-games.com/wp-content/uploads/2024/09/Agent-Avenue-Rulebook-ENG.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Agent Avenue has no points, so a win counts as 1 and a loss as 0. The rulebook always leaves one winner: if both sides win or lose at once, the active player wins, and if the cards run out the side closer to catching wins. Black market cards can add other ways to win. The team game uses the same sheet, with both teammates ticked."
+}

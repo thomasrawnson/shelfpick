@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 147020,
+  "name": "Star Realms",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the last player standing: everyone else's Authority was cut to zero. In a team game, tick everyone on the winning team.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Star Realms Box Set rulebook",
+    "edition_or_year": "Wise Wizard Games, 1st edition",
+    "url": "https://www.starrealms.com/files/rules/SRBOX_Rulebook_1.1E_WEB.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Star Realms is won by knocking out the other players, so a win counts as 1 and a loss as 0. One copy of the original game plays 2; more copies allow up to 6. In Hunter First Blood, tick the player to the right of the first one defeated. Solo and co-op challenges are out of scope. The box set rulebook was read rather than the 2014 one."
+}

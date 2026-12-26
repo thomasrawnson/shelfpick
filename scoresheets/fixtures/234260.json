@@ -1,0 +1,49 @@
+{
+  "bgg_id": 234260,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "food": [
+          2,
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "food": [
+          1,
+          2,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "food": [
+          0,
+          1,
+          2,
+          0
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 5,
+      "Ben": 4,
+      "Cy": 3
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

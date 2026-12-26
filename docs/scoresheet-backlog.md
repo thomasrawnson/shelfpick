@@ -1,0 +1,211 @@
+# Built-in scoresheet backlog
+
+Games that had no built-in scoresheet on 2026-12-26, when 50 were live. Names and BGG ids only.
+
+Order: the owner's collection first, most played first, then the rest of the ShelfPick catalogue. A status of "Built, batch N" means the template is in the repository; [`production-runbook.md`](production-runbook.md) records when each batch was deployed.
+
+Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed) and **Skipped** (with the reason).
+
+## Owner's collection
+
+174 games, 10 built.
+
+| # | Game | BGG ID | Status | Source or reason |
+| --- | --- | --- | --- | --- |
+| 1 | Agent Avenue | 422732 | Built, batch 1 | [Agent Avenue rulebook (English)](https://nerdlab-games.com/wp-content/uploads/2024/09/Agent-Avenue-Rulebook-ENG.pdf) |
+| 2 | Prey Another Day | 234260 | Built, batch 1 | [Prey Another Day rulebook (English)](https://kubix.com.ua/upload/iblock/ef4/04ucxqqhvfbklfkvcwexz1kkw5co4rv8.pdf) |
+| 3 | Strike | 123570 | Built, batch 1 | [Strike Dice Game rulebook](https://product-files.ravensburger.cloud/manuals/664511.pdf) |
+| 4 | Star Realms | 147020 | Built, batch 1 | [Star Realms Box Set rulebook](https://www.starrealms.com/files/rules/SRBOX_Rulebook_1.1E_WEB.pdf) |
+| 5 | That's Not a Hat | 375651 | Built, batch 1 | [That's Not a Hat rules](https://product-files.ravensburger.cloud/manuals/663871.pdf) |
+| 6 | Tag Team | 434906 | Built, batch 1 | [Tag Team fight rules (English)](https://gamers-hq.de/media/pdf/81/2d/2c/TT_Rules_01_EN_06may2025.pdf) |
+| 7 | Hanamikoji | 158600 | Built, batch 1 | [Hanamikoji rules (English)](https://www.rulespal.com/rulebooks/hanamikoji.pdf) |
+| 8 | Agricola | 31260 | Built, batch 1 | [Agricola rules](https://www.lookout-spiele.de/upload/en_agricola.html_Rules_Agricola_EN.pdf) |
+| 9 | Battle Sheep | 54137 | Built, batch 1 | [Battle Sheep rules](https://www.gokids.com.tw/tsaiss/gokids/rules/BATTLE%20SHEEP%20US_RULES_170x140mm_PROD.pdf) |
+| 10 | High Society | 220 | Built, batch 1 | [High Society rulebook](https://www.ospreypublishing.com/media/1fohbutt/hisoc_rulebook_for_web.pdf) |
+| 11 | Caper: Europe | 328565 | To do |  |
+| 12 | Forks: 2nd Edition | 404233 | To do |  |
+| 13 | 20 Strong | 373167 | To do |  |
+| 14 | Can't Stop | 41 | To do |  |
+| 15 | Coloretto | 5782 | To do |  |
+| 16 | Dungeon Petz | 97207 | To do |  |
+| 17 | Grimcoven | 415845 | To do |  |
+| 18 | Caesar!: Seize Rome in 20 Minutes! | 338957 | To do |  |
+| 19 | Cockroach Poker Royal | 129736 | To do |  |
+| 20 | Great Western Trail | 193738 | To do |  |
+| 21 | Heaven & Ale | 227789 | To do |  |
+| 22 | Le Havre | 35677 | To do |  |
+| 23 | The Great Zimbabwe | 111341 | To do |  |
+| 24 | The Quest for El Dorado | 217372 | To do |  |
+| 25 | Viticulture: Tuscany Essential Edition (expansion) | 202174 | To do |  |
+| 26 | Zoo Vadis | 368061 | To do |  |
+| 27 | Mind MGMT: The Psychic Espionage Game | 284653 | To do |  |
+| 28 | Star Wars: Unlimited | 387866 | To do |  |
+| 29 | The Elder Scrolls: Betrayal of the Second Era | 356080 | To do |  |
+| 30 | Undaunted: Normandy | 268864 | To do |  |
+| 31 | A Feast for Odin | 177736 | To do |  |
+| 32 | Compile: Main 1 | 406652 | To do |  |
+| 33 | Courtisans | 402283 | To do |  |
+| 34 | Ginkgopolis | 128271 | To do |  |
+| 35 | Merv: The Heart of the Silk Road | 306040 | To do |  |
+| 36 | SCOUT | 291453 | To do |  |
+| 37 | Startups | 223770 | To do |  |
+| 38 | The Red Cathedral | 227224 | To do |  |
+| 39 | Tussie Mussie | 257614 | To do |  |
+| 40 | Carnegie | 310873 | To do |  |
+| 41 | Marvel United | 298047 | To do |  |
+| 42 | Overboss: A Boss Monster Adventure | 310192 | To do |  |
+| 43 | Pillars of Fate | 440941 | To do |  |
+| 44 | Targi | 118048 | To do |  |
+| 45 | The Gallerist | 125153 | To do |  |
+| 46 | The Prodigals Club | 181796 | To do |  |
+| 47 | The Voyages of Marco Polo | 171623 | To do |  |
+| 48 | The White Castle | 371942 | To do |  |
+| 49 | Tinderblox: Storm Edition | 422436 | To do |  |
+| 50 | Watergate | 274364 | To do |  |
+| 51 | Fabled Fruit | 203427 | To do |  |
+| 52 | Fast Sloths | 277597 | To do |  |
+| 53 | Fresh Fish | 164698 | To do |  |
+| 54 | Kelp: Shark vs Octopus | 374595 | To do |  |
+| 55 | MLEM: Space Agency | 387378 | To do |  |
+| 56 | Nucleum | 396790 | To do |  |
+| 57 | Rajas of the Ganges | 220877 | To do |  |
+| 58 | Santiago | 8125 | To do |  |
+| 59 | The King Is Dead: Second Edition | 319966 | To do |  |
+| 60 | Age of Innovation | 383179 | To do |  |
+| 61 | Botswana | 398 | To do |  |
+| 62 | Calimala | 199383 | To do |  |
+| 63 | Clans | 4636 | To do |  |
+| 64 | Clans of Caledonia: Industria (expansion) | 391913 | To do |  |
+| 65 | Fearsome Floors | 7805 | To do |  |
+| 66 | Flip 7: With A Vengeance | 463441 | To do |  |
+| 67 | Jaipur | 54043 | To do |  |
+| 68 | Keyflower | 122515 | To do |  |
+| 69 | London (Second Edition) | 236191 | To do |  |
+| 70 | Marvel Champions: The Card Game | 285774 | To do |  |
+| 71 | Nusfjord: Big Box | 378979 | To do |  |
+| 72 | Portobello Market | 27356 | To do |  |
+| 73 | Scales of Fate | 437356 | To do |  |
+| 74 | Wroth | 414117 | To do |  |
+| 75 | 7 Wonders Duel | 173346 | To do |  |
+| 76 | Age of Steam | 4098 | To do |  |
+| 77 | Arcs | 359871 | To do |  |
+| 78 | Arkadia | 25643 | To do |  |
+| 79 | Bus | 552 | To do |  |
+| 80 | Clans of Caledonia & Industria | 458332 | To do |  |
+| 81 | Cosmic Frog | 295905 | To do |  |
+| 82 | Fishing | 419195 | To do |  |
+| 83 | Hive Pocket | 154597 | To do |  |
+| 84 | Huang | 371688 | To do |  |
+| 85 | Inis | 155821 | To do |  |
+| 86 | Keep the Heroes Out! | 333255 | To do |  |
+| 87 | Lisboa | 161533 | To do |  |
+| 88 | Nidavellir | 293014 | To do |  |
+| 89 | Nippon: Zaibatsu | 434367 | To do |  |
+| 90 | Regicide | 307002 | To do |  |
+| 91 | Skulls of Sedlec | 303553 | To do |  |
+| 92 | Sol: Last Days of a Star | 174837 | To do |  |
+| 93 | Steam Power: Deluxe Edition | 448043 | To do |  |
+| 94 | Unmatched: Cobble & Fog | 294484 | To do |  |
+| 95 | 7 Wonders: Cities (expansion) | 111661 | To do |  |
+| 96 | A Gest of Robin Hood | 338376 | To do |  |
+| 97 | A Study in Emerald (Second Edition) | 178054 | To do |  |
+| 98 | Andromeda's Edge: Deluxe Edition | 429653 | To do |  |
+| 99 | Ankh: Gods of Egypt | 285967 | To do |  |
+| 100 | Ave Caesar | 494 | To do |  |
+| 101 | Ayar: Children of the Sun | 429438 | To do |  |
+| 102 | Barrage: Duel (expansion) | 397438 | To do |  |
+| 103 | Bonfire | 304420 | To do |  |
+| 104 | Bruxelles 1893: Belle Époque | 345155 | To do |  |
+| 105 | Carolus Magnus | 481 | To do |  |
+| 106 | Carpe Diem | 245934 | To do |  |
+| 107 | Cooper Island | 269511 | To do |  |
+| 108 | Cyclades: Legendary Edition | 380619 | To do |  |
+| 109 | Deus | 162082 | To do |  |
+| 110 | EXIT: The Game – Prison Break | 383479 | To do |  |
+| 111 | El Grande | 93 | To do |  |
+| 112 | Eldertide: A Thousand Lights | 446825 | To do |  |
+| 113 | Endeavor: Age of Sail | 233398 | To do |  |
+| 114 | Etherstone | 412086 | To do |  |
+| 115 | Feya's Swamp | 438442 | To do |  |
+| 116 | Food Chain Magnate | 175914 | To do |  |
+| 117 | Forbidden Island | 65244 | To do |  |
+| 118 | Galactic Cruise | 391137 | To do |  |
+| 119 | Grimcoven: Hunters Expansion (expansion) | 458299 | To do |  |
+| 120 | Hellas | 207330 | To do |  |
+| 121 | IKI | 177478 | To do |  |
+| 122 | Inferno | 393165 | To do |  |
+| 123 | Istanbul | 148949 | To do |  |
+| 124 | Java | 855 | To do |  |
+| 125 | Jisogi: Anime Studio Tycoon | 429845 | To do |  |
+| 126 | Kanban EV | 284378 | To do |  |
+| 127 | Lancaster | 96913 | To do |  |
+| 128 | Liberation | 251442 | To do |  |
+| 129 | Lorenzo il Magnifico: Big Box | 338476 | To do |  |
+| 130 | Löwenherz | 66 | To do |  |
+| 131 | Maharaja: The Game of Palace Building in India | 9440 | To do |  |
+| 132 | Mangrovia | 165948 | To do |  |
+| 133 | Manila | 15817 | To do |  |
+| 134 | March of the Ants: Evolved Edition | 416079 | To do |  |
+| 135 | Marvel United: Enter the Spider-Verse (expansion) | 303600 | To do |  |
+| 136 | Millennia: Tracks of Time | 356883 | To do |  |
+| 137 | Notre Dame | 25554 | To do |  |
+| 138 | Orléans: Trade & Intrigue (expansion) | 204814 | To do |  |
+| 139 | Pax Porfiriana | 128780 | To do |  |
+| 140 | Pergamon | 90040 | To do |  |
+| 141 | Railway Boom | 448159 | To do |  |
+| 142 | Renature | 300001 | To do |  |
+| 143 | Res Arcana: Lux et Tenebrae (expansion) | 288168 | To do |  |
+| 144 | Res Arcana: Perlae Imperii (expansion) | 340375 | To do |  |
+| 145 | Rise & Fall | 275912 | To do |  |
+| 146 | Rococo: Deluxe Edition | 296100 | To do |  |
+| 147 | Rome & Conquer | 392479 | To do |  |
+| 148 | Sankoré: The Pride of Mansa Musa | 382518 | To do |  |
+| 149 | Santa Maria | 229220 | To do |  |
+| 150 | Sardegna | 15600 | To do |  |
+| 151 | Scythe: Invaders from Afar (expansion) | 199727 | To do |  |
+| 152 | Scythe: The Rise of Fenris (expansion) | 242277 | To do |  |
+| 153 | Shackleton Base: A Journey to the Moon | 408180 | To do |  |
+| 154 | Speakeasy | 375459 | To do |  |
+| 155 | Star Wars: Unlimited – Shadows of the Galaxy (expansion) | 419398 | To do |  |
+| 156 | Star Wars: Unlimited – Spark of Rebellion (expansion) | 419397 | To do |  |
+| 157 | Stupor Mundi: Master Print Edition | 441628 | To do |  |
+| 158 | Sylla | 35761 | To do |  |
+| 159 | Tekhenu: Obelisk of the Sun | 297030 | To do |  |
+| 160 | The Crew: The Quest for Planet Nine | 284083 | To do |  |
+| 161 | The Palaces of Carrara | 129948 | To do |  |
+| 162 | The Pillars of the Earth | 24480 | To do |  |
+| 163 | The Princes of Florence | 555 | To do |  |
+| 164 | Thiefdom | 361875 | To do |  |
+| 165 | Tikal Demo | 325923 | To do |  |
+| 166 | Tobago | 42215 | To do |  |
+| 167 | Troyes: The Ladies of Troyes (expansion) | 127061 | To do |  |
+| 168 | Tzolk'in: The Mayan Calendar | 126163 | To do |  |
+| 169 | Unmatched: Brains and Brawn | 383467 | To do |  |
+| 170 | Unmatched: For King and Country | 326937 | To do |  |
+| 171 | Unmatched: Robin Hood vs. Bigfoot | 274638 | To do |  |
+| 172 | Valka | 337113 | To do |  |
+| 173 | Vanuatu (Second Edition) | 193927 | To do |  |
+| 174 | Waypoints | 388329 | To do |  |
+
+## Rest of the catalogue
+
+16 games, 0 built.
+
+| # | Game | BGG ID | Status | Source or reason |
+| --- | --- | --- | --- | --- |
+| 1 | Pandemic | 30549 | To do |  |
+| 2 | Fairytale | 439745 | To do |  |
+| 3 | Hansa Teutonica | 43015 | To do |  |
+| 4 | Heat: Pedal to the Metal | 366013 | To do |  |
+| 5 | Condottiere | 112 | To do |  |
+| 6 | Dino Racer | 462945 | To do |  |
+| 7 | Dungeon Crawler Carl: Unstoppable | 459928 | To do |  |
+| 8 | Final Titan: Ultimate Edition | 470525 | To do |  |
+| 9 | For the Gods! | 444234 | To do |  |
+| 10 | Forbidden Stars | 175155 | To do |  |
+| 11 | Greenwood | 469383 | To do |  |
+| 12 | Kingdom Come: Deliverance – The Board Game | 473897 | To do |  |
+| 13 | Lairs | 404883 | To do |  |
+| 14 | Magical Athlete | 454103 | To do |  |
+| 15 | Schadenfreude | 324711 | To do |  |
+| 16 | The Book Women | 474888 | To do |  |

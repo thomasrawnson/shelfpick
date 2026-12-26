@@ -1,0 +1,40 @@
+{
+  "bgg_id": 375651,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "penalties": [
+          3
+        ]
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "penalties": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "penalties": [
+          0
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 3,
+      "Ben": 1,
+      "Cy": 0
+    },
+    "winner": [
+      "Cy"
+    ]
+  }
+}

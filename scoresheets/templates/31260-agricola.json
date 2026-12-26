@@ -1,0 +1,158 @@
+{
+  "format_version": 1,
+  "bgg_id": 31260,
+  "name": "Agricola",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "fields",
+      "label": "Fields",
+      "help": "Points for your field tiles: 0-1 is -1, 2 is 1, 3 is 2, 4 is 3, 5 or more is 4.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "pastures",
+      "label": "Pastures",
+      "help": "Points for your fenced pastures: none is -1, then 1 each up to 4.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "grain",
+      "label": "Grain",
+      "help": "Points for all your grain: 0 is -1, 1-3 is 1, 4-5 is 2, 6-7 is 3, 8 or more is 4.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "vegetables",
+      "label": "Vegetables",
+      "help": "Points for all your vegetables: none is -1, then 1 each up to 4.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "sheep",
+      "label": "Sheep",
+      "help": "Points for sheep: 0 is -1, 1-3 is 1, 4-5 is 2, 6-7 is 3, 8 or more is 4.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "wild_boar",
+      "label": "Wild boar",
+      "help": "Points for wild boar: 0 is -1, 1-2 is 1, 3-4 is 2, 5-6 is 3, 7 or more is 4.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "cattle",
+      "label": "Cattle",
+      "help": "Points for cattle: 0 is -1, 1 is 1, 2-3 is 2, 4-5 is 3, 6 or more is 4.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "fenced_stables",
+      "label": "Fenced stables",
+      "help": "One point per stable inside a pasture.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "clay_rooms",
+      "label": "Clay rooms",
+      "help": "Rooms in a clay hut, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "stone_rooms",
+      "label": "Stone rooms",
+      "help": "Rooms in a stone house, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "family_members",
+      "label": "Family members",
+      "help": "Three points per family member.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "unused_spaces",
+      "label": "Unused farm spaces",
+      "help": "Farm spaces left empty, each costing one point.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "card_points",
+      "label": "Card points",
+      "help": "Points printed on your played improvements and occupations.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "bonus_points",
+      "label": "Bonus points",
+      "help": "Extra points granted by cards and other bonuses.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "begging_cards",
+      "label": "Begging cards",
+      "help": "Begging cards you hold, each costing 3 points.",
+      "type": "count",
+      "points_per": -3,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Agricola rules",
+    "edition_or_year": "Original edition, Lookout Games 2007, Z-Man Games 2008",
+    "url": "https://www.lookout-spiele.de/upload/en_agricola.html_Rules_Agricola_EN.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The 2007 original. Crops and animals score from a table, so enter the table result (-1 to 4). A tie is shared; the building-resource tie-break belongs to the 2016 Revised Edition, which has its own sheet."
+}

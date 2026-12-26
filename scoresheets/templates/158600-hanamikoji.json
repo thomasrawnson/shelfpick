@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 158600,
+  "name": "Hanamikoji",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "won_11_charm",
+      "label": "Reached 11 charm points",
+      "help": "Tick if your Geisha add up to 11 or more charm points at the end of the game.",
+      "type": "boolean",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "won_4_geisha",
+      "label": "Won 4 Geisha",
+      "help": "Tick if you hold the favour of 4 or more Geisha at the end of the game.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Hanamikoji rules (English)",
+    "edition_or_year": "EmperorS4, 2016",
+    "url": "https://www.rulespal.com/rulebooks/hanamikoji.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game ends when a player has 4 Geisha or 11 charm points. If one player has each, 11 charm points wins, so that tick counts 2 and 4 Geisha counts 1. These are our numbers for ranking the two goals, not rulebook points. Read from a copy of the publisher PDF."
+}

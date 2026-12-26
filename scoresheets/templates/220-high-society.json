@@ -1,0 +1,62 @@
+{
+  "format_version": 1,
+  "bgg_id": 220,
+  "name": "High Society",
+  "supported_players": [
+    3,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": 1,
+  "categories": [
+    {
+      "id": "status",
+      "label": "Status",
+      "help": "Add your luxury cards, take off 5 for Passé, double for each prestige card, then halve for Scandale.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "per_round",
+      "zeroed_by": "cast_out"
+    },
+    {
+      "id": "cast_out",
+      "label": "Cast out",
+      "help": "Tick if you have the least money left, or tie for it. You cannot win, so your status counts as 0.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "money_left",
+      "label": "Money left",
+      "help": "Add up the money cards still in your hand; the most wins a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "best_luxury",
+      "label": "Best luxury card",
+      "help": "Your single most valuable luxury card, 1 to 10. It breaks a tie on money.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "money_left",
+    "best_luxury",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "High Society rulebook",
+    "edition_or_year": "Osprey Games, 2018",
+    "url": "https://www.ospreypublishing.com/media/1fohbutt/hisoc_rulebook_for_web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "One scoring round. The player or players with the least money are cast out and cannot win, so the tick sets their status to 0; if every other player ends below 0, choose the winner by hand. Rahul's 14 is the rulebook's scoring example; the other players are made up. Older editions break ties in other ways."
+}
