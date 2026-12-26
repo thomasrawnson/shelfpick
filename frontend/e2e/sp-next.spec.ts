@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { APP_VERSION } from "../src/app-links"
 import { authForm, logIn, runLocalAccounts, WEB_ORIGIN } from "./support"
 import { GAMES, mockShelf } from "./ui-fixtures"
 
@@ -194,7 +195,8 @@ const FUNNEL = ["app_installed", "account_created", "collection_import_completed
   "paywall_viewed", "purchase_completed"]
 
 test.describe("funnel events", () => {
-  test.use({ storageState: { cookies: [], origins: [] } })
+  // No analytics answer yet; the What's new dialog is already dismissed so it does not cover Tonight.
+  test.use({ storageState: { cookies: [], origins: [{ origin: WEB_ORIGIN, localStorage: [{ name: "shelfpick-whats-new-seen", value: APP_VERSION }] }] } })
   test.setTimeout(150_000)
   test.use({ actionTimeout: 15_000 })
 

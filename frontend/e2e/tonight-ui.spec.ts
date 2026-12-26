@@ -76,7 +76,7 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(find).not.toHaveAttribute("aria-describedby", /.+/)
     })
 
-    test("the chosen count and complexity expose their pressed state and differ in fill", async ({ page }) => {
+    test("the chosen count and complexity expose their pressed state and an underline", async ({ page }) => {
       await openTonight(page, scheme)
       const three = page.getByRole("button", { name: "3 players" })
       const medium = page.getByRole("button", { name: "Medium" })
@@ -89,8 +89,9 @@ for (const scheme of ["light", "dark"] as const) {
       // Only one of each is chosen.
       await expect(page.getByRole("button", { name: "2 players" })).toHaveAttribute("aria-pressed", "false")
       await expect(page.getByRole("group", { name: "Complexity" }).getByRole("button", { name: "Any" })).toHaveAttribute("aria-pressed", "false")
-      // The fill differs from an unchosen one, so the state is not colour-only (the owner chose fill and border over a drawn check).
-      expect(await paint(page, ".tonight-choice.selected", "backgroundColor")).not.toEqual(await paint(page, ".tonight-choice:not(.selected)", "backgroundColor"))
+      // The chosen label is underlined, so the state is not colour-only.
+      await expect(page.locator(".tonight-choice.selected").first()).toHaveCSS("box-shadow", /inset/)
+      await expect(page.locator(".tonight-choice:not(.selected)").first()).toHaveCSS("box-shadow", "none")
     })
 
     test("exactly one filled primary button above the Group Vote card", async ({ page }) => {

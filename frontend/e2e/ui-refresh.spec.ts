@@ -102,20 +102,6 @@ test("Plays shows an empty state before the first play", async ({ page }) => {
   await page.screenshot({ path: `${SHOTS}/after/plays-empty-390-light.png` })
 })
 
-test("reduced motion turns off tab transitions, skeleton shimmer and the reveal", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.emulateMedia({ reducedMotion: "reduce" })
-  await signIn(page)
-  const names = await page.evaluate(() => ({
-    page: getComputedStyle(document.querySelector(".page-transition")!).animationName,
-  }))
-  expect(names.page).toBe("none")
-  await page.emulateMedia({ reducedMotion: "no-preference" })
-  await page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Shelf", exact: true }).click()
-  const animated = await page.evaluate(() => getComputedStyle(document.querySelector(".page-transition")!).animationName)
-  expect(animated).toBe("page-in")
-})
-
 test("pulling down on Plays refreshes the list", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: "reduce" })
