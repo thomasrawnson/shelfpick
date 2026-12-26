@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 50 built.
+174 games, 60 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -62,16 +62,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 48 | The White Castle | 371942 | Built, batch 5 | [The White Castle rulebook (English)](https://www.thamesandkosmos.co.uk/wp-content/uploads/2023/07/WHITE_CASTLE_ENG.pdf) |
 | 49 | Tinderblox: Storm Edition | 422436 | Built, batch 5 | [Tinderblox: Storm Edition rules](https://www.boardgamesbot.com/assets/games-library/tinderblox-storm-edition/manual_eng.pdf) |
 | 50 | Watergate | 274364 | Built, batch 5 | [Watergate rulebook (English)](https://capstone-games.com/cdn/shop/files/Wategate-EN-rules-lr.pdf) |
-| 51 | Fabled Fruit | 203427 | To do |  |
-| 52 | Fast Sloths | 277597 | To do |  |
-| 53 | Fresh Fish | 164698 | To do |  |
-| 54 | Kelp: Shark vs Octopus | 374595 | To do |  |
-| 55 | MLEM: Space Agency | 387378 | To do |  |
-| 56 | Nucleum | 396790 | To do |  |
-| 57 | Rajas of the Ganges | 220877 | To do |  |
-| 58 | Santiago | 8125 | To do |  |
-| 59 | The King Is Dead: Second Edition | 319966 | To do |  |
-| 60 | Age of Innovation | 383179 | To do |  |
+| 51 | Fabled Fruit | 203427 | Built, batch 6 | [Fabled Fruit rulebook (English)](https://cdn.1j1ju.com/medias/48/eb/2f-fabled-fruit-rulebook.pdf) |
+| 52 | Fast Sloths | 277597 | Built, batch 6 | [Fast Sloths rules (English), 2021](https://2f-games.com/pdf/2f_fastsloths-2021-rules-US-01.pdf) |
+| 53 | Fresh Fish | 164698 | Built, batch 6 | [Frischfisch rules (German)](https://2f-spiele.de/pdf/frischfisch-spielregel_de.pdf) |
+| 54 | Kelp: Shark vs Octopus | 374595 | Built, batch 6 | [Kelp rulebook, version 1.2 (English)](https://kapiteinspel.nl/spelregels/kelp-shark-vs-octopus/2409-kelp-rules-en-1-2-web-wonderbow.pdf) |
+| 55 | MLEM: Space Agency | 387378 | Built, batch 6 | [MLEM: Space Agency rules (English)](https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2024/01/MLEM_Space_Agency_rules_ENG_www.pdf) |
+| 56 | Nucleum | 396790 | Built, batch 6 | [Nucleum rulebook (English)](https://gamers-hq.de/media/pdf/39/47/1a/nucleum_rulebook_ENG_web.pdf) |
+| 57 | Rajas of the Ganges | 220877 | Built, batch 6 | [Rajas of the Ganges rules (English)](https://rnrgames.com/Content/RRGames/images/productrules/RajasoftheGanges_rules_english.pdf) |
+| 58 | Santiago | 8125 | Built, batch 6 | [Santiago rules (English)](https://www.themindcafe.sg/wp-content/uploads/2018/05/Santiago.pdf) |
+| 59 | The King Is Dead: Second Edition | 319966 | Built, batch 6 | [The King Is Dead: Second Edition rulebook](https://www.ospreypublishing.com/media/3yxddtqg/tkid2_rulebook.pdf) |
+| 60 | Age of Innovation | 383179 | Built, batch 6 | [Age of Innovation rulebook (English), version 1.1](https://www.rulespal.com/age-of-innovation/rulebook) |
 | 61 | Botswana | 398 | To do |  |
 | 62 | Calimala | 199383 | To do |  |
 | 63 | Clans | 4636 | To do |  |

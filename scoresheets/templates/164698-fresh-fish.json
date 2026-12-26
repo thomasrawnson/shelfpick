@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 164698,
+  "name": "Fresh Fish",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "lowest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "distances",
+      "label": "Distances to your stalls",
+      "help": "Path tiles from each of your four stalls to its truck, added up. A street tile counts as 2.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins left",
+      "help": "Coins you still have. Each takes 1 off your total.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Frischfisch rules (German)",
+    "edition_or_year": "2F-Spiele, 2014",
+    "url": "https://2f-spiele.de/pdf/frischfisch-spielregel_de.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The lowest total wins. No distance counts for more than 8, 10, 12 or 14 with 2, 3, 4 or 5 players; a stall with no link scores that maximum. No tie-break is given, so a tie is shared. All three totals are the rulebook's scoring example. Checked against the German rules; the English ones were not read."
+}

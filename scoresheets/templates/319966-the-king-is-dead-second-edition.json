@@ -1,0 +1,53 @@
+{
+  "format_version": 1,
+  "bgg_id": 319966,
+  "name": "The King Is Dead: Second Edition",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "main",
+      "label": "Winning followers",
+      "help": "Coronation: your followers of the most powerful faction. Invasion: your complete sets of three factions.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "second_faction",
+      "label": "Second faction followers",
+      "help": "Coronation only: your followers of the second most powerful faction. Used only for a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "card_order",
+      "label": "Card order",
+      "help": "Used only if still tied. Coronation: 1 for whoever played all their cards first. Invasion: 1 for whoever played a card last.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "second_faction",
+    "card_order",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The King Is Dead: Second Edition rulebook",
+    "edition_or_year": "Osprey Games, 2020",
+    "url": "https://www.ospreypublishing.com/media/3yxddtqg/tkid2_rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A third instability disc brings an invasion; otherwise the game ends with a coronation. Factions level on regions are ranked by who won a power struggle last. Four players form two teams: enter the same numbers for both teammates, using the better player at a coronation or the team's combined sets at an invasion."
+}

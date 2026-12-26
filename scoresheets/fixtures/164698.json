@@ -1,0 +1,37 @@
+{
+  "bgg_id": 164698,
+  "provenance": "rulebook-example",
+  "players": [
+    {
+      "name": "Yellow",
+      "scores": {
+        "distances": 11,
+        "coins": 6
+      }
+    },
+    {
+      "name": "Green",
+      "scores": {
+        "distances": 15,
+        "coins": 9
+      }
+    },
+    {
+      "name": "Blue",
+      "scores": {
+        "distances": 14,
+        "coins": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Yellow": 5,
+      "Green": 6,
+      "Blue": 11
+    },
+    "winner": [
+      "Yellow"
+    ]
+  }
+}

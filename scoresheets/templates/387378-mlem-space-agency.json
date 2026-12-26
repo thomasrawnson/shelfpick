@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "bgg_id": 387378,
+  "name": "MLEM: Space Agency",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "moons",
+      "label": "Moons",
+      "help": "Points you took when your cats landed on moons.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "deep_space",
+      "label": "Deep space",
+      "help": "7 points for each cat on the comet and 5 for each in the galaxy, with any doubling.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "planets",
+      "label": "Planets",
+      "help": "Points for first, second or other place on each planet. If tied, the cat who landed first goes ahead.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goals",
+      "label": "Goal tokens",
+      "help": "Goal tokens you claimed, 5 points each.",
+      "type": "count",
+      "points_per": 5,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "missions",
+      "label": "Secret missions",
+      "help": "Points from missions you completed, if you play with them.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "MLEM: Space Agency rules (English)",
+    "edition_or_year": "Rebel Studio, 2023",
+    "url": "https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2024/01/MLEM_Space_Agency_rules_ENG_www.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game ends when someone has placed all eight cats, or after the eleventh failed launch. Tied players share the win. Totals are hand-worked with made-up players."
+}

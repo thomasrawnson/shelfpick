@@ -1,0 +1,33 @@
+{
+  "bgg_id": 383179,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 104,
+        "area": 18,
+        "science": 20,
+        "resources": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 112,
+        "area": 12,
+        "science": 14,
+        "resources": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 144,
+      "Ben": 139
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

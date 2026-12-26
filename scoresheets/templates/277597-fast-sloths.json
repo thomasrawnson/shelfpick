@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 277597,
+  "name": "Fast Sloths",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "leaves",
+      "label": "Leaves",
+      "help": "Leaves your sloth collected, with the one you started on.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "movement_left",
+      "label": "Movement points in hand",
+      "help": "Add up the points on all cards left in your hand. Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "movement_left",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Fast Sloths rules (English), 2021",
+    "edition_or_year": "2F-Spiele",
+    "url": "https://2f-games.com/pdf/2f_fastsloths-2021-rules-US-01.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The last round starts when a sloth has 8 leaves, and everyone gets the same number of turns. The most leaves wins; 9 is possible. A full tie is shared."
+}

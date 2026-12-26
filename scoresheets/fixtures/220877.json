@@ -1,0 +1,37 @@
+{
+  "bgg_id": 220877,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Rajesh",
+      "scores": {
+        "lead": 2,
+        "crossed": 1
+      }
+    },
+    {
+      "name": "Leila",
+      "scores": {
+        "lead": 2,
+        "crossed": 2
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "lead": -7,
+        "crossed": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Rajesh": 2,
+      "Leila": 2,
+      "Cy": -7
+    },
+    "winner": [
+      "Rajesh"
+    ]
+  }
+}

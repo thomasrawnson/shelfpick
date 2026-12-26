@@ -1,0 +1,59 @@
+{
+  "format_version": 1,
+  "bgg_id": 383179,
+  "name": "Age of Innovation",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points after round 6, before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "area",
+      "label": "Largest building group",
+      "help": "18 points for the most buildings in one group, 12 for second and 6 for third.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "science",
+      "label": "Science tracks",
+      "help": "On each of the four tracks: 8 points for the highest, 4 for second and 2 for third. None at level 0.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "resources",
+      "label": "Leftover resources",
+      "help": "Turn what you have left into coins: 1 point for every 5. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Age of Innovation rulebook (English), version 1.1",
+    "edition_or_year": "Feuerland Spiele, 2023",
+    "url": "https://www.rulespal.com/age-of-innovation/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Tied places share their points, rounded down, and players tied for the win share it. With 2 players, a non-player faction also takes up places in area and science scoring. The scoring was read on RulesPal's copy of the rulebook. The solo Automa has its own rules: add up your total here and compare by hand."
+}

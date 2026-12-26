@@ -1,0 +1,37 @@
+{
+  "bgg_id": 8125,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Bernd",
+      "scores": {
+        "cash": 15,
+        "plantations": 55
+      }
+    },
+    {
+      "name": "Ana",
+      "scores": {
+        "cash": 22,
+        "plantations": 41
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "cash": 9,
+        "plantations": 48
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Bernd": 70,
+      "Ana": 63,
+      "Cy": 57
+    },
+    "winner": [
+      "Bernd"
+    ]
+  }
+}

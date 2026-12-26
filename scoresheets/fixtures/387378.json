@@ -1,0 +1,35 @@
+{
+  "bgg_id": 387378,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "moons": 11,
+        "deep_space": 7,
+        "planets": 13,
+        "goals": 1,
+        "missions": 0
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "moons": 6,
+        "deep_space": 0,
+        "planets": 18,
+        "goals": 2,
+        "missions": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 36,
+      "Ben": 39
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

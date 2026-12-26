@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 203427,
+  "name": "Fabled Fruit",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "juices",
+      "label": "Fabled juices",
+      "help": "Juices you bought, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fruit_left",
+      "label": "Fruit left in hand",
+      "help": "Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "fruit_left",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Fabled Fruit rulebook (English)",
+    "edition_or_year": "2F-Spiele / Stronghold Games, 2016",
+    "url": "https://cdn.1j1ju.com/medias/48/eb/2f-fabled-fruit-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The last round starts when someone has 5 juices with 2 players, 4 with 3 players, or 3 with 4 or 5 players. Everyone gets the same number of turns, and the most juices wins. Read from a copy of the publisher PDF."
+}
