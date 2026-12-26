@@ -80,7 +80,7 @@
 /* Compact play rows (SP-UI-02): cover opens the game, the row edits the play, Rematch is a small action. */
 /* Rows: day, cover, game and session, then Rematch in thumb reach. Quiet rules between rows only. */
 .plays-month ul { gap: 0; }
-.plays-card { --play-cover-size: clamp(44px, 14vw + 40px - 2.5rem, 58px); display: grid; grid-template-columns: 2rem var(--play-cover-size) minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 60px; padding: 12px 0 6px; }
+.plays-card { --play-cover-size: clamp(44px, 14vw, 58px); display: grid; grid-template-columns: 2rem var(--play-cover-size) minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 60px; padding: 12px 0 6px; }
 .plays-card + .plays-card { border-top: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent); }
 .plays-day { display: grid; gap: 3px; line-height: 1.1; color: var(--color-text-primary); font-family: var(--font-display); font-size: 1.125rem; font-variant-numeric: tabular-nums; text-align: center; }
 .plays-weekday { font: 600 var(--text-meta)/1.2 var(--font-ui); color: var(--color-text-support); overflow-wrap: anywhere; }
