@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 470525,
+  "name": "Final Titan: Ultimate Edition",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the last player with a Titan still standing. In 2 vs 2, tick both winners. In solo or co-op, tick everyone if you beat the whole enemy team.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Final Titan rulebook (English)",
+    "edition_or_year": "Nerdlab Games, 2026",
+    "url": "https://nerdlab-games.com/wp-content/uploads/2026/02/Final-Titan-Rulebook-ENG-compressed.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The Ultimate Edition is the base game with its Godspark and Mindbug expansions, which are in the same rulebook and do not change who wins. There are no points, so a win counts as 1 and a loss as 0."
+}

@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "bgg_id": 366013,
+  "name": "Heat: Pedal to the Metal",
+  "supported_players": [
+    1,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "race_points",
+      "label": "Race points",
+      "help": "Points for your place: 9, 6, 4, 3, 2, 1 from 1st to 6th. An event may change them.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "last_place",
+      "label": "Place in the last race",
+      "help": "1 for 1st, 2 for 2nd and so on. Used only for a tie. The fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "last_place",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Heat: Advanced Play and Championship rules",
+    "edition_or_year": "Days of Wonder",
+    "url": "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2025/03/9101-HT-RulesAdvanced-EN_compressed.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Use one round for a single race, or one round per race in a championship. Legends, the automated cars, also take places, so leave a gap where one finished ahead of you. Totals are hand-worked with made-up players."
+}

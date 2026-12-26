@@ -1,0 +1,61 @@
+{
+  "format_version": 1,
+  "bgg_id": 444234,
+  "name": "For the Gods!",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "gold",
+      "label": "Gold glory tokens",
+      "help": "Add up the numbers on them.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "silver",
+      "label": "Silver glory tokens",
+      "help": "6 points each. Include one won with an Aphrodite temple.",
+      "type": "count",
+      "points_per": 6,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bronze",
+      "label": "Bronze glory tokens",
+      "help": "3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "last_turn",
+      "label": "Order of final turns",
+      "help": "1 if you took your final turn first, 2 if second and so on. Used only for a tie. The fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "last_turn",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "For the Gods! rulebook, version 1",
+    "edition_or_year": "Mighty Boards, 2026",
+    "url": "https://uploads.comparajogos.com.br/original/3X/8/6/867f31c1235cb87764d64e63c9ccb81180edc749.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "With 2 players there is no silver or bronze in the regions, so silver comes only from Aphrodite. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

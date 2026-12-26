@@ -189,20 +189,20 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Rest of the catalogue
 
-16 games, 0 built.
+16 games, 10 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
-| 1 | Pandemic | 30549 | To do |  |
-| 2 | Fairytale | 439745 | To do |  |
-| 3 | Hansa Teutonica | 43015 | To do |  |
-| 4 | Heat: Pedal to the Metal | 366013 | To do |  |
-| 5 | Condottiere | 112 | To do |  |
-| 6 | Dino Racer | 462945 | To do |  |
-| 7 | Dungeon Crawler Carl: Unstoppable | 459928 | To do |  |
-| 8 | Final Titan: Ultimate Edition | 470525 | To do |  |
-| 9 | For the Gods! | 444234 | To do |  |
-| 10 | Forbidden Stars | 175155 | To do |  |
+| 1 | Pandemic | 30549 | Built, batch 19 | [Pandemic rulebook](https://cdn.svc.asmodee.net/production-zman/uploads/2024/09/Pandemic_Rulebook.pdf) |
+| 2 | Fairytale | 439745 | Built, batch 19 | [Fairytale rulebook](https://www.meepletron.com/api/rulebooks/b656a2bd-3c73-48a5-aab7-495f1126af7f/pdf) |
+| 3 | Hansa Teutonica | 43015 | Built, batch 19 | [Hansa Teutonica rulebook (English)](https://cdn.meepletron.com/rulebooks/hansa-teutonica/hansa-teutonica-rulebook.pdf) |
+| 4 | Heat: Pedal to the Metal | 366013 | Built, batch 19 | [Heat: Advanced Play and Championship rules](https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2025/03/9101-HT-RulesAdvanced-EN_compressed.pdf) |
+| 5 | Condottiere | 112 | Built, batch 19 | [Condottiere rules](https://images-cdn.zmangames.com/us-east-1/filer_public/4f/7a/4f7a025d-9de0-4984-ba1a-f57e81464886/condottiere_rules.pdf) |
+| 6 | Dino Racer | 462945 | Built, batch 19 | [Dino Racer rulebook](https://uploads.comparajogos.com.br/original/3X/f/2/f23d1127ce9a284821eb34f1f735188d2ec7e146.pdf) |
+| 7 | Dungeon Crawler Carl: Unstoppable | 459928 | Built, batch 19 | [Dungeon Crawler Carl: Unstoppable rulebook](https://renegadegamestudios.com/content/File%20Storage%20for%20site/Rulebooks/Unstoppable/Unstoppable_DCC_Rulebook_WEB.pdf) |
+| 8 | Final Titan: Ultimate Edition | 470525 | Built, batch 19 | [Final Titan rulebook (English)](https://nerdlab-games.com/wp-content/uploads/2026/02/Final-Titan-Rulebook-ENG-compressed.pdf) |
+| 9 | For the Gods! | 444234 | Built, batch 19 | [For the Gods! rulebook, version 1](https://uploads.comparajogos.com.br/original/3X/8/6/867f31c1235cb87764d64e63c9ccb81180edc749.pdf) |
+| 10 | Forbidden Stars | 175155 | Built, batch 19 | [Forbidden Stars Rules Reference](https://tesera.ru/images/items/731504/Forbidden%20Stars%20-%20Rules%20Reference.pdf) |
 | 11 | Greenwood | 469383 | To do |  |
 | 12 | Kingdom Come: Deliverance – The Board Game | 473897 | To do |  |
 | 13 | Lairs | 404883 | To do |  |
