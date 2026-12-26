@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "bgg_id": 174837,
+  "name": "Sol: Last Days of a Star",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "momentum",
+      "label": "Momentum",
+      "help": "Momentum your ark has at the end.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Sol rulebook",
+    "edition_or_year": "Elephant Laboratories",
+    "url": "https://elephantlaboratories.com/sol-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The most momentum wins and ties are shared. Solo scenarios set their own target, so in solo the sheet only records your momentum. Totals are hand-worked with made-up players."
+}

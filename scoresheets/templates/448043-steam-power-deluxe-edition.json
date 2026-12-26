@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "bgg_id": 448043,
+  "name": "Steam Power: Deluxe Edition",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "money",
+      "label": "Money",
+      "help": "1 point for every $5. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "contracts",
+      "label": "Contracts",
+      "help": "Points on the contracts you fulfilled.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "factories",
+      "label": "Factories",
+      "help": "For each of your factories on a flipped tile: 2 points, plus 1 for each tile of the same colour. Enter the total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cities",
+      "label": "Cities",
+      "help": "Your share of the points from victory point cities.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "contract_count",
+      "label": "Contracts fulfilled",
+      "help": "How many you fulfilled. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "contract_count",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Steam Power rules (English)",
+    "edition_or_year": "Rules version 26h",
+    "url": "https://madeincamelot.co.uk/cdn/shop/files/Steam_Power_rules_v26h_R_web.pdf.pdf?v=14102271207257351209",
+    "checked_against_rulebook": true
+  },
+  "notes": "The solo rules were not checked, so for a solo game the sheet only adds up a total. Totals are hand-worked with made-up players."
+}

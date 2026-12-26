@@ -1,0 +1,39 @@
+{
+  "bgg_id": 303553,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "royals": 6,
+        "peasants": 4,
+        "priests": 6,
+        "romantics": 1,
+        "criminals": 2,
+        "best_type": 6,
+        "second_type": 6
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "royals": 4,
+        "peasants": 6,
+        "priests": 4,
+        "romantics": 2,
+        "criminals": 0,
+        "best_type": 12,
+        "second_type": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 26,
+      "Ben": 26
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

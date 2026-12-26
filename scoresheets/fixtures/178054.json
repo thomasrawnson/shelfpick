@@ -1,0 +1,50 @@
+{
+  "bgg_id": 178054,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "points": 17,
+        "last_side": false,
+        "restorationist": false
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "points": 17,
+        "last_side": false,
+        "restorationist": false
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "points": 19,
+        "last_side": true,
+        "restorationist": true
+      }
+    },
+    {
+      "name": "Di",
+      "scores": {
+        "points": 9,
+        "last_side": true,
+        "restorationist": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 17,
+      "Ben": 17,
+      "Cy": 14,
+      "Di": 4
+    },
+    "winner": [
+      "Ana",
+      "Ben"
+    ]
+  }
+}

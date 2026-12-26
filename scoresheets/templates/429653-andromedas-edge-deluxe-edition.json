@@ -1,0 +1,115 @@
+{
+  "format_version": 1,
+  "bgg_id": 429653,
+  "name": "Andromeda's Edge: Deluxe Edition",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Points you scored during play.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "progress",
+      "label": "Progress tracks",
+      "help": "Points for how far you are on each track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "developments",
+      "label": "Developments",
+      "help": "5, 7 or 10 points each, as shown. Enter the total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "damaged",
+      "label": "Damaged modules",
+      "help": "Each takes off 2.",
+      "type": "count",
+      "points_per": -2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "vault",
+      "label": "Vault",
+      "help": "Your vault bonus.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "modules",
+      "label": "Civilisation modules",
+      "help": "Points from modules that score at the end.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "leaders",
+      "label": "Leaders",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "other",
+      "label": "Other points",
+      "help": "Anything else your cards or board give at the end.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "module_count",
+      "label": "Modules",
+      "help": "How many you have. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "resources",
+      "label": "Resources",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "module_count",
+    "resources",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Andromeda's Edge rulebook",
+    "edition_or_year": "Cardboard Alchemy",
+    "url": "https://cardboardalchemy.com/downloads/AndromedasEdge_Rulebook_sm.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The solo rules were not checked, so for a solo game the sheet only adds up a total. Totals are hand-worked with made-up players."
+}
