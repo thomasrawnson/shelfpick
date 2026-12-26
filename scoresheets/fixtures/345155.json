@@ -1,0 +1,43 @@
+{
+  "bgg_id": 345155,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Elisabeth",
+      "scores": {
+        "track": 80,
+        "unpaid": 1,
+        "buildings": 40,
+        "refined": 3,
+        "first": false,
+        "architects": 10,
+        "nobles": 3,
+        "art": 3,
+        "money": 1
+      }
+    },
+    {
+      "name": "Victor",
+      "scores": {
+        "track": 71,
+        "unpaid": 0,
+        "buildings": 24,
+        "refined": 2,
+        "first": true,
+        "architects": 6,
+        "nobles": 8,
+        "art": 4,
+        "money": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Elisabeth": 135,
+      "Victor": 122
+    },
+    "winner": [
+      "Elisabeth"
+    ]
+  }
+}

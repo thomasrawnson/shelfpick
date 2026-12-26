@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 380619,
+  "name": "Cyclades: Legendary Edition",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "metropolises",
+      "label": "Metropolises",
+      "help": "How many you control at the end. In a team game, both partners enter the team total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gold",
+      "label": "Gold left",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "gold",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Cyclades: Legendary Edition rulebook",
+    "edition_or_year": "Open Sesame Games",
+    "url": "https://cdn.meepletron.com/rulebooks/cyclades-legendary-edition/cycldes-legendary-edition-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game ends after a cycle in which someone controls 3 metropolises or is knocked out. Teams share their gold, so partners enter the same amount. Emma, Jake and Alex are a worked example from Ludingo's rules page. Read from a copy of the publisher PDF."
+}

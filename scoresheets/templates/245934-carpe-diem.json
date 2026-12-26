@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "bgg_id": 245934,
+  "name": "Carpe Diem",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points so far",
+      "help": "Your points after the fourth scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "villas",
+      "label": "Villas",
+      "help": "Points for the chimneys in each completed villa, from the table.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "leftovers",
+      "label": "Leftover items",
+      "help": "1 point for every 2 goods, coins, bread and tiles in storage. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bar",
+      "label": "Prestige bar",
+      "help": "Points shown where your disc is. Older boxes call it the banderole bar.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fountains",
+      "label": "Fountain cards",
+      "help": "Points from your fountain cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "frame",
+      "label": "Frame goals",
+      "help": "Points for the goals you met around your frame.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "writs",
+      "label": "Writs left",
+      "help": "Newer edition only. Used only for a tie: the most wins. Leave at 0 for the older edition.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bar_tie",
+      "label": "Prestige bar again",
+      "help": "Enter the same number as above. Used only for a tie: the lowest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "writs",
+    "bar_tie",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Carpe Diem rules (English)",
+    "edition_or_year": "Ravensburger",
+    "url": "https://product-files.ravensburger.cloud/manuals/664456.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The newer rules break ties by writs left, then the lowest place on the bar. The older rules use only the bar. Totals are hand-worked with made-up players."
+}

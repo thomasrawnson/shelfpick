@@ -1,0 +1,18 @@
+{
+  "bgg_id": 383479,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Team",
+      "scores": {
+        "stars": 8
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Team": 8
+    },
+    "winner": []
+  }
+}

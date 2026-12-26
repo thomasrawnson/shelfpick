@@ -1,0 +1,105 @@
+{
+  "format_version": 1,
+  "bgg_id": 304420,
+  "name": "Bonfire",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bonfires",
+      "label": "Bonfires",
+      "help": "Points printed on your bonfires.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "guardians",
+      "label": "Guardians",
+      "help": "Points for guardians standing next to a bonfire.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "portals",
+      "label": "Portals",
+      "help": "Portals next to a bonfire, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "paths",
+      "label": "Path tiles",
+      "help": "Path tiles whose crystal matches the bonfire beside them, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "tasks",
+      "label": "Common tasks",
+      "help": "4 points for each one you meet. The \"7 tasks or bonfires\" task gives 7 if you have 7 bonfires. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fate",
+      "label": "Fate tiles left",
+      "help": "3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "leftovers",
+      "label": "Leftovers",
+      "help": "1 point for every 2 action tiles and resources. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bonfire_count",
+      "label": "Number of bonfires",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "bonfire_count",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Bonfire rules (English)",
+    "edition_or_year": "Hall Games, 2020",
+    "url": "https://www.hallgames.de/download/bonfire_en_regeln.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The rules give no second tie-break, so a full tie is shared. In solo you play against Tom and must beat his score; there is no tie-break. Totals are hand-worked with made-up players."
+}

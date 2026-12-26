@@ -1,0 +1,37 @@
+{
+  "bgg_id": 397438,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "vp_track": 88,
+        "objective_tile": 15,
+        "resource_sets": 2,
+        "water_drops": 3,
+        "duel": 4,
+        "last_round_energy": 12
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "vp_track": 94,
+        "objective_tile": 10,
+        "resource_sets": 3,
+        "water_drops": 1,
+        "duel": 15,
+        "last_round_energy": 10
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 112,
+      "Ben": 123
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

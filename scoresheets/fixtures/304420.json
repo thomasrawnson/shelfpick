@@ -1,0 +1,43 @@
+{
+  "bgg_id": 304420,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 34,
+        "bonfires": 22,
+        "guardians": 9,
+        "portals": 3,
+        "paths": 4,
+        "tasks": 12,
+        "fate": 1,
+        "leftovers": 2,
+        "bonfire_count": 5
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 29,
+        "bonfires": 27,
+        "guardians": 11,
+        "portals": 2,
+        "paths": 5,
+        "tasks": 8,
+        "fate": 2,
+        "leftovers": 1,
+        "bonfire_count": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 96,
+      "Ben": 96
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

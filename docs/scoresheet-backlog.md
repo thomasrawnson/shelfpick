@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 100 built.
+174 games, 110 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -112,16 +112,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 98 | Andromeda's Edge: Deluxe Edition | 429653 | Built, batch 10 | [Andromeda's Edge rulebook](https://cardboardalchemy.com/downloads/AndromedasEdge_Rulebook_sm.pdf) |
 | 99 | Ankh: Gods of Egypt | 285967 | Built, batch 10 | [Ankh: Gods of Egypt rulebook](https://www.cmon.com/wp-content/uploads/2023/06/Ankh_Rulebook.pdf) |
 | 100 | Ave Caesar | 494 | Built, batch 10 | [Ave Caesar rules (English)](https://dicetreegames.com/home/web/products/AVE_rules_EN.pdf) |
-| 101 | Ayar: Children of the Sun | 429438 | To do |  |
-| 102 | Barrage: Duel (expansion) | 397438 | To do |  |
-| 103 | Bonfire | 304420 | To do |  |
-| 104 | Bruxelles 1893: Belle Époque | 345155 | To do |  |
-| 105 | Carolus Magnus | 481 | To do |  |
-| 106 | Carpe Diem | 245934 | To do |  |
-| 107 | Cooper Island | 269511 | To do |  |
-| 108 | Cyclades: Legendary Edition | 380619 | To do |  |
-| 109 | Deus | 162082 | To do |  |
-| 110 | EXIT: The Game – Prison Break | 383479 | To do |  |
+| 101 | Ayar: Children of the Sun | 429438 | Built, batch 11 | [Ayar rulebook](https://www.ospreypublishing.com/media/fcyh2h5j/ayar-rulebook.pdf) |
+| 102 | Barrage: Duel (expansion) | 397438 | Built, batch 11 | [Barrage: Duel rules (English)](https://www.boardgamesbot.com/assets/games-library/barrage-duel/manual_eng.pdf) |
+| 103 | Bonfire | 304420 | Built, batch 11 | [Bonfire rules (English)](https://www.hallgames.de/download/bonfire_en_regeln.pdf) |
+| 104 | Bruxelles 1893: Belle Époque | 345155 | Built, batch 11 | [Bruxelles 1893: Belle Époque rulebook](https://www.rulespal.com/bruxelles-1893-belle-epoque/rulebook) |
+| 105 | Carolus Magnus | 481 | Built, batch 11 | [Carolus Magnus rules](https://www.ultraboardgames.com/carolus-magnus/game-rules.php) |
+| 106 | Carpe Diem | 245934 | Built, batch 11 | [Carpe Diem rules (English)](https://product-files.ravensburger.cloud/manuals/664456.pdf) |
+| 107 | Cooper Island | 269511 | Built, batch 11 | [Cooper Island rules (English)](https://frostedgames.de/wp-content/uploads/2019/09/Cooper_Island_rules_US_LR.pdf) |
+| 108 | Cyclades: Legendary Edition | 380619 | Built, batch 11 | [Cyclades: Legendary Edition rulebook](https://cdn.meepletron.com/rulebooks/cyclades-legendary-edition/cycldes-legendary-edition-rulebook.pdf) |
+| 109 | Deus | 162082 | Built, batch 11 | [Deus rules (English)](https://pearlgames.be/wp-content/uploads/2017/10/DEUS_RULES_ENG_08_08_16LD.pdf) |
+| 110 | EXIT: The Game – Prison Break | 383479 | Built, batch 11 | [EXIT: Der Gefängnisausbruch rules (German)](https://www.kosmos.de/cdn/shop/files/4002051683924_EXIT_Der_Gefaengnisausbruch_Manual_DE_070723_3a34dbc9-0c9f-41a5-910f-71a0faed5d72.pdf?v=17127207591085154675) |
 | 111 | El Grande | 93 | To do |  |
 | 112 | Eldertide: A Thousand Lights | 446825 | To do |  |
 | 113 | Endeavor: Age of Sail | 233398 | To do |  |

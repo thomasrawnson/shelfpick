@@ -1,0 +1,40 @@
+{
+  "bgg_id": 162082,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "tokens": 31,
+        "temples": 20,
+        "majorities": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "tokens": 27,
+        "temples": 24,
+        "majorities": 1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "tokens": 35,
+        "temples": 11,
+        "majorities": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 55,
+      "Ben": 53,
+      "Cy": 50
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

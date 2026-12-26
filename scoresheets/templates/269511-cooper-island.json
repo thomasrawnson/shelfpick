@@ -1,0 +1,88 @@
+{
+  "format_version": 1,
+  "bgg_id": 269511,
+  "name": "Cooper Island",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "logbooks",
+      "label": "Logbook tokens",
+      "help": "5 points each.",
+      "type": "count",
+      "points_per": 5,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "steps",
+      "label": "Extra ship steps",
+      "help": "Steps each ship has moved past its last harbour or bay space, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "orders",
+      "label": "Royal orders",
+      "help": "Points for the stage you reached on each order holding your worker.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Building cards",
+      "help": "Points from buildings that score at the end.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "leftovers",
+      "label": "Leftovers",
+      "help": "1 point for every 5 coins, cubes, cartographer steps and landscape tiles. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "anchors",
+      "label": "Anchor tokens",
+      "help": "Each takes off 1.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "uncharted",
+      "label": "Uncharted spaces",
+      "help": "Left on your peninsula, with or without ruins. Used only for a tie: the fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "uncharted",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Cooper Island rules (English)",
+    "edition_or_year": "Frosted Games, 2019",
+    "url": "https://frostedgames.de/wp-content/uploads/2019/09/Cooper_Island_rules_US_LR.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In the solo game against Cooper, he scores only logbooks, ship steps and his difficulty points; compare your total with his. Totals are hand-worked with made-up players."
+}

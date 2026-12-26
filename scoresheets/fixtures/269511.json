@@ -1,0 +1,39 @@
+{
+  "bgg_id": 269511,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "logbooks": 4,
+        "steps": 3,
+        "orders": 13,
+        "buildings": 4,
+        "leftovers": 2,
+        "anchors": 1,
+        "uncharted": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "logbooks": 5,
+        "steps": 2,
+        "orders": 11,
+        "buildings": 3,
+        "leftovers": 1,
+        "anchors": 1,
+        "uncharted": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 41,
+      "Ben": 41
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}
