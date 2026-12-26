@@ -286,4 +286,4 @@
 .discover-modes { margin-bottom: var(--space-1); }
 
 /* Five Stats tabs fit the phone width at the default text size; larger text scrolls the row instead. */
-.stats-sections { gap: 0 16px; margin-bottom: var(--space-4); }
+.stats-sections { gap: 0 clamp(6px, 10vw - 28px, 16px); margin-bottom: var(--space-4); }

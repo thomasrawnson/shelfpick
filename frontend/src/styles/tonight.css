@@ -49,13 +49,30 @@
 }
 .tonight-group { display: grid; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
 
-/* What's new: one ruled card under the title, once per app version. */
-.whats-new-card { padding: var(--space-3) var(--space-3) 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-.whats-new-card h2 { margin: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.2; }
-.whats-new-card ul { display: grid; gap: 4px; margin: var(--space-2) 0; padding-left: 1.1em; color: var(--color-text-support); font-size: var(--text-support); }
-.whats-new-card-actions { display: flex; flex-wrap: wrap; margin-inline: calc(var(--space-3) * -1); border-top: 1px solid var(--color-border); }
-.tonight-screen .whats-new-card-actions > * { display: grid; flex: 1 1 8em; place-items: center; min-height: 44px; margin: 0; padding: 0 var(--space-2); color: var(--color-brand-primary); background: transparent; border: 0; border-radius: 0; font: inherit; font-size: var(--text-support); font-weight: 700; text-decoration: none; cursor: pointer; }
-.tonight-screen .whats-new-card-actions > * + * { border-left: 1px solid var(--color-border); }
+/* Keep the update readable at large text sizes and on short screens. */
+html:has(.whats-new-dialog[open]) { overflow: hidden; }
+.whats-new-dialog {
+  box-sizing: border-box;
+  width: min(24rem, 100% - 32px);
+  max-height: 85dvh;
+  margin: auto;
+  padding: 22px 20px 8px;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  color: var(--color-text-primary);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  font-family: var(--font-ui);
+  text-align: left;
+}
+.whats-new-dialog::backdrop { background: var(--color-overlay); }
+.whats-new-dialog h2 { margin: 0; font: 600 1.5rem/1.2 var(--font-display); }
+.whats-new-dialog ul { margin: 8px 0 12px; padding: 0; list-style: none; }
+.whats-new-dialog li { padding-block: 12px; font-size: 1rem; line-height: 1.4; }
+.whats-new-dialog li + li { border-top: 1px solid var(--color-border); }
+.whats-new-dialog .primary-button { width: 100%; margin: 0; min-height: var(--target-min); }
+.whats-new-dialog a { display: grid; place-items: center; min-height: var(--target-min); color: var(--color-brand-primary); font-size: var(--text-support); font-weight: 600; text-decoration: none; }
 
 /* Year in Review: a quiet text row under Recently played. */
 .year-recap-banner {
@@ -101,7 +118,7 @@
   .tonight-segments { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Unpicked choices are plain labels on the page; only the picked one is filled. */
+/* Unpicked choices are plain labels on the page; an underline marks the current selection. */
 .tonight-choice {
   position: relative;
   display: grid;
@@ -121,9 +138,12 @@
 .tonight-choice strong { font-size: 1rem; font-weight: inherit; line-height: 1.2; overflow-wrap: normal; }
 .tonight-choice:hover:not(.selected) { background: var(--color-surface-raised); }
 .tonight-choice:active { transform: scale(0.98); }
+.choice-group.tonight-time .choice.selected,
 .tonight-choice.selected {
-  color: var(--color-text-inverse);
-  background: var(--color-brand-primary);
+  background: transparent;
+  color: var(--color-brand-primary);
+  border-radius: 0;
+  box-shadow: inset 0 -3px var(--color-brand-primary);
   font-weight: 700;
 }
 

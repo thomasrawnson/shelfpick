@@ -29,7 +29,7 @@ import PickerResult from "./PickerResult";
 import PickerNoMatch from "./PickerNoMatch";
 import PickerPlayEntry from "./PickerPlayEntry";
 import YearRecapBanner from "../insights/YearRecapBanner";
-import WhatsNewCard from "../tonight/WhatsNewCard";
+import WhatsNewDialog from "../tonight/WhatsNewDialog";
 import { Analytics, timeBand } from "../../analytics";
 import {
   activeSkips,
@@ -373,6 +373,7 @@ function PickerView({
     <>
       {optionsError && <RetryNotice message={optionsError} busy={optionsLoading} onRetry={() => { setOptionsLoading(true); setOptionsAttempt(current => current + 1); }} />}
       {error && <RetryNotice message={error} busy={loading} onRetry={revealGame} />}
+      {step === "players" && <WhatsNewDialog />}
       <fieldset className="picker-request-fields" disabled={loading} aria-busy={loading}>
       {step === "players" && (
         <PlayerStep
@@ -402,7 +403,6 @@ function PickerView({
           onContinue={revealGame}
           onGroupVote={onGroupVote}
           footer={playerStepFooter}
-          notice={<WhatsNewCard />}
           recap={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
         />
       )}

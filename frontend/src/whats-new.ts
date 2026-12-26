@@ -9,10 +9,25 @@ export interface Release {
 // (whats-new.test.mjs checks it), so a new version cannot ship without its notes.
 export const RELEASES: readonly Release[] = [
   {
-    version: "1.3.5",
+    version: "1.3.7",
     items: [
       "Choose your own list of games for a group vote.",
       "See your 10 most played games in Stats.",
+      "Spot the tick boxes on scoresheets more easily.",
+    ],
+  },
+  {
+    version: "1.3.6",
+    items: [
+      "Switch tabs faster and see recent plays while older ones load.",
+      "Compare scores with personal bests while editing a play.",
+      "See why a game fits your group on Tonight.",
+      "Check the day of the week beside each game in Plays.",
+    ],
+  },
+  {
+    version: "1.3.5",
+    items: [
       "New scoresheets for Final Titan and Take Time.",
       "Tonight's pick fits on one screen, with every choice in view.",
       "Game, player and saved play screens are easier to read, with facts and scores in a grid.",

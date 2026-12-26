@@ -238,41 +238,29 @@
   text-align: left;
 }
 
-/*Most / last played cards*/
+/* Most and last played */
 
 .insight-feature-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.insight-feature {
-  padding: 17px 18px;
-  color: var(--ink);
-  background: var(--color-surface);
-  border-radius: 15px;
-  box-shadow: 0 8px 24px var(--color-shadow);
+  display: grid;
 }
 
 .insight-label {
-  margin: 0 0 5px;
-  color: var(--rust);
-  font-size: var(--text-overline);
+  margin: 0;
+  color: var(--color-text-support);
+  font-size: var(--text-support);
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .insight-feature h2 {
   margin: 0;
-  color: var(--ink);
+  color: var(--text-primary);
   font-size: 19px;
   line-height: 1.15;
 }
 
 .insight-detail {
-  margin: 5px 0 0;
-  color: var(--ink-soft);
+  margin: 0;
+  text-align: right;
   font-size: var(--text-support);
 }
 
@@ -293,24 +281,21 @@
 }
 
 .insight-feature {
-  padding: 17px 18px;
-  background: var(--color-surface-raised);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  box-shadow: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(46%);
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
 }
 
-.insight-feature h2 {
-  color: var(--text-primary);
-}
+.insight-feature .insight-label, .insight-feature .insight-empty { grid-column: 1 / -1; }
 
 .insight-feature .insight-detail, .insight-feature .insight-empty {
   color: var(--text-secondary);
 }
 
-.insight-feature .insight-label {
-  color: var(--color-text-support);
-}
 
 .players-card {
   color: var(--ink);
@@ -331,8 +316,6 @@
 
 .insights-mini-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
   margin-bottom: 14px;
 }
 
@@ -341,17 +324,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 15px;
-  background: var(--color-surface-raised);
-  border: 1px solid var(--line);
-  border-radius: 13px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
 }
 
 .insight-mini-card span {
-  font-size: var(--text-meta);
+  font-size: var(--text-support);
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .insight-mini-card strong {
@@ -1051,10 +1030,8 @@ ul.player-profile-list {
 }
 
 .rank-insight-list-card {
-  padding: 14px;
-  background: var(--color-surface-raised);
-  border: 1px solid var(--sp-line);
-  border-radius: 14px;
+  padding-block: 14px;
+  border-top: 1px solid var(--sp-line);
 }
 
 .rank-insight-list-heading {
@@ -1380,10 +1357,8 @@ ul.player-profile-list {
 .stats-period {
   margin: 2px 0 0;
   color: var(--color-text-support);
-  font-size: var(--text-meta);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--text-support);
+  font-weight: 600;
 }
 
 .stats-table-note {
