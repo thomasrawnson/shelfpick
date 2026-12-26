@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 291453,
+  "name": "SCOUT",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "gained",
+      "label": "Cards and tokens gained",
+      "help": "Cards you won plus your point tokens, 1 point each. With 2 players, also count Scout chips you did not use.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "hand",
+      "label": "Cards left in hand",
+      "help": "1 point off for each. Enter 0 if the round ended because nobody could beat your set.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "SCOUT! rules version 3.0 (English)",
+    "edition_or_year": "One More Game!, designer k.sekiya",
+    "url": "https://onemoregame.cloud-line.com/files/SCOUT!_v3.0_English.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Play one round for each player, or two rounds with 2 players. The set still on the table and the Scout and Show marker do not count. Tied players share the win. The 2-player rule comes from a player's summary of the Oink Games edition. Ana's three rounds are the rulebook's scoring examples; the others are made up."
+}

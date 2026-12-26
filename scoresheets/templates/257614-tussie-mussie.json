@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "bgg_id": 257614,
+  "name": "Tussie Mussie",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": 3,
+  "categories": [
+    {
+      "id": "arrangement",
+      "label": "Arrangement",
+      "help": "Hearts on your four cards, 1 point each, plus the bonus points on them.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "flower_order",
+      "label": "Flower order",
+      "help": "Used only for a tie. Compare final-round flowers: 1 for the player whose flower comes first in the alphabet, 2 for the next.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "flower_order",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Tussie Mussie rules",
+    "edition_or_year": "Button Shy, 2019",
+    "url": "https://board-game-rules.com/boardgames/tussie-mussie/",
+    "checked_against_rulebook": true
+  },
+  "notes": "Three rounds. Do the cards' \"before scoring\" actions first. Leave flower order at 0 unless there is a tie. Read from two copies of the publisher rules that agree; Button Shy's own page confirms the three rounds."
+}

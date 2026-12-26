@@ -1,0 +1,37 @@
+{
+  "bgg_id": 257614,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "arrangement": [
+          6,
+          8,
+          7
+        ],
+        "flower_order": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "arrangement": [
+          9,
+          5,
+          7
+        ],
+        "flower_order": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 21,
+      "Ben": 21
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

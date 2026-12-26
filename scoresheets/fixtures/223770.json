@@ -1,0 +1,43 @@
+{
+  "bgg_id": 223770,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "ones": 4,
+        "threes": 5,
+        "debts": 0,
+        "last_turn": false
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "ones": 7,
+        "threes": 4,
+        "debts": 0,
+        "last_turn": true
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "ones": 0,
+        "threes": 2,
+        "debts": 3,
+        "last_turn": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 19,
+      "Ben": 19,
+      "Cy": 3
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

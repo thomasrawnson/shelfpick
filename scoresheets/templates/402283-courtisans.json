@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "bgg_id": 402283,
+  "name": "Courtisans",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "esteemed",
+      "label": "Cards in esteemed families",
+      "help": "Cards in your domain from families with more cards above the mat than below. A noble counts as 2.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fallen",
+      "label": "Cards in fallen families",
+      "help": "Cards in your domain from families with more cards below the mat than above. A noble counts as 2.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "missions",
+      "label": "Missions completed",
+      "help": "Your secret missions that came true, 3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Courtisans rulebook (English)",
+    "edition_or_year": "Catch Up Games, 2023",
+    "url": "https://bghub.org/r/courtisans.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Turn all spies over before counting. A family with equal cards above and below is neutral and scores nothing. Tied players share the win. Noemie's 11 is the rulebook's example; Ben is made up. Read from a copy of the publisher PDF."
+}

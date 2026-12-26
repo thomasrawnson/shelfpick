@@ -1,0 +1,31 @@
+{
+  "bgg_id": 402283,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Noemie",
+      "scores": {
+        "esteemed": 11,
+        "fallen": 3,
+        "missions": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "esteemed": 6,
+        "fallen": 5,
+        "missions": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Noemie": 11,
+      "Ben": 7
+    },
+    "winner": [
+      "Noemie"
+    ]
+  }
+}

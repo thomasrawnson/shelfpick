@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 406652,
+  "name": "Compile: Main 1",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the first player to compile all three of their protocols.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Compile: Main 1 rulebook",
+    "edition_or_year": "Greater Than Games, 2024",
+    "url": "https://bghub.org/r/compile-main-1.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A race with no points, so a win counts as 1 and a loss as 0. Only one player can finish first. Read from a copy of the publisher PDF."
+}

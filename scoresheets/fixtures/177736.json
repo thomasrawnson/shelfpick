@@ -1,0 +1,47 @@
+{
+  "bgg_id": 177736,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "ships": 16,
+        "emigration": 21,
+        "exploration": 18,
+        "buildings": 18,
+        "animals": 8,
+        "occupations": 5,
+        "silver": 9,
+        "final_income": 12,
+        "english_crown": true,
+        "open_spaces": 23,
+        "thing_penalties": 0
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "ships": 13,
+        "emigration": 39,
+        "exploration": 6,
+        "buildings": 17,
+        "animals": 5,
+        "occupations": -1,
+        "silver": 4,
+        "final_income": 10,
+        "english_crown": false,
+        "open_spaces": 14,
+        "thing_penalties": 1
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 86,
+      "Ben": 76
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

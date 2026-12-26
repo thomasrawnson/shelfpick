@@ -1,0 +1,72 @@
+{
+  "format_version": 1,
+  "bgg_id": 306040,
+  "name": "Merv: The Heart of the Silk Road",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points after the third year's scoring phase, before caravan cards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "caravans",
+      "label": "Caravan card sets",
+      "help": "Split your cards into sets of different spices. A set of 1, 2, 3 or 4 scores 1, 3, 6 or 10.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "favour",
+      "label": "Favour left",
+      "help": "Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "influence",
+      "label": "Influence",
+      "help": "Used only if favour is tied too: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "turn_order",
+      "label": "Place in the order queue",
+      "help": "1 for first. Used only if influence is tied too.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "favour",
+    "influence",
+    "turn_order",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Merv: The Heart of the Silk Road rulebook",
+    "edition_or_year": "Osprey Games, 2020",
+    "url": "https://www.ospreypublishing.com/media/5qgbjdxk/merv_1_rules_lr.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Contracts and the three scoring phases are already on the track. Ben's caravan cards are the rulebook's example (6 + 3 + 3); the rest is made up. The solo rules were not checked, so the sheet only adds up a solo total."
+}

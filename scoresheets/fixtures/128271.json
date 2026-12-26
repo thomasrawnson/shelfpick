@@ -1,0 +1,43 @@
+{
+  "bgg_id": 128271,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Miley",
+      "scores": {
+        "tokens": 22,
+        "cards": 9,
+        "new_hand": 1,
+        "districts": 8
+      }
+    },
+    {
+      "name": "Faye",
+      "scores": {
+        "tokens": 19,
+        "cards": 12,
+        "new_hand": 0,
+        "districts": 7
+      }
+    },
+    {
+      "name": "Nell",
+      "scores": {
+        "tokens": 25,
+        "cards": 4,
+        "new_hand": 2,
+        "districts": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Miley": 41,
+      "Faye": 38,
+      "Nell": 33
+    },
+    "winner": [
+      "Miley"
+    ]
+  }
+}

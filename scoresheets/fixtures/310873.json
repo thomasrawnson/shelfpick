@@ -1,0 +1,41 @@
+{
+  "bgg_id": 310873,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Mary",
+      "scores": {
+        "immediate": 14,
+        "action_tile": false,
+        "employees": 6,
+        "departments": 13,
+        "project_tabs": 15,
+        "connections": 27,
+        "projects": 12,
+        "donations": 30
+      }
+    },
+    {
+      "name": "Thomas",
+      "scores": {
+        "immediate": 20,
+        "action_tile": true,
+        "employees": 8,
+        "departments": 17,
+        "project_tabs": 12,
+        "connections": 18,
+        "projects": 10,
+        "donations": 26
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Mary": 117,
+      "Thomas": 114
+    },
+    "winner": [
+      "Mary"
+    ]
+  }
+}

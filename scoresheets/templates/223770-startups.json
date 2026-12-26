@@ -1,0 +1,61 @@
+{
+  "format_version": 1,
+  "bgg_id": 223770,
+  "name": "Startups",
+  "supported_players": [
+    3,
+    7
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "ones",
+      "label": "1-point chips",
+      "help": "Capital chips showing the 1 side.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "threes",
+      "label": "3-point chips",
+      "help": "Chips won from other shareholders, 3 points each. The most of these wins a tie.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "debts",
+      "label": "Points owed",
+      "help": "Minus points you took because you did not have enough chips to pay with.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "last_turn",
+      "label": "Took the last turn",
+      "help": "Tick the player who played last. Used only if 3-point chips are tied too.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "threes",
+    "last_turn",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Startups rules (English)",
+    "edition_or_year": "Oink Games, 2017",
+    "url": "https://hobbygames.ru/download/rules/startups-rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "This is for a single game. The optional four-round game gives +2, +1 and -1 chips for placing instead, so log each round as its own play. If you run out of chips to pay with, the rules say to use minus points but give no amount, so agree it at the table. Read from a copy of the publisher rules."
+}

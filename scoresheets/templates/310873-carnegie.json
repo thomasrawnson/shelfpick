@@ -1,0 +1,95 @@
+{
+  "format_version": 1,
+  "bgg_id": 310873,
+  "name": "Carnegie",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "immediate",
+      "label": "Points earned in play",
+      "help": "Points you took through income and departments during the game.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "action_tile",
+      "label": "Unused Action Choice tile",
+      "help": "Tick if you still have it, for 3 points.",
+      "type": "boolean",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "employees",
+      "label": "Active employees",
+      "help": "Standing employees in your company, 1 point each. Not those on missions or your permanent one.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "departments",
+      "label": "Departments built",
+      "help": "3 points for each in your top row, 2 for each in other rows.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "project_tabs",
+      "label": "Project tabs",
+      "help": "Points shown on your project tabs.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "connections",
+      "label": "Major city connections",
+      "help": "Points for linking New York, Chicago, New Orleans and San Francisco, up to 36.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "projects",
+      "label": "Construction projects",
+      "help": "0 to 3 points for each, as shown below its city.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "donations",
+      "label": "Donations",
+      "help": "Points from your donations, normally up to 12 each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Carnegie rulebook (English)",
+    "edition_or_year": "Quined Games, 2022",
+    "url": "https://www.quined.nl/wp-content/uploads/2022/05/Carnegie-rules-EN-WEB.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "There is no tie-break, so tied players share the win. Mary's 27 and Thomas's 18 for connections are the rulebook's example; the rest is made up. The solo rules were not checked, so the sheet only adds up a solo total."
+}
