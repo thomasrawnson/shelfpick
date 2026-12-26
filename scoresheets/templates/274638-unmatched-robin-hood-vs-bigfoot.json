@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 274638,
+  "name": "Unmatched: Robin Hood vs. Bigfoot",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the player whose hero is still standing. In a team game, tick both players on the winning team.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Unmatched: Robin Hood vs. Bigfoot rules (English)",
+    "edition_or_year": "Restoration Games, 2019",
+    "url": "https://restorationgames.com/wp-content/uploads/2019/07/UM-RobinHoodvBigfoot_Rules-two-page.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "There are no points, so a win counts as 1 and a loss as 0. The box is for 2 players; team games for 3 or 4 need heroes and a board from another set."
+}

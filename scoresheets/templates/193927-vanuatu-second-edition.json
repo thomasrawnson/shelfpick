@@ -1,0 +1,88 @@
+{
+  "format_version": 1,
+  "bgg_id": 193927,
+  "name": "Vanuatu (Second Edition)",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your Prosperity Points before final scoring, plus any Rest Token bonus.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "first_player",
+      "label": "First Player marker",
+      "help": "3 points if you hold it at the end.",
+      "type": "boolean",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "vatu_points",
+      "label": "Vatus",
+      "help": "Turn fish into vatus first and every 10 vatus into 5 points on the track. Then 1 point for every 3 left. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "treasures",
+      "label": "Treasure tiles",
+      "help": "Add up their values. They count double.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "huts",
+      "label": "Huts and tourists",
+      "help": "For each hut, 2 points for every tourist on its island.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "hut_count",
+      "label": "Huts placed",
+      "help": "Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "vatus",
+      "label": "Vatus left",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "hut_count",
+    "vatus",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Vanuatu rulebook (English)",
+    "edition_or_year": "Quined Games, 2016",
+    "url": "https://www.quined.nl/wp-content/uploads/2019/01/Vanuatu_Rulebook_UK_WEBversion-4.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "If you play the water marker variant, take what your huts lose off the huts line. Totals are hand-worked with made-up players."
+}

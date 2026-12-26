@@ -1,0 +1,52 @@
+{
+  "bgg_id": 193927,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 41,
+        "first_player": false,
+        "vatu_points": 2,
+        "treasures": 5,
+        "huts": 26,
+        "hut_count": 5,
+        "vatus": 7
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 46,
+        "first_player": true,
+        "vatu_points": 0,
+        "treasures": 3,
+        "huts": 24,
+        "hut_count": 4,
+        "vatus": 2
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 38,
+        "first_player": false,
+        "vatu_points": 3,
+        "treasures": 0,
+        "huts": 18,
+        "hut_count": 3,
+        "vatus": 9
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 79,
+      "Ben": 79,
+      "Cy": 59
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

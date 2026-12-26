@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 169 built.
+174 games, 173 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -182,10 +182,10 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 168 | Tzolk'in: The Mayan Calendar | 126163 | Built, batch 17 | [Tzolk'in rules (English)](https://filemanager.czechgames.com/storage/files/tzolkin-the-mayan-calendar/rules/TZ_rules_EN_13.pdf) |
 | 169 | Unmatched: Brains and Brawn | 383467 | Built, batch 17 | [Unmatched: Brains and Brawn rules (English)](https://restorationgames.com/wp-content/uploads/2023/05/UM-M-BaB-Rulebook.pdf) |
 | 170 | Unmatched: For King and Country | 326937 | Built, batch 17 | [Unmatched: For King and Country rules (English)](https://restorationgames.com/wp-content/uploads/2023/04/UM-KingandCountry_Rules_Pages-sm.pdf) |
-| 171 | Unmatched: Robin Hood vs. Bigfoot | 274638 | To do |  |
-| 172 | Valka | 337113 | To do |  |
-| 173 | Vanuatu (Second Edition) | 193927 | To do |  |
-| 174 | Waypoints | 388329 | To do |  |
+| 171 | Unmatched: Robin Hood vs. Bigfoot | 274638 | Built, batch 18 | [Unmatched: Robin Hood vs. Bigfoot rules (English)](https://restorationgames.com/wp-content/uploads/2019/07/UM-RobinHoodvBigfoot_Rules-two-page.pdf) |
+| 172 | Valka | 337113 | Built, batch 18 | [Válka multiplayer core rules](https://www.tokenterrors.com/_files/ugd/5c9bf5_30eb1faf1cd64381a5da3f004d61d743.pdf) |
+| 173 | Vanuatu (Second Edition) | 193927 | Built, batch 18 | [Vanuatu rulebook (English)](https://www.quined.nl/wp-content/uploads/2019/01/Vanuatu_Rulebook_UK_WEBversion-4.pdf) |
+| 174 | Waypoints | 388329 | Built, batch 18 | [Waypoints rules, map 1, version 1.1](https://tesera.ru/images/items/2267862/WAYPOINTS%20MAP%201%20RULES.pdf) |
 
 ## Rest of the catalogue
 
