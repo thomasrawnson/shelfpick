@@ -1,0 +1,33 @@
+{
+  "bgg_id": 398,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Britta",
+      "scores": {
+        "animals": [
+          18,
+          9
+        ]
+      }
+    },
+    {
+      "name": "Weberson",
+      "scores": {
+        "animals": [
+          13,
+          16
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Britta": 27,
+      "Weberson": 29
+    },
+    "winner": [
+      "Weberson"
+    ]
+  }
+}

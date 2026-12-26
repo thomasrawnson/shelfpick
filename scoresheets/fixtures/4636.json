@@ -1,0 +1,37 @@
+{
+  "bgg_id": 4636,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "clan": 48,
+        "chips": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "clan": 44,
+        "chips": 5
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "clan": 39,
+        "chips": 4
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 51,
+      "Ben": 49,
+      "Cy": 43
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "bgg_id": 236191,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 24,
+        "city": 38,
+        "money": 5,
+        "loans": 1,
+        "poverty_loss": 4,
+        "poverty": 5,
+        "boroughs": 4,
+        "best_card": 6
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 19,
+        "city": 35,
+        "money": 2,
+        "loans": 0,
+        "poverty_loss": 0,
+        "poverty": 0,
+        "boroughs": 3,
+        "best_card": 5
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 56,
+      "Ben": 56
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "bgg_id": 463441,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "cards": [
+          20,
+          74,
+          51,
+          60
+        ],
+        "flip_seven": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "bust": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "cards": [
+          41,
+          33,
+          0,
+          58
+        ],
+        "flip_seven": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "bust": [
+          false,
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "cards": [
+          62,
+          45,
+          70,
+          29
+        ],
+        "flip_seven": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "bust": [
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 220,
+      "Ben": 132,
+      "Cy": 177
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

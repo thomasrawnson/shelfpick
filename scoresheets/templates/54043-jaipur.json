@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "bgg_id": 54043,
+  "name": "Jaipur",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 2,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "seal",
+      "label": "Seal of Excellence",
+      "help": "Tick the richer trader this round. If level, the most bonus tokens takes it, then the most goods tokens.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "rupees",
+      "label": "Rupees",
+      "help": "Your tokens this round, with 5 for the camel token. For the record only.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Jaipur rules (English)",
+    "edition_or_year": "Space Cowboys, 2025",
+    "url": "https://cdn.svc.asmodee.net/production-spacecowboys/uploads/2025/11/Rules-JAIPUR-12x17-Version-EN_BD.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The first player with 2 seals wins the game. The camel token goes to whoever has more camels; nobody gets it if level. Totals are hand-worked with made-up players."
+}

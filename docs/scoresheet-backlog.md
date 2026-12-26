@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 60 built.
+174 games, 70 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -72,16 +72,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 58 | Santiago | 8125 | Built, batch 6 | [Santiago rules (English)](https://www.themindcafe.sg/wp-content/uploads/2018/05/Santiago.pdf) |
 | 59 | The King Is Dead: Second Edition | 319966 | Built, batch 6 | [The King Is Dead: Second Edition rulebook](https://www.ospreypublishing.com/media/3yxddtqg/tkid2_rulebook.pdf) |
 | 60 | Age of Innovation | 383179 | Built, batch 6 | [Age of Innovation rulebook (English), version 1.1](https://www.rulespal.com/age-of-innovation/rulebook) |
-| 61 | Botswana | 398 | To do |  |
-| 62 | Calimala | 199383 | To do |  |
-| 63 | Clans | 4636 | To do |  |
-| 64 | Clans of Caledonia: Industria (expansion) | 391913 | To do |  |
-| 65 | Fearsome Floors | 7805 | To do |  |
-| 66 | Flip 7: With A Vengeance | 463441 | To do |  |
-| 67 | Jaipur | 54043 | To do |  |
-| 68 | Keyflower | 122515 | To do |  |
-| 69 | London (Second Edition) | 236191 | To do |  |
-| 70 | Marvel Champions: The Card Game | 285774 | To do |  |
+| 61 | Botswana | 398 | Built, batch 7 | [Botswana rulebook](https://www.rulespal.com/botswana/rulebook) |
+| 62 | Calimala | 199383 | Built, batch 7 | [Calimala rulebook (English)](https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Calimala.pdf) |
+| 63 | Clans | 4636 | Built, batch 7 | [Clans rules (English translation)](https://www.themindcafe.sg/wp-content/uploads/1970/01/Clans.pdf) |
+| 64 | Clans of Caledonia: Industria (expansion) | 391913 | Built, batch 7 | [Clans of Caledonia rules and Industria rules (English)](https://karma-games.com/wp-content/uploads/2019/08/Caledonia_Rules_EN_v63_3mmBleed-min.pdf) |
+| 65 | Fearsome Floors | 7805 | Built, batch 7 | [Fearsome Floors rules (English)](https://www.riograndegames.com/wp-content/uploads/2013/02/Fearsome-Floors-Rules.pdf) |
+| 66 | Flip 7: With A Vengeance | 463441 | Built, batch 7 | [Flip 7: With a Vengeance rules (English)](https://officialgamerules.org/wp-content/uploads/2026/09/26_FLIP_7_VENGEANCE_RULES_C.pdf) |
+| 67 | Jaipur | 54043 | Built, batch 7 | [Jaipur rules (English)](https://cdn.svc.asmodee.net/production-spacecowboys/uploads/2025/11/Rules-JAIPUR-12x17-Version-EN_BD.pdf) |
+| 68 | Keyflower | 122515 | Built, batch 7 | [Keyflower rules (English)](https://board-game-rules.com/wp-content/uploads/2025/01/keyflower_Official-Rules.pdf) |
+| 69 | London (Second Edition) | 236191 | Built, batch 7 | [London rulebook (Second Edition)](https://www.ospreypublishing.com/media/hgkdrmhp/london_rulebook_web.pdf) |
+| 70 | Marvel Champions: The Card Game | 285774 | Built, batch 7 | [Marvel Champions Rules Reference](https://images-cdn.fantasyflightgames.com/filer_public/a3/76/a376cbb4-0440-4082-995b-975dac4f82cf/mc_rulesreference_v14_2_compressed_1.pdf) |
 | 71 | Nusfjord: Big Box | 378979 | To do |  |
 | 72 | Portobello Market | 27356 | To do |  |
 | 73 | Scales of Fate | 437356 | To do |  |

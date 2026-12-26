@@ -1,0 +1,37 @@
+{
+  "bgg_id": 7805,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "escaped": 2,
+        "order": 2
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "escaped": 2,
+        "order": 1
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "escaped": 1,
+        "order": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 2,
+      "Ben": 2,
+      "Cy": 1
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

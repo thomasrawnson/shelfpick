@@ -1,0 +1,99 @@
+{
+  "format_version": 1,
+  "bgg_id": 236191,
+  "name": "London (Second Edition)",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Prestige on the track",
+      "help": "Your prestige before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "city",
+      "label": "City cards",
+      "help": "End-of-game prestige on every city card in your display, even face-down or covered ones.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money",
+      "label": "Money points",
+      "help": "After repaying loans at £15 each: 1 point for every full £3 left.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "loans",
+      "label": "Unpaid loans",
+      "help": "Loans you could not repay. Each takes off 7.",
+      "type": "count",
+      "points_per": -7,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "poverty_loss",
+      "label": "Poverty loss",
+      "help": "What you lose from the poverty table. Enter it as a plain number.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "poverty",
+      "label": "Poverty tokens",
+      "help": "Used only for a tie: the fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    },
+    {
+      "id": "boroughs",
+      "label": "Borough cards",
+      "help": "Used if poverty is tied too: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "best_card",
+      "label": "Best city card",
+      "help": "Prestige on your most valuable city card. Used only if still tied.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "poverty",
+    "boroughs",
+    "best_card",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "London rulebook (Second Edition)",
+    "edition_or_year": "Osprey Games",
+    "url": "https://www.ospreypublishing.com/media/hgkdrmhp/london_rulebook_web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Before scoring, take 1 poverty for each card in hand. Everyone then returns as many poverty tokens as the player with the fewest has, and looks up what is left on the poverty table. Totals are hand-worked with made-up players."
+}

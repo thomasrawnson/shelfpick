@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 4636,
+  "name": "Clans",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "clan",
+      "label": "Clan colour",
+      "help": "Points your secret colour made on the scoring track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "chips",
+      "label": "Bonus chips",
+      "help": "Chips you took for founding villages, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Clans rules (English translation)",
+    "edition_or_year": "Winning Moves, 2002",
+    "url": "https://www.themindcafe.sg/wp-content/uploads/1970/01/Clans.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game ends after the 12th village is scored. Reveal the secret colours, then add chips. The rules give no tie-break, so a tie is shared. Read from a copy of the translated rules. Totals are hand-worked with made-up players."
+}

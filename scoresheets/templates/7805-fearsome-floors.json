@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "bgg_id": 7805,
+  "name": "Fearsome Floors",
+  "supported_players": [
+    2,
+    7
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "escaped",
+      "label": "Figures out",
+      "help": "Your figures that left the fortress.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "order",
+      "label": "Order of reaching it",
+      "help": "If tied: 1 for whoever got that many out first, 2 for the next.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "order",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Fearsome Floors rules (English)",
+    "edition_or_year": "2F-Spiele / Rio Grande Games",
+    "url": "https://www.riograndegames.com/wp-content/uploads/2013/02/Fearsome-Floors-Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The first player to get all but one figure out wins at once: 3 figures with 2 to 4 players, 2 with 5 to 7. If nobody does before the second stage ends, the most figures out wins, then whoever reached that number first. Figures still inside count as eaten."
+}

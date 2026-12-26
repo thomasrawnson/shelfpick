@@ -1,0 +1,45 @@
+{
+  "bgg_id": 54043,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "seal": [
+          true,
+          false,
+          true
+        ],
+        "rupees": [
+          73,
+          58,
+          81
+        ]
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "seal": [
+          false,
+          true,
+          false
+        ],
+        "rupees": [
+          66,
+          70,
+          77
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 2,
+      "Ben": 1
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

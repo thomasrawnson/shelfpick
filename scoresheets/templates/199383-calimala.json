@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "bgg_id": 199383,
+  "name": "Calimala",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points from the scoring phases.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cards",
+      "label": "Scoring cards",
+      "help": "For each scoring card in play: 5 points for the most, 3 for second and 1 for third.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "council",
+      "label": "Seats and artworks",
+      "help": "Your seats plus your artworks in the city council. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "council",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Calimala rulebook (English)",
+    "edition_or_year": "ADC Blackfire / Stronghold Games, 2018",
+    "url": "https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Calimala.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A place in a scoring card needs at least one cube there. The rulebook we read is for 3 to 5 players; BoardGameGeek lists 2 to 5, so the sheet allows 2, but no 2-player rules were checked. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

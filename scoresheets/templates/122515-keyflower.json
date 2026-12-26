@@ -1,0 +1,59 @@
+{
+  "format_version": 1,
+  "bgg_id": 122515,
+  "name": "Keyflower",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "village",
+      "label": "Village tiles",
+      "help": "Points printed on the tiles in your village.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bonus",
+      "label": "Scoring tiles",
+      "help": "Points from tiles that reward resources, skill tiles or workers. Use each item only once.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "turn_order",
+      "label": "Turn order tiles",
+      "help": "1 point for each other tile your turn order tiles connect to.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "help": "Gold you have not used for a scoring tile, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Keyflower rules (English)",
+    "edition_or_year": "R&D Games",
+    "url": "https://board-game-rules.com/wp-content/uploads/2025/01/keyflower_Official-Rules.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Score after winter. The rules call equal scores a tie and suggest playing again, so the win is shared here. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

@@ -1,0 +1,53 @@
+{
+  "format_version": 1,
+  "bgg_id": 463441,
+  "name": "Flip 7: With A Vengeance",
+  "supported_players": [
+    3,
+    28
+  ],
+  "win_condition": "target",
+  "target_score": 200,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "cards",
+      "label": "Number cards",
+      "help": "Add up your number cards, halve that if you have ÷2 (round down), then take off your minus cards. Never below 0.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "per_round",
+      "zeroed_by": "bust"
+    },
+    {
+      "id": "flip_seven",
+      "label": "Seven numbers",
+      "help": "Tick if you had seven different number cards: 15 more points.",
+      "type": "boolean",
+      "points_per": 15,
+      "allow_negative": false,
+      "scope": "per_round",
+      "zeroed_by": "bust"
+    },
+    {
+      "id": "bust",
+      "label": "Bust or The Zero",
+      "help": "Tick if you bust, or ended with The Zero without seven numbers. Your round scores 0.",
+      "type": "boolean",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Flip 7: With a Vengeance rules (English)",
+    "edition_or_year": "The Op Games, 2026",
+    "url": "https://officialgamerules.org/wp-content/uploads/2026/09/26_FLIP_7_VENGEANCE_RULES_C.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game ends after a round in which someone reaches 200; most points wins. The rules give no tie-break, so a tie is shared. Brutal Mode allows rounds below 0, which this sheet does not cover. Ana's first round (48 halved, minus 4, plus 15) is the rulebook's example. BoardGameGeek lists 3 to 28 players. Read from a copy of the publisher PDF."
+}

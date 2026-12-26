@@ -1,0 +1,33 @@
+{
+  "bgg_id": 122515,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "village": 31,
+        "bonus": 28,
+        "turn_order": 4,
+        "gold": 3
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "village": 36,
+        "bonus": 17,
+        "turn_order": 0,
+        "gold": 6
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 66,
+      "Ben": 59
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}
