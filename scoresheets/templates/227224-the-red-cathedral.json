@@ -1,0 +1,70 @@
+{
+  "format_version": 1,
+  "bgg_id": 227224,
+  "name": "The Red Cathedral",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "prestige",
+      "label": "Prestige points on the track",
+      "help": "Move your marker back to the nearest prestige space first. Include 40 if you passed it.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "leftovers",
+      "label": "Leftover materials and rubles",
+      "help": "1 point for every 5 you hand back, rounded down. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "towers",
+      "label": "Towers",
+      "help": "Your share of each tower: all its points for first, half for second, half again for third.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "sections",
+      "label": "Sections completed",
+      "help": "Used only to break a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "ornaments",
+      "label": "Ornaments placed",
+      "help": "Used only if sections are tied too: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "sections",
+    "ornaments",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "The Red Cathedral rulebook (English), 2021",
+    "edition_or_year": "Devir, 2020",
+    "url": "https://cdn.1j1ju.com/medias/66/d1/30-the-red-cathedral-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A tower is worth 2 for each finished section and 1 for each ornament on it. Tied places add their points together and split them, rounded down. With 2 players, second place scores a third and a tie scores nothing. Tower points for Green and Blue are the rulebook's four-player example; the rest is made up. The solo rules were not checked. Read from a copy of the publisher PDF."
+}

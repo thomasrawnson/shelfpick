@@ -1,0 +1,35 @@
+{
+  "bgg_id": 227224,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Green",
+      "scores": {
+        "prestige": 18,
+        "leftovers": 1,
+        "towers": 25,
+        "sections": 5,
+        "ornaments": 3
+      }
+    },
+    {
+      "name": "Blue",
+      "scores": {
+        "prestige": 15,
+        "leftovers": 1,
+        "towers": 28,
+        "sections": 6,
+        "ornaments": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Green": 44,
+      "Blue": 44
+    },
+    "winner": [
+      "Blue"
+    ]
+  }
+}

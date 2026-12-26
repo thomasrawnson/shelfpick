@@ -1,0 +1,61 @@
+{
+  "bgg_id": 291453,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "gained": [
+          3,
+          5,
+          7
+        ],
+        "hand": [
+          5,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "gained": [
+          6,
+          4,
+          2
+        ],
+        "hand": [
+          0,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "gained": [
+          2,
+          6,
+          3
+        ],
+        "hand": [
+          4,
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 10,
+      "Ben": 5,
+      "Cy": 4
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format_version": 1,
+  "bgg_id": 128271,
+  "name": "Ginkgopolis",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "tokens",
+      "label": "Success point tokens",
+      "help": "Points you collected during the game.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "cards",
+      "label": "End-of-game cards",
+      "help": "Points from your building cards numbered 10 to 20.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "new_hand",
+      "label": "Unused New Hand tokens",
+      "help": "2 points for each one you still have.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "districts",
+      "label": "Districts",
+      "help": "For each district: most resources scores every resource there, second scores their own. Alone in a district, you score both.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Ginkgopolis rules (English), 2020 revision",
+    "edition_or_year": "Pearl Games, 2012",
+    "url": "https://pearlgames.be/wp-content/uploads/2021/01/GINKGOPOLIS_RULES_ENG_31_07_20.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A district is two or more touching buildings of one colour. Ties inside a district go to the tallest building, then the highest number. The rules give no tie-break for the game, so a tie is shared. The solo rules were not checked. District points in the example follow the rulebook's; the rest is made up."
+}

@@ -1,0 +1,35 @@
+{
+  "bgg_id": 306040,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 88,
+        "caravans": 10,
+        "favour": 2,
+        "influence": 9,
+        "turn_order": 1
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 86,
+        "caravans": 12,
+        "favour": 4,
+        "influence": 7,
+        "turn_order": 2
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 98,
+      "Ben": 98
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

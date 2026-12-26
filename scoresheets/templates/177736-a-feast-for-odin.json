@@ -1,0 +1,122 @@
+{
+  "format_version": 1,
+  "bgg_id": 177736,
+  "name": "A Feast for Odin",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "ships",
+      "label": "Ships",
+      "help": "Whaling boats 3, knarrs 5 and longships 8 points each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "emigration",
+      "label": "Emigrations",
+      "help": "18 points for each knarr used to emigrate, 21 for each longship.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "exploration",
+      "label": "Exploration boards",
+      "help": "The value printed on each of your exploration boards.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Sheds and houses",
+      "help": "Sheds 8, stone houses 10 and long houses 17 points each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "animals",
+      "label": "Sheep and cattle",
+      "help": "Sheep 2 and cattle 3 points each, plus 1 for each pregnant animal.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "occupations",
+      "label": "Occupations",
+      "help": "Points on the occupation cards you played. Some are negative.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "silver",
+      "label": "Silver",
+      "help": "Silver in your supply. Silver on your boards does not count.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "final_income",
+      "label": "Final income",
+      "help": "Income from the last round, if you wrote it down instead of taking it.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "english_crown",
+      "label": "English Crown",
+      "help": "Tick if you own this tile, for 2 points.",
+      "type": "boolean",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "open_spaces",
+      "label": "Uncovered minus spaces",
+      "help": "Spaces showing -1 left open on your home board, exploration boards and buildings.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "thing_penalties",
+      "label": "Thing Penalties",
+      "help": "Penalty tiles you took, 3 points off for each.",
+      "type": "count",
+      "points_per": -3,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "A Feast for Odin rulebook (English)",
+    "edition_or_year": "Feuerland Spiele, 2016",
+    "url": "https://www.feuerland-spiele.de/fileadmin/game/Ein_Fest_fuer_Odin/ODIN_EN_rules_2nd_Web.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Place leftover wood, stone and goods first, where they fit. Tied players all win. In a solo game the sheet adds up your points; it does not set a target. Totals are hand-worked with made-up players."
+}

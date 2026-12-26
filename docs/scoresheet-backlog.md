@@ -8,7 +8,7 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 
 ## Owner's collection
 
-174 games, 30 built.
+174 games, 40 built.
 
 | # | Game | BGG ID | Status | Source or reason |
 | --- | --- | --- | --- | --- |
@@ -42,16 +42,16 @@ Statuses: **To do**, **Built**, **Needs rules** (scoring could not be confirmed)
 | 28 | Star Wars: Unlimited | 387866 | Built, batch 3 | [Star Wars: Unlimited comprehensive rules, version 9.0](https://cdn.svc.asmodee.net/production-payload-swu/media/SWH_Comp_Rules_v9_0.pdf) |
 | 29 | The Elder Scrolls: Betrayal of the Second Era | 356080 | Built, batch 3 | [Betrayal of the Second Era rulebook, version 1.0](https://bghub.org/r/the-elder-scrolls-betrayal-of-the-second-era.pdf) |
 | 30 | Undaunted: Normandy | 268864 | Built, batch 3 | [Undaunted: Normandy rulebook](https://www.ospreypublishing.com/media/nb5javdo/lr_undaunted_normandy_rulebook.pdf) |
-| 31 | A Feast for Odin | 177736 | To do |  |
-| 32 | Compile: Main 1 | 406652 | To do |  |
-| 33 | Courtisans | 402283 | To do |  |
-| 34 | Ginkgopolis | 128271 | To do |  |
-| 35 | Merv: The Heart of the Silk Road | 306040 | To do |  |
-| 36 | SCOUT | 291453 | To do |  |
-| 37 | Startups | 223770 | To do |  |
-| 38 | The Red Cathedral | 227224 | To do |  |
-| 39 | Tussie Mussie | 257614 | To do |  |
-| 40 | Carnegie | 310873 | To do |  |
+| 31 | A Feast for Odin | 177736 | Built, batch 4 | [A Feast for Odin rulebook (English)](https://www.feuerland-spiele.de/fileadmin/game/Ein_Fest_fuer_Odin/ODIN_EN_rules_2nd_Web.pdf) |
+| 32 | Compile: Main 1 | 406652 | Built, batch 4 | [Compile: Main 1 rulebook](https://bghub.org/r/compile-main-1.pdf) |
+| 33 | Courtisans | 402283 | Built, batch 4 | [Courtisans rulebook (English)](https://bghub.org/r/courtisans.pdf) |
+| 34 | Ginkgopolis | 128271 | Built, batch 4 | [Ginkgopolis rules (English), 2020 revision](https://pearlgames.be/wp-content/uploads/2021/01/GINKGOPOLIS_RULES_ENG_31_07_20.pdf) |
+| 35 | Merv: The Heart of the Silk Road | 306040 | Built, batch 4 | [Merv: The Heart of the Silk Road rulebook](https://www.ospreypublishing.com/media/5qgbjdxk/merv_1_rules_lr.pdf) |
+| 36 | SCOUT | 291453 | Built, batch 4 | [SCOUT! rules version 3.0 (English)](https://onemoregame.cloud-line.com/files/SCOUT!_v3.0_English.pdf) |
+| 37 | Startups | 223770 | Built, batch 4 | [Startups rules (English)](https://hobbygames.ru/download/rules/startups-rules.pdf) |
+| 38 | The Red Cathedral | 227224 | Built, batch 4 | [The Red Cathedral rulebook (English), 2021](https://cdn.1j1ju.com/medias/66/d1/30-the-red-cathedral-rulebook.pdf) |
+| 39 | Tussie Mussie | 257614 | Built, batch 4 | [Tussie Mussie rules](https://board-game-rules.com/boardgames/tussie-mussie/) |
+| 40 | Carnegie | 310873 | Built, batch 4 | [Carnegie rulebook (English)](https://www.quined.nl/wp-content/uploads/2022/05/Carnegie-rules-EN-WEB.pdf) |
 | 41 | Marvel United | 298047 | To do |  |
 | 42 | Overboss: A Boss Monster Adventure | 310192 | To do |  |
 | 43 | Pillars of Fate | 440941 | To do |  |
