@@ -419,6 +419,7 @@ function App() {
       clearSessionUser();
       clearTonightSkips();
       clearAllSavedCopies();
+      clearRememberedStats();
       setUser(null);
 
       navigate(APP_PATHS.login, {
@@ -595,7 +596,7 @@ function App() {
           hidden={isAccountOptionsRoute}
           restoreAccountOptionsFocus={navigationState?.focusAccountOptions === true}
           onComplete={(updatedUser) => {
-            // Everything is new to a new account, so the update card waits for the next version.
+            // Everything is new to a new account, so the update dialog waits for the next version.
             markWhatsNewSeen();
             setUser(updatedUser);
             navigate(intendedRoute ?? APP_PATHS.tonight, { replace: true });
@@ -626,7 +627,7 @@ function App() {
       <section className={`phone app-phone${["shelf", "plays", "discover", "stats"].includes(view) || location.pathname === APP_PATHS.settingsPro ? " app-phone-wide" : ""}`} ref={appScrollRef}>
         <div className="app-content">
           <PendingBanner />
-          <div className="page-transition" key={view}>
+          <div key={view}>
           <Routes>
             <Route
               path={`${APP_PATHS.tonight}/*`}

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react"
 
-import { isUnreachableError } from "./connectivity.ts"
+import { isOnline, isUnreachableError, subscribeConnectivity } from "./connectivity.ts"
 
 // Read-through cache for the screens that work without a connection: the shelf, game details, plays and
 // every scoresheet version the person has opened. A fresh answer replaces the saved copy. When the
@@ -15,6 +15,37 @@ const memory = new Map<string, string>()
 const stale = new Map<string, number>()
 let staleSnapshot: ReadonlyMap<string, number> = new Map()
 const listeners = new Set<Listener>()
+
+// The main tabs share a small set of reads. Keep their parsed answers in memory
+// briefly, separate from the trimmed offline copies. Never extend expiry on a hit.
+const recent = new Map<string, { expires: number; result: Promise<unknown> }>()
+const REUSE_MS = 30_000
+
+export function invalidateTabReads() {
+  recent.clear()
+}
+
+subscribeConnectivity(invalidateTabReads)
+if (typeof document !== "undefined") {
+  document.addEventListener("visibilitychange", invalidateTabReads)
+}
+
+export function tabRead<T>(name: string, load: () => Promise<T>): Promise<T> {
+  if (owner === null || !isOnline()) return load()
+  const now = Date.now()
+  for (const [key, entry] of recent) if (entry.expires <= now) recent.delete(key)
+  const hit = recent.get(name)
+  if (hit) return hit.result as Promise<T>
+
+  // Share the pending request too. An older failure must not evict a newer read.
+  const result = load()
+  recent.set(name, { result, expires: now + REUSE_MS })
+  function discard() {
+    if (recent.get(name)?.result === result) recent.delete(name)
+  }
+  void result.then(() => { if (stale.has(name)) discard() }, discard)
+  return result
+}
 
 function emit() {
   staleSnapshot = new Map(stale)
@@ -46,6 +77,7 @@ function write(key: string, value: string) {
 // The signed-in account, or null. Copies are only read or written for an account.
 export function setCacheOwner(userId: number | null): void {
   if (owner === userId) return
+  invalidateTabReads()
   owner = userId
   stale.clear()
   emit()
@@ -53,6 +85,7 @@ export function setCacheOwner(userId: number | null): void {
 
 // Everything saved for any account: used on sign-out and when a session ends.
 export function clearAllSavedCopies(): void {
+  invalidateTabReads()
   try {
     const keys: string[] = []
     for (let index = 0; index < localStorage.length; index += 1) {
@@ -87,16 +120,18 @@ export function saveCopy<T>(name: string, data: T, now: number = Date.now()): vo
 // failure (a 4xx or 5xx the server sent) is still an error.
 export async function readThrough<T>(
   name: string,
-  fetcher: () => Promise<T>,
+  fetcher: (sameAccount: () => boolean) => Promise<T>,
   keep: (data: T) => T = (data) => data,
 ): Promise<T> {
+  const account = owner
   try {
-    const data = await fetcher()
+    const data = await fetcher(() => owner === account)
+    if (owner !== account) return data
     saveCopy(name, keep(data))
     if (stale.delete(name)) emit()
     return data
   } catch (error) {
-    if (!isUnreachableError(error)) throw error
+    if (owner !== account || !isUnreachableError(error)) throw error
     const copy = savedCopy<T>(name)
     if (!copy) throw error
     stale.set(name, copy.at)

@@ -69,7 +69,7 @@
 .detail-metric strong { color: var(--color-text-primary); font-family: var(--font-display); font-size: min(1.5rem, 9vw); font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
 .detail-scale { color: var(--color-text-support); font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; }
 .detail-metric > span { color: var(--color-text-support); font-size: var(--text-meta); }
-.game-history > .detail-metrics { margin-top: var(--space-2); }
+.game-history > .detail-metrics { margin-top: var(--space-2); border-inline: 0; border-radius: 0; }
 
 /* Categories and Mechanics: plain secondary text, six at first. */
 .detail-block { display: grid; justify-items: start; gap: var(--space-2); margin-top: var(--space-5); }
@@ -90,7 +90,7 @@
 .history-empty { margin: 0; color: var(--color-text-support); font-size: var(--text-support); }
 .recent-plays { display: grid; justify-items: stretch; gap: var(--space-2); margin-top: var(--space-3); }
 /* One ruled box per play: when, then a row per player in fixed columns, then the actions. */
-.recent-play-detail { border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.recent-play-detail { border-top: 1px solid var(--color-border); }
 .recent-play-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-1) var(--space-2) var(--space-3); }
 .recent-play-when { display: grid; gap: 2px; min-width: 0; }
 .recent-play-when strong { font-size: 1rem; }

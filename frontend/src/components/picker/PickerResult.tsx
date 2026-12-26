@@ -237,7 +237,7 @@ function PickerResult({
       )}
 
       <div className="picker-fit-summary">
-        <p className="picker-fit-label">Why it fits</p>
+        <p className="sr-only">Why it fits</p>
         {primaryReason && <p className="picker-primary-reason">{primaryReason}</p>}
         <Disclosure label="More reasons" className="picker-reason-details">
           <div className="picker-reason-detail-body">

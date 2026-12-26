@@ -345,3 +345,35 @@ test.describe("Onboarding account options", () => {
     await expectInsideVisualViewport(page, page.getByLabel("Confirm your password"), "Focused deletion password")
   })
 })
+
+test("manual search leaves room for titles when Add changes to Added", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await logInToOnboarding(page)
+  await page.getByRole("button", { name: "Get started" }).click()
+  const games = ["Azul", "Wingspan", "Wingspan Asia"].map((name, index) => ({
+    name, bgg_id: 123 + index, owned: index === 1,
+  }))
+  await page.route("**/collection/search?*", route => route.fulfill({ json: games }))
+  await page.route("**/collection/games/123", route => route.fulfill({ json: { ...games[0], owned: true } }))
+  await page.getByLabel("Game name").fill("Azul")
+  await page.getByRole("button", { name: "Search", exact: true }).click()
+  const rows = page.locator(".onboarding-results li")
+  await expect(rows).toHaveCount(3)
+  await page.evaluate(() => document.fonts.ready)
+  const sizes = () => rows.evaluateAll(items => items.map(row => {
+    const title = row.querySelector("span")!
+    const button = row.querySelector("button")!
+    const range = document.createRange()
+    range.selectNodeContents(title)
+    return { lines: range.getClientRects().length, width: button.offsetWidth, height: button.offsetHeight }
+  }))
+  const before = await sizes()
+  for (const size of before) {
+    expect(size.lines).toBe(1)
+    expect(size.width).toBeLessThan(100)
+    expect(size.height).toBeGreaterThanOrEqual(44)
+  }
+  await rows.first().getByRole("button", { name: "Add" }).click()
+  await expect(rows.first().getByRole("button", { name: "Added" })).toBeDisabled()
+  expect(await sizes()).toEqual(before)
+})

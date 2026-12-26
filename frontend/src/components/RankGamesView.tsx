@@ -261,7 +261,7 @@ function RankGamesView({
         {matchup.length === 2 ? (
           <>
             <h2 className="ranking-question">
-              Which would you rather play?
+              Which would you play?
             </h2>
 
             <div className="ranking-matchup">

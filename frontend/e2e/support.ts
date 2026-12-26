@@ -18,7 +18,7 @@ export const WEB_PORT = process.env.E2E_WEB_PORT ?? "5173"
 export const API_ORIGIN = `http://127.0.0.1:${API_PORT}`
 export const WEB_ORIGIN = `http://127.0.0.1:${WEB_PORT}`
 
-// A recorded answer to the first-launch analytics choice and a dismissed What's new card, so neither covers or
+// A recorded answer to the first-launch analytics choice and a dismissed What's new dialog, so neither covers or
 // moves the screen under test.
 // Specs that exercise the choice itself start from { cookies: [], origins: [] } instead.
 export const ANALYTICS_ANSWERED = {

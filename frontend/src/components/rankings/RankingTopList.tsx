@@ -182,52 +182,53 @@ function RankingTopList({
           </h2>
         </div>
 
-        <button
-          type="button"
-          className="rank-insight-share"
-          disabled={
-            loading
-            || rankedGames.length === 0
-          }
-          onClick={() =>
-            void shareRankStats()
-          }
-        >
-          Share
-        </button>
-      </div>
-
-      <div
-        className="rank-insight-size-tabs"
-        aria-label="Ranking list size"
-      >
-        {rankSummaryLimits.map(
-          (limit) => (
-            <button
-              type="button"
-              className={
-                rankSummaryLimit
-                  === limit
-                  ? "active"
-                  : ""
-              }
-              aria-pressed={
-                rankSummaryLimit
-                === limit
-              }
-              disabled={loading}
-              key={limit}
-              onClick={() =>
-                changeRankSummaryLimit(
-                  limit,
-                )
-              }
-            >
-              Top {limit}
-            </button>
-          ),
+        {rankedGames.length > 0 && (
+          <button
+            type="button"
+            className="rank-insight-share"
+            disabled={loading}
+            onClick={() =>
+              void shareRankStats()
+            }
+          >
+            Share
+          </button>
         )}
       </div>
+
+      {rankedGames.length > 0 && (
+        <div
+          className="rank-insight-size-tabs"
+          aria-label="Ranking list size"
+        >
+          {rankSummaryLimits.map(
+            (limit) => (
+              <button
+                type="button"
+                className={
+                  rankSummaryLimit
+                    === limit
+                    ? "active"
+                    : ""
+                }
+                aria-pressed={
+                  rankSummaryLimit
+                  === limit
+                }
+                disabled={loading}
+                key={limit}
+                onClick={() =>
+                  changeRankSummaryLimit(
+                    limit,
+                  )
+                }
+              >
+                Top {limit}
+              </button>
+            ),
+          )}
+        </div>
+      )}
 
       {error && (
         <p className="error-message">

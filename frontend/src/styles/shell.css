@@ -80,24 +80,25 @@
 /* Compact play rows (SP-UI-02): cover opens the game, the row edits the play, Rematch is a small action. */
 /* Rows: day, cover, game and session, then Rematch in thumb reach. Quiet rules between rows only. */
 .plays-month ul { gap: 0; }
-.plays-card { display: grid; grid-template-columns: 1.75rem 44px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 60px; padding: 8px 0; }
-.plays-card + .plays-card { border-top: 1px solid var(--color-border); }
-.plays-day { align-self: center; color: var(--color-text-primary); font-family: var(--font-display); font-size: 1.125rem; font-variant-numeric: tabular-nums; text-align: center; }
-.plays-cover { width: 44px; height: 44px; overflow: hidden; padding: 0; background: var(--color-surface-raised); border: 0; border-radius: 6px; display: block; cursor: pointer; }
+.plays-card { --play-cover-size: clamp(44px, 14vw, 58px); display: grid; grid-template-columns: 2rem var(--play-cover-size) minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 60px; padding: 12px 0 6px; }
+.plays-card + .plays-card { border-top: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent); }
+.plays-day { display: grid; gap: 3px; line-height: 1.1; color: var(--color-text-primary); font-family: var(--font-display); font-size: 1.125rem; font-variant-numeric: tabular-nums; text-align: center; }
+.plays-weekday { font: 600 var(--text-meta)/1.2 var(--font-ui); color: var(--color-text-support); overflow-wrap: anywhere; }
+.plays-cover { width: var(--play-cover-size); height: var(--play-cover-size); overflow: hidden; padding: 0; background: var(--color-surface-raised); border: 0; border-radius: 6px; display: block; cursor: pointer; }
 .plays-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .plays-cover .game-artwork-placeholder { width: 100%; height: 100%; }
-.plays-card-main { display: grid; gap: 1px; min-width: 0; min-height: var(--target-min); padding: 0; text-align: left; color: var(--color-text-primary); background: transparent; border: 0; font: inherit; cursor: pointer; }
-.plays-card-main strong { overflow: hidden; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.plays-card-main { display: grid; gap: 3px; min-width: 0; min-height: var(--target-min); padding: 0; text-align: left; color: var(--color-text-primary); background: transparent; border: 0; font: inherit; cursor: pointer; }
+.plays-card-main strong { overflow: hidden; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .plays-facts, .plays-result { color: var(--color-text-support); font-size: 0.8125rem; overflow-wrap: anywhere; }
 .plays-result { display: flex; align-items: center; gap: 4px; }
-.plays-result.is-win { color: var(--color-accent-text); }
+.plays-result.is-win { font-weight: 700; color: var(--color-accent-text); }
 .plays-result .settings-icon { width: 1em; height: 1em; flex: none; color: currentColor; }
 .plays-result svg, .plays-rematch svg { display: block; width: 100%; height: 100%; }
 .plays-rematch { display: grid; place-items: center; width: var(--target-min); min-height: var(--target-min); padding: 0; color: var(--color-brand-primary); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
-.plays-rematch .settings-icon { width: 20px; height: 20px; color: currentColor; }
+.plays-rematch .settings-icon { width: 18px; height: 18px; color: currentColor; }
 /* Each linked player opens their stats: its own 44px target beside, never inside, the edit button. */
-.plays-month .plays-card-players { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0 2px; margin: -6px 0 0 -8px; padding: 0; list-style: none; border: 0; }
-.plays-player-link { display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 8px; color: var(--color-brand-primary); font-size: 0.8125rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; border-radius: var(--radius-sm); }
+.plays-month .plays-card-players { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0 2px; margin: 0 0 0 -6px; padding: 0; list-style: none; border: 0; }
+.plays-player-link { display: inline-flex; align-items: center; min-height: var(--target-min); min-width: var(--target-min); justify-content: center; padding: 0 6px; color: var(--color-brand-primary); font-size: 0.8125rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; border-radius: var(--radius-sm); }
 .plays-state { display: grid; gap: 8px; justify-items: start; padding: 20px 4px; color: var(--color-text-support); }
 .plays-empty-note { margin: 16px 0 0; color: var(--color-text-support); font-size: 0.8125rem; }
 .plays-game-picker button { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px 12px 8px 8px; text-align: left; color: var(--color-text-primary); background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 14px; font: inherit; cursor: pointer; }
@@ -127,19 +128,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .pull-spinner.is-spinning { animation: pull-spin 700ms linear infinite; }
   @keyframes pull-spin { to { transform: rotate(360deg); } }
-  .page-transition { animation: page-in 110ms ease-out both; }
-  @keyframes page-in { from { opacity: 0.55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-}
-
-/* Dynamic Type: keep my compact controls from splitting words at the AX sizes. */
-@supports (font: -apple-system-body) {
-  
-  
-  
-  
-  
-  
-  :root[data-native-ios] .plays-card-main strong, :root[data-native-ios] .plays-card-main span { white-space: normal; }
 }
 
 /* Shelf grid refinement: whole cover visible, two-line titles that line up, readable plays badge. */

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useState } from "react"
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 
 import {
@@ -49,18 +49,17 @@ type Screen =
   | { kind: "log"; game: Game; prefill: PlayPrefill | null; key: number }
   | { kind: "edit"; entry: FeedEntry }
 
+const fullDateFormat = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+const weekday = new Intl.DateTimeFormat(undefined, { weekday: "short" })
+
 const RANGES: Array<{ value: DateRange; label: string }> = [
   { value: "all", label: "All time" },
   { value: "30d", label: "30 days" },
   { value: "year", label: "This year" },
 ]
 
-// Every play on the account, newest first, paired with its game.
-async function loadFeed(): Promise<{ games: Game[]; entries: FeedEntry[] }> {
-  const [games, plays] = await Promise.all([getGames(), getPlays()])
-  const owned = games.filter(game => game.owned)
-  return { games: owned, entries: feedEntries(owned, plays) }
-}
+// Keep filtering and counts over the whole history, but mount rows only as they approach the viewport.
+const ROW_BATCH = 40
 
 function PlaysView({ onOpenGame }: Props) {
   const online = useOnline()
@@ -80,10 +79,19 @@ function PlaysView({ onOpenGame }: Props) {
 
   useEffect(() => {
     let active = true
-    void loadFeed().then(feed => {
+    const shelf = getGames().then(games => games.filter(game => game.owned))
+    const history = getPlays(page => {
+      void shelf.then(owned => {
+        if (!active) return
+        setGames(owned)
+        // A refresh must not replace an already complete list with the first page.
+        setEntries(current => current.length ? current : feedEntries(owned, page))
+      }, () => { /* The combined request reports failures below. */ })
+    })
+    void Promise.all([shelf, history]).then(([owned, plays]) => {
       if (!active) return
-      setGames(feed.games)
-      setEntries(feed.entries)
+      setGames(owned)
+      setEntries(feedEntries(owned, plays))
       setError("")
     }).catch(() => {
       if (active) setError("Couldn't load your plays.")
@@ -115,10 +123,24 @@ function PlaysView({ onOpenGame }: Props) {
   const pull = usePullToRefresh(refresh, screen.kind === "list")
 
   const visible = useMemo(() => filterFeed(entries, filters), [entries, filters])
-  const groups = useMemo(() => groupFeedByMonth(visible), [visible])
+  const [rowLimit, setRowLimit] = useState(ROW_BATCH)
+  const groups = useMemo(() => groupFeedByMonth(visible.slice(0, rowLimit)), [visible, rowLimit])
+  const more = useRef<HTMLButtonElement>(null)
+  const hasMore = visible.length > rowLimit && screen.kind !== "choose"
+  useEffect(() => {
+    if (!hasMore || !more.current || typeof IntersectionObserver === "undefined") return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setRowLimit(limit => limit + ROW_BATCH)
+    }, { rootMargin: "800px 0px" })
+    observer.observe(more.current)
+    return () => observer.disconnect()
+  }, [hasMore, rowLimit])
+
+  const preview = loading && serverEntries.length > 0
 
   async function afterSave() {
     setScreen({ kind: "list" })
+    setEntries([])
     setLoading(true)
     setReloadKey(current => current + 1)
   }
@@ -173,6 +195,7 @@ function PlaysView({ onOpenGame }: Props) {
       <header className="tab-action-header">
         <div className="shelf-heading">
           <h1>Plays</h1>
+          {preview && <p className="plays-count" role="status">Loading history…</p>}
           {!loading && !error && entries.length > 0 && (
             <p className="plays-count" aria-live="polite">
               {visible.length}{visible.length !== entries.length && ` of ${entries.length}`} {entries.length === 1 ? "play" : "plays"}
@@ -186,12 +209,12 @@ function PlaysView({ onOpenGame }: Props) {
 
       <SavedCopyNotice names={["games", "plays"]} what="your plays" />
 
-      {loading && <Skeleton rows={4} label="Loading your plays" />}
+      {loading && !preview && <Skeleton rows={4} label="Loading your plays" />}
 
       {!loading && error && (
         <div className="plays-state" role="alert">
-          <p>{error}</p>
-          <button type="button" className="secondary-button" onClick={() => { setLoading(true); setReloadKey(current => current + 1) }}>Retry</button>
+          <p>{serverEntries.length ? "Couldn’t load the full history. Showing available plays." : error}</p>
+          <button type="button" className="secondary-button" onClick={() => { setError(""); setLoading(true); setReloadKey(current => current + 1) }}>Retry</button>
         </div>
       )}
 
@@ -202,7 +225,7 @@ function PlaysView({ onOpenGame }: Props) {
         </div>
       )}
 
-      {!loading && !error && entries.length > 0 && (
+      {(serverEntries.length > 0 || (!loading && !error && entries.length > 0)) && (
         <>
           {/* Period and filters share one row under the title; the filter fields open beneath it. */}
           <div className="plays-filter-row">
@@ -252,7 +275,7 @@ function PlaysView({ onOpenGame }: Props) {
             </div>
           )}
 
-          {visible.length === 0 && (
+          {!preview && !error && visible.length === 0 && (
             <div className="plays-state">
               <strong>No plays match</strong>
             </div>
@@ -265,7 +288,7 @@ function PlaysView({ onOpenGame }: Props) {
                 {group.entries.map(entry => {
                   const { game, play } = entry
                   const playedAt = new Date(play.played_at)
-                  const fullDate = playedAt.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+                  const fullDate = fullDateFormat.format(playedAt)
                   const outcome = winnersLabel(play)
                   const won = outcome?.startsWith("Won")
                   const result = (
@@ -276,9 +299,10 @@ function PlaysView({ onOpenGame }: Props) {
                   )
                   return (
                     <li key={play.id} className={`plays-card${play.pending ? " has-pending" : ""}`}>
-                      {/* The month heading gives the month; the column shows the day and reads the full date. */}
+                      {/* Read the date once, including the month and year. */}
                       <time className="plays-day" dateTime={play.played_at}>
                         <span aria-hidden="true">{playedAt.getDate()}</span>
+                        <span className="plays-weekday" aria-hidden="true">{weekday.format(playedAt)}</span>
                         <span className="sr-only">{fullDate}</span>
                       </time>
                       <button type="button" className="plays-cover" onClick={() => onOpenGame(game.bgg_id)} aria-label={`Open ${game.name}`}>
@@ -315,6 +339,11 @@ function PlaysView({ onOpenGame }: Props) {
               </ul>
             </section>
           ))}
+          {hasMore && (
+            <button type="button" className="text-action" ref={more} onClick={() => setRowLimit(limit => limit + ROW_BATCH)}>
+              Show more plays
+            </button>
+          )}
         </>
       )}
     </section>

@@ -83,8 +83,10 @@
   overflow: hidden;
   font-size: 17px;
   line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
 }
 
 .play-sheet-title-text > span {
@@ -275,15 +277,9 @@
   padding: 0 var(--space-5) 0 var(--space-2);
   background: transparent;
   border-color: transparent;
-  color: var(--color-brand-primary);
   font-size: var(--text-support);
-  font-weight: 800;
   appearance: none;
-}
-
-.play-sheet-form .play-direction-menu select {
-  min-height: 36px;
-  background-color: transparent;
+  min-height: var(--target-min);
   color: var(--color-text-support);
   font-weight: 700;
 }
@@ -484,10 +480,18 @@
 }
 
 .play-row + .play-row {
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 45%, transparent);
 }
 
 .play-row.winner {
+  background: color-mix(in srgb, var(--color-brand-accent) 10%, var(--color-surface));
+  box-shadow: inset 3px 0 var(--color-brand-accent);
+}
+
+.play-row.winner .play-row-score,
+.play-row.winner .play-row-total {
+  color: var(--color-accent-text);
+  border-color: var(--color-brand-accent);
   background: var(--color-brand-accent-soft);
 }
 
@@ -519,7 +523,11 @@
 .play-sheet-form .play-row-score {
   flex: 0 0 4.25rem;
   width: 4.25rem;
-  text-align: right;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
@@ -547,7 +555,7 @@
 .play-row-best {
   color: var(--color-text-support);
   font-size: var(--text-meta);
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -569,7 +577,7 @@
 
 .play-winner-toggle svg {
   color: var(--color-text-support);
-  opacity: 0.45;
+  opacity: 0.8;
 }
 
 .play-winner-toggle[aria-pressed="true"] svg {
@@ -616,9 +624,9 @@
   flex: none;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: var(--target-min);
   padding: 3px 12px 3px 4px;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -887,4 +895,131 @@
   .play-row.start-highlight {
     transition: none;
   }
+}
+
+/* Saved plays put the game and its editable details together. */
+.play-edit .play-summary-row {
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+}
+
+.play-edit .play-sheet-cover {
+  width: clamp(60px, 18vw, 80px);
+  height: clamp(60px, 18vw, 80px);
+  border-radius: var(--radius-sm);
+}
+
+.play-edit .play-summary-button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  overflow-wrap: anywhere;
+}
+
+.play-edit .play-summary-button strong {
+  font: 600 1.2rem/1.2 var(--font-display);
+}
+
+.play-edit .play-summary-text {
+  grid-column: 1;
+  white-space: normal;
+  font-size: var(--text-support);
+  color: var(--color-text-support);
+}
+
+.play-edit .play-summary-chevron {
+  grid-area: 1 / 2 / 3;
+}
+
+.play-edit .play-tools {
+  align-items: center;
+  justify-content: space-between;
+  margin-block: calc(-1 * var(--space-3)) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.play-edit .play-tool {
+  flex: 0 1 auto;
+  flex-direction: row;
+  min-height: var(--target-min);
+  gap: var(--space-2);
+  background: transparent;
+  border: 0;
+}
+
+.play-edit .play-players-head {
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.play-column-labels {
+  display: none;
+}
+
+.play-edit .play-rows {
+  background: transparent;
+  container-type: inline-size;
+}
+
+.play-edit .play-row {
+  min-height: 56px;
+  padding-block: var(--space-1);
+}
+
+.play-edit .winner .play-row-name {
+  color: var(--color-accent-text);
+}
+
+/* Keep bests below names on narrow screens and with enlarged text. */
+@container (min-width: 23rem) {
+  .play-score-columns .play-row,
+  .play-score-columns .play-column-labels {
+    display: grid;
+    grid-template-columns: 36px 28px minmax(0, 1fr) 4.25rem 5.5rem;
+    gap: var(--space-2);
+    padding-inline: var(--space-3) var(--space-4);
+    align-items: center;
+  }
+
+  .play-score-columns .play-column-labels {
+    color: var(--color-text-support);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    text-align: center;
+    padding-block: var(--space-2);
+    background: var(--color-surface);
+  }
+
+  .play-column-labels span:first-child {
+    grid-column: 2 / 4;
+    text-align: left;
+  }
+
+  .play-score-columns .play-row-who {
+    display: contents;
+  }
+
+  .play-score-columns .play-row-meta {
+    grid-area: 1 / 5;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .play-score-columns .play-row-best {
+    font-size: var(--text-support);
+  }
+
+  .play-score-columns .play-row-best span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+.play-record-section h3 {
+  font-size: 1.125rem;
+  margin: 0 0 var(--space-2);
+}
+
+.play-edit .play-records {
+  gap: var(--space-3) var(--space-5);
+  font-size: var(--text-support);
 }

@@ -53,3 +53,23 @@ test('a native iOS HTTP failure (NSURLErrorDomain) is reported as a lost connect
     assert.equal(error.cause, native)
   } finally { globalThis.fetch = original }
 })
+
+test('writes invalidate tab reads before sending and again after completion', async () => {
+  const { setCacheOwner, tabRead } = await import('../offline/cache.ts')
+  const original = globalThis.fetch
+  setCacheOwner(123)
+  let reads = 0
+  const load = () => tabRead('games', async () => ++reads)
+  try {
+    assert.equal(await load(), 1)
+    globalThis.fetch = async () => {
+      assert.equal(await load(), 2)
+      return Response.json({ saved: true })
+    }
+    await request('http://fixture', { method: 'PATCH' })
+    assert.equal(await load(), 3)
+  } finally {
+    globalThis.fetch = original
+    setCacheOwner(null)
+  }
+})

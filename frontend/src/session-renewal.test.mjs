@@ -72,3 +72,41 @@ test("a reply that arrives after sign-out or a new sign-in is ignored", async ()
   await client.refreshSession()
   assert.equal(auth.getToken(), "other-account-token")
 })
+
+test("play history can renew credentials between pages without changing accounts", async () => {
+  const cache = await server.ssrLoadModule("/src/offline/cache.ts")
+  cache.setCacheOwner(1)
+  try {
+    await auth.saveToken("old-token")
+    const headers = []
+    globalThis.fetch = async (url, options) => {
+      if (url.endsWith("/auth/refresh")) return renewed()
+      headers.push(options.headers.get("Authorization"))
+      if (headers.length === 1) await client.refreshSession()
+      return Response.json({ total: 2, plays: [{ id: headers.length }] })
+    }
+    const previews = []
+    const plays = await client.getPlays(page => previews.push(page))
+    assert.deepEqual(plays, [{ id: 1 }, { id: 2 }])
+    assert.deepEqual(previews, [[{ id: 1 }]])
+    assert.deepEqual(headers, ["Bearer old-token", "Bearer renewed-token"])
+    assert.deepEqual(await client.getPlays(), plays)
+    assert.equal(headers.length, 2)
+  } finally { cache.setCacheOwner(null) }
+})
+
+test("changing accounts stops the next play page and leaves the new account empty", async () => {
+  const cache = await server.ssrLoadModule("/src/offline/cache.ts")
+  cache.setCacheOwner(1)
+  try {
+    let calls = 0
+    globalThis.fetch = async () => {
+      calls++
+      cache.setCacheOwner(2)
+      return Response.json({ total: 2, plays: [{ id: calls }] })
+    }
+    await assert.rejects(client.getPlays(), /session has expired/)
+    assert.equal(calls, 1)
+    assert.equal(cache.savedCopy("plays"), null)
+  } finally { cache.setCacheOwner(null) }
+})

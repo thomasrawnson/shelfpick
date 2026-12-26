@@ -2,7 +2,7 @@ import type { Breakdown, ScoresheetSchema } from "../scoresheets/engine"
 import { request, responseError, SessionExpiredError } from "./request"
 import { FeedbackOfflineError, type FeedbackPayload } from "../feedback"
 import { isConnectionFailure, isUnreachableError } from "../offline/connectivity"
-import { readThrough, saveCopy } from "../offline/cache"
+import { readThrough, saveCopy, tabRead } from "../offline/cache"
 import type { PlayPayload } from "../offline/play-queue"
 import { resetConfirmationBody } from "../reset-link"
 import {
@@ -786,18 +786,20 @@ export async function getPlayerStats(
 
 export async function getPickerOptions():
 Promise<PickerOptions> {
-  const response =
-    await apiFetch(
-      "/picker/options",
-    )
+  return tabRead("picker-options", async () => {
+    const response =
+      await apiFetch(
+        "/picker/options",
+      )
 
-  if (!response.ok) {
-    throw new Error(
-      `Picker options request failed: ${response.status}`,
-    )
-  }
+    if (!response.ok) {
+      throw new Error(
+        `Picker options request failed: ${response.status}`,
+      )
+    }
 
-  return response.json()
+    return response.json()
+  })
 }
 
 export async function getPickerMatches(
@@ -960,7 +962,7 @@ export async function recordPickerEvent(
 
 export async function getGames():
 Promise<Game[]> {
-  return readThrough("games", async () => {
+  return tabRead("games", () => readThrough("games", async () => {
     const response =
       await apiFetch(
         "/games",
@@ -973,7 +975,7 @@ Promise<Game[]> {
     }
 
     return response.json() as Promise<Game[]>
-  })
+  }))
 }
 
 
@@ -1100,18 +1102,21 @@ const PLAYS_PAGE_SIZE = 200
 const SAVED_PLAYS = 400
 
 // Every play on the shelf, newest first, fetched a page at a time.
-export async function getPlays(): Promise<ListedPlay[]> {
-  // Offline the Plays tab shows the newest SAVED_PLAYS plays that were on the device.
-  return readThrough("plays", async () => {
+export function getPlays(onFirstPage?: (plays: ListedPlay[]) => void): Promise<ListedPlay[]> {
+  return tabRead("plays", () => readThrough("plays", async sameAccount => {
     const plays: ListedPlay[] = []
     for (;;) {
+      if (!sameAccount()) throw new SessionExpiredError()
       const response = await apiFetch(`/plays?limit=${PLAYS_PAGE_SIZE}&offset=${plays.length}`)
       if (!response.ok) throw new Error(`Plays request failed: ${response.status}`)
       const page = await response.json() as { total: number; plays: ListedPlay[] }
+      if (plays.length === 0 && page.plays.length > 0 && page.plays.length < page.total) {
+        onFirstPage?.(page.plays)
+      }
       plays.push(...page.plays)
       if (page.plays.length === 0 || plays.length >= page.total) return plays
     }
-  }, (plays) => plays.slice(0, SAVED_PLAYS))
+  }, (plays) => plays.slice(0, SAVED_PLAYS)))
 }
 
 
@@ -1339,18 +1344,20 @@ export async function discardLiveTimer(): Promise<void> {
 
 export async function getCollectionInsights():
 Promise<CollectionInsights> {
-  const response =
-    await apiFetch(
-      "/insights",
-    )
+  return tabRead("insights", async () => {
+    const response =
+      await apiFetch(
+        "/insights",
+      )
 
-  if (!response.ok) {
-    throw new Error(
-      `Insights request failed: ${response.status}`,
-    )
-  }
+    if (!response.ok) {
+      throw new Error(
+        `Insights request failed: ${response.status}`,
+      )
+    }
 
-  return response.json()
+    return response.json()
+  })
 }
 
 export async function getMonthlyRecap(
@@ -1369,12 +1376,14 @@ export async function getYearRecap(
   year: number,
   timezone: string,
 ): Promise<YearRecap> {
-  const parameters = new URLSearchParams({ year: String(year), timezone })
-  const response = await apiFetch(`/insights/year-recap?${parameters}`)
-  if (!response.ok) {
-    throw new Error(`Year recap request failed: ${response.status}`)
-  }
-  return response.json()
+  return tabRead(`recap.${year}.${timezone}`, async () => {
+    const parameters = new URLSearchParams({ year: String(year), timezone })
+    const response = await apiFetch(`/insights/year-recap?${parameters}`)
+    if (!response.ok) {
+      throw new Error(`Year recap request failed: ${response.status}`)
+    }
+    return response.json()
+  })
 }
 
 // BGG's image host sends no CORS headers, so a canvas cannot read its covers
@@ -1466,7 +1475,7 @@ if (!response.ok) {
 
 export async function getCollectionStats():
 Promise<CollectionGameStats[]> {
-  return readThrough("collection-stats", async () => {
+  return tabRead("collection-stats", () => readThrough("collection-stats", async () => {
     const response =
       await apiFetch(
         "/collection/stats",
@@ -1479,7 +1488,7 @@ Promise<CollectionGameStats[]> {
     }
 
     return response.json() as Promise<CollectionGameStats[]>
-  })
+  }))
 }
 
 
@@ -1513,7 +1522,7 @@ export async function removeFromCollection(
 
 export async function getPlayers():
 Promise<Player[]> {
-  return readThrough("players", async () => {
+  return tabRead("players", () => readThrough("players", async () => {
     const response =
       await apiFetch(
         "/players",
@@ -1526,7 +1535,7 @@ Promise<Player[]> {
     }
 
     return response.json() as Promise<Player[]>
-  })
+  }))
 }
 
 // A place the account has played at. The server saves one whenever a play is saved with a location.
@@ -1755,46 +1764,48 @@ export async function getDiscoverRecommendations(
   mode: DiscoverMode = "hot",
 ):
 Promise<DiscoverRecommendationResult> {
-  const response =
-    await apiFetch(
-      `/discover?mode=${mode}`,
-    )
+  return tabRead(`discover.${mode}`, async () => {
+    const response =
+      await apiFetch(
+        `/discover?mode=${mode}`,
+      )
 
-  if (!response.ok) {
-    throw new Error(
-      await readError(
-        response,
-        "Couldn't load recommendations.",
-      ),
-    )
-  }
+    if (!response.ok) {
+      throw new Error(
+        await readError(
+          response,
+          "Couldn't load recommendations.",
+        ),
+      )
+    }
 
-  const rawStatus = response.headers.get("X-ShelfPick-Personalisation")
-  const status: DiscoverPersonalisationStatus = (
-    rawStatus === "personalised"
-    || rawStatus === "popular_fallback"
-    || rawStatus === "not_applicable"
-  ) ? rawStatus : "unknown"
-  const allowedSignals = new Set<DiscoverPersonalisationSignal>([
-    "collection",
-    "play_history",
-    "preferences",
-    "rankings",
-  ])
-  const signals = (response.headers.get("X-ShelfPick-Personalisation-Signals") ?? "")
-    .split(",")
-    .filter(Boolean)
-    .filter((signal): signal is DiscoverPersonalisationSignal => (
-      allowedSignals.has(signal as DiscoverPersonalisationSignal)
-    ))
+    const rawStatus = response.headers.get("X-ShelfPick-Personalisation")
+    const status: DiscoverPersonalisationStatus = (
+      rawStatus === "personalised"
+      || rawStatus === "popular_fallback"
+      || rawStatus === "not_applicable"
+    ) ? rawStatus : "unknown"
+    const allowedSignals = new Set<DiscoverPersonalisationSignal>([
+      "collection",
+      "play_history",
+      "preferences",
+      "rankings",
+    ])
+    const signals = (response.headers.get("X-ShelfPick-Personalisation-Signals") ?? "")
+      .split(",")
+      .filter(Boolean)
+      .filter((signal): signal is DiscoverPersonalisationSignal => (
+        allowedSignals.has(signal as DiscoverPersonalisationSignal)
+      ))
 
-  const locked = Number(response.headers.get("X-ShelfPick-Locked-Results"))
+    const locked = Number(response.headers.get("X-ShelfPick-Locked-Results"))
 
-  return {
-    recommendations: await response.json(),
-    lockedCount: Number.isInteger(locked) && locked > 0 ? locked : 0,
-    personalisation: { status, signals },
-  }
+    return {
+      recommendations: await response.json(),
+      lockedCount: Number.isInteger(locked) && locked > 0 ? locked : 0,
+      personalisation: { status, signals },
+    }
+  })
 }
 
 

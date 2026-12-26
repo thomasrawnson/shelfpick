@@ -774,6 +774,25 @@ function PlayLogForm({
   const showTimerTool = liveTimer.enabled && !isEditing
   const showSheetTool = plainScores && (sheets.length > 0 || canBuildSheets)
 
+  const scoreColumns = isEditing && competitive && plainScores && !manualPlaces && !removing && !startPlayer
+    && shown.some(player => playerBestFor(records, player.name) !== null)
+  const cover = (
+    <span className="play-sheet-cover">
+      <ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} />
+    </span>
+  )
+  const resultTypeMenu = !schema && (
+    <label className="play-type-menu">
+      <span className="sr-only">Result type</span>
+      <select
+        value={outcomeType}
+        onChange={(event) => { setOutcomeType(event.target.value as OutcomeType); setError("") }}
+      >
+        {OUTCOME_TYPES.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+      </select>
+    </label>
+  )
+
   if (builder !== null) {
     return (
       <Sheet labelledBy={titleId} onEscape={() => setBuilder(null)}>
@@ -807,12 +826,10 @@ function PlayLogForm({
           ? <span />
           : <button type="button" className="sheet-text-button" onClick={onClose} disabled={saving}>Cancel</button>}
         <div className="play-sheet-title">
-          <span className="play-sheet-cover">
-            <ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} />
-          </span>
+          {!isEditing && cover}
           <span className="play-sheet-title-text">
-            <h2 id={titleId}>{game.name}</h2>
-            <span>{isEditing ? "Edit play" : saved ? "Saved" : "Log play"}</span>
+            <h2 id={titleId}>{isEditing ? "Edit play" : game.name}</h2>
+            {!isEditing && <span>{saved ? "Saved" : "Log play"}</span>}
           </span>
         </div>
         {saved
@@ -849,7 +866,7 @@ function PlayLogForm({
       ) : (
         <form
           id={formId}
-          className="play-sheet-form"
+          className={isEditing ? "play-sheet-form play-edit" : "play-sheet-form"}
           noValidate
           onSubmit={(event) => { event.preventDefault(); void savePlay() }}
         >
@@ -858,33 +875,26 @@ function PlayLogForm({
           </datalist>
 
           <div className="play-summary-row">
+            {isEditing && cover}
             <button
               type="button"
               className="play-summary-button"
               aria-expanded={detailsOpen}
               aria-controls={detailsId}
-              aria-label={`Date, place and time: ${summary.join(", ")}. ${detailsOpen ? "Hide" : "Edit"}`}
+              aria-label={`Date, place and time: ${summary.join(", ")}. ${detailsOpen ? "Hide" : "Edit"}${isEditing ? ` for ${game.name}` : ""}`}
               onClick={() => setDetailsOpen((open) => !open)}
             >
-              <svg className="play-summary-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              {isEditing ? <strong>{game.name}</strong> : <svg className="play-summary-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <rect x="3.5" y="5" width="17" height="15" rx="2" />
                 <path d="M3.5 9.5h17M8 3v4M16 3v4" />
-              </svg>
+              </svg>}
               <span className="play-summary-text">
-                {summary.join(" · ")}
+                {summary.join(isEditing ? ", " : " · ")}
                 {needsDetails && <span className="play-summary-hint"> · Add place & time</span>}
               </span>
               <span className="play-summary-chevron" aria-hidden="true">{detailsOpen ? "▴" : "▾"}</span>
             </button>
-            {!schema && <label className="play-type-menu">
-              <span className="sr-only">Result type</span>
-              <select
-                value={outcomeType}
-                onChange={(event) => { setOutcomeType(event.target.value as OutcomeType); setError("") }}
-              >
-                {OUTCOME_TYPES.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-              </select>
-            </label>}
+            {!isEditing && resultTypeMenu}
           </div>
 
           {detailsOpen && (
@@ -917,8 +927,9 @@ function PlayLogForm({
             </div>
           )}
 
-          {(showTimerTool || !isEditing || showSheetTool) && (
+          {(!isEditing || !schema) && (
             <div className="play-tools">
+              {isEditing && resultTypeMenu}
               {showTimerTool && (matchingTimer && matchingTimer.status !== "finished" ? (
                 <button
                   type="button"
@@ -1012,7 +1023,12 @@ function PlayLogForm({
           </div>
 
           {players.length > 0 && (
-            <ul className="play-rows">
+            <ul className={scoreColumns ? "play-rows play-score-columns" : "play-rows"}>
+              {scoreColumns && (
+                <li aria-hidden="true" className="play-column-labels">
+                  <span>Player</span><span>Score</span><span>Personal best</span>
+                </li>
+              )}
               {shown.map((player, index) => {
                 const label = player.name.trim() || `Player ${index + 1}`
                 const best = competitive ? playerBestFor(records, player.name) : null
@@ -1066,7 +1082,7 @@ function PlayLogForm({
                       />
                       {((best !== null && !schema) || startPlayer?.index === index) && (
                         <span className="play-row-meta">
-                          {best !== null && !schema && <span className="play-row-best">Best {best}</span>}
+                          {best !== null && !schema && <span className="play-row-best"><span>Best </span>{best}</span>}
                           {startPlayer?.index === index && <GoesFirstMark />}
                         </span>
                       )}
@@ -1242,9 +1258,12 @@ function PlayLogForm({
           )}
 
           {footer.length > 0 && (
-            <dl className="play-records">
-              {footer.map((record) => <div key={record.label}><dt>{record.label}</dt><dd>{record.value}</dd></div>)}
-            </dl>
+            <section className="play-record-section">
+              {isEditing && <h3>Game records</h3>}
+              <dl className="play-records">
+                {footer.map((record) => <div key={record.label}><dt>{record.label}</dt><dd>{record.value}</dd></div>)}
+              </dl>
+            </section>
           )}
 
           {error && placeErrors.length === 0 && !(finishFailed && timerToFinish) && <p id={errorId} className="error-message" role="alert">{error}</p>}

@@ -49,8 +49,6 @@ type Props = {
   onContinue: () => void
   onGroupVote?: () => void
   footer?: ReactNode
-  // Shown under the title: the What's new card after an update.
-  notice?: ReactNode
   // Shown after the footer: the seasonal recap sits below Recently played.
   recap?: ReactNode
 }
@@ -152,7 +150,6 @@ function PlayerStep({
   onContinue,
   onGroupVote,
   footer,
-  notice,
   recap,
 }: Props) {
   const ids = useId()
@@ -180,7 +177,6 @@ function PlayerStep({
       </header>
 
       <div className="tonight-body">
-        {notice}
         <div className="tonight-group">
           <div className="tonight-group-head">
             <p className="tonight-label" id={countLabelId}>Who is playing?</p>
