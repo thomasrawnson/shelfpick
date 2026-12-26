@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 337113,
+  "name": "Válka",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the last player standing. In Bounty Hunter, tick whoever captured the most Infamy.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Válka multiplayer core rules",
+    "edition_or_year": "Token Terrors",
+    "url": "https://www.tokenterrors.com/_files/ugd/5c9bf5_30eb1faf1cd64381a5da3f004d61d743.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A win counts as 1 and a loss as 0, whichever mode you play. For a Bounty Hunter tie, the most captured fighters from one warband wins, then the highest total Strike on captured fighters. The 2-player and solo Lonequest rules were not checked."
+}

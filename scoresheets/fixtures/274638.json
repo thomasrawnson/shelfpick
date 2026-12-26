@@ -1,0 +1,27 @@
+{
+  "bgg_id": 274638,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Robin",
+      "scores": {
+        "winner": true
+      }
+    },
+    {
+      "name": "Bigfoot",
+      "scores": {
+        "winner": false
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Robin": 1,
+      "Bigfoot": 0
+    },
+    "winner": [
+      "Robin"
+    ]
+  }
+}

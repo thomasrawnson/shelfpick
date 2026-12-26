@@ -1,0 +1,39 @@
+{
+  "bgg_id": 388329,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "animals": 12,
+        "trig": 9,
+        "mountains": 31,
+        "lookouts": 5,
+        "gear": 0,
+        "journal": 27,
+        "goal": 14
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "animals": 8,
+        "trig": 14,
+        "mountains": 26,
+        "lookouts": 15,
+        "gear": 5,
+        "journal": 22,
+        "goal": 18
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 98,
+      "Ben": 108
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

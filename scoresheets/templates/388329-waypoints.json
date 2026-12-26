@@ -1,0 +1,86 @@
+{
+  "format_version": 1,
+  "bgg_id": 388329,
+  "name": "Waypoints",
+  "supported_players": [
+    1,
+    100
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "animals",
+      "label": "Animals",
+      "help": "The highest number circled on the track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "trig",
+      "label": "Trig points",
+      "help": "The highest number circled on the track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "mountains",
+      "label": "Mountains",
+      "help": "Add up the numbers written on the track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "lookouts",
+      "label": "Lookouts",
+      "help": "5 points for 4 circled, 15 for all 5.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gear",
+      "label": "Gear",
+      "help": "5 points for 4 circled, 15 for all 5.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "journal",
+      "label": "Journal entries",
+      "help": "Add up your 4 hikes.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "goal",
+      "label": "Goal",
+      "help": "Points for the goal chosen at the start, plus 10 if you completed it.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Waypoints rules, map 1, version 1.1",
+    "edition_or_year": "Postmark Games",
+    "url": "https://tesera.ru/images/items/2267862/WAYPOINTS%20MAP%201%20RULES.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "These lines follow map 1. The other maps were not checked and may score differently. In solo you also lose if too many hikes end away from a new campsite. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}
