@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "bgg_id": 397438,
+  "name": "Barrage: Duel",
+  "supported_players": [
+    2,
+    2
+  ],
+  "win_condition": "highest",
+  "rounds": 5,
+  "categories": [
+    {
+      "id": "vp_track",
+      "label": "Victory points on the track",
+      "help": "Victory points on the board track before final scoring (contracts, bonus tiles, technology and everything scored during the five rounds).",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "objective_tile",
+      "label": "Objective tile",
+      "help": "Points from the Objective tile: 15 for first, 10 for second, 5 for third; tied players split their tiers evenly, rounding up.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "resource_sets",
+      "label": "Sets of five resources",
+      "help": "Excavators, Concrete Mixers and Credits in your personal supply, counted together (not those still on the Construction Wheel); enter the number of full sets of 5.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "water_drops",
+      "label": "Water Drops in dams",
+      "help": "One point for each Water Drop held in your Personal Dams.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "duel",
+      "label": "Duel board",
+      "help": "Points for each duel marker on your side of the board, as shown on its space.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "last_round_energy",
+      "label": "Energy in the last round",
+      "help": "Energy Units you produced in the fifth round; the most wins a tie.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "higher"
+    }
+  ],
+  "tie_breakers": [
+    "last_round_energy"
+  ],
+  "source": {
+    "rulebook_title": "Barrage: Duel rules (English)",
+    "edition_or_year": "Cranio Creations",
+    "url": "https://www.boardgamesbot.com/assets/games-library/barrage-duel/manual_eng.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The base game's score plus the Duel board. If you only use the two-player map, enter 0 for the Duel board. The base lines and tie-break match our Barrage sheet. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "bgg_id": 383479,
+  "name": "EXIT: The Game – Prison Break",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "stars",
+      "label": "Stars",
+      "help": "Look up your time and the number of help cards you used in the rulebook table: 1 to 10 stars.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "source": {
+    "rulebook_title": "EXIT: Der Gefängnisausbruch rules (German)",
+    "edition_or_year": "KOSMOS, 2023",
+    "url": "https://www.kosmos.de/cdn/shop/files/4002051683924_EXIT_Der_Gefaengnisausbruch_Manual_DE_070723_3a34dbc9-0c9f-41a5-910f-71a0faed5d72.pdf?v=17127207591085154675",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op game you can play once. There is no way to lose: you play until you escape, then rate yourselves. Only count help cards that told you something new. The example is 75 minutes with 2 help cards."
+}

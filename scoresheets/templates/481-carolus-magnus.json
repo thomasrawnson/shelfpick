@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "bgg_id": 481,
+  "name": "Carolus Magnus",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "castles",
+      "label": "Castles on the board",
+      "help": "Castles you have in the territories at the end. Partners both enter their team total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Carolus Magnus rules",
+    "edition_or_year": "2000 edition",
+    "url": "https://www.ultraboardgames.com/carolus-magnus/game-rules.php",
+    "checked_against_rulebook": true
+  },
+  "notes": "Building your last castle wins at once. Otherwise the game ends with fewer than 4 territories and the most castles wins. The rules give no tie-break, so a tie is shared. Read on UltraBoardGames and checked against RulesPal, which agree. Totals are hand-worked with made-up players."
+}

@@ -1,0 +1,27 @@
+{
+  "bgg_id": 481,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "castles": 10
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "castles": 4
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 10,
+      "Ben": 4
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

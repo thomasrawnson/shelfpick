@@ -1,0 +1,104 @@
+{
+  "format_version": 1,
+  "bgg_id": 345155,
+  "name": "Bruxelles 1893: Belle Époque",
+  "supported_players": [
+    2,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points before final scoring. Include Belle Époque tiles that score at the end.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "unpaid",
+      "label": "Nobles you could not pay",
+      "help": "Each takes off 5.",
+      "type": "count",
+      "points_per": -5,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "buildings",
+      "label": "Houses and pavilions",
+      "help": "Each scores your level on the Architect track. Enter the total.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "refined",
+      "label": "Refined materials",
+      "help": "1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "first",
+      "label": "First player tile",
+      "help": "Tick if you have it: 5 points.",
+      "type": "boolean",
+      "points_per": 5,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "architects",
+      "label": "Architects row",
+      "help": "From your third unlocked architect on, 1 point per symbol in the row for each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "nobles",
+      "label": "Nobles row",
+      "help": "Your nobles multiplied by the symbols in the row.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "art",
+      "label": "Artworks row",
+      "help": "Your artworks multiplied by the symbols in the row. White artworks do not count.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "money",
+      "label": "Money row",
+      "help": "Every 4 francs, multiplied by the symbols in the row.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Bruxelles 1893: Belle Époque rulebook",
+    "edition_or_year": "Pearl Games",
+    "url": "https://www.rulespal.com/bruxelles-1893-belle-epoque/rulebook",
+    "checked_against_rulebook": true
+  },
+  "notes": "Works with or without the Belle Époque chapter. Tied players share the win. Elisabeth's 135 is the rulebook's example added up; Victor is made up. Read on RulesPal's copy of the rulebook."
+}

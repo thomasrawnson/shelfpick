@@ -1,0 +1,37 @@
+{
+  "bgg_id": 429438,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "lower": 62,
+        "gap": 5
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "lower": 62,
+        "gap": 2
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "lower": 55,
+        "gap": 0
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 62,
+      "Ben": 62,
+      "Cy": 55
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

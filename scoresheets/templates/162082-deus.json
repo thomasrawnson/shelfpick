@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "bgg_id": 162082,
+  "name": "Deus",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "tokens",
+      "label": "Points won in play",
+      "help": "Your victory point tokens.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "temples",
+      "label": "Temples",
+      "help": "Points from your temples, 12 at most for each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "majorities",
+      "label": "Majorities",
+      "help": "Times you have the most wheat, wood, stone, clay or gold, 2 points each. Ties count for everyone tied.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Deus rules (English)",
+    "edition_or_year": "Pearl Games, 2016 rules file",
+    "url": "https://pearlgames.be/wp-content/uploads/2017/10/DEUS_RULES_ENG_08_08_16LD.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "You need at least 1 of something to have the most of it. We found no tie-break in the rules, so a tie is shared. Totals are hand-worked with made-up players."
+}

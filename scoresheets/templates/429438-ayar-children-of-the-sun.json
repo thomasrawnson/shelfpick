@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "bgg_id": 429438,
+  "name": "Ayar: Children of the Sun",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "lower",
+      "label": "Lower marker",
+      "help": "Split your llamas between Sun and Moon first. Then enter the lower of your two scores.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "gap",
+      "label": "Gap to your other marker",
+      "help": "How far apart your two scores are. Used only for a tie: the smallest gap wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "gap",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Ayar rulebook",
+    "edition_or_year": "Osprey Games",
+    "url": "https://www.ospreypublishing.com/media/fcyh2h5j/ayar-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Your score is only the lower of Sun and Moon. In solo you play against an Ayllu: work out its score the same way and compare. Totals are hand-worked with made-up players."
+}
