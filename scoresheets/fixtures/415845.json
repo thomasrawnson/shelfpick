@@ -1,0 +1,19 @@
+{
+  "bgg_id": 415845,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Team",
+      "scores": {
+        "griefbound_killed": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Team": 1
+    },
+    "winner": [],
+    "result_band": "Hunt won"
+  }
+}

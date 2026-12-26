@@ -1,0 +1,47 @@
+{
+  "bgg_id": 193738,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "dollars": 3,
+        "buildings": 9,
+        "cities": 10,
+        "stations": 8,
+        "hazards": 7,
+        "cattle": 20,
+        "objectives": 6,
+        "station_masters": 4,
+        "workers": 2,
+        "disc_space": true,
+        "job_market": false
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "dollars": 5,
+        "buildings": 12,
+        "cities": -2,
+        "stations": 10,
+        "hazards": 3,
+        "cattle": 25,
+        "objectives": -3,
+        "station_masters": 6,
+        "workers": 1,
+        "disc_space": false,
+        "job_market": true
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 78,
+      "Ben": 62
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

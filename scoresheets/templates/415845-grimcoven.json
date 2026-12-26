@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "bgg_id": 415845,
+  "name": "Grimcoven",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "cooperative",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "griefbound_killed",
+      "label": "Griefbound killed",
+      "help": "Tick if your team killed the Griefbound, or won another way the scenario allows.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [],
+  "result_bands": [
+    {
+      "min_total": 0,
+      "label": "Hunt lost"
+    },
+    {
+      "min_total": 1,
+      "label": "Hunt won"
+    }
+  ],
+  "source": {
+    "rulebook_title": "Grimcoven rulebook (English)",
+    "edition_or_year": "Awaken Realms, 2025",
+    "url": "https://awakenrealms.com/images/download/Grimcoven/ENG/GC_Rulebook_280x280mm_bleed3mm%20%5B36%20pages%5D_%5Blowres%5D_compressed.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "A co-op game with no points: the team wins the scenario or loses it. The tick counts 1 and is our way of recording it. The hunt is lost if an event must be drawn from an empty deck or, before the Final Act, if a Hunter dies. Choose Won or Lost for the group as well."
+}

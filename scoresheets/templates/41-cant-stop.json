@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 41,
+  "name": "Can't Stop",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "target",
+  "target_score": 3,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "columns",
+      "label": "Columns won",
+      "help": "Columns where you reached the top. The first player to win three wins the game.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Can't Stop rules",
+    "edition_or_year": "Parker Brothers, 1980",
+    "url": "https://www.hasbro.com/common/instruct/Can%27t_Stop.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The game ends as soon as someone wins a third column, so a tie cannot happen. Some editions suggest playing to more columns with 2 or 3 players; the sheet still picks the player with the most, as long as they have three."
+}

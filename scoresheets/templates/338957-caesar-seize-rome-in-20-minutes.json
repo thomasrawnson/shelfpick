@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "bgg_id": 338957,
+  "name": "Caesar!: Seize Rome in 20 Minutes!",
+  "supported_players": [
+    1,
+    2
+  ],
+  "win_condition": "target",
+  "target_score": 1,
+  "rounds": null,
+  "categories": [
+    {
+      "id": "winner",
+      "label": "Winner",
+      "help": "Tick the player who placed their last Control marker. Playing solo, leave it blank if Auto-Crassus did it first.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Caesar! rulebook",
+    "edition_or_year": "PSC Games, 2022",
+    "url": "https://www.rulespal.com/rulebooks/caesar.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "The first player to place all their Control markers wins at once, so a win counts as 1 and a loss as 0. Read from a copy of the publisher PDF, which also has the solo rules and the small expansions."
+}

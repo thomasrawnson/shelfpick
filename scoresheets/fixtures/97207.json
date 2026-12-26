@@ -1,0 +1,40 @@
+{
+  "bgg_id": 97207,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "reputation": 40,
+        "business": 8,
+        "pet_display": 6
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "reputation": 44,
+        "business": 6,
+        "pet_display": 8
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "reputation": 30,
+        "business": -1.5,
+        "pet_display": 4
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 54,
+      "Ben": 58,
+      "Cy": 32.5
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

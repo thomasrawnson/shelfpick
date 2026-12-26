@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "bgg_id": 97207,
+  "name": "Dungeon Petz",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "reputation",
+      "label": "Reputation so far",
+      "help": "Your place on the reputation track before final scoring.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "business",
+      "label": "Business acumen",
+      "help": "Reputation from the first final exhibition: 8, 6, 4 or 2 by place, 1 less for each player tied with you. Below 0, enter your exhibition score.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "pet_display",
+      "label": "Pet display",
+      "help": "Reputation from the second final exhibition, worked out the same way.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Dungeon Petz rulebook (English)",
+    "edition_or_year": "Czech Games Edition, October 2011",
+    "url": "https://filemanager.czechgames.com/storage/files/dungeon-petz/rules/dungeon-petz-rules-en.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Exhibitions and sales during the game are already on the track. In both final exhibitions a score of exactly 0 earns nothing, and a score below 0 costs that many points, halves included. Ties are shared. The Dark Alleys expansion was not checked."
+}

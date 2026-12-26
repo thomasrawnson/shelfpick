@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "bgg_id": 129736,
+  "name": "Cockroach Poker Royal",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "lowest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "loser",
+      "label": "Loser",
+      "help": "Tick the one player who lost: four animals of one kind in front of them (five with 2 players), or no cards left to play.",
+      "type": "boolean",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Kakerlakenpoker Royal rules (German and English)",
+    "edition_or_year": "Drei Magier Spiele, article 40866",
+    "url": "https://www.dreimagier.de/files/Produkte/4/40866%20-%20Kakerlakenpoker%20Royal/40866_Kakerlakenpoker_Royal_DE_GB_FR_IT.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "This game has one loser and no points. The loser counts as 1 and everyone else as 0, the lowest wins, and all the players without the tick share the win."
+}

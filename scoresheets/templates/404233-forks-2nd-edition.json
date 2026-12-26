@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "bgg_id": 404233,
+  "name": "Forks: 2nd Edition",
+  "supported_players": [
+    2,
+    6
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "top_three",
+      "label": "Top three destinations",
+      "help": "Add up your cards in the three best-marketed destinations.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bottom_two",
+      "label": "Bottom two destinations",
+      "help": "Add up your cards in the two worst-marketed destinations. They count against you.",
+      "type": "count",
+      "points_per": -1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Forks 2nd Edition rules",
+    "edition_or_year": "Radical 8 Games, 2024",
+    "url": "https://radical8games.com/wp-content/uploads/2024/02/rules-v2_compressed.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Totals can go below 0. The Tiebreak card settles ties between destinations, not between players, and the rules give no tie-break for the winner, so a tie is shared. Ana's hand is the rulebook's scoring example; Ben's is made up."
+}
