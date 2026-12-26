@@ -1,0 +1,46 @@
+{
+  "bgg_id": 300001,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 74,
+        "clouds": 2,
+        "plants": 5,
+        "areas": 9,
+        "area_count": 5
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 79,
+        "clouds": 1,
+        "plants": 8,
+        "areas": 8,
+        "area_count": 4
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 66,
+        "clouds": 0,
+        "plants": 2,
+        "areas": 6,
+        "area_count": 3
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 80,
+      "Ben": 80,
+      "Cy": 70
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

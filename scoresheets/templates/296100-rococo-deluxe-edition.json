@@ -1,0 +1,96 @@
+{
+  "format_version": 1,
+  "bgg_id": 296100,
+  "name": "Rococo: Deluxe Edition",
+  "supported_players": [
+    1,
+    5
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your prestige points before final scoring.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "livre_points",
+      "label": "Livre",
+      "help": "1 point for every 10. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "employees",
+      "label": "Employee bonuses",
+      "help": "Points from your employee cards, plus 3 for the Queen's Favor token.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "halls",
+      "label": "Hall majorities",
+      "help": "Points for the most and second most garments in each of the 5 halls. With 2 players only first scores.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "fireworks",
+      "label": "Fireworks majority",
+      "help": "Points for the most and second most fireworks. With 2 players only first scores.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "statues",
+      "label": "Statues",
+      "help": "For each statue, 2 points for each garment colour in its set, 8 at most.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "trademarks",
+      "label": "Trademark tokens",
+      "help": "Points under your tokens on garments, decorations and the All Halls Bonus. Garments at the fireworks count 2 or 3 times.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "livre",
+      "label": "Livre left over",
+      "help": "What you still have after the livre line. Used only for a tie: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "livre",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Rococo: Deluxe Edition rulebook, version 25",
+    "edition_or_year": "Eagle-Gryphon Games",
+    "url": "https://gamers-hq.de/media/pdf/89/04/6b/Rococo-Deluxe-Rules-v25.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In solo you play against Madame du Barry, who wins ties; compare your totals. The Jewelry Box expansion is not covered. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "bgg_id": 15600,
+  "name": "Sardegna",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Points on the track",
+      "help": "Your points after the 11th fort card is scored.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Sardegna rules (English)",
+    "edition_or_year": "Gameology and Playte edition",
+    "url": "https://gamers-hq.de/media/pdf/2e/1e/e2/Sardegna_rule_EN_booklet.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "All points are scored during play. The rules give no tie-break, so a tie is shared. We read the newer edition's rules; the first edition was not checked. Totals are hand-worked with made-up players."
+}

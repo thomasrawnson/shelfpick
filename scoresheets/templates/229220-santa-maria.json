@@ -1,0 +1,96 @@
+{
+  "format_version": 1,
+  "bgg_id": 229220,
+  "name": "Santa Maria",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "track",
+      "label": "Happiness in play",
+      "help": "Happiness points before final scoring, including year 3 on the conquistador track.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "coins",
+      "label": "Coins",
+      "help": "Sell resources first: 1 coin for a basic one, 2 for an advanced one. Then 1 point for every 3 coins. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "colonists",
+      "label": "Colonists",
+      "help": "1 point for each colonist in a full row and again in a full column.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "scholars",
+      "label": "Scholar tiles",
+      "help": "Points on the tiles where you have a monk.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "bishops",
+      "label": "Bishop tiles",
+      "help": "Points for what each asks for, less 2 for each bishop. This can be below zero.",
+      "type": "number",
+      "points_per": 1,
+      "allow_negative": true,
+      "scope": "once"
+    },
+    {
+      "id": "harbours",
+      "label": "Harbour sets",
+      "help": "A set is one ship in each dock. 3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "shipments",
+      "label": "Shipment tiles",
+      "help": "Points on the tiles.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "retire",
+      "label": "Retiring space, last year",
+      "help": "Count from the first symbol, 1 being nearest. Used only for a tie. The fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    }
+  ],
+  "tie_breakers": [
+    "retire"
+  ],
+  "source": {
+    "rulebook_title": "Santa Maria rules (English)",
+    "edition_or_year": "Aporta Games, 2017",
+    "url": "https://www.ihrysko.sk/files/product_pdf/SantaMaria-ENG-RULES-small.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "In solo, 100 points or more is a win. Read from a copy of the publisher PDF. Totals are hand-worked with made-up players."
+}

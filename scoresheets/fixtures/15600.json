@@ -1,0 +1,34 @@
+{
+  "bgg_id": 15600,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "track": 58
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "track": 63
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "track": 49
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 58,
+      "Ben": 63,
+      "Cy": 49
+    },
+    "winner": [
+      "Ben"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "format_version": 1,
+  "bgg_id": 275912,
+  "name": "Rise & Fall",
+  "supported_players": [
+    2,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "economy",
+      "label": "Economy",
+      "help": "1 point for every 2 gold. Enter the points.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "trophies",
+      "label": "Trophies",
+      "help": "Points on the trophies you claimed.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "development",
+      "label": "Development",
+      "help": "Points on your cards for the pieces you have. Skip cards in reserve or in decline.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "plains",
+      "label": "Plains",
+      "help": "Spaces in the plains you control, 1 point each.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "sea",
+      "label": "Sea",
+      "help": "Spaces in the seas you control, 2 points each.",
+      "type": "count",
+      "points_per": 2,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "forest",
+      "label": "Forest",
+      "help": "Spaces in the forests you control, 3 points each.",
+      "type": "count",
+      "points_per": 3,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "mountain",
+      "label": "Mountain and glacier",
+      "help": "Spaces in the mountains you control, 4 points each.",
+      "type": "count",
+      "points_per": 4,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Rise & Fall rules (English), July 2022",
+    "edition_or_year": "Ludically",
+    "url": "https://www.ludically.com/wp-content/uploads/2022/07/Rise_and_Fall_Rules_EN_07_29_2022.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Nobody scores a region where the most pieces is tied. The rules have no tie-break and the designer says a tie is shared. This is a 2022 rules file, before the 2024 release, so check your copy. Christophe's 140 is its example; Ana is made up."
+}

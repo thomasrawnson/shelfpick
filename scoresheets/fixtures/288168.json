@@ -1,0 +1,46 @@
+{
+  "bgg_id": 288168,
+  "provenance": "hand-calculated",
+  "players": [
+    {
+      "name": "Ana",
+      "scores": {
+        "artifact_points": 3,
+        "monument_points": 4,
+        "place_of_power_points": 4,
+        "first_player_token": false,
+        "pool_essences": 6
+      }
+    },
+    {
+      "name": "Ben",
+      "scores": {
+        "artifact_points": 2,
+        "monument_points": 2,
+        "place_of_power_points": 6,
+        "first_player_token": true,
+        "pool_essences": 3
+      }
+    },
+    {
+      "name": "Cy",
+      "scores": {
+        "artifact_points": 1,
+        "monument_points": 3,
+        "place_of_power_points": 3,
+        "first_player_token": false,
+        "pool_essences": 8
+      }
+    }
+  ],
+  "expected": {
+    "totals": {
+      "Ana": 11,
+      "Ben": 11,
+      "Cy": 7
+    },
+    "winner": [
+      "Ana"
+    ]
+  }
+}

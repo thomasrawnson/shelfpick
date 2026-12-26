@@ -1,0 +1,80 @@
+{
+  "format_version": 1,
+  "bgg_id": 382518,
+  "name": "Sankoré: The Pride of Mansa Musa",
+  "supported_players": [
+    1,
+    4
+  ],
+  "win_condition": "highest",
+  "rounds": null,
+  "categories": [
+    {
+      "id": "theology",
+      "label": "Theology",
+      "help": "Your theology prestige icons multiplied by their value in the library.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "astronomy",
+      "label": "Astronomy",
+      "help": "Your astronomy icons multiplied by their value.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "mathematics",
+      "label": "Mathematics",
+      "help": "Your mathematics icons multiplied by their value.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "law",
+      "label": "Law",
+      "help": "Your law icons multiplied by their value.",
+      "type": "count",
+      "points_per": 1,
+      "allow_negative": false,
+      "scope": "once"
+    },
+    {
+      "id": "favour",
+      "label": "Favour tokens",
+      "help": "Those in your prestige storage. Used only for a tie. The fewest wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once",
+      "tie_break_direction": "lower"
+    },
+    {
+      "id": "tokens",
+      "label": "Prestige tokens",
+      "help": "Used only if still tied: the most wins.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "once"
+    }
+  ],
+  "tie_breakers": [
+    "favour",
+    "tokens",
+    "shared"
+  ],
+  "source": {
+    "rulebook_title": "Sankoré rulebook",
+    "edition_or_year": "Osprey Games",
+    "url": "https://www.ospreypublishing.com/media/xvehd34j/sankor%C3%A9-rulebook.pdf",
+    "checked_against_rulebook": true
+  },
+  "notes": "Count icons on tokens, Sankoré tiles, your board, finished objectives and graduation tiles. In solo you must beat the Scholar's total. Blue's 58 is the rulebook's example; the tie-break entries and Red are made up."
+}
