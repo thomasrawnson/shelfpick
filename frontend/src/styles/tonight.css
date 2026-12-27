@@ -10,7 +10,7 @@
 }
 
 /* Header and the one label style. */
-.tonight-screen .tonight-header { margin: 0 0 var(--space-3); text-align: left; }
+.tonight-screen .tonight-header { margin: 0 0 var(--space-1); text-align: center; }
 .tonight-screen .tonight-header h1 {
   margin: 0;
   font-family: var(--font-display);
@@ -18,11 +18,54 @@
   font-size: min(clamp(1.625rem, 7vw, 1.875rem), 11vw);
   line-height: 1.15;
   letter-spacing: -0.01em;
-  text-align: left;
+  text-align: center;
   text-wrap: balance;
   overflow-wrap: break-word;
   hyphens: manual;
 }
+/* Sample the eligible shelf without revealing the eventual ranking. */
+.tonight-preview {
+  --cover: clamp(82px, min(30vw, 13dvh), 128px);
+  text-align: center;
+  margin: 10px 0 4px;
+}
+.tonight-stack {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  height: calc(var(--cover) + 24px);
+}
+.tonight-stack[data-loading="true"] { opacity: .55; }
+.tonight-box:last-child { z-index: 1; }
+.tonight-stack > svg { width: min(80px, var(--cover)); color: var(--color-accent-text); }
+.tonight-box {
+  grid-area: 1 / 1;
+  width: var(--cover);
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-surface-raised);
+  box-shadow: 0 5px 12px rgb(0 0 0 / 18%);
+}
+.tonight-box img, .tonight-box .game-artwork-placeholder { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tonight-box:first-child:not(:last-child) { transform: translate(-62%, 5%) rotate(-12deg) scale(.87); }
+.tonight-box:nth-child(2):not(:last-child) { transform: translate(62%, 5%) rotate(12deg) scale(.87); }
+.tonight-box:first-child:nth-last-child(2) { transform: translate(-35%, 2%) rotate(-9deg) scale(.94); }
+.tonight-box:nth-child(2):last-child { transform: translate(35%, 0) rotate(8deg); }
+.tonight-preview p {
+  margin: 6px 0 0;
+  font: 600 1.375rem/1.2 var(--font-display);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+@media (max-height: 740px) {
+  .tonight-preview { --cover: 68px; margin-block: 4px; }
+  .tonight-screen .tonight-body { gap: 8px; }
+  .tonight-body .tonight-group { gap: 4px; }
+  .tonight-screen .tonight-header h1 { font-size: min(1.5rem, 7vw); }
+  .tonight-preview p { margin: 0; }
+}
+
 .tonight-label {
   margin: 0;
   color: var(--color-text-primary);
@@ -31,15 +74,12 @@
   line-height: 1.35;
 }
 .tonight-label span { color: var(--color-text-support); font-weight: 500; }
-.tonight-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.tonight-group-head { margin-bottom: -6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .tonight-group-head .text-action { text-align: right; }
 .tonight-group-head .tonight-chevron { width: 14px; height: 14px; }
-/* Time limit: six options share the row and wrap only when the text grows. */
-.choice-group.tonight-time { gap: 2px; }
-.choice-group.tonight-time .choice { flex: 1 0 auto; min-width: 44px; padding-inline: 4px; }
 
-/* Body (SP-UI-09): one continuous page. Each choice group is a labelled row closed by a fine rule; the choice grids
-   reflow by the width available, measured in em. */
+
+/* Keep the labels close to their controls. */
 .tonight-body {
   display: flex;
   flex-direction: column;
@@ -47,7 +87,7 @@
   container-type: inline-size;
   text-align: left;
 }
-.tonight-group { display: grid; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
+.tonight-group { display: grid; gap: 8px; }
 
 /* Keep the update readable at large text sizes and on short screens. */
 html:has(.whats-new-dialog[open]) { overflow: hidden; }
@@ -100,52 +140,43 @@ html:has(.whats-new-dialog[open]) { overflow: hidden; }
 .tonight-screen .year-recap-banner-dismiss { margin-right: -12px; color: var(--color-text-support); }
 .year-recap-banner-dismiss svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
-/* Choices: the player count and complexity share one control. */
+/* The three selectors use the same track and selected state. */
 .tonight-count-grid,
-.tonight-segments { display: grid; gap: 2px; }
-.tonight-count-grid { grid-template-columns: repeat(6, minmax(44px, 1fr)); }
+.choice-group.tonight-time,
+.tonight-segments {
+  display: grid;
+  gap: 2px;
+  padding: 3px;
+  background: var(--color-surface-raised);
+  border-radius: calc(var(--radius-sm) + 3px);
+}
+.choice-group.tonight-time .choice { padding-inline: 1px; font-variant-numeric: tabular-nums; }
+.tonight-count-grid,
+.choice-group.tonight-time { grid-template-columns: repeat(6, minmax(44px, 1fr)); }
 .tonight-segments { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@container (max-width: 294px) or (max-width: 15em) {
+@container (max-width: 19rem) {
+  .choice-group.tonight-time { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 280px) or (max-width: 17rem) {
   .tonight-count-grid { grid-template-columns: repeat(3, minmax(44px, 1fr)); }
   /* At the largest text sizes "Solo" is the one word wider than its cell. */
-  .tonight-choice.solo strong { font-size: 0.875em; }
+  .tonight-choice.solo strong { font-size: 0.875rem; }
 }
-@container (max-width: 15em) {
+@container (max-width: 17rem) {
   .tonight-segments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@container (max-width: 8.5em) {
+@container (max-width: 11rem) {
+  .choice-group.tonight-time { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tonight-actions svg { display: none; }
+}
+@container (max-width: 9rem) {
   /* The largest sizes: one choice per row so "Medium" is never cut. */
   .tonight-segments { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Unpicked choices are plain labels on the page; an underline marks the current selection. */
-.tonight-choice {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  min-height: var(--target-min);
-  padding: 0.25rem;
-  color: var(--color-text-primary);
-  background: transparent;
-  border: 0;
-  border-radius: var(--radius-sm);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-.tonight-choice strong { font-size: 1rem; font-weight: inherit; line-height: 1.2; overflow-wrap: normal; }
-.tonight-choice:hover:not(.selected) { background: var(--color-surface-raised); }
-.tonight-choice:active { transform: scale(0.98); }
-.choice-group.tonight-time .choice.selected,
-.tonight-choice.selected {
-  background: transparent;
-  color: var(--color-brand-primary);
-  border-radius: 0;
-  box-shadow: inset 0 -3px var(--color-brand-primary);
-  font-weight: 700;
-}
+.tonight-choice { padding-inline: 2px; font-size: 1rem; }
+.tonight-choice strong { font-size: 1rem; font-weight: inherit; }
+.tonight-group .choice:hover:not(.selected):not(:disabled) { background: var(--color-brand-primary-soft); }
 
 /* More filters uses the same chevron as the other Tonight actions. */
 .tonight-fine-tune > summary {
@@ -199,43 +230,54 @@ html:has(.whats-new-dialog[open]) { overflow: hidden; }
   border-radius: 0;
 }
 
-.tonight-actions { display: grid; gap: var(--space-1); margin-top: 4px; }
-.tonight-actions .primary-button { min-height: 3.25rem; margin: 0; font-size: 1.0625rem; }
-/* Group vote: a text row under Find a game, not a second card. */
-.tonight-vote-card {
+.tonight-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+@container (min-width: 17.5rem) {
+  .tonight-actions:has(.tonight-vote-card) { grid-template-columns: 3fr 2fr; }
+}
+.tonight-actions .primary-button,
+.tonight-actions .tonight-vote-card {
+  display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: 8px 0;
-  min-height: var(--target-min);
-  color: var(--color-text-primary);
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  font: 700 1rem/1.25 var(--font-ui);
+}
+.tonight-actions .tonight-vote-card {
+  color: var(--color-brand-primary);
   background: transparent;
-  border: 0;
-  border-radius: 0;
-  text-align: left;
+  border: 1px solid var(--color-brand-primary);
   cursor: pointer;
 }
-.tonight-vote-card strong { display: block; color: var(--color-brand-primary); font-weight: 700; overflow-wrap: anywhere; }
-.tonight-vote-card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.tonight-vote-card:hover { background: var(--color-brand-primary-soft); }
+@container (max-width: 19rem) {
+  .tonight-actions .primary-button svg { display: none; }
+}
+.tonight-actions svg { flex: none; width: 1.25em; height: 1.25em; }
 
-/* Recently played: the row scrolls sideways and its right edge fades. */
-.tonight-recent { margin-top: 8px; }
+/* Recently played */
+.tonight-recent { margin-top: 14px; }
 .tonight-recent h2 { margin: 0 0 var(--space-3); font-size: 1.375rem; letter-spacing: -0.01em; }
 .tonight-recent-scroll {
-  -webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
-  mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to right, black calc(100% - 12px), transparent);
 }
-.tonight-recent ul { display: flex; gap: 12px; margin: 0; padding: 0 2.5rem 8px 0; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.tonight-recent ul { display: flex; gap: 12px; margin: 0; padding: 0 12px 8px 0; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 .tonight-recent ul::-webkit-scrollbar { display: none; }
-.tonight-recent li { flex: none; width: 84px; scroll-snap-align: start; }
+.tonight-recent li { flex: none; width: clamp(5.75rem, 26%, 7rem); scroll-snap-align: start; }
 .tonight-recent button { display: grid; gap: 6px; width: 100%; padding: 0; text-align: left; color: var(--color-text-primary); background: transparent; border: 0; cursor: pointer; }
-.tonight-recent-cover { display: block; width: 84px; aspect-ratio: 1; overflow: hidden; background: var(--color-surface-raised); border-radius: var(--radius-sm); }
+.tonight-recent-cover { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--color-surface-raised); border-radius: var(--radius-sm); }
 .tonight-recent-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tonight-recent-cover .game-artwork-placeholder { width: 100%; height: 100%; }
-.tonight-recent-name { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.tonight-recent-name { font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; word-break: normal; hyphens: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .tonight-choice,
   .tonight-fine-tune .ui-disclosure-chevron { transition: none; }
 }

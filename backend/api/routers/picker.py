@@ -85,6 +85,40 @@ def get_picker_options(
     }
 
 
+@router.get("/picker/preview")
+def preview_games(
+    players: int | None = Query(None, ge=1),
+    max_play_time: int | None = Query(None, ge=1),
+    complexity_band: str | None = Query(None, pattern="^(light|medium|heavy)$"),
+    youngest_player_age: int | None = Query(None, ge=1, le=120),
+    play_style: str = Query("any", pattern="^(any|cooperative|competitive)$"),
+    skipped: list[int] = Query(default=[]),
+    game_service: GameService = Depends(get_game_service),
+):
+    """Count eligible titles without ranking or creating a picker session."""
+    excluded = set(skipped)
+    games = [game for game in game_service.get_games()
+             if game.owned and not game.is_expansion and game.bgg_id not in excluded]
+    if players is not None:
+        games = PickerService().find_matches(games, PickerCriteria(
+            players=players,
+            max_play_time=max_play_time,
+            complexity_band=complexity_band,
+            youngest_player_age=youngest_player_age,
+            play_style=play_style,
+        ))
+
+    # The stack illustrates eligibility, not the outcome of the eventual pick.
+    covers = []
+    for game in games:
+        url = game.thumbnail_url or game.image_url
+        if url:
+            covers.append({"name": game.name, "url": url})
+        if len(covers) == 3:
+            break
+    return {"count": len(games), "covers": covers}
+
+
 @router.get("/picker")
 def pick_games(
     players: int = Query(

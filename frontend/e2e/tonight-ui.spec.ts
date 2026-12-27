@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { ANALYTICS_ANSWERED, logIn } from "./support"
 import { contrast, paint, surfaceBehind } from "./colour"
-import { settingsCollisions, mockShelf } from "./ui-fixtures"
+import { GAMES, settingsCollisions, mockShelf } from "./ui-fixtures"
 
 // SP-UI-03: the Tonight screen at 390x844, light and dark, against the real local backend with the
 // shelf and the account profile mocked so the screen starts with no player count chosen.
@@ -26,6 +26,15 @@ test.beforeEach(({ browserName }, testInfo) => { test.skip(browserName !== "webk
 async function mockTonight(page: Page) {
   await mockShelf(page)
   await page.route(/\/picker\/options/, (route) => route.fulfill({ json: { categories: [], mechanics: [] } }))
+  await page.route(/\/picker\/preview/, route => {
+    const query = new URL(route.request().url()).searchParams
+    const time = Number(query.get("max_play_time"))
+    const eligible = GAMES.filter(game => !time || game.max_play_time <= time)
+    return route.fulfill({ json: {
+      count: eligible.length,
+      covers: eligible.slice(0, 3).map(game => ({ name: game.name, url: game.thumbnail_url })),
+    } })
+  })
   // No saved group size, so Tonight starts with nothing chosen; a gold avatar shows the neutral fill.
   await page.route(/\/auth\/me$/, async (route) => {
     const response = await route.fetch()
@@ -35,6 +44,25 @@ async function mockTonight(page: Page) {
     })
   })
 }
+
+test("Tonight previews matches without starting a pick", async ({ page }) => {
+  const sessions: string[] = []
+  page.on("request", request => {
+    if (new URL(request.url()).pathname === "/picker") sessions.push(request.url())
+  })
+  await openTonight(page, "dark")
+  await page.getByRole("button", { name: "3 players" }).click()
+  const time = page.getByRole("group", { name: /Maximum playing time/ })
+  await time.getByRole("button", { name: "≤ 60" }).click()
+  await expect(page.locator(".tonight-preview")).toContainText("4 games fit")
+  await expect(page.locator(".tonight-box")).toHaveCount(3)
+  await time.getByRole("button", { name: "≤ 30" }).click()
+  await expect(page.locator(".tonight-preview")).toContainText("1 game fits")
+  await time.getByRole("button", { name: "≤ 15" }).click()
+  await expect(page.locator(".tonight-preview")).toContainText("No games fit")
+  await expect(page.locator(".tonight-box")).toHaveCount(0)
+  expect(sessions).toEqual([])
+})
 
 for (const scheme of ["light", "dark"] as const) {
   test(`Screenshots: Tonight ${STAGE} (${scheme})`, async ({ page }) => {
@@ -76,7 +104,7 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(find).not.toHaveAttribute("aria-describedby", /.+/)
     })
 
-    test("the chosen count and complexity expose their pressed state and an underline", async ({ page }) => {
+    test("the chosen count and complexity expose their pressed state and a bold filled selection", async ({ page }) => {
       await openTonight(page, scheme)
       const three = page.getByRole("button", { name: "3 players" })
       const medium = page.getByRole("button", { name: "Medium" })
@@ -89,12 +117,14 @@ for (const scheme of ["light", "dark"] as const) {
       // Only one of each is chosen.
       await expect(page.getByRole("button", { name: "2 players" })).toHaveAttribute("aria-pressed", "false")
       await expect(page.getByRole("group", { name: "Complexity" }).getByRole("button", { name: "Any" })).toHaveAttribute("aria-pressed", "false")
-      // The chosen label is underlined, so the state is not colour-only.
-      await expect(page.locator(".tonight-choice.selected").first()).toHaveCSS("box-shadow", /inset/)
-      await expect(page.locator(".tonight-choice:not(.selected)").first()).toHaveCSS("box-shadow", "none")
+      for (const chosen of [three, medium]) {
+        await expect(chosen).toHaveCSS("font-weight", "700")
+        await expect(chosen).toHaveCSS("background-color", /^rgb\(/)
+      }
+      await expect(page.getByRole("button", { name: "2 players" })).toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
     })
 
-    test("exactly one filled primary button above the Group Vote card", async ({ page }) => {
+    test("exactly one filled primary button beside Group vote at phone width", async ({ page }) => {
       await openTonight(page, scheme)
       await page.getByRole("button", { name: "3 players" }).click()
       await expect(page.locator(".tonight-screen .primary-button")).toHaveCount(1)
@@ -120,7 +150,9 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(vote).toHaveText("Group vote")
       const findBox = (await page.getByRole("button", { name: "Find a game" }).boundingBox())!
       const voteBox = (await vote.boundingBox())!
-      expect(voteBox.y).toBeGreaterThanOrEqual(findBox.y + findBox.height)
+      expect(voteBox.y).toBeCloseTo(findBox.y, 0)
+      expect(voteBox.x).toBeGreaterThanOrEqual(findBox.x + findBox.width)
+      expect(voteBox.height).toBeGreaterThanOrEqual(44)
     })
 
     test("controls on Tonight meet WCAG AA", async ({ page }, testInfo) => {

@@ -3,6 +3,7 @@
 .picker-result-heading-row { display: flex; align-items: center; gap: var(--space-2); min-height: 56px; }
 .picker-result-heading-row > :first-child { margin-right: auto; }
 .picker-result-mode { margin: 0; color: var(--color-text-primary); font-family: var(--font-display); font-size: min(1.5rem, 9vw); font-weight: 600; line-height: 1.15; }
+.picker-previous { display: grid; place-items: center; flex: none; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--color-brand-primary); cursor: pointer; }
 .picker-result-counter { color: var(--color-text-support); font-size: var(--text-support); }
 .picker-share-icon-button { display: grid; flex: none; place-items: center; width: 44px; min-height: 44px; margin-right: -10px; padding: 0; color: var(--color-brand-primary); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
 .picker-share-icon-button svg { width: 22px; height: 22px; }

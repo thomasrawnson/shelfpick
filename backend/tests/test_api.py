@@ -240,6 +240,33 @@ def test_get_games():
         app.dependency_overrides.clear()
 
 
+def test_tonight_preview_counts_all_eligible_games_before_ranking():
+    class Shelf:
+        def get_games(self):
+            return [
+                Game(bgg_id=i, name=f"Game {i}", owned=True, min_players=2,
+                     max_players=4, max_play_time=45, complexity=2.5,
+                     thumbnail_url=f"cover-{i}")
+                for i in range(1, 26)
+            ] + [
+                Game(bgg_id=26, name="Expansion", owned=True, is_expansion=True),
+                Game(bgg_id=27, name="Wishlist", owned=False),
+            ]
+
+    app.dependency_overrides[get_game_service] = Shelf
+    try:
+        assert client.get("/picker/preview").json()["count"] == 25
+        result = client.get("/picker/preview?players=3&skipped=1&max_play_time=60").json()
+        assert result == {"count": 24, "covers": [
+            {"name": f"Game {i}", "url": f"cover-{i}"} for i in [2, 3, 4]
+        ]}
+        for query in ["players=5", "players=3&max_play_time=15", "players=3&complexity_band=heavy"]:
+            assert client.get("/picker/preview?" + query).json() == {"count": 0, "covers": []}
+        assert client.get("/picker/preview?players=0").status_code == 422
+    finally:
+        app.dependency_overrides.pop(get_game_service, None)
+
+
 def test_picker_returns_ranked_matches():
     class FakeGameService:
         def get_games(

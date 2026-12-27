@@ -802,6 +802,17 @@ Promise<PickerOptions> {
   })
 }
 
+export interface PickerPreview {
+  count: number
+  covers: { name: string; url: string }[]
+}
+
+export async function getPickerPreview(query: string, signal: AbortSignal): Promise<PickerPreview> {
+  const response = await apiFetch(`/picker/preview?${query}`, { signal })
+  if (!response.ok) throw new Error("Could not preview the shelf.")
+  return response.json()
+}
+
 export async function getPickerMatches(
   criteria: PickerCriteria,
 ): Promise<PickerResponse> {

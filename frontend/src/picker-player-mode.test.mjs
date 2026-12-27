@@ -79,7 +79,7 @@ test("a disabled Find a game tells screen readers why, and the reason goes once 
   const empty = renderPlayerStep({ onGroupVote: () => {} })
   const hint = /<p class="sr-only" id="([^"]+)">Choose how many are playing<\/p>/.exec(empty)
   assert.ok(hint, "the reason is there for screen readers only")
-  const button = /<button type="button" class="primary-button"[^>]*>Find a game<\/button>/.exec(empty)[0]
+  const button = /<button type="button" class="primary-button"[^>]*>(?:<svg [^>]*aria-hidden="true".*?<\/svg>)?Find a game<\/button>/.exec(empty)[0]
   assert.ok(button.includes(`aria-describedby="${hint[1]}"`), "the button points at the hint")
   assert.ok(button.includes('disabled=""'))
   assert.ok(empty.indexOf("Find a game") < empty.indexOf("Choose how many are playing"))
@@ -90,13 +90,13 @@ test("a disabled Find a game tells screen readers why, and the reason goes once 
   assert.doesNotMatch(chosen, /class="primary-button"[^>]*disabled/)
 })
 
-test("group vote has a clearly named card below the sole primary action", () => {
+test("group vote has a clear label alongside the sole primary action", () => {
   const markup = renderPlayerStep({ players: 2, onGroupVote: () => {} })
 
   assert.equal((markup.match(/class="primary-button"/g) ?? []).length, 1)
   assert.doesNotMatch(markup, /secondary-button|ghost-button/)
   assert.match(markup, /class="tonight-vote-card" aria-label="Start a group vote"/)
-  assert.match(markup, /<strong>Group vote<\/strong>/)
+  assert.match(markup, />Group vote<\/button>/)
   assert.doesNotMatch(markup, /Can’t agree on a game|Invite friends to vote|Make a shortlist/)
 })
 

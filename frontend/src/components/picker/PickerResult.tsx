@@ -22,6 +22,7 @@ type Props = {
   mode: PickerMode
   playerCount: number
   hasMoreMatches: boolean
+  onPrevious: () => void
   onTryAnother: () => void
   onViewGame: () => void
   onStartOver: () => void
@@ -87,6 +88,7 @@ function PickerResult({
   mode,
   playerCount,
   hasMoreMatches,
+  onPrevious,
   onTryAnother,
   onViewGame,
   onStartOver,
@@ -211,7 +213,14 @@ function PickerResult({
     <section className="screen picker-result-card" aria-labelledby="picker-result-title">
       <div className="picker-result-heading-row">
         <p className="picker-result-mode">{modeLabel(mode)}</p>
-        <span className="picker-result-counter">Pick {matchIndex + 1} of {totalMatches}</span>
+        {matchIndex > 0 && (
+          <button type="button" className="picker-previous" aria-label="Previous game" onClick={onPrevious}>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </button>
+        )}
+        <span className="picker-result-counter" aria-live="polite">Pick {matchIndex + 1} of {totalMatches}</span>
         <button type="button" className="picker-share-icon-button" onClick={sharePick} aria-label={`Share ${game.name}`} title="Share">
           <ShareIcon />
         </button>
