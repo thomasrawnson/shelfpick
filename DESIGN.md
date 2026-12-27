@@ -592,7 +592,12 @@ switcher (44px targets, next disabled at the current month), then the year
 recap below. Each recap is a compact preview card: the real share card scaled
 down beside a short summary and a Share action, so what you see is what you
 share. The year card shows hero numbers (plays, games, recorded hours), the top
-game and busiest month, using only fields the year-recap response already has. Player names, scores and location
+game and busiest month, using only fields the year-recap response already has.
+The 1080x1920 year image is dark forest with Warm Gold emphasis: one giant play
+count, the top three games as whole (never cropped) covers on a podium, the month
+chart and up to three facts, above a cream footer that carries the ShelfPick
+wordmark and the unmodified Powered by BGG logo. It follows the same server cover
+policy as the monthly card, with initials tiles as the fallback. Player names, scores and location
 never enter the monthly response, preview or image.
 
 SP-BETA-08 keeps these cover-led compositions while making exported artwork a

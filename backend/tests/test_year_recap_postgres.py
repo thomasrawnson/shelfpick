@@ -101,6 +101,8 @@ def test_year_bounds_use_the_users_timezone(db):
 def test_year_recap_totals_new_games_weekday_longest_and_players(db):
     user = _user(db, "full")
     old, fresh_a, fresh_b, *_ = _games(db, ["Old Favourite", "Fresh A", "fresh b"])
+    fresh_a.image_url = "https://cf.geekdo-images.com/fresh-a.jpg"
+    fresh_b.image_url = "javascript:alert(1)"
     ann = Player(user_id=user.id, name="Ann", normalized_name=f"ann{_suffix()}")
     bob = Player(user_id=user.id, name="Bob", normalized_name=f"bob{_suffix()}")
     db.add_all([ann, bob])
@@ -130,6 +132,9 @@ def test_year_recap_totals_new_games_weekday_longest_and_players(db):
         assert recap.total_duration_minutes == 180
         assert recap.duration_plays == 2
         assert [g.name for g in recap.top_games] == ["Fresh A", "fresh b", "Old Favourite"]
+        assert [g.image_url for g in recap.top_games] == [
+            "https://cf.geekdo-images.com/fresh-a.jpg", None, None,
+        ]
         assert recap.new_games_count == 2
         assert [g.name for g in recap.new_games] == ["Fresh A", "fresh b"]
         assert recap.plays_by_month[2] == 2 and recap.plays_by_month[4] == 2

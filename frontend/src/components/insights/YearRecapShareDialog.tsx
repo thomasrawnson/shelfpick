@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import type { YearRecap } from "../../api/client"
+import { resolveExportCoverArtworkPermission } from "../../export-artwork-policy"
 import { isShareCancellation } from "../../share-card"
 import { requestReviewAfter } from "../../review-prompt"
 import { renderYearRecapCard } from "../../year-recap-card"
@@ -20,7 +21,9 @@ function YearRecapShareDialog({ recap, onClose }: Props) {
   useEffect(() => { dialogRef.current?.showModal(); dialogRef.current?.focus() }, [])
   useEffect(() => {
     let active = true
-    void renderYearRecapCard(recap, includeNames).then(nextBlob => {
+    void resolveExportCoverArtworkPermission()
+      .then(allowCovers => renderYearRecapCard(recap, includeNames, allowCovers))
+      .then(nextBlob => {
       if (!active) return
       const nextUrl = URL.createObjectURL(nextBlob)
       setBlob(nextBlob)
@@ -131,7 +134,7 @@ function YearRecapShareDialog({ recap, onClose }: Props) {
             </label>
           </fieldset>
           <p className="play-share-privacy">
-            Player names start hidden. Cover art, photos, scores, locations and email addresses are never included.
+            Player names start hidden. Photos, scores, locations and email addresses are never included.
           </p>
           <div className="play-share-actions">
             {nativeShareAvailable && <button type="button" className="primary-button" disabled={generating || Boolean(error)} onClick={() => void share()}>Share image</button>}
