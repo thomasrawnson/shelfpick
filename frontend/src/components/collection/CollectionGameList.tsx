@@ -83,7 +83,10 @@ function CollectionGameList({
                     gameName={game.name}
                   />
                 </span>
-                <strong>{game.name}</strong>
+                <strong>
+                {game.name}
+                {game.year_published && <span className="sr-only"> ({game.year_published})</span>}
+              </strong>
                 {playLabel && <span className="collection-plays" aria-hidden="true">{playLabel}</span>}
               </button>
             </li>
@@ -98,7 +101,6 @@ function CollectionGameList({
       {games.map((game) => {
         const playLabel = playCountLabel(statsByGame.get(game.bgg_id)?.play_count)
         const gameMeta = [
-          game.year_published,
           formatPlayerCount(game.min_players, game.max_players),
           game.max_play_time !== null
             ? `${game.max_play_time} min`

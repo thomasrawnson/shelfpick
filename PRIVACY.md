@@ -62,18 +62,17 @@ The Get ShelfPick link shown to guests is a plain App Store link. It carries no 
 
 ## Apple App Privacy answers (App Store Connect)
 
-The owner enters these; this repository cannot read them.
+The owner controls these answers. The comparison below uses the public listing.
 
-- Data types declared (published by the owner 2026-11-18): Name, Email Address, User ID, Other User Content (App Functionality); Device ID and Product Interaction (Analytics, from SP-ANL-001 PostHog); Other Diagnostic Data (App Functionality, not linked).
-- Linked to identity: Yes for every type except Other Diagnostic Data. Device ID and Product Interaction are declared linked as the conservative choice.
-- Used for tracking: No for all types.
-- **TODO (SP-PRO-01):** before the build that sells Pro, add **Purchases > Purchase History** (App Functionality, linked to identity, not used for tracking) in App Store Connect. RevenueCat also processes the User ID already declared, plus device identifiers and IP address; confirm the declared types against RevenueCat's published App Store privacy guidance.
-- TODO: compare guest nicknames and ballots (SP-UNLOCK-01) with this list; confirm Other Diagnostic Data should not also list Analytics, because PostHog events carry app version and OS/device model.
+- [Apple’s public UK listing](https://apps.apple.com/gb/app/id6833957995), checked 2026-12-26, lists Name, Email Address, User ID, Other User Content and Purchase History for App Functionality, plus Device ID and Product Interaction for Analytics. These are linked. Other Diagnostic Data is unlinked and listed for App Functionality. The listing shows no tracking.
+- Purchase verification uses a random account ID linked to a ShelfPick account. Purchase History and User ID are both disclosed. The [hosted policy](https://plutonightlabs.com/shelfpick/privacy/) describes RevenueCat, device information and IP processing. See [RevenueCat’s Apple guidance](https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy).
+- Guest nicknames and submitted votes correspond to Name and Other User Content for App Functionality. The hosted policy covers the guest credential and ballots. They are not analytics event properties.
+- Under [Apple’s purpose definitions](https://developer.apple.com/app-store/app-privacy-details/), device and version context for feature usage is distinct from measuring technical diagnostics. The opt-in PostHog integration in frontend/src/analytics/posthog.ts restricts events to the tracking plan and disables performance and exception capture. This comparison found no additional diagnostics purpose for those feature events. No App Privacy answers were changed. Owner confirmation remains required for public release.
 
 ## Privacy manifest (PrivacyInfo.xcprivacy)
 
 - Source: `frontend/ios/App/App/PrivacyInfo.xcprivacy`, part of the App target (draft, owner to review). It declares no tracking and no tracking domains, collected data of Email Address, Name and Other User Content (linked, not for tracking, App Functionality), Purchase History (linked, not for tracking, App Functionality, added by SP-PRO-01) and Device ID and Product Interaction (linked, not for tracking, Analytics). The manifests inside `@capacitor/ios` declare nothing.
-- Required-reason API declarations: UserDefaults, reason CA92.1 (added by SP-NATIVE-01c: `@capacitor/preferences` stores the play queue in UserDefaults and ships no manifest of its own). No other required-reason API use was found in the app or plugin Swift sources (checked 2026-11-17). The manifest types (the first five) match the App Store Connect answers published 2026-11-18; Other Diagnostic Data is declared in App Store Connect but not in the manifest.
+- Required-reason API declarations: UserDefaults, reason CA92.1 (added by SP-NATIVE-01c: `@capacitor/preferences` stores the play queue in UserDefaults and ships no manifest of its own). No other required-reason API use was found in the app or plugin Swift sources (checked 2026-11-17). User ID and Other Diagnostic Data appear on the public listing but not in the app-level manifest. Confirm the scope of these differences before public release.
 
 ## Google Play Data safety (when shipping to Android)
 
@@ -84,13 +83,13 @@ The owner enters these; this repository cannot read them.
 
 ## Open items
 
-1. **Published policy is out of date for phone voting.** The public policy states there is no phone or QR voting. It must be updated and approved before `GAME_NIGHT_PHONE_VOTING_ENABLED` is turned on in production.
-2. **Guest-data wording.** `docs/privacy-notice-draft.md` and the in-app draft describe nicknames, ballots, the 12-hour window and the provisional 30-day retention. The owner approved the wording on 2026-11-17; no lawyer has reviewed it, and the retention is not implemented.
-3. **App Store Connect answers** need checking against the guest data above before the build that enables phone voting ships.
-4. **App-level privacy manifest** was added on 2026-11-17 and is not yet in a released build; confirm it matches the App Store Connect answers.
+1. **Phone voting.** The live policy now covers guest voting. Check retention and guest removal against production before changing voting availability.
+2. **Guest-data wording.** The older provisional 30-day deletion plan is not the retention wording on the current hosted page.
+3. **App Privacy.** See the comparison above for guest content. Owner confirmation remains open.
+4. **App-level manifest.** Review the differences above before public release.
 5. **Feedback (SP-SETTINGS-01).** The feedback message is user content linked to the account, and device details are optional. The App Store Connect answers and `PrivacyInfo.xcprivacy` already declare Other User Content (linked, App Functionality); the owner should confirm that covers feedback and decide whether optional device details need declaring. Add feedback to the hosted privacy policy before the build that ships it.
 6. **Tip jar (SP-SETTINGS-01b).** Three consumable tips go through the same RevenueCat SDK and the same random account ID as Pro, in builds that sell. Purchase History already covers them (declared for Pro); no new data type, SDK or processor. Our server ignores tip products and stores nothing about them; the tip count stays on the device. Add tips to the hosted privacy policy and Terms with the Pro changes.
-8. **RevenueCat (SP-PRO-01).** New processor. Add it, the purchase data above and the account ID to the hosted privacy policy, record the processing agreement and data location. Account deletion now erases the RevenueCat customer through its API with the existing version 1 secret key (no permission setting exists for it); confirm with a sandbox account deletion that the customer disappears from the RevenueCat dashboard. Required before the build that sells Pro ships.
+8. **RevenueCat (SP-PRO-01).** New processor. The hosted policy covers the processor, purchase data, account ID and data location. Verify the processing agreement. Account deletion now erases the RevenueCat customer through its API with the existing version 1 secret key (no permission setting exists for it); confirm with a sandbox account deletion that the customer disappears from the RevenueCat dashboard. Required before the build that sells Pro ships.
 7. This repository's `privacy-check.sh` reads only a root `package.json`; ShelfPick's dependencies are in `frontend/package.json`, so the dependency table above is maintained by hand.
 
 ## Change log

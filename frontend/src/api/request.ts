@@ -1,3 +1,4 @@
+import { invalidateTabReads } from "../offline/cache.ts"
 import { isNativeTransportError, reportReachable, reportUnreachable, RequestTimeoutError } from "../offline/connectivity.ts"
 
 export class SessionExpiredError extends Error {
@@ -18,6 +19,9 @@ export async function request(
   options: RequestInit = {},
   timeoutMs = 30_000,
 ): Promise<Response> {
+  // Session renewal rotates credentials without changing any tab data.
+  const writing = (options.method ?? "GET").toUpperCase() !== "GET" && !url.endsWith("/auth/refresh")
+  if (writing) invalidateTabReads()
   const controller = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
   const abort = () => controller.abort(options.signal?.reason)
@@ -50,6 +54,7 @@ export async function request(
     }
     throw error
   } finally {
+    if (writing) invalidateTabReads()
     clearTimeout(timer)
     options.signal?.removeEventListener("abort", abort)
   }

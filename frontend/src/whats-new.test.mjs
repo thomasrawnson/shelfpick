@@ -23,7 +23,7 @@ test("the version being built has its own What's new notes, listed first", () =>
   assert.equal(new Set(notes.RELEASES.map((release) => release.version)).size, notes.RELEASES.length)
 })
 
-test("the card shows once per version and returns after the next update", () => {
+test("the update shows once per version and returns after the next update", () => {
   const storage = memoryStorage()
   assert.equal(notes.unseenRelease(storage).version, version)
   notes.markWhatsNewSeen(storage)

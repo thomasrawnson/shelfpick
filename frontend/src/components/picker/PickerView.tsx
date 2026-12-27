@@ -29,7 +29,7 @@ import PickerResult from "./PickerResult";
 import PickerNoMatch from "./PickerNoMatch";
 import PickerPlayEntry from "./PickerPlayEntry";
 import YearRecapBanner from "../insights/YearRecapBanner";
-import WhatsNewCard from "../tonight/WhatsNewCard";
+import WhatsNewDialog from "../tonight/WhatsNewDialog";
 import { Analytics, timeBand } from "../../analytics";
 import {
   activeSkips,
@@ -106,7 +106,7 @@ function PickerView({
   const [optionsError, setOptionsError] = useState("");
   const [optionsLoading, setOptionsLoading] = useState(true);
   const [optionsAttempt, setOptionsAttempt] = useState(0);
-  const swipeStartX = useRef<number | null>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -373,9 +373,11 @@ function PickerView({
     <>
       {optionsError && <RetryNotice message={optionsError} busy={optionsLoading} onRetry={() => { setOptionsLoading(true); setOptionsAttempt(current => current + 1); }} />}
       {error && <RetryNotice message={error} busy={loading} onRetry={revealGame} />}
+      {step === "players" && <WhatsNewDialog />}
       <fieldset className="picker-request-fields" disabled={loading} aria-busy={loading}>
       {step === "players" && (
         <PlayerStep
+          skippedIds={skips.games.map((item) => item.bggId)}
           players={players}
           selectedPlayerIds={selectedPlayerIds}
           selectedPlayerNames={selectedPlayerNames}
@@ -402,7 +404,6 @@ function PickerView({
           onContinue={revealGame}
           onGroupVote={onGroupVote}
           footer={playerStepFooter}
-          notice={<WhatsNewCard />}
           recap={<YearRecapBanner onOpen={() => navigate(APP_PATHS.stats, { state: { openYearRecap: true } })} />}
         />
       )}
@@ -458,19 +459,22 @@ function PickerView({
         <div
           className="picker-result-stage"
           onTouchStart={(event) => {
-            swipeStartX.current = event.touches[0]?.clientX ?? null;
+            const touch = event.touches[0];
+            swipeStart.current = event.touches.length === 1 && touch
+              ? { x: touch.clientX, y: touch.clientY }
+              : null;
           }}
+          onTouchCancel={() => { swipeStart.current = null; }}
           onTouchEnd={(event) => {
-            if (swipeStartX.current === null) return;
-
-            const endX =
-              event.changedTouches[0]?.clientX ?? swipeStartX.current;
-            const distance = endX - swipeStartX.current;
-            swipeStartX.current = null;
-
-            if (distance < -60 && hasMoreMatches) {
-              tryAnother();
-            }
+            const start = swipeStart.current;
+            swipeStart.current = null;
+            const touch = event.changedTouches[0];
+            if (!start || !touch) return;
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            if (dx < 0) tryAnother();
+            else if (matchIndex > 0) setMatchIndex(matchIndex - 1);
           }}
         >
           <PickerResult
@@ -480,6 +484,7 @@ function PickerView({
             mode={mode}
             playerCount={players ?? 1}
             hasMoreMatches={hasMoreMatches}
+            onPrevious={() => setMatchIndex((index) => Math.max(0, index - 1))}
             onTryAnother={tryAnother}
             onViewGame={viewGame}
             onStartOver={startOver}

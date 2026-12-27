@@ -141,7 +141,7 @@ h1 {
   background: transparent;
 
   border: 0;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
   border-radius: 0;
 
   cursor: pointer;
@@ -347,13 +347,6 @@ h1 {
   background: var(--color-brand-primary-soft);
 }
 
-.ranking-game-card {
-  padding: 12px;
-  color: var(--sp-text);
-  background: var(--sp-panel);
-  border-radius: 14px;
-  box-shadow: none;
-}
 
 .ranking-game-card h2 {
   color: var(--sp-text);

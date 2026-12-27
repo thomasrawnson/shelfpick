@@ -158,7 +158,7 @@ export default function ScoresheetGrid({ sheet, columns, breakdowns, roundCounts
                             aria-label={`${row.label}, ${name}`}
                             onClick={() => setCell(row, column, value !== true)}
                           >
-                            {value === true ? "✓" : ""}
+                            <span className="scoresheet-tick-box" aria-hidden="true">{value === true ? "✓" : ""}</span>
                           </button>
                         </td>
                       )

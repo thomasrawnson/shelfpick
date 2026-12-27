@@ -20,6 +20,7 @@ export function useStats<T>(key: string, load: (signal: AbortSignal) => Promise<
     const controller = new AbortController()
     load(controller.signal).then(
       data => {
+        if (controller.signal.aborted) return
         lastAnswers.set(key, data)
         setResult({ key: fullKey, data, error: null })
       },

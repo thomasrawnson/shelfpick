@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime, timezone
 
 from fastapi import (
     APIRouter,
@@ -83,6 +84,38 @@ def get_picker_options(
         "categories": categories,
         "mechanics": mechanics,
     }
+
+
+@router.get("/picker/preview")
+def preview_games(
+    players: int | None = Query(None, ge=1),
+    max_play_time: int | None = Query(None, ge=1),
+    complexity_band: str | None = Query(None, pattern="^(light|medium|heavy)$"),
+    youngest_player_age: int | None = Query(None, ge=1, le=120),
+    play_style: str = Query("any", pattern="^(any|cooperative|competitive)$"),
+    skipped: list[int] = Query(default=[]),
+    game_service: GameService = Depends(get_game_service),
+):
+    """Count eligible titles without ranking or creating a picker session."""
+    excluded = set(skipped)
+    games = [game for game in game_service.get_games()
+             if game.owned and not game.is_expansion and game.bgg_id not in excluded]
+    if players is not None:
+        games = PickerService().find_matches(games, PickerCriteria(
+            players=players,
+            max_play_time=max_play_time,
+            complexity_band=complexity_band,
+            youngest_player_age=youngest_player_age,
+            play_style=play_style,
+        ))
+
+    # Same day and filters, same covers. Skipping a game replaces only that game's cover.
+    seed = (
+        f"{datetime.now(timezone.utc).date()}|{players}|{max_play_time}|{complexity_band}"
+        f"|{youngest_player_age}|{play_style}"
+    )
+    covers = PickerService().preview_covers(games, seed)
+    return {"count": len(games), "covers": covers}
 
 
 @router.get("/picker")

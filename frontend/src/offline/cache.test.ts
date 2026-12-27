@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { afterEach, beforeEach, test } from "node:test"
 
-import { agoLabel, clearAllSavedCopies, readThrough, saveCopy, savedCopy, setCacheOwner, staleSinceNow } from "./cache.ts"
+import { invalidateTabReads, tabRead, agoLabel, clearAllSavedCopies, readThrough, saveCopy, savedCopy, setCacheOwner, staleSinceNow } from "./cache.ts"
 import { RequestTimeoutError, isUnreachableError } from "./connectivity.ts"
 
 const store = new Map<string, string>()
@@ -102,4 +102,35 @@ test("connection failures are recognised however the platform reports them", asy
   assert.equal(isConnectionFailure(new RequestTimeoutError("slow")), false, "a timeout is unreachable but not a failed connection")
   assert.equal(isUnreachableError(Object.assign(new Error("x"), { code: "OTHER" })), false)
   assert.equal(isUnreachableError(native), true)
+})
+
+test("tab reads share running and completed work, with a fixed expiry", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: 100 })
+  let calls = 0
+  const load = async () => ++calls
+  const first = tabRead("games", load)
+  assert.equal(tabRead("games", load), first)
+  assert.equal(await first, 1)
+  t.mock.timers.tick(29_000)
+  assert.equal(await tabRead("games", load), 1)
+  t.mock.timers.tick(1_001)
+  assert.equal(await tabRead("games", load), 2)
+  invalidateTabReads()
+  assert.equal(await tabRead("games", load), 3)
+  setCacheOwner(8)
+  assert.equal(await tabRead("games", load), 4)
+  clearAllSavedCopies()
+  assert.equal(await tabRead("games", load), 5)
+})
+
+test("tab reads do not remember failures, offline answers or results from a previous account", async () => {
+  await assert.rejects(tabRead("games", async () => { throw Error("failed") }))
+  saveCopy("games", ["offline"])
+  assert.deepEqual(await tabRead("games", () => readThrough("games", async () => { throw offline() })), ["offline"])
+  assert.deepEqual(await tabRead("games", () => readThrough("games", async () => ["fresh"])), ["fresh"])
+  const pending = tabRead("plays", () => readThrough("plays", async () => ["old account"]))
+  setCacheOwner(9)
+  await pending
+  assert.equal(savedCopy("plays"), null)
+  assert.deepEqual(await tabRead("plays", async () => ["new account"]), ["new account"])
 })

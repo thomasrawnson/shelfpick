@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 
+import { invalidateTabReads } from "./offline/cache"
 import { lightImpact } from "./haptics"
 import { pullOffset, shouldRefresh } from "./pull-to-refresh"
 
@@ -35,6 +36,7 @@ export function usePullToRefresh(onRefresh: () => Promise<unknown> | void, enabl
       current.current = 0
       if (!trigger) { setOffset(0); return }
       busy.current = true
+      invalidateTabReads()
       setRefreshing(true)
       void lightImpact()
       try { await refresh.current() } finally {

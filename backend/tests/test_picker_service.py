@@ -1414,3 +1414,48 @@ def test_heavy_complexity_does_not_return_medium_game():
     )
 
     assert matches == []
+
+
+def _covers(games, seed):
+    return [cover["name"] for cover in PickerService().preview_covers(games, seed)]
+
+
+def test_preview_covers_stay_put_for_a_seed_and_vary_between_seeds():
+    games = [
+        Game(bgg_id=i, name=f"Game {i:02}", thumbnail_url=f"cover-{i}")
+        for i in range(1, 41)
+    ]
+    first = _covers(games, "2026-12-27|3")
+
+    assert len(set(first)) == 3
+    # The order the shelf arrives in does not matter.
+    assert _covers(list(reversed(games)), "2026-12-27|3") == first
+
+    seen = {name for day in range(1, 29) for name in _covers(games, f"2027-02-{day:02}|3")}
+    assert len(seen) > 20
+
+
+def test_skipping_a_previewed_game_replaces_only_its_cover():
+    games = [
+        Game(bgg_id=i, name=f"Game {i}", thumbnail_url=f"cover-{i}")
+        for i in range(1, 11)
+    ]
+    before = _covers(games, "seed")
+    after = _covers([game for game in games if game.name != before[0]], "seed")
+
+    assert after[:2] == before[1:]
+    assert before[0] not in after
+
+
+def test_preview_covers_handle_missing_repeated_and_few_covers():
+    games = [
+        Game(bgg_id=1, name="No art"),
+        Game(bgg_id=2, name="Full size only", image_url="full"),
+        Game(bgg_id=3, name="Same art", thumbnail_url="shared"),
+        Game(bgg_id=4, name="Same art again", thumbnail_url="shared"),
+    ]
+    urls = {cover["url"] for cover in PickerService().preview_covers(games, "seed")}
+
+    assert urls == {"full", "shared"}
+    assert _covers(games[:1], "seed") == []
+    assert _covers([], "seed") == []

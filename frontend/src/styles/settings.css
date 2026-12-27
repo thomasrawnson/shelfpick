@@ -40,7 +40,10 @@
 .settings-account,
 .settings-section > .settings-list {
   margin-inline: calc(-1 * var(--page-gutter));
-  border-block: 1px solid var(--line);
+  border-block: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.settings-account {
   background: var(--color-surface);
 }
 
@@ -371,7 +374,18 @@ button.settings-row {
   content: "←" / "";
 }
 
-/* Every settings page uses the same ruled box on the page background. */
+.settings-detail-screen .setup-card.profile-settings {
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.profile-settings .setup-label {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
 .settings-info-panel,
 .settings-detail-screen .setup-card {
   padding: var(--space-4);

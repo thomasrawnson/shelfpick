@@ -5,6 +5,7 @@ import type {
   PickerPlayStyle,
 } from "../../api/client"
 
+import TonightPreview from "./TonightPreview"
 import ChoiceGroup from "../ui/ChoiceGroup"
 import { timeOptions } from "./time-options"
 
@@ -18,6 +19,7 @@ import Disclosure
 
 
 type Props = {
+  skippedIds: number[]
   players: number | null
   selectedPlayerIds: number[]
   selectedPlayerNames: string[]
@@ -49,8 +51,6 @@ type Props = {
   onContinue: () => void
   onGroupVote?: () => void
   footer?: ReactNode
-  // Shown under the title: the What's new card after an update.
-  notice?: ReactNode
   // Shown after the footer: the seasonal recap sits below Recently played.
   recap?: ReactNode
 }
@@ -126,6 +126,7 @@ function selectionSummary(values: string[]) {
 }
 
 function PlayerStep({
+  skippedIds = [],
   players,
   selectedPlayerIds,
   selectedPlayerNames,
@@ -152,9 +153,18 @@ function PlayerStep({
   onContinue,
   onGroupVote,
   footer,
-  notice,
   recap,
 }: Props) {
+  const preview = new URLSearchParams()
+  if (players !== null) {
+    preview.set("players", String(players))
+    if (maxPlayTime) preview.set("max_play_time", String(maxPlayTime))
+    if (complexityBand) preview.set("complexity_band", complexityBand)
+    if (youngestPlayerAge) preview.set("youngest_player_age", String(youngestPlayerAge))
+    if (playStyle !== "any") preview.set("play_style", playStyle)
+  }
+  for (const id of skippedIds) preview.append("skipped", String(id))
+
   const ids = useId()
   const countLabelId = `${ids}-count`
   const complexityLabelId = `${ids}-complexity`
@@ -178,9 +188,9 @@ function PlayerStep({
       <header className="tonight-header">
         <h1>What should we play?</h1>
       </header>
+      <TonightPreview query={preview.toString()} hasPlayers={players !== null} />
 
       <div className="tonight-body">
-        {notice}
         <div className="tonight-group">
           <div className="tonight-group-head">
             <p className="tonight-label" id={countLabelId}>Who is playing?</p>
@@ -221,7 +231,7 @@ function PlayerStep({
                     key={option}
                     type="button"
                     className={[
-                      "tonight-choice",
+                      "choice tonight-choice",
                       option === 1 ? "solo" : "",
                       players === option ? "selected" : "",
                     ].filter(Boolean).join(" ")}
@@ -263,7 +273,7 @@ function PlayerStep({
                 <button
                   key={option.label}
                   type="button"
-                  className={selected ? "tonight-choice selected" : "tonight-choice"}
+                  className={selected ? "choice tonight-choice selected" : "choice tonight-choice"}
                   aria-pressed={selected}
                   onClick={() => onComplexityChange(option.value)}
                 >
@@ -403,6 +413,14 @@ function PlayerStep({
             aria-describedby={players === null ? findHintId : undefined}
             onClick={onContinue}
           >
+            {!loading && (
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                <circle cx="8" cy="8" r="1.5" />
+                <circle cx="12" cy="12" r="1.5" />
+                <circle cx="16" cy="16" r="1.5" />
+              </svg>
+            )}
             {loading ? "Searching the shelf…" : "Find a game"}
           </button>
           {players === null && (
@@ -415,8 +433,7 @@ function PlayerStep({
               aria-label="Start a group vote"
               onClick={onGroupVote}
             >
-              <strong>Group vote</strong>
-              <Chevron />
+              Group vote
             </button>
           )}
         </div>
