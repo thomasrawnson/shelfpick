@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
+import hashlib
 import random
 
 from models.game import Game
@@ -196,6 +197,25 @@ class PickerService:
             matches.append(game)
 
         return matches
+
+    def preview_covers(
+        self,
+        games: list[Game],
+        seed: str,
+        limit: int = 3,
+    ) -> list[dict[str, str]]:
+        """Pick covers in an order shuffled by the seed. Never affects ranking."""
+        def shuffled(game: Game) -> bytes:
+            return hashlib.sha256(f"{seed}|{game.bgg_id}".encode()).digest()
+
+        covers: dict[str, dict[str, str]] = {}
+        for game in sorted(games, key=shuffled):
+            url = game.thumbnail_url or game.image_url
+            if url and url not in covers:
+                covers[url] = {"name": game.name, "url": url}
+            if len(covers) == limit:
+                break
+        return list(covers.values())
 
     def rank_matches(
         self,

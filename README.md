@@ -62,7 +62,7 @@ BoardGameGeek is the primary source for collection and metadata synchronisation.
 
 ## Product direction
 
-Tonight uses the signed-in user's `GET /picker/preview` to show the eligible game count and up to three covers. Before player selection it shows the owned base games. With `players` selected it applies the same time, complexity, age and play style limits as `/picker`, excluding repeated `skipped` game IDs. Ranking preferences only affect the final pick. The preview creates no session. Deploy the API before distributing clients that use this preview.
+Tonight uses the signed-in user's `GET /picker/preview` to show the eligible game count and up to three covers, shuffled once a day for each set of filters. Before player selection it shows the owned base games. With `players` selected it applies the same time, complexity, age and play style limits as `/picker`, excluding repeated `skipped` game IDs. Ranking preferences only affect the final pick. The preview creates no session. Deploy the API before distributing clients that use this preview.
 
 The picker remains the main entry point, but the application is intended to grow around five connected areas:
 

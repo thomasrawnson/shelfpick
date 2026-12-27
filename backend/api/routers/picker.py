@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime, timezone
 
 from fastapi import (
     APIRouter,
@@ -108,14 +109,12 @@ def preview_games(
             play_style=play_style,
         ))
 
-    # The stack illustrates eligibility, not the outcome of the eventual pick.
-    covers = []
-    for game in games:
-        url = game.thumbnail_url or game.image_url
-        if url:
-            covers.append({"name": game.name, "url": url})
-        if len(covers) == 3:
-            break
+    # Same day and filters, same covers. Skipping a game replaces only that game's cover.
+    seed = (
+        f"{datetime.now(timezone.utc).date()}|{players}|{max_play_time}|{complexity_band}"
+        f"|{youngest_player_age}|{play_style}"
+    )
+    covers = PickerService().preview_covers(games, seed)
     return {"count": len(games), "covers": covers}
 
 
