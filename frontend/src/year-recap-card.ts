@@ -233,7 +233,8 @@ export async function renderYearRecapCard(
   const canvas = document.createElement("canvas")
   canvas.width = YEAR_CARD_SIZE.width
   canvas.height = YEAR_CARD_SIZE.height
-  const context = canvas.getContext("2d")
+  // Software drawing: the accelerated canvas can lose earlier drawing while images load on Android WebView.
+  const context = canvas.getContext("2d", { willReadFrequently: true })
   if (!context) throw new Error("Image generation is unavailable in this browser.")
   try { await document.fonts?.ready } catch { /* Safe local font fallbacks remain. */ }
 

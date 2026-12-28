@@ -202,7 +202,7 @@ test("Recaps UI preserves retry, empty state, sharing and native-share fallback 
   assert.match(panel, /Only saved play history appears here/)
   assert.match(panel, /Share this month/)
   assert.match(panel, /disabled=\{month >= currentMonth\}/)
-  assert.match(dialog, /navigator\.canShare/)
+  assert.match(dialog, /canShareImage\(file\)/)
   assert.match(dialog, /Download image/)
   assert.match(dialog, /Sharing cancelled/)
   assert.match(dialog, /Player names, scores and locations are never included/)

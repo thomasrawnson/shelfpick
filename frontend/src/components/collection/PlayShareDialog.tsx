@@ -4,11 +4,11 @@ import { resolveExportCoverArtworkPermission } from "../../export-artwork-policy
 import {
   buildShareCardContent,
   DEFAULT_SHARE_PRIVACY,
-  isShareCancellation,
   renderPlayShareCard,
   shareFileName,
   type SharePrivacyOptions,
 } from "../../share-card"
+import { CAN_DOWNLOAD_IMAGE, SHARE_FAILED_MESSAGE, canShareImage, downloadImage, isShareCancellation, shareImage } from "../../share-image"
 
 type Props = { game: Game; play: GamePlay; onClose: () => void }
 
@@ -56,16 +56,7 @@ function PlayShareDialog({ game, play, onClose }: Props) {
   const file = blob && typeof File === "function"
     ? new File([blob], fileName, { type: "image/png" })
     : null
-  let nativeShareAvailable = false
-  try {
-    nativeShareAvailable = Boolean(
-      file
-      && typeof navigator.share === "function"
-      && navigator.canShare?.({ files: [file] }),
-    )
-  } catch {
-    nativeShareAvailable = false
-  }
+  const shareAvailable = canShareImage(file)
 
   function updatePrivacy(key: keyof SharePrivacyOptions, value: boolean) {
     setGenerating(true)
@@ -82,27 +73,22 @@ function PlayShareDialog({ game, play, onClose }: Props) {
 
   function download() {
     if (!previewUrl) return
-    const anchor = document.createElement("a")
-    anchor.href = previewUrl
-    anchor.download = fileName
-    document.body.append(anchor)
-    anchor.click()
-    anchor.remove()
+    downloadImage(previewUrl, fileName)
     setStatus("Image downloaded. Nothing was posted automatically.")
   }
 
   async function share() {
-    if (!file || !nativeShareAvailable) return
+    if (!canShareImage(file)) return
     setStatus("")
     try {
-      await navigator.share({ files: [file], title: `${game.name} play` })
+      await shareImage(file, `${game.name} play`)
       setStatus("Share sheet closed. ShelfPick did not post the image itself.")
     } catch (shareError) {
       if (isShareCancellation(shareError)) {
         setStatus("Sharing cancelled.")
         return
       }
-      setError("Couldn't open sharing. Download the image instead.")
+      setError(SHARE_FAILED_MESSAGE)
     }
   }
 
@@ -145,8 +131,8 @@ function PlayShareDialog({ game, play, onClose }: Props) {
           </fieldset>
           <p className="play-share-privacy">Names and location start hidden. Account details and email addresses are never included.</p>
           <div className="play-share-actions">
-            {nativeShareAvailable && <button type="button" className="primary-button" disabled={generating || Boolean(error)} onClick={() => void share()}>Share image</button>}
-            <button type="button" className={nativeShareAvailable ? "secondary-button" : "primary-button"} disabled={generating || Boolean(error)} onClick={download}>Download image</button>
+            {shareAvailable && <button type="button" className="primary-button" disabled={generating || Boolean(error)} onClick={() => void share()}>Share image</button>}
+            {CAN_DOWNLOAD_IMAGE && <button type="button" className={shareAvailable ? "secondary-button" : "primary-button"} disabled={generating || Boolean(error)} onClick={download}>Download image</button>}
           </div>
           {status && <p className="success-message" role="status">{status}</p>}
         </div>
