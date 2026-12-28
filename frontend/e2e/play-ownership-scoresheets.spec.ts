@@ -151,9 +151,9 @@ test("Flip 7: ×2, seven numbers and bust per round, a tied lead plays on, and a
   await expect(computed(edit, `Round 2 score, ${cy}: not finished`)).toBeVisible()
   await edit.getByRole("button", { name: "Cancel" }).click()
 
-  // Rematch from Plays keeps the players and starts a clean sheet.
+  // Log again from Plays keeps the players and starts a clean sheet.
   await page.goto("/plays")
-  await page.getByRole("button", { name: `Rematch ${names[FLIP_7]}` }).first().click()
+  await page.getByRole("button", { name: `Log again: ${names[FLIP_7]}` }).first().click()
   const rematch = sheet(page)
   await rematch.getByRole("button", { name: "Use scoresheet" }).click()
   await expect(cell(rematch, "Round 1 · Number cards", ana)).toHaveAccessibleName(`Round 1 · Number cards, ${ana}: empty`)

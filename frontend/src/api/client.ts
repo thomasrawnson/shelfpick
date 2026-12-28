@@ -1110,7 +1110,8 @@ export async function restoreRankingGame(
 
 
 const PLAYS_PAGE_SIZE = 200
-const SAVED_PLAYS = 400
+// The copy kept on the device for offline use holds only the newest plays.
+export const SAVED_PLAYS = 400
 
 // Every play on the shelf, newest first, fetched a page at a time.
 export function getPlays(onFirstPage?: (plays: ListedPlay[]) => void): Promise<ListedPlay[]> {

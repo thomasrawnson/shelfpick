@@ -131,7 +131,7 @@ test("log a game you don't own, then add, remove, undo and keep every play", asy
   await edit.getByLabel(`Score for Ana ${stamp}`).fill("21")
   await edit.getByRole("button", { name: "Save changes" }).click()
   await expect(edit).toBeHidden()
-  await page.locator(".plays-card", { hasText: NAME }).first().getByRole("button", { name: `Rematch ${NAME}` }).click()
+  await page.locator(".plays-card", { hasText: NAME }).first().getByRole("button", { name: `Log again: ${NAME}` }).click()
   const rematch = page.getByRole("dialog")
   await expect(rematch.getByPlaceholder("Player name").first()).toHaveValue(`Ana ${stamp}`)
   await rematch.getByRole("button", { name: "Save play" }).click()

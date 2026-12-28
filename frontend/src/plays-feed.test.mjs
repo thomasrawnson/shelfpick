@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 
 import {
-  feedGames, feedPlayers, filterFeed, groupFeedByMonth, NO_FILTERS, playRowMeta, sortFeed, winnersLabel,
+  feedGames, feedPlayers, filterFeed, groupFeed, monthSummary, namesThatFit, NO_FILTERS, playLine, playSummary, sortFeed, winnersLabel,
 } from "./plays-feed.ts"
 
 const game = (bgg_id, name) => ({ bgg_id, name })
@@ -29,9 +29,9 @@ test("sorts newest first and filters by game, player and date", () => {
 test("lists distinct players and games alphabetically and groups by month", () => {
   assert.deepEqual(feedPlayers(entries), ["Ann", "Bob", "Cleo"])
   assert.deepEqual(feedGames(entries).map(g => g.name), ["Alpha", "Beta"])
-  const groups = groupFeedByMonth(sortFeed(entries), "en-GB")
+  const groups = groupFeed(sortFeed(entries), "en-GB")
   assert.deepEqual(groups.map(g => g.key), ["2026-11", "2026-03"])
-  assert.equal(groups[0].entries.length, 2)
+  assert.deepEqual(groups[0].days.map(day => day.label), ["Sunday 15", "Sunday 1"])
 })
 
 test("winner labels cover competitive, co-op and unscored plays", () => {
@@ -40,13 +40,9 @@ test("winner labels cover competitive, co-op and unscored plays", () => {
   assert.equal(winnersLabel(play(3, "2026-01-01", ["Ann"])), null)
 })
 
-test("a Plays row always states the result: a winner, a co-op result or No result logged", () => {
-  const won = play(1, "2026-01-01", ["Ann"], { duration_minutes: 40, participants: [{ id: 1, name: "Ann", outcome: "win" }] })
-  assert.equal(playRowMeta(won, "Nov 16"), "Nov 16 · 1 player · 40 min · Won by Ann")
-  // No duration and no winner: the time is left out, the missing result is named.
-  assert.equal(playRowMeta(play(2, "2026-01-01", ["Ann", "Bob"]), "Nov 13"), "Nov 13 · 2 players · No result logged")
-  assert.equal(playRowMeta(play(3, "2026-01-01", [], { outcome_type: "cooperative", coop_result: "lost", player_count: 3 }), "Nov 9"), "Nov 9 · 3 players · Lost together")
-  assert.equal(playRowMeta(play(4, "2026-01-01", [], { outcome_type: "cooperative", coop_result: null, player_count: 3 }), "Nov 9"), "Nov 9 · 3 players · No result logged")
+test("a row's facts leave out a missing time", () => {
+  assert.equal(playSummary(play(1, "2026-01-01", ["Ann"], { duration_minutes: 40 })), "1 player · 40 min")
+  assert.equal(playSummary(play(2, "2026-01-01", ["Ann", "Bob"])), "2 players")
 })
 
 test("SP-UI-02 counting rule: every play counts, off-shelf plays keep their game summary", async () => {
@@ -106,4 +102,58 @@ test("a tie for first reads as a draw in the feed, not as two winners (SP-GAME-N
     { id: 1, name: "Robyn", outcome: "draw" }, { id: 2, name: "Pip", outcome: "draw" }, { id: 3, name: "Sam", outcome: "loss" },
   ] })
   assert.equal(winnersLabel(threeWay), "Tied: Robyn, Pip")
+})
+
+const feed = (id, at, bggId = 1, minutes = null) => ({ game: game(bggId, `Game ${bggId}`), play: play(id, at, ["Ann"], { duration_minutes: minutes }) })
+// Local times, so the day is the same wherever the tests run.
+const local = (...parts) => new Date(...parts).toISOString()
+
+test("groups by local calendar day, keeping order, repeats and the year boundary", () => {
+  const months = groupFeed(sortFeed([
+    feed(1, local(2026, 11, 31, 23, 55)), feed(2, local(2027, 0, 1, 0, 5)),
+    feed(3, local(2026, 11, 31, 20, 0)), feed(4, local(2026, 11, 26, 12, 0), 2), feed(5, local(2025, 11, 31, 12, 0)),
+  ]), "en-GB")
+  assert.deepEqual(months.map(month => month.label), ["January 2027", "December 2026", "December 2025"])
+  assert.deepEqual(months[1].days.map(day => [day.key, day.label, day.entries.map(entry => entry.play.id)]), [
+    ["2026-12-31", "Thursday 31", [1, 3]], ["2026-12-26", "Saturday 26", [4]],
+  ])
+  assert.deepEqual([months[1].plays, months[1].games], [3, 2])
+})
+
+test("month summaries use the right plurals and only claim recorded time", () => {
+  const summary = (...rows) => monthSummary(groupFeed(rows, "en-GB")[0])
+  const day = local(2026, 11, 5, 12)
+  assert.equal(summary(feed(1, day)), "1 play · 1 game")
+  assert.equal(summary(feed(1, day, 1, 0)), "1 play · 1 game")
+  assert.equal(summary(feed(1, day, 1, 45)), "1 play · 1 game · 45m")
+  assert.equal(summary(feed(1, day, 1, 60), feed(2, day, 1, 60)), "2 plays · 1 game · 2h")
+  assert.equal(summary(feed(1, day, 1, 75), feed(2, day, 2, 60)), "2 plays · 2 games · 2h 15m")
+  assert.equal(summary(feed(1, day, 1, 75), feed(2, day, 2)), "2 plays · 2 games · 1h 15m recorded")
+})
+
+test("a row's people line names each player once, result first", () => {
+  const line = (outcomes, extra = {}) => {
+    const result = playLine(play(1, "2026-01-01", [], {
+      participants: Object.entries(outcomes).map(([name, outcome], id) => ({ id, name, outcome })), ...extra,
+    }))
+    const names = list => list.map(player => player.name)
+    return [result.label, result.trophy, names(result.leaders), names(result.others), names(result.unlisted)]
+  }
+  assert.deepEqual(line({ Sister: "loss", James: "win", Tom: "loss" }), [null, true, ["James"], ["Sister", "Tom"], []])
+  // A team win: every winner leads, and it is not a tie.
+  assert.deepEqual(line({ Ann: "win", Bob: "loss", Cy: "win" }), [null, true, ["Ann", "Cy"], ["Bob"], []])
+  assert.deepEqual(line({ Dad: "draw", Mum: "loss", Tom: "draw" }), ["Tied", true, ["Dad", "Tom"], [], ["Mum"]])
+  assert.deepEqual(line({ Ann: "none", Bob: "none" }), [null, false, [], ["Ann", "Bob"], []])
+  const coop = result => ({ outcome_type: "cooperative", coop_result: result })
+  assert.deepEqual(line({ Ann: "win", Bob: "win" }, coop("won")), ["Won together", true, [], ["Ann", "Bob"], []])
+  assert.deepEqual(line({ Ann: "loss", Bob: "loss" }, coop("lost")), ["Lost together", false, [], ["Ann", "Bob"], []])
+  assert.deepEqual(line({ Ann: "none" }, coop(null)), [null, false, [], ["Ann"], []])
+})
+
+test("names fill the line and leave room for +N", () => {
+  assert.equal(namesThatFit([40, 40, 40], 120, 20, false), 3)
+  assert.equal(namesThatFit([40, 40, 40], 119, 20, false), 2)
+  assert.equal(namesThatFit([40, 40, 40], 120, 20, true), 2)
+  assert.equal(namesThatFit([400, 40], 100, 20, false), 1)
+  assert.equal(namesThatFit([], 100, 20, false), 0)
 })

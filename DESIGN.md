@@ -121,6 +121,17 @@ components:
     rounded: "{rounded.lg}"
 ---
 
+## SHELF-PLAYS-001 compact Plays history — 28 December 2026
+
+Plays is grouped by month, then by calendar day. A month has a serif heading and one
+plain summary line (plays, games, recorded time); a day has its weekday and date with
+the play count at the right edge. Each play is a 62px cover and three lines: title,
+players and time, then the result and the people. The trophy and winner are gold and come first;
+a tie names only the players who tied; everyone who doesn't fit is counted in "+N".
+Rows have no date column, no separate "Won by" line and no visible repeat icon. Log
+again is behind a left swipe (native scroll snap) and in the play's edit sheet. This
+replaces the SP-UI-02 trailing action on Plays rows; other screens keep theirs.
+
 ## SP-UI-02 compact logging and sharper type — 17 November 2026
 
 Log play is a full-screen sheet in every entry point: Cancel, a small game cover
