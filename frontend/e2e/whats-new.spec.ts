@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { APP_VERSION } from "../src/app-links"
+import { RELEASES } from "../src/whats-new"
 import { API_ORIGIN, WEB_ORIGIN, logIn } from "./support"
 
 // The What's new dialog after an update, and the result that stays up after a timed play. Real local backend.
@@ -16,7 +17,7 @@ test.describe("after an update", () => {
     await logIn(page, "local-free@shelfpick.app")
     const dialog = page.getByRole("dialog", { name: `What’s new in ${APP_VERSION}` })
     await expect(dialog.getByRole("button", { name: "Got it" })).toBeFocused()
-    await expect(dialog.getByRole("listitem")).toHaveCount(3)
+    await expect(dialog.getByRole("listitem")).toHaveCount(RELEASES[0].items.length)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
     await page.screenshot({ path: test.info().outputPath("whats-new-dialog.png") })
     await dialog.getByRole("button", { name: "Got it" }).click()
