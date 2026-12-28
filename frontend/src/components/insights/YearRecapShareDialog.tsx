@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react"
 import type { YearRecap } from "../../api/client"
 import { resolveExportCoverArtworkPermission } from "../../export-artwork-policy"
-import { isShareCancellation } from "../../share-card"
 import { requestReviewAfter } from "../../review-prompt"
 import { renderYearRecapCard } from "../../year-recap-card"
 import { yearRecapAltText, yearRecapFileName } from "../../year-recap"
+import { CAN_DOWNLOAD_IMAGE, SHARE_FAILED_MESSAGE, canShareImage, downloadImage, isShareCancellation, shareImage } from "../../share-image"
 
 type Props = { recap: YearRecap; onClose: () => void }
 
@@ -44,16 +44,7 @@ function YearRecapShareDialog({ recap, onClose }: Props) {
   const file = blob && typeof File === "function"
     ? new File([blob], fileName, { type: "image/png" })
     : null
-  let nativeShareAvailable = false
-  try {
-    nativeShareAvailable = Boolean(
-      file
-      && typeof navigator.share === "function"
-      && navigator.canShare?.({ files: [file] }),
-    )
-  } catch {
-    nativeShareAvailable = false
-  }
+  const shareAvailable = canShareImage(file)
 
   function retry() {
     setGenerating(true)
@@ -71,20 +62,15 @@ function YearRecapShareDialog({ recap, onClose }: Props) {
 
   function download() {
     if (!previewUrl) return
-    const anchor = document.createElement("a")
-    anchor.href = previewUrl
-    anchor.download = fileName
-    document.body.append(anchor)
-    anchor.click()
-    anchor.remove()
+    downloadImage(previewUrl, fileName)
     setStatus("Image downloaded. Nothing was posted automatically.")
   }
 
   async function share() {
-    if (!file || !nativeShareAvailable) return
+    if (!canShareImage(file)) return
     setStatus("")
     try {
-      await navigator.share({ files: [file], title: `${recap.year} ShelfPick Year in Review` })
+      await shareImage(file, `${recap.year} ShelfPick Year in Review`)
       setStatus("Share sheet closed. ShelfPick did not post the image itself.")
       void requestReviewAfter("recap_shared")
     } catch (shareError) {
@@ -92,7 +78,7 @@ function YearRecapShareDialog({ recap, onClose }: Props) {
         setStatus("Sharing cancelled.")
         return
       }
-      setError("Couldn't open sharing. Download the image instead.")
+      setError(SHARE_FAILED_MESSAGE)
     }
   }
 
@@ -137,8 +123,8 @@ function YearRecapShareDialog({ recap, onClose }: Props) {
             Player names start hidden. Photos, scores, locations and email addresses are never included.
           </p>
           <div className="play-share-actions">
-            {nativeShareAvailable && <button type="button" className="primary-button" disabled={generating || Boolean(error)} onClick={() => void share()}>Share image</button>}
-            <button type="button" className={nativeShareAvailable ? "secondary-button" : "primary-button"} disabled={generating || Boolean(error)} onClick={download}>Download image</button>
+            {shareAvailable && <button type="button" className="primary-button" disabled={generating || Boolean(error)} onClick={() => void share()}>Share image</button>}
+            {CAN_DOWNLOAD_IMAGE && <button type="button" className={shareAvailable ? "secondary-button" : "primary-button"} disabled={generating || Boolean(error)} onClick={download}>Download image</button>}
           </div>
           {status && <p className="success-message" role="status">{status}</p>}
         </div>

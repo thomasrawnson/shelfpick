@@ -264,7 +264,8 @@ export async function renderMonthlyRecapCard(
   const canvas = document.createElement("canvas")
   canvas.width = 1200
   canvas.height = 1500
-  const context = canvas.getContext("2d")
+  // Software drawing: the accelerated canvas can lose earlier drawing while images load on Android WebView.
+  const context = canvas.getContext("2d", { willReadFrequently: true })
   if (!context) throw new Error("Image generation is unavailable in this browser.")
   try { await document.fonts?.ready } catch { /* Safe local font fallbacks remain. */ }
 
