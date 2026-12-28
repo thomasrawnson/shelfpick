@@ -36,7 +36,7 @@ The two store pages now tell one story: pick a game, let friends vote, log who w
 - Headlines 3 and 6 changed from the brief's drafts to match what each screen shows.
 - Games, covers, names, scores and the voting link are invented. The scoresheet is a real built-in sheet shown under an invented title.
 - The box art is made up too. Gemini painted it from written descriptions of invented scenes, and the titles were set afterwards. The paintings, finished covers and both scripts are in `docs/marketing/covers/`. Real shelves show BoardGameGeek covers. The custom pages still use the older drawn covers when `STORE_COVERS` is unset.
-- **These are browser renders of the app, not Simulator or phone captures.** Compare them with the iPhone and Android apps before upload. Start with 1 (fixed tab bar), 3 and 5 (full-screen sheets).
+- **These are browser renders of the app, not Simulator or phone captures.** They were compared with both real apps on 28 December. See Comparison with the apps.
 - They match the 1.3.8 code. Publish them with 1.3.8 or later.
 - The recap in 6 includes the app's own "Powered by BGG" credit.
 
@@ -52,7 +52,7 @@ The two store pages now tell one story: pick a game, let friends vote, log who w
 
 ## Approval
 
-Tom approved the 12 screenshots, with the painted box art, on 28 December 2026. Uploading to either store has not been approved.
+Tom approved the 12 screenshots, with the painted box art, on 28 December 2026. Later that day the app comparison changed the player initials in Apple 3 and 5 and Google 3 from all green to the colours the app uses. Tom has not reviewed that change. Uploading to either store has not been approved.
 
 ## What was checked
 
@@ -71,10 +71,30 @@ On `a864e1d` plus the uncommitted capture spec, with a throwaway local database:
 
 Some capture runs failed along the way: two from test-code mistakes, and two when Docker stopped responding. All were fixed and rerun.
 
+## Comparison with the apps
+
+Both apps were built from `98fa4c3` on 28 December 2026 and run against the real backend with matching invented data. This is simulator and emulator evidence, not physical-device evidence.
+
+| Screen | iPhone 18 Pro Simulator, iOS 27.3 | Android 16 emulator, WebView 133 |
+| --- | --- | --- |
+| 1 Pick | PASS | PASS |
+| 2 Invite | PASS | PASS |
+| 2 Guest ballot | PASS, in Safari | NOT RUN in full: it loaded and joined in Chrome, but a Chrome pop-up covered the capture |
+| 3 Result | PASS after the colour fix | PASS after the colour fix |
+| 4 Import and shelf | PASS | PASS |
+| 5 Scoresheet | PASS after the colour fix | PASS |
+| 6 Month | PASS | **FAIL**: the share picture lost its title and background |
+
+Side by side: [iPhone](previews/iphone-app-check.png), [Android](previews/android-app-check.png).
+
+- **Stand-ins:** the import did not contact BoardGameGeek, and covers came from this folder. Everything else, including scores, records and recap totals, came from the real code.
+- **Expected differences:** the real scoresheet shows the real game's name above the table, where the image shows the invented one. The link is a sample address. The app also offers recent players and extra buttons outside the crop.
+- **Android share picture:** the PNG itself was incomplete on every completed attempt, with two graphics drivers. It was complete when the canvas was created with `willReadFrequently: true`, which turns off accelerated drawing. The code is `renderMonthlyRecapCard` in `frontend/src/monthly-recap-card.ts`. This emulator's WebView is old, so phones may not be affected. No app code was changed.
+
 ## Open checks
 
 1. Read the live keyword field and each custom page's keywords in App Store Connect.
-2. Compare the screenshots with the iPhone and Android apps.
+2. On a real Android phone, open Stats, Recaps, Share this month, and check the picture has its title and cream background. See below.
 3. Confirm 1.3.8 is approved on each store. Its status comes from project notes and was not rechecked.
 
 ## Rollout, by hand and in this order

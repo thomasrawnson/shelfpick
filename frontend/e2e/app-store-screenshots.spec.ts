@@ -380,6 +380,8 @@ async function storeScoring(browser: Browser, screen: Screen, sheetHeight: numbe
   })
   const earlier = [play(804, "2026-10-24", [103, 119, 97]), play(803, "2026-09-12", [111, 98, 104]), play(802, "2026-08-15", [92, 107, 88]), play(801, "2026-07-04", [84, 90, 101])]
   const latest = play(805, "2026-11-28", [126, 125, 100])
+  // The colours the app gives these names when it saves them as players.
+  await page.route(/\/players(\?.*)?$/, (route) => route.fulfill({ json: [["Ann", "dice"], ["Bob", "clay"], ["Cleo", "meeple"]].map(([name, avatar_key], n) => ({ id: n + 1, name, avatar_key })) }))
   let saved = false
   await page.route(/\/games\/35677\/plays/, (route) => {
     const plays = saved ? [latest, ...earlier] : earlier
