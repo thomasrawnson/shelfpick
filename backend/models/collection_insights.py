@@ -111,7 +111,7 @@ class YearRecap:
     unique_games: int
     total_duration_minutes: int | None
     duration_plays: int
-    top_games: list[YearRecapGame]
+    top_games: list[MonthlyRecapGame]
     new_games_count: int
     new_games: list[YearRecapGame]
     plays_by_month: list[int]

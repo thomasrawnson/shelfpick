@@ -183,11 +183,25 @@ test("Pick banner is hidden outside 1 December to 31 January", async ({ page }) 
   await expect(page.getByRole("complementary", { name: "2026 Year in Review" })).toHaveCount(0)
 })
 
-test("share PNG is 1080x1920, keeps the BGG logo unmodified, has no covers and omits names by default", async ({ page }) => {
+test("share PNG is 1080x1920, keeps the BGG logo unmodified, draws covers only when allowed and omits names by default", async ({ page }) => {
   await page.goto("/login")
   const imageRequests: string[] = []
+  // Three box shapes; the second cover fails to load.
+  const COVERS = ["square", "broken", "wide"].map(name => `https://covers.example/${name}.jpg`)
+  const coverRequests: string[] = []
+  await page.route("**/export-cover?**", route => {
+    const url = new URL(route.request().url()).searchParams.get("url") ?? ""
+    coverRequests.push(url)
+    if (url.includes("broken")) return route.fulfill({ status: 502 })
+    const [width, height] = url.includes("wide") ? [600, 420] : [500, 500]
+    return route.fulfill({
+      contentType: "image/svg+xml",
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#C66B32"/><circle cx="50%" cy="50%" r="30%" fill="#F6D28B"/></svg>`,
+    })
+  })
   page.on("request", request => { if (request.resourceType() === "image" && !request.url().startsWith("blob:")) imageRequests.push(new URL(request.url()).pathname) })
-  const result = await page.evaluate(async recap => {
+  const result = await page.evaluate(async ({ recap, covers }) => {
     const texts: string[] = []
     const original = CanvasRenderingContext2D.prototype.fillText
     CanvasRenderingContext2D.prototype.fillText = function (text: string, ...rest: [number, number]) {
@@ -199,6 +213,11 @@ test("share PNG is 1080x1920, keeps the BGG logo unmodified, has no covers and o
     const hiddenTexts = texts.splice(0)
     const withNames = await card.renderYearRecapCard(recap, true)
     const shownTexts = texts.splice(0)
+    const covered = { ...recap, top_games: recap.top_games.map((game, index) => ({ ...game, image_url: covers[index] ?? null })) }
+    await card.renderYearRecapCard(covered, false, false)
+    texts.splice(0)
+    const withCovers = await card.renderYearRecapCard(covered, false, true)
+    const coverTexts = texts.splice(0)
     CanvasRenderingContext2D.prototype.fillText = original
 
     const load = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
@@ -225,16 +244,19 @@ test("share PNG is 1080x1920, keeps the BGG logo unmodified, has no covers and o
     })
     return {
       size: [image.width, image.height], meanDiff: diff / a.length,
-      hiddenTexts, shownTexts, png: await dataUrl(withoutNames), pngNames: await dataUrl(withNames),
+      hiddenTexts, shownTexts, coverTexts, pngCovers: await dataUrl(withCovers), png: await dataUrl(withoutNames), pngNames: await dataUrl(withNames),
     }
-  }, FULL)
+  }, { recap: FULL, covers: COVERS })
   expect(result.size).toEqual([1080, 1920])
   expect(result.meanDiff).toBeLessThan(2)
   expect(result.hiddenTexts.join("|")).not.toMatch(/Ann|Bob|Cleo/)
   expect(result.shownTexts.join("|")).toMatch(/Ann/)
   expect(result.hiddenTexts).toContain("boardgamegeek.com")
-  // Only brand assets are ever drawn: no game cover or photo requests.
   expect(imageRequests.filter(path => !path.startsWith("/branding/"))).toEqual([])
+  expect(coverRequests).toEqual(COVERS)
+  expect(result.coverTexts).not.toContain("CM")
+  expect(result.coverTexts).toContain("LG") // the failed cover falls back to initials
   fs.writeFileSync(`${SHOTS}/export-year-recap.png`, Buffer.from(result.png.split(",")[1], "base64"))
+  fs.writeFileSync(`${SHOTS}/export-year-recap-with-covers.png`, Buffer.from(result.pngCovers.split(",")[1], "base64"))
   fs.writeFileSync(`${SHOTS}/export-year-recap-with-names.png`, Buffer.from(result.pngNames.split(",")[1], "base64"))
 })

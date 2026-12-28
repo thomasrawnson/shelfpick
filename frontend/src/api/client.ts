@@ -374,7 +374,7 @@ export interface YearRecap {
   unique_games: number
   total_duration_minutes: number | null
   duration_plays: number
-  top_games: YearRecapGame[]
+  top_games: MonthlyRecapGame[]
   new_games_count: number
   new_games: YearRecapGame[]
   plays_by_month: number[]

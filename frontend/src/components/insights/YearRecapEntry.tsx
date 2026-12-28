@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { getYearRecap, type YearRecap } from "../../api/client"
+import { resolveExportCoverArtworkPermission } from "../../export-artwork-policy"
 import { renderYearRecapCard } from "../../year-recap-card"
 import { yearEntryFacts, yearEntryHeadline, yearHeroStats, yearRecapYear } from "../../year-recap"
 import RecapPreview from "./RecapPreview"
@@ -21,7 +22,7 @@ function YearRecapEntry({ autoOpen = false }: Props) {
   const autoOpened = useRef(false)
   const thumbnailUrl = useRecapThumbnail(
     () => recap && recap.total_plays > 0
-      ? renderYearRecapCard(recap, false)
+      ? resolveExportCoverArtworkPermission().then(allowCovers => renderYearRecapCard(recap, false, allowCovers))
       : Promise.reject(new Error("No recap to preview")),
     recap,
   )
