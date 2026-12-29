@@ -6,6 +6,7 @@ import { matchLoggable, type LoggableGame } from "../plays-feed"
 import { useBggSearch } from "../use-bgg-search"
 import NotSavedYet from "./offline/NotSavedYet"
 import ResilientGameArtwork from "./ResilientGameArtwork"
+import SearchResultInfo from "./SearchResultInfo"
 import RetryNotice from "./ui/RetryNotice"
 
 type Props = {
@@ -115,10 +116,7 @@ function LogPlayChooser({ known, online, onBack, onChoose }: Props) {
                         : `${busy ? "Opening" : "Log a play"}: ${edition}`}
                       onClick={() => void chooseResult(result)}
                     >
-                      <span className="plays-bgg-title">
-                        <strong>{result.name}</strong>
-                        <span>{[result.year_published, result.item_type === "boardgameexpansion" ? "Expansion" : null].filter(Boolean).join(" · ") || "Year unknown"}</span>
-                      </span>
+                      <SearchResultInfo result={result} />
                       <span className="plays-picker-tag">{busy ? "Opening…" : expansion ? "Not loggable" : result.owned ? "Owned" : "Log"}</span>
                     </button>
                   </li>

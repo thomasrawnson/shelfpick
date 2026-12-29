@@ -406,12 +406,12 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(range.getByRole("button", { name: "All time" })).toHaveAttribute("aria-pressed", "false")
     })
 
-    test("every play row states its result, or says No result logged", async ({ page }) => {
+    test("every play row says its result, or No result logged, to a screen reader", async ({ page }) => {
       await open(page, "/plays", scheme)
-      const lines = await page.locator(".plays-result").allTextContents()
+      const lines = await page.locator(".plays-card-main").evaluateAll((rows) => rows.map((row) => row.textContent))
       expect(lines.length).toBeGreaterThan(5)
-      for (const line of lines) expect(line).toMatch(/^(Won by .+|Tied: .+|Won together|Lost together|No result logged)$/)
-      expect(lines.some((line) => line.endsWith("No result logged"))).toBe(true)
+      for (const line of lines) expect(line).toMatch(/\. (Won by .+|Tied: .+|Won together|Lost together|No result logged)\. Edit play$/)
+      expect(lines.some((line) => line?.includes("No result logged"))).toBe(true)
       expect(await goldOffenders(page, [".stats-settings-link", ".app-nav"])).toEqual([])
     })
   })

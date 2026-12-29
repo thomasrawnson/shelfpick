@@ -115,29 +115,22 @@ def test_add_and_duplicate_add_are_safe(client):
     db.close()
 
 
-def test_existing_expansion_is_rejected_before_wishlist_persistence(client):
-    user_id, headers = seed_user("expansion@example.com")
-    seed_game(
-        9,
-        "Expansion",
-        is_expansion=True,
-    )
+def test_expansion_can_be_wishlisted_then_owned(client):
+    _, headers = seed_user("expansion@example.com")
+    seed_game(9, "Expansion", is_expansion=True)
 
-    response = client.post("/wishlist/9", headers=headers)
+    assert client.post("/wishlist/9", headers=headers).status_code == 200
+    saved = client.get("/wishlist", headers=headers).json()
+    assert [(game["bgg_id"], game["is_expansion"]) for game in saved] == [(9, True)]
 
-    assert response.status_code == 400
-    assert response.json() == {
-        "detail": "Expansions aren't added to Want to Play."
-    }
+    moved = client.post("/collection/games/9", headers=headers)
+    assert moved.status_code == 200
+    shelf = client.get("/games", headers=headers).json()
+    assert [(game["bgg_id"], game["is_expansion"]) for game in shelf] == [(9, True)]
 
-    db = TestingSessionLocal()
-    assert (
-        db.query(UserWishlistGame)
-        .filter(UserWishlistGame.user_id == user_id)
-        .count()
-        == 0
-    )
-    db.close()
+    # On the shelf, but never a Tonight suggestion.
+    preview = client.get("/picker/preview?players=3", headers=headers).json()
+    assert preview["count"] == 0
 
 
 def test_seven_adds_preserve_every_wishlist_game(client):

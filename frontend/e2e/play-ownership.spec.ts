@@ -131,7 +131,7 @@ test("log a game you don't own, then add, remove, undo and keep every play", asy
   await edit.getByLabel(`Score for Ana ${stamp}`).fill("21")
   await edit.getByRole("button", { name: "Save changes" }).click()
   await expect(edit).toBeHidden()
-  await page.locator(".plays-card", { hasText: NAME }).first().getByRole("button", { name: `Rematch ${NAME}` }).click()
+  await page.locator(".plays-card", { hasText: NAME }).first().getByRole("button", { name: `Log again: ${NAME}` }).click()
   const rematch = page.getByRole("dialog")
   await expect(rematch.getByPlaceholder("Player name").first()).toHaveValue(`Ana ${stamp}`)
   await rematch.getByRole("button", { name: "Save play" }).click()
@@ -227,3 +227,34 @@ async function expectNoSideScroll(page: Page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   expect(overflow).toBeLessThanOrEqual(0)
 }
+
+test("a solo play keeps the automa's score, and a win reads as won", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "iPhone SE", "one phone-size project is enough")
+  const bggId = resetFixture()
+  await stubSearch(page, bggId)
+  await signIn(page)
+  await openChooser(page)
+  await findOnBgg(page)
+  await page.getByRole("button", { name: `Log a play: ${NAME}, 2024` }).click()
+
+  const sheet = page.getByRole("dialog")
+  await expect(sheet.getByLabel("Score for the automa")).toHaveCount(0)
+  await sheet.getByLabel("Result type").selectOption("solo")
+  await sheet.getByLabel("Add player").fill("Fay")
+  await sheet.getByLabel("Add player").press("Enter")
+  await sheet.getByLabel("Score for Fay").fill("62")
+  await sheet.getByLabel("Score for the automa").fill("48")
+  await sheet.getByRole("radio", { name: "Won" }).check()
+  await sheet.getByRole("button", { name: "Save play" }).click()
+  await expect(sheet.getByText("Fay won")).toBeVisible()
+  await expect(sheet.locator(".play-result-row", { hasText: "Automa" })).toContainText("48")
+  await sheet.getByRole("button", { name: "Done" }).click()
+
+  // It is still there in the game's history, and when the play is edited.
+  await page.getByRole("button", { name: `Open ${NAME}` }).first().click()
+  const entry = page.locator(".recent-play-detail").first()
+  await expect(entry.locator(".recent-play-type")).toHaveText("Solo · Won")
+  await expect(entry.locator(".history-player", { hasText: "Automa" })).toContainText("48")
+  await entry.getByRole("button", { name: "Edit" }).click()
+  await expect(page.getByRole("dialog").getByLabel("Score for the automa")).toHaveValue("48")
+})

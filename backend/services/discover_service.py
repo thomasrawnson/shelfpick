@@ -87,7 +87,7 @@ class DiscoverService:
         return self._personalized_recommendations(
             candidates,
             source_candidates,
-            owned_games,
+            [game for game in owned_games if not game.is_expansion],
             wishlisted_ids,
             limit,
         )

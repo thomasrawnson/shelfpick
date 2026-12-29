@@ -58,7 +58,7 @@ for (const size of SIZES) for (const scheme of ["light", "dark"] as const) {
   })
 }
 
-test("Plays: filters, Rematch, Edit and Log play", async ({ page }) => {
+test("Plays: filters, Log again, Edit and Log play", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await signIn(page)
@@ -78,9 +78,9 @@ test("Plays: filters, Rematch, Edit and Log play", async ({ page }) => {
   await page.getByRole("button", { name: "Clear filters" }).click()
   await expect(cards).toHaveCount(total)
 
-  // Rematch and Edit open the Log play sheet over the list.
+  // Log again and Edit open the Log play sheet over the list.
   const sheet = page.getByRole("dialog")
-  await cards.first().getByRole("button", { name: /^Rematch / }).click()
+  await cards.first().getByRole("button", { name: /^Log again: / }).click()
   await expect(sheet.getByText("Log play")).toBeVisible()
   await sheet.getByRole("button", { name: "Cancel" }).click()
   await cards.first().locator(".plays-card-main").click()

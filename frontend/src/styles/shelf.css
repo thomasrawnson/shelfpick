@@ -1,6 +1,8 @@
 /* Compact Shelf controls with full-size hit areas. */
+/* A long count drops under the title; Add game keeps its place beside it. */
 .shelf-heading {
   display: flex;
+  flex: 1 1 0;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px var(--space-2);

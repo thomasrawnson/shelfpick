@@ -44,6 +44,7 @@ class PlayService:
         scoresheet_version: int | None = None,
         result_override: bool = False,
         client_id: str | None = None,
+        solo_opponent_score: float | None = None,
     ) -> Play | None:
         self._reject_duplicate_players(participants)
         state = self._score(
@@ -78,6 +79,11 @@ class PlayService:
             scoresheet_version=state["scoresheet_version"],
             result_overridden=state["result_override"],
             client_id=client_id,
+            solo_opponent_score=(
+                solo_opponent_score
+                if state["outcome_type"] == "solo"
+                else None
+            ),
         )
 
     def update_play(
@@ -117,6 +123,8 @@ class PlayService:
             state["coop_result"],
             state["participants"],
         )
+        if state["outcome_type"] != "solo":
+            state["solo_opponent_score"] = None
 
         updated = self.repository.update(play_id, state)
         if updated is None:

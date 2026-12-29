@@ -143,7 +143,7 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(page.locator(".plays-card.has-pending")).toHaveCount(1)
       await expect(page.locator(".plays-card.has-pending")).toContainText("Wingspan")
       await expect(page.locator(".plays-card.has-pending")).toContainText("Pending sync")
-      await expect(page.locator(".plays-card.has-pending")).toContainText(`Won by ${ana}`)
+      await expect(page.locator(".plays-card.has-pending")).toContainText(new RegExp(`Won by .*${ana}`))
       await expect(page.locator(".plays-card.has-pending")).toBeVisible()
       await page.waitForTimeout(500)
       await page.screenshot({ path: `${SHOTS}/pending-plays-${scheme}.png` })
