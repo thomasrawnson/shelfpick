@@ -19,7 +19,7 @@ test("co-op needs a result and sends no winners", () => {
   assert.equal(results.buildResult("cooperative", players, "", "").ok, false)
   const built = results.buildResult("cooperative", players, "won", "")
   assert.equal(built.ok, true)
-  assert.deepEqual(built.result, { outcome_type: "cooperative", coop_result: "won" })
+  assert.deepEqual(built.result, { outcome_type: "cooperative", coop_result: "won", solo_opponent_score: null })
   assert.ok(built.participants.every((participant) => participant.is_winner === false))
 })
 
@@ -213,6 +213,20 @@ test("solo plays name the player and get no group table", () => {
   assert.equal(summary.headline, "Ann won")
   assert.deepEqual(badges(summary), { Ann: "top" })
   assert.equal(summary.group, null)
+})
+
+test("a solo play keeps the automa's score without making it a player", () => {
+  const built = results.buildResult("solo", [draft("Ann", { score: "62" })], "won", "", "-4")
+  assert.equal(built.result.solo_opponent_score, -4)
+  assert.equal(built.participants.length, 1)
+  assert.equal(results.buildResult("solo", [draft("Ann")], "", "", "").result.solo_opponent_score, null)
+  assert.equal(results.buildResult("solo", [draft("Ann")], "", "", "abc").ok, false)
+  // A score typed before switching away from Solo is not sent.
+  assert.equal(results.buildResult("competitive", [draft("Ann"), draft("Ben")], "", "", "40").result.solo_opponent_score, null)
+
+  const play = played("solo", [["Ann", 62]], { coop_result: "won", solo_opponent_score: 0 })
+  assert.equal(results.playSummary(play, "highest", [play]).automaScore, 0)
+  assert.equal(results.draftsFromPlay(play).automaScore, "0")
 })
 
 test("summary history needs the saved play and a complete list", () => {

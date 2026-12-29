@@ -164,7 +164,7 @@ function GameDetail({
           </div>
 
           <div className="detail-title">
-            <p className="detail-year">{game.year_published ?? "Board game"}</p>
+            <p className="detail-year">{[game.year_published ?? (game.is_expansion ? null : "Board game"), game.is_expansion ? "Expansion" : null].filter(Boolean).join(" · ")}</p>
             <h1>{game.name}</h1>
             {meta && <p className="detail-meta">{meta}</p>}
             <div className="detail-ownership" ref={ownershipRef} tabIndex={-1}>
@@ -190,7 +190,9 @@ function GameDetail({
         {addError && <p className="error-message" role="alert">{addError}</p>}
         {removeError && <p className="error-message" role="alert">{removeError}</p>}
 
-        <LogPlayButton
+        {game.is_expansion ? (
+          <p className="detail-meta">Log your plays on the base game.</p>
+        ) : <LogPlayButton
           key={rematch?.key ?? 0}
           game={game}
           onSaved={onPlaySaved}
@@ -201,23 +203,23 @@ function GameDetail({
           initialOutcomeType={rematch?.prefill.outcomeType}
           initialLocation={rematch?.prefill.location}
           onAddedToOwned={onAddedToOwned}
-        />
+        />}
 
         {/* Your own history comes first; the catalogue facts follow. The typical play time is in the meta line above. */}
-        <GameHistory
+        {(!game.is_expansion || Boolean(history?.play_count)) && <GameHistory
           game={game}
           history={history}
           loading={historyLoading}
           onPlayDeleted={onPlaySaved}
           onPlayEdited={onPlaySaved}
-          onRematch={(play: GamePlay) => {
+          onRematch={game.is_expansion ? undefined : (play: GamePlay) => {
             setRematch({
               key: (rematch?.key ?? 0) + 1,
               prefill: rematchPrefill(play),
             })
             window.scrollTo({ top: 0, behavior: "smooth" })
           }}
-        />
+        />}
 
         <section className="detail-about" aria-labelledby={aboutId}>
           <h2 className="detail-heading" id={aboutId}>About the game</h2>

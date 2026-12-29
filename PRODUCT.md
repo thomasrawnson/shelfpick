@@ -58,7 +58,9 @@ and games owned by any attendee without abandoning explainability.
 - Owned games, wishlist games and historical plays have distinct meanings.
   Ownership changes must not erase historical plays, and imports must remain
   idempotent.
-- Expansions are excluded from Collection and Pick candidates. Player-count
+- Expansions can be added to Owned and Want to Play and show on the shelf with an
+  "Expansion" label. They are excluded from game counts, Pick candidates, group
+  votes, Ranking and Log play. Player-count
   suitability uses BoardGameGeek community evidence with bounded, documented
   treatment for weak or missing samples.
 - User accounts and stored collections, plays, players, wishlists, rankings and

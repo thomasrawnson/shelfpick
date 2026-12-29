@@ -131,6 +131,8 @@
 .history-player-team { color: var(--color-text-support); font-weight: 500; }
 .history-player-outcome,
 .history-player .won { padding-right: var(--space-3); }
+/* The automa has a score but no result of its own. */
+.history-player.automa { display: flex; justify-content: space-between; }
 .history-player-link { display: inline-flex; align-items: center; min-width: 0; min-height: var(--target-min); color: inherit; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; }
 .history-player-link:hover { text-decoration-color: currentColor; }
 .history-player strong { justify-content: flex-end; padding-inline: var(--space-2) var(--space-3); color: var(--color-text-primary); font-variant-numeric: tabular-nums; border-left: 1px solid var(--color-border); }

@@ -36,7 +36,7 @@ Currently implemented:
 - deterministic and explainable recommendation engine
 - player-count suitability using BoardGameGeek community poll data
 - play-time, complexity, age, play-style, theme and mechanic filtering
-- expansion exclusion across collection views and Picker candidates
+- expansions on the shelf and in Want to Play, kept out of game counts, Ranking and Picker candidates
 - recommendation scoring informed by historical play recency
 - Picker selection, redraw and play analytics
 - polished game reveal and sharing interface using real BoardGameGeek artwork

@@ -39,6 +39,8 @@ test("a queued play maps to a pending play with a negative id, its client_id and
 
 test("a queued tie for first is a draw for both players, as the server will record it (SP-GAME-NIGHT-02)", () => {
   const tie = { participants: [{ name: "Robyn", score: 10, is_winner: true }, { name: "Pip", score: 10, is_winner: true }] }
+  const solo = { outcome_type: "solo", coop_result: "won", solo_opponent_score: 41 }
+  assert.equal(mapping.queuedGamePlay(item("88888888-8888-4888-8888-888888888888", solo)).solo_opponent_score, 41)
   const scored = mapping.queuedGamePlay(item("55555555-5555-4555-8555-555555555555", tie))
   assert.deepEqual(scored.participants.map((p) => p.outcome), ["draw", "draw"])
   const ranked = { participants: [

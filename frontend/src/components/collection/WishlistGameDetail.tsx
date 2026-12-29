@@ -97,7 +97,7 @@ function WishlistGameDetail({
             {game.year_published ?? "Board game"}
           </p>
           <h1>{game.name}</h1>
-          <p className="wishlist-status">Want to Play</p>
+          <p className="wishlist-status">{game.is_expansion ? "Expansion · " : ""}Want to Play</p>
         </div>
 
         <div className="detail-stats">

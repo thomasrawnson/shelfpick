@@ -256,7 +256,9 @@
   overflow-y: auto;
 }
 .onboarding-results li { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.onboarding-results li span { overflow-wrap: anywhere; }
+/* A smaller cover leaves the title its room beside the button. */
+.onboarding-results .search-result-info { gap: 8px; }
+.onboarding-results .search-result-cover { width: 40px; height: 40px; }
 .onboarding-results .secondary-button { width: auto; min-width: 5em; min-height: var(--result-action-height); padding-inline: 10px; }
 .onboarding-fieldset { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
 .onboarding-fieldset legend { color: var(--text-primary); font-weight: 700; margin-bottom: 10px; }

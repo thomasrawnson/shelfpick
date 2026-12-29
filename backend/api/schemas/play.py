@@ -68,6 +68,9 @@ class PlayCreate(BaseModel):
 
     coop_result: CoopResult | None = None
 
+    # The automa's score; kept for solo plays only.
+    solo_opponent_score: float | None = Field(default=None, allow_inf_nan=False)
+
     scoresheet_id: int | None = Field(default=None, gt=0)
 
     scoresheet_version: int | None = Field(default=None, ge=1)
@@ -113,6 +116,9 @@ class PlayUpdate(BaseModel):
     outcome_type: OutcomeType | None = None
 
     coop_result: CoopResult | None = None
+
+    # The automa's score; kept for solo plays only.
+    solo_opponent_score: float | None = Field(default=None, allow_inf_nan=False)
 
     scoresheet_id: int | None = Field(default=None, gt=0)
 

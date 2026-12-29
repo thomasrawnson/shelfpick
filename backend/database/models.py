@@ -851,6 +851,13 @@ class Play(Base):
         nullable=True,
     )
 
+    # The automa's score in a solo play; null when there was none. It is not a
+    # participant, so it never counts as a player or in anyone's stats.
+    solo_opponent_score: Mapped[float | None] = mapped_column(
+        Float,
+        nullable=True,
+    )
+
     # The scoresheet and exact sheet version the breakdowns were entered on.
     # Null for plays logged with plain scores.
     scoresheet_id: Mapped[int | None] = mapped_column(

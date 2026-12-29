@@ -33,10 +33,17 @@ def test_ticket_to_ride_original_survives_cap_after_expansions():
             assert query == "Ticket to Ride"
             return search_xml(items)
 
+        def get_search_details(self, bgg_ids):
+            assert len(bgg_ids) == 20
+            raise httpx.ReadTimeout("details timed out")
+
     service = CollectionService(FakeBGGClient(), repository=None)
     results = service.search_games(" Ticket to Ride ")
 
+    # Covers and publishers are extras: without them the results still arrive.
     assert len(results) == 20
+    assert results[0]["thumbnail_url"] is None
+    assert results[0]["publisher"] is None
     assert results[0]["bgg_id"] == 9209
     assert results[0]["year_published"] == 2004
     assert results[1]["bgg_id"] == 200000

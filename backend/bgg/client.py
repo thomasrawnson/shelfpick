@@ -5,6 +5,7 @@ import httpx
 from config import settings
 
 MAX_BGG_RESPONSE_BYTES = 5 * 1024 * 1024
+SEARCH_DETAILS_TIMEOUT = 6.0
 
 
 class BGGSourceUnavailableError(
@@ -188,6 +189,16 @@ class BGGClient:
 
             raise
     
+    def get_search_details(self, bgg_ids: list[int]) -> str:
+        """Covers and publishers for search results: one short try, no waiting.
+
+        Results are still useful without them, so a slow or busy
+        BoardGameGeek must not hold the search up.
+        """
+        return BGGClient(
+            timeout=SEARCH_DETAILS_TIMEOUT, max_retries=1
+        ).get_games(bgg_ids)
+
     def search_games(
         self,
         query: str,

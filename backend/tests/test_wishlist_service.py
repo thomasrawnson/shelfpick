@@ -104,20 +104,15 @@ def test_existing_classified_base_game_does_not_require_bgg():
         ),
     ],
 )
-def test_rejects_expansion_before_membership(existing):
-    client = FakeBGGClient(EXPANSION_XML)
+def test_adds_expansion_to_wishlist(existing):
     repository = FakeRepository(existing)
-    service = WishlistService(repository, client, user_id=7)
 
-    with pytest.raises(
-        ValueError,
-        match="Expansions aren't added to Want to Play",
-    ):
-        service.add_game(42)
+    game = WishlistService(
+        repository, FakeBGGClient(EXPANSION_XML), user_id=7
+    ).add_game(42)
 
-    assert repository.created == []
-    assert repository.updated == []
-    assert repository.added == []
+    assert game.is_expansion is True
+    assert repository.added == [(7, 42)]
 
 
 def test_refreshes_incomplete_cached_metadata_before_membership():

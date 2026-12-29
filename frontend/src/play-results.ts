@@ -50,6 +50,7 @@ export function buildResult(
   drafts: PlayerDraft[],
   coopResult: CoopResult | "",
   winningTeam: string,
+  automaScore = "",
 ): BuiltResult {
   const shared = outcomeType === "cooperative" || outcomeType === "solo"
 
@@ -58,6 +59,9 @@ export function buildResult(
   }
   if (outcomeType === "solo" && drafts.length !== 1) {
     return { ok: false, error: "A solo play has one player." }
+  }
+  if (outcomeType === "solo" && !isScore(automaScore)) {
+    return { ok: false, error: "Scores must be numbers." }
   }
 
   let ranked = false
@@ -129,6 +133,7 @@ export function buildResult(
     result: {
       outcome_type: outcomeType,
       coop_result: shared && coopResult !== "" ? coopResult : null,
+      solo_opponent_score: outcomeType === "solo" ? parseScore(automaScore) : null,
     },
   }
 }
@@ -137,6 +142,7 @@ export function draftsFromPlay(play: GamePlay): {
   drafts: PlayerDraft[]
   coopResult: CoopResult | ""
   winningTeam: string
+  automaScore: string
 } {
   const drafts = play.participants.map((participant) => ({
     name: participant.name,
@@ -153,6 +159,7 @@ export function draftsFromPlay(play: GamePlay): {
     drafts,
     coopResult: play.coop_result ?? "",
     winningTeam: winner?.team ?? "",
+    automaScore: play.solo_opponent_score == null ? "" : String(play.solo_opponent_score),
   }
 }
 
@@ -223,7 +230,12 @@ export function outcomeLabel(outcome: ParticipantOutcome): string | null {
 
 export type ScoreDirection = "highest" | "lowest"
 
-function parseScore(value: string): number | null {
+// Empty is fine: every score is optional.
+export function isScore(value: string): boolean {
+  return value.trim() === "" || Number.isFinite(Number(value))
+}
+
+export function parseScore(value: string): number | null {
   if (value.trim() === "") return null
   const score = Number(value)
   return Number.isFinite(score) ? score : null
@@ -388,6 +400,8 @@ export type PlaySummary = {
   outcomeType: OutcomeType
   headline: string
   rows: SummaryRow[]
+  // A solo play's automa, shown under the player.
+  automaScore: number | null
   // Null without scores, for co-op plays, and when the account's plays are unavailable.
   allTimeBest: AllTimeBest | null
   // Null when the account's plays of this game are unavailable (offline, failed or incomplete),
@@ -483,7 +497,8 @@ export function playSummary(
   const rows = orderedRows(play, outcomes, direction)
   const headline = headlineFor(play, outcomes)
   const outcomeType = play.outcome_type
-  if (history === null) return { outcomeType, headline, rows, allTimeBest: null, group: null, statsShown: false }
+  const automaScore = play.solo_opponent_score ?? null
+  if (history === null) return { outcomeType, headline, rows, automaScore, allTimeBest: null, group: null, statsShown: false }
 
   const compare = better(direction)
   const beats = (score: number, others: number[]) => others.every((other) => compare(score, other) < 0)
@@ -545,5 +560,5 @@ export function playSummary(
       }),
     }
   }
-  return { outcomeType, headline, rows, allTimeBest, group, statsShown: true }
+  return { outcomeType, headline, rows, automaScore, allTimeBest, group, statsShown: true }
 }

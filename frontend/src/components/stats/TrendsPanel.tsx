@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 
 import {
   getGames,
@@ -42,6 +42,8 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
   const shelf = useStats("milestone-artwork", () => getGames())
   const artworkById = new Map(shelf.data?.map(game => [game.bgg_id, game.thumbnail_url ?? game.image_url]))
   const milestone = hIndex.data
+  const [explained, setExplained] = useState(false)
+  const explanationId = useId()
   const streakText = streak.data ? streakCopy(streak.data) : null
 
   return (
@@ -64,12 +66,22 @@ function StreakAndHIndex({ filters, onOpenGame }: { filters: StatsFilterValues; 
           ) : (
             <>
               <div className="stat-card-number"><strong>{hIndex.data!.h_index}</strong></div>
-              <span>H-index</span>
+              <button type="button" className="stat-info" aria-expanded={explained} aria-controls={explanationId}
+                aria-label="H-index: what is this?" onClick={() => setExplained(open => !open)}>
+                <span>H-index</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.5v.1" />
+                </svg>
+              </button>
               <small>{hIndexSummary(hIndex.data!)}</small>
             </>
           )}
         </article>
       </div>
+
+      <p id={explanationId} className="stats-note stat-explanation" role="status">
+        {explained && "Your H-index shows how many games you come back to. A score of 5 means you've played 5 different games at least 5 times each. To reach 6, you need 6 games with at least 6 plays each."}
+      </p>
 
       {milestone && milestone.raise_list.length > 0 && (
         <section className="stats-card" aria-labelledby="stats-raise-title">

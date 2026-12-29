@@ -361,7 +361,7 @@ test("manual search leaves room for titles when Add changes to Added", async ({ 
   await expect(rows).toHaveCount(3)
   await page.evaluate(() => document.fonts.ready)
   const sizes = () => rows.evaluateAll(items => items.map(row => {
-    const title = row.querySelector("span")!
+    const title = row.querySelector(".search-result-text strong")!
     const button = row.querySelector("button")!
     const range = document.createRange()
     range.selectNodeContents(title)

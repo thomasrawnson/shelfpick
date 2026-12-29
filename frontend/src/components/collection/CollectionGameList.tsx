@@ -23,7 +23,9 @@ type Props = {
   onClearFilters: () => void
 }
 
-function playCountLabel(playCount: number | undefined) {
+function playCountLabel(game: Game, playCount: number | undefined) {
+  // Plays are logged on the base game, so an expansion is never "Unplayed".
+  if (game.is_expansion && !playCount) return "Expansion"
   if (playCount === undefined) return null
   if (playCount === 0) return "Unplayed"
   return `${playCount} ${playCount === 1 ? "play" : "plays"}`
@@ -67,7 +69,7 @@ function CollectionGameList({
     return (
       <ul className="collection-grid" aria-label="Games on your shelf">
         {games.map((game) => {
-          const playLabel = playCountLabel(statsByGame.get(game.bgg_id)?.play_count)
+          const playLabel = playCountLabel(game, statsByGame.get(game.bgg_id)?.play_count)
           return (
             <li key={game.bgg_id}>
               <button
@@ -99,7 +101,7 @@ function CollectionGameList({
   return (
     <div className="collection-list">
       {games.map((game) => {
-        const playLabel = playCountLabel(statsByGame.get(game.bgg_id)?.play_count)
+        const playLabel = playCountLabel(game, statsByGame.get(game.bgg_id)?.play_count)
         const gameMeta = [
           formatPlayerCount(game.min_players, game.max_players),
           game.max_play_time !== null

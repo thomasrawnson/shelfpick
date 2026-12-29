@@ -48,7 +48,7 @@ import RankGamesView
 
 import ChoiceGroup
   from "./ui/ChoiceGroup"
-import { mergeGameIntoCollection } from "../collection-state"
+import { mergeGameIntoCollection, shelfCount } from "../collection-state"
 import PullIndicator from "./ui/PullIndicator"
 import Skeleton from "./ui/Skeleton"
 import { usePullToRefresh } from "../use-pull-to-refresh"
@@ -681,7 +681,7 @@ function CollectionView({
             if (
               playFilter
                 === "never"
-              && playCount !== 0
+              && (game.is_expansion || playCount !== 0)
             ) {
               return false
             }
@@ -1039,7 +1039,7 @@ function CollectionView({
         <div className="shelf-heading">
           <h1>Shelf</h1>
           {!loading && !error && <p className="shelf-count">
-            {games.length} {games.length === 1 ? "game" : "games"}
+            {shelfCount(games)}
           </p>}
         </div>
         {games.length > 0 && !addingGame && <button
@@ -1123,7 +1123,7 @@ function CollectionView({
 
       {(search.trim() !== "" || playFilter !== "all") && filteredGames.length > 0 && (
         <p className="shelf-filter-state" role="status">
-          <span>Showing {filteredGames.length} of {games.length} games</span>
+          <span>Showing {filteredGames.length} of {games.length}</span>
           <button
             type="button"
             className="text-action"
