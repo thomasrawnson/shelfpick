@@ -230,6 +230,8 @@ export interface GamePlayParticipant
 export interface PlayResult {
   outcome_type: OutcomeType
   coop_result: CoopResult | null
+  // The automa's score in a solo play. It is not a player.
+  solo_opponent_score?: number | null
 }
 
 
@@ -544,6 +546,8 @@ export interface BGGSearchResult {
     number | null
   owned: boolean
   wishlisted: boolean
+  thumbnail_url?: string | null
+  publisher?: string | null
 }
 
 const configuredApiUrl =

@@ -54,6 +54,8 @@ import {
   emptyDraft,
   finishingOrder,
   inferScoreDirection,
+  isScore,
+  parseScore,
   playSummary,
   playerBestFor,
   recordContext,
@@ -202,6 +204,7 @@ function PlayLogForm({
       drafts: draftsFor(initialPlayerNames, initialTeams),
       coopResult: "" as CoopResult | "",
       winningTeam: "",
+      automaScore: "",
       manualPlaces: false,
       winnersOverridden: false,
     }
@@ -218,6 +221,8 @@ function PlayLogForm({
   const [outcomeType, setOutcomeType] = useState<OutcomeType>(editingPlay ? editingPlay.outcome_type : initialOutcomeType)
   const [coopResult, setCoopResult] = useState<CoopResult | "">(initial.coopResult)
   const [winningTeam, setWinningTeam] = useState(initial.winningTeam)
+  // Solo only: the automa is not a player, so it has a score and nothing else.
+  const [automaScore, setAutomaScore] = useState(initial.automaScore)
   const [players, setPlayers] = useState<PlayerDraft[]>(initial.drafts)
   // Who goes first is only for the table: it is never saved with the play.
   const [startPlayer, setStartPlayer] = useState<StartPlayerMark | null>(null)
@@ -453,6 +458,7 @@ function PlayLogForm({
     setOutcomeType(previous.outcomeType)
     setCoopResult("")
     setWinningTeam("")
+    setAutomaScore("")
     setPlayers(draftsFor(previous.names, previous.teams))
     setStartPlayer(null)
     setBreakdowns(previous.names.map(() => ({})))
@@ -540,6 +546,7 @@ function PlayLogForm({
     if (!anyEntry) return "Enter at least one score on the scoresheet."
     if (sheetIssue) return sheetIssue
     if (effectiveOutcome === "cooperative" && coopResult === "") return "Choose whether the group won."
+    if (effectiveOutcome === "solo" && !isScore(automaScore)) return "Scores must be numbers."
     const override = competitive && winnersOverridden
     const participants = drafts.map((player, index) => ({
       name: player.name.trim(),
@@ -554,7 +561,11 @@ function PlayLogForm({
     const sharedResult = soloTarget !== null ? (soloTarget ? "won" : "lost") : coopResult === "" ? null : coopResult
     return {
       participants,
-      result: { outcome_type: effectiveOutcome, coop_result: shared ? sharedResult : null },
+      result: {
+        outcome_type: effectiveOutcome,
+        coop_result: shared ? sharedResult : null,
+        solo_opponent_score: effectiveOutcome === "solo" ? parseScore(automaScore) : null,
+      },
       scoresheet: { scoresheet_id: sheet.id, scoresheet_version: sheet.version, result_override: override },
     }
   }
@@ -609,7 +620,7 @@ function PlayLogForm({
       }
       built = sheetPlay
     } else {
-      const plain = buildResult(outcomeType, drafts, coopResult, winningTeam)
+      const plain = buildResult(outcomeType, drafts, coopResult, winningTeam, automaScore)
       if (!plain.ok) {
         setError(plain.error)
         if (plain.players && manualPlaces) setPlaceErrors(plain.players)
@@ -1112,6 +1123,23 @@ function PlayLogForm({
                   </li>
                 )
               })}
+              {effectiveOutcome === "solo" && (
+                <li className="play-row play-row-automa">
+                  <PlayerAvatar name="Automa" variant="dice" className="play-row-avatar" />
+                  <span className="play-row-who">
+                    <strong>Automa</strong>
+                    <span className="play-row-best">Optional</span>
+                  </span>
+                  <SignedNumberInput
+                    className="play-row-score"
+                    placeholder="Score"
+                    label="Score for the automa"
+                    revealOnFocus
+                    value={automaScore}
+                    onChange={(score) => { setAutomaScore(score); setError("") }}
+                  />
+                </li>
+              )}
             </ul>
           )}
 

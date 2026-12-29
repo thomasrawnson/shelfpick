@@ -19,6 +19,7 @@ import {
   type AddGameDestination,
 } from "../../add-game-state"
 import { useBggSearch } from "../../use-bgg-search"
+import SearchResultInfo from "../SearchResultInfo"
 import RetryNotice from "../ui/RetryNotice"
 
 
@@ -57,18 +58,7 @@ export function AddGameResult({
 
   return (
     <div className="add-game-result">
-      <div>
-        <strong>{result.name}</strong>
-
-        {(result.year_published || result.item_type === "boardgameexpansion") && (
-          <span>
-            {[
-              result.year_published,
-              result.item_type === "boardgameexpansion" ? "Expansion" : null,
-            ].filter(Boolean).join(" · ")}
-          </span>
-        )}
-      </div>
+      <SearchResultInfo result={result} />
 
       <div className="add-game-result-actions" role="group" aria-label={edition}>
         <button

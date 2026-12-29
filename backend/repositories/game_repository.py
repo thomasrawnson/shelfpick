@@ -26,6 +26,7 @@ class GameRepository:
         self,
         user_id: int,
     ) -> list[DomainGame]:
+        """Everything on the shelf, expansions included."""
         database_games = (
             self.db.query(DatabaseGame)
             .join(
@@ -35,8 +36,6 @@ class GameRepository:
             )
             .filter(
                 UserGame.user_id == user_id,
-                DatabaseGame.is_expansion
-                .is_(False),
             )
             .order_by(DatabaseGame.name)
             .all()
@@ -68,8 +67,6 @@ class GameRepository:
             .filter(
                 UserGame.user_id == user_id,
                 DatabaseGame.bgg_id == bgg_id,
-                DatabaseGame.is_expansion
-                .is_(False),
             )
             .first()
         )

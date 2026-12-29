@@ -277,6 +277,7 @@ function WishlistView({
               <span className="wishlist-card-body">
                 <strong>{game.name}</strong>
                 <span className="wishlist-meta">
+                  {game.is_expansion ? "Expansion · " : ""}
                   {formatPlayerCount(game.min_players, game.max_players) ?? "Player count unavailable"}
                   {game.max_play_time !== null
                     ? ` · ${game.max_play_time} min`

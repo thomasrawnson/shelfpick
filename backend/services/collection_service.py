@@ -1,6 +1,9 @@
+import logging
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import asdict
 
+import httpx
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
@@ -20,6 +23,8 @@ from bgg.search_parser import (
     parse_search_results,
     rank_search_results,
 )
+
+logger = logging.getLogger(__name__)
 
 THING_BATCH_SIZE = 20
 MAX_COLLECTION_GAMES = 5000
@@ -237,8 +242,12 @@ class CollectionService:
             )
         )
 
+        results = self._with_search_details(
+            results[:THING_BATCH_SIZE], cleaned_query
+        )
+
         if self.user_id is None:
-            return results[:20]
+            return results
 
         owned_ids = {
             game.bgg_id
@@ -269,8 +278,56 @@ class CollectionService:
                 ),
             }
             for result
-            in results[:20]
+            in results
         ]
+
+    def _with_search_details(
+        self,
+        results: list[dict],
+        query: str,
+    ) -> list[dict]:
+        """Add each result's cover and main publisher.
+
+        BoardGameGeek's search reply has neither, and often calls an
+        expansion a plain board game; the game details correct that too.
+        """
+        details = {}
+        if results:
+            try:
+                details = {
+                    game.bgg_id: game
+                    for game in parse_games_metadata(
+                        self.bgg_client.get_search_details(
+                            [result["bgg_id"] for result in results]
+                        )
+                    )
+                }
+            except (httpx.HTTPError, RuntimeError, ValueError, ET.ParseError) as exc:
+                logger.warning(
+                    "Search details unavailable: %s", type(exc).__name__
+                )
+
+        detailed = []
+        for result in results:
+            game = details.get(result["bgg_id"])
+            detailed.append(
+                {
+                    **result,
+                    "item_type": (
+                        "boardgameexpansion"
+                        if game is not None and game.is_expansion
+                        else result["item_type"]
+                    ),
+                    "thumbnail_url": game.thumbnail_url if game else None,
+                    # BoardGameGeek lists the main publisher first.
+                    "publisher": (
+                        game.publishers[0]
+                        if game and game.publishers
+                        else None
+                    ),
+                }
+            )
+        return rank_search_results(detailed, query)
 
 
     def resolve_catalogue_game(
@@ -343,20 +400,8 @@ class CollectionService:
                 )
             )
 
-            if game.is_expansion:
-                raise ValueError(
-                    "Expansions aren't added "
-                    "to the collection."
-                )
-
             self.repository.create(
                 game
-            )
-
-        elif existing_game.is_expansion:
-            raise ValueError(
-                "Expansions aren't added "
-                "to the collection."
             )
 
         added = (

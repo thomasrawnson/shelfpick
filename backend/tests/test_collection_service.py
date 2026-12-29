@@ -1,6 +1,7 @@
 from models.game import Game
 import pytest
 from models.game import PlayerCountPoll
+from bgg.game_parser import parse_game_metadata
 from services.collection_service import (
     CollectionService,
     MAX_COLLECTION_GAMES,
@@ -914,6 +915,22 @@ def test_search_games_marks_owned_and_wishlisted_results():
             assert query == "game"
             return search_xml
 
+        def get_search_details(self, bgg_ids):
+            assert bgg_ids == [1, 2]
+            return """
+            <items>
+                <item type="boardgame" id="1">
+                    <name type="primary" value="Owned Game"/>
+                    <thumbnail>https://example.com/1.jpg</thumbnail>
+                    <link type="boardgamepublisher" value="Main Publisher"/>
+                    <link type="boardgamepublisher" value="Local Publisher"/>
+                </item>
+                <item type="boardgameexpansion" id="2">
+                    <name type="primary" value="New Game"/>
+                </item>
+            </items>
+            """
+
     class FakeRepository:
         def get_owned_by_user(self, user_id):
             assert user_id == 7
@@ -944,6 +961,8 @@ def test_search_games_marks_owned_and_wishlisted_results():
             "name": "Owned Game",
             "year_published": 2020,
             "item_type": "boardgame",
+            "thumbnail_url": "https://example.com/1.jpg",
+            "publisher": "Main Publisher",
             "owned": True,
             "wishlisted": True,
         },
@@ -951,7 +970,10 @@ def test_search_games_marks_owned_and_wishlisted_results():
             "bgg_id": 2,
             "name": "New Game",
             "year_published": 2021,
-            "item_type": "boardgame",
+            # The search reply said "boardgame"; the game's details know better.
+            "item_type": "boardgameexpansion",
+            "thumbnail_url": None,
+            "publisher": None,
             "owned": False,
             "wishlisted": True,
         },
@@ -1024,52 +1046,50 @@ def test_add_game_fetches_uncached_game():
     assert game.owned is True
 
 
-def test_add_game_rejects_expansion():
+@pytest.mark.parametrize("cached", [False, True])
+def test_add_game_accepts_expansion(cached):
+    expansion = parse_game_metadata("""
+        <items>
+            <item type="boardgameexpansion" id="193065">
+                <name type="primary" value="Spirit Island: Branch &amp; Claw"/>
+            </item>
+        </items>
+    """)
+
     class FakeBGGClient:
         def get_game(self, bgg_id):
+            assert not cached
             return """
-            <items>
-                <item
-                    type="boardgameexpansion"
-                    id="999999"
-                >
-                    <name
-                        type="primary"
-                        value="Example Expansion"
-                    />
-                </item>
-            </items>
+                <items>
+                    <item type="boardgameexpansion" id="193065">
+                        <name type="primary" value="Spirit Island: Branch &amp; Claw"/>
+                    </item>
+                </items>
             """
 
     class FakeRepository:
-        def get_by_bgg_id(
-            self,
-            bgg_id,
-        ):
-            return None
+        game = expansion if cached else None
+        added = []
+
+        def get_by_bgg_id(self, bgg_id):
+            return self.game
 
         def create(self, game):
-            raise AssertionError(
-                "Expansion must not be created"
-            )
+            self.game = game
+            return game
 
-    service = CollectionService(
-        FakeBGGClient(),
-        FakeRepository(),
-        user_id=7,
-    )
+        def add_to_user_collection(self, user_id, bgg_id, source="manual"):
+            self.added = [(user_id, bgg_id, source)]
+            return True
 
-    try:
-        service.add_game(999999)
-    except ValueError as exc:
-        assert str(exc) == (
-            "Expansions aren't added "
-            "to the collection."
-        )
-    else:
-        raise AssertionError(
-            "Expected expansion rejection"
-        )
+        def get_owned_by_bgg_id(self, user_id, bgg_id):
+            return self.game
+
+    repository = FakeRepository()
+    game = CollectionService(FakeBGGClient(), repository, user_id=7).add_game(193065)
+
+    assert game.is_expansion is True
+    assert repository.added == [(7, 193065, "manual")]
 
 
 def test_collection_sync_deadline_is_enforced():

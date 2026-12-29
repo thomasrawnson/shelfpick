@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { addGameToCollection, completeOnboarding, searchBGGGames, syncBGGCollection, type BGGSearchResult } from "../api/client"
 import type { AuthUser } from "../auth"
+import SearchResultInfo from "./SearchResultInfo"
 import BrandLogo from "./ui/BrandLogo"
 import AvatarPicker from "./ui/AvatarPicker"
 import BggAttribution from "./ui/BggAttribution"
@@ -142,7 +143,7 @@ function OnboardingView({ displayName, onComplete, hidden = false, restoreAccoun
         </div>
       </form>
       {results.length > 0 && <ul className="onboarding-results">
-        {results.map((game) => <li key={game.bgg_id}><span>{game.name}</span>
+        {results.map((game) => <li key={game.bgg_id}><SearchResultInfo result={game} />
           <button type="button" className="secondary-button"
             disabled={game.owned || added.includes(game.bgg_id) || addingId === game.bgg_id}
             onClick={() => void addGame(game.bgg_id)}>

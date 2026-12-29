@@ -290,7 +290,12 @@ panel fills, card shadows, nested outlines, decorative icons or pill tracks.
   are Forest text with no underline (owner decisions 2026-12-23).
 - **Game detail.** Your history first, then About the game (rating, weight,
   categories, mechanics); typical time lives in the meta line.
-- **Stats.** Plays per month leads Overview; streak and H-index are flat
+- **BoardGameGeek results** (Add game, Log play, onboarding) show the cover, title,
+  year, publisher and "Expansion"; a missing cover keeps its space.
+- **Solo plays** have an optional Automa score row under the player. The automa is
+  not a player and never counts in stats.
+- **Stats.** The H-index name has an info button that opens a plain explanation under
+  the numbers. Plays per month leads Overview; streak and H-index are flat
   figures; milestone rows show "plays / target" without progress bars.
 - **Discover.** Two-column, borderless cover-led entries; a saved game shows a
   filled Forest bookmark, without a tinted square.
@@ -361,6 +366,8 @@ section below (for example "Filter tabs use a Forest label and short underline" 
   name), sort and layout are one 40pt row (`.select-field` is the shared compact menu, also used for the Plays filters);
   thumbnails are one square cover-fit crop with the `ResilientGameArtwork` fallback. This supersedes "covers stay contained"
   for Shelf thumbnails only; game detail, Discover and shared cards still contain the box art.
+  Expansions show "Expansion" where a game shows its play count, stay out of Unplayed, and are counted separately
+  ("48 games · 3 expansions"). Their detail page has no Log play button.
 - **Plays.** Game and Player menus share one row, date chips sit beneath, and every row ends with its result (a winner, a
   co-op result or "No result logged").
 - **One title row.** The five tab screens (`.tab-screen`) share the same top, a 56px title row that centres the 1.5rem heading

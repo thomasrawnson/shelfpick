@@ -88,6 +88,14 @@ test("Log play offers owned and played games once each, most recently played fir
   assert.deepEqual(matchLoggable(list, "nothing"), [])
 })
 
+test("log play leaves out owned expansions unless they were already played", async () => {
+  const { loggableGames } = await import("./plays-feed.ts")
+  const unplayed = { bgg_id: 5, name: "Branch & Claw", owned: true, is_expansion: true }
+  const played = { bgg_id: 6, name: "Jagged Earth", owned: true, is_expansion: true }
+  const list = loggableGames([unplayed, played], [{ game: played, play: play(10, "2026-12-19T20:00:00Z") }])
+  assert.deepEqual(list.map(item => [item.game.name, item.owned]), [["Jagged Earth", true]])
+})
+
 test("a game known only from a play keeps its name and covers and is not owned", async () => {
   const { playedGame } = await import("./plays-feed.ts")
   const game = playedGame({ ...play(1, "2026-12-19T20:00:00Z"), bgg_id: 9, game: { bgg_id: 9, name: "Flip 7", thumbnail_url: "t.png", image_url: "i.png" } })

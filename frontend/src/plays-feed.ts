@@ -120,9 +120,10 @@ export type LoggableGame = { game: Game; owned: boolean; lastPlayedAt: string | 
 
 export function loggableGames(shelf: Game[], entries: FeedEntry[]): LoggableGame[] {
   const byId = new Map<number, LoggableGame>()
-  for (const game of shelf) byId.set(game.bgg_id, { game, owned: true, lastPlayedAt: null })
+  // Owned expansions are left out: plays are logged on the base game.
+  for (const game of shelf) if (!game.is_expansion) byId.set(game.bgg_id, { game, owned: true, lastPlayedAt: null })
   for (const { game, play } of entries) {
-    const known = byId.get(game.bgg_id) ?? { game, owned: false, lastPlayedAt: null }
+    const known = byId.get(game.bgg_id) ?? { game, owned: game.owned, lastPlayedAt: null }
     if (known.lastPlayedAt === null || Date.parse(play.played_at) > Date.parse(known.lastPlayedAt)) {
       known.lastPlayedAt = play.played_at
     }

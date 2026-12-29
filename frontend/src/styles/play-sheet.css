@@ -559,6 +559,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The automa's name lines up with the player's, whose box has its own inset. */
+.play-row-automa .play-row-who {
+  padding-left: calc(var(--space-1) + 1px);
+}
+
 .play-winner-toggle,
 .play-row-remove {
   display: grid;
