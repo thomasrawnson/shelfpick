@@ -11,9 +11,9 @@ export const RELEASES: readonly Release[] = [
   {
     version: "1.3.10",
     items: [
-      "See more of your play history at once, grouped by month and day.",
-      "See the winner first, picked out in gold.",
-      "Swipe a play left to log it again.",
+      "See more of your play history at once, grouped by month and day. Swipe a play left to log it again.",
+      "Add expansions to your shelf, and see covers and publishers when you search for a game.",
+      "Add the automa's score to a solo play.",
     ],
   },
   {
