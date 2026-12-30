@@ -1,6 +1,16 @@
 # Store pages, second refresh (30 December 2026)
 
-New screenshots, a new Google banner and new text for both stores. Nothing has been uploaded, saved or submitted.
+New screenshots, a new Google banner and new text for both stores.
+
+## Done on 30 December 2026, with Tom's approval
+
+- Apple promotional text changed. The new text shows on the public UK page.
+- The three Apple custom pages with real covers were hidden. Their links now open the normal page.
+- Google title, short description, full description, seven screenshots and banner sent for review. The six draft images with real covers were removed from the listing. They are still in the Play Console asset library.
+- All eight new Google images carry Google's AI label, because the painted covers were made with AI. The app icon already had it.
+
+Not done: nothing was published on Google Play, and Apple's main images, subtitle, keywords and description still wait for the next app version.
+
 Look at `previews/` first. Research and sources are in [research.md](research.md).
 
 ## Before and after
@@ -25,7 +35,7 @@ Every screenshot shows features on the Free plan.
 Kept: the story order (pick, vote, scores), the painted covers, and the rule that Google’s page never mentions Pro.
 Replaced: the two-tone background, small cards with a lot of text, long captions and capital-letter headings.
 
-## State of the stores on 30 December 2026
+## State of the stores before these changes
 
 - Apple: 1.3.10 is live. No version is open for editing, so the main page’s images, subtitle, keywords and description are locked.
 - Apple custom pages: Group vote, Score tracker and Year in Review are approved and visible. All three show real publisher covers, including Catan, Ticket to Ride, Wingspan, Azul and Codenames. Permission is unsettled.
@@ -42,7 +52,7 @@ Take a fresh look at both consoles before saving anything.
 2. Open Grow users, Store presence, Store listings, Default store listing, Edit.
 3. Paste the title, short description and full description from `android/en-GB/`.
 4. Remove all six draft phone screenshots. Upload the seven from `android/en-GB/screenshots/` in number order.
-5. Replace the feature graphic. Add the lines from `alt-text.txt` if the form offers alt text.
+5. Replace the feature graphic. The form had no alt text field on 30 December; `alt-text.txt` is there in case one appears. Label every image as made with AI.
 6. Save, then send for review. Managed publishing is on, so it goes public only when someone presses Publish.
 
 ### Apple, possible now
