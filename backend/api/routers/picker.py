@@ -54,7 +54,7 @@ def get_picker_options(
         get_game_service
     ),
 ):
-    games = game_service.get_games()
+    games = [game for game in game_service.get_games() if not game.is_expansion]
 
     categories = sorted(
         {

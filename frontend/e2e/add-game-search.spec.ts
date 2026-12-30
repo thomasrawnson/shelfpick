@@ -1,6 +1,7 @@
 import { expect, test, type Page, type Route } from "@playwright/test"
 
 import { LOCAL_PASSWORD, logIn } from "./support"
+import { GAMES, cover, mockShelf } from "./ui-fixtures"
 
 // SP-PLAY-OWNERSHIP-01 A. Shelf → Add game must only ever offer actions for the title currently in the box.
 // BoardGameGeek search and the add call are stubbed so each response's timing and outcome is controlled;
@@ -211,3 +212,43 @@ for (const [width, height] of [[375, 667], [390, 844], [430, 932]] as const) {
     })
   }
 }
+
+test("an owned expansion is labelled on the shelf and has no Log play button", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "iPhone SE", "one phone project covers this flow")
+  const expansion = { ...GAMES[1], bgg_id: 193065, name: "Clockwork Market: Night Shift", is_expansion: true }
+  await mockShelf(page, [GAMES[0], expansion])
+  await page.route(/\/games\/193065\/plays/, route => route.fulfill({
+    json: { bgg_id: 193065, play_count: 0, last_played_at: null, average_players: null, average_duration_minutes: null, recent_plays: [] },
+  }))
+  await logIn(page, FREE_EMAIL, LOCAL_PASSWORD)
+  await expect(page).not.toHaveURL(/\/login/)
+  await page.goto("/collection")
+
+  await expect(page.getByText("1 game · 1 expansion")).toBeVisible()
+  const tile = page.getByRole("button", { name: /^Clockwork Market: Night Shift/ })
+  await expect(tile).toContainText("Expansion")
+
+  await page.getByRole("button", { name: "Unplayed" }).click()
+  await expect(tile).toHaveCount(0)
+  await page.getByRole("button", { name: "All", exact: true }).click()
+
+  await tile.click()
+  await expect(page.getByText("Log your plays on the base game.")).toBeVisible()
+  await expect(page.getByRole("button", { name: /log play/i })).toHaveCount(0)
+})
+
+test("results show a cover, year and publisher, and a missing cover keeps its place", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "iPhone SE", "one phone project covers this flow")
+  await stubSearch(page, { "Spirit Island": { json: [
+    { bgg_id: 1, name: "Spirit Island", year_published: 2017, item_type: "boardgame", publisher: "Greater Than Games", thumbnail_url: cover(2), owned: true, wishlisted: false },
+    { bgg_id: 2, name: "Spirit Island: Branch & Claw", year_published: 2017, item_type: "boardgameexpansion", publisher: "Greater Than Games", thumbnail_url: cover(3), owned: false, wishlisted: false },
+    { bgg_id: 3, name: "Spirit Island Fan Set", year_published: null, item_type: "boardgame", owned: false, wishlisted: false },
+  ] } })
+  const panel = await openSearch(page)
+  await searchFor(page, "Spirit Island")
+  await expect(panel.getByText("2017 · Greater Than Games · Expansion")).toBeVisible()
+  await expect(panel.locator(".search-result-cover img")).toHaveCount(2)
+  const boxes = await panel.locator(".search-result-cover").evaluateAll((items) => items.map((item) => item.clientWidth))
+  expect(boxes).toEqual([52, 52, 52])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})

@@ -314,7 +314,8 @@ export async function renderPlayShareCard(
   const canvas = document.createElement("canvas")
   canvas.width = 1200
   canvas.height = 1500
-  const context = canvas.getContext("2d")
+  // Software drawing: the accelerated canvas can lose earlier drawing while images load on Android WebView.
+  const context = canvas.getContext("2d", { willReadFrequently: true })
   if (!context) throw new Error("Image generation is unavailable in this browser.")
   const content = buildShareCardContent(game, play, privacy)
 
@@ -431,8 +432,4 @@ export async function renderPlayShareCard(
 export function shareFileName(gameName: string): string {
   const slug = gameName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60)
   return `shelfpick-${slug || "play"}.png`
-}
-
-export function isShareCancellation(error: unknown): boolean {
-  return error instanceof DOMException && error.name === "AbortError"
 }

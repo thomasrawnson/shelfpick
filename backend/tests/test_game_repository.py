@@ -123,7 +123,7 @@ def test_update_missing_game_returns_none():
         db.close()
 
 
-def test_owned_collection_excludes_expansions():
+def test_owned_collection_includes_expansions():
     db = SessionLocal()
     repository = GameRepository(db)
     game_id = 999020
@@ -151,7 +151,7 @@ def test_owned_collection_excludes_expansions():
         repository.create(
             DomainGame(
                 bgg_id=game_id,
-                name="Hidden Expansion",
+                name="Owned Expansion",
                 is_expansion=True,
             )
         )
@@ -177,8 +177,8 @@ def test_owned_collection_excludes_expansions():
         assert repository.get_owned_by_bgg_id(
             user.id,
             game_id,
-        ) is None
-        assert game_id not in {
+        ).is_expansion is True
+        assert game_id in {
             game.bgg_id
             for game
             in repository.get_owned_by_user(

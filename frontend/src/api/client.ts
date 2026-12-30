@@ -230,6 +230,8 @@ export interface GamePlayParticipant
 export interface PlayResult {
   outcome_type: OutcomeType
   coop_result: CoopResult | null
+  // The automa's score in a solo play. It is not a player.
+  solo_opponent_score?: number | null
 }
 
 
@@ -374,7 +376,7 @@ export interface YearRecap {
   unique_games: number
   total_duration_minutes: number | null
   duration_plays: number
-  top_games: YearRecapGame[]
+  top_games: MonthlyRecapGame[]
   new_games_count: number
   new_games: YearRecapGame[]
   plays_by_month: number[]
@@ -544,6 +546,8 @@ export interface BGGSearchResult {
     number | null
   owned: boolean
   wishlisted: boolean
+  thumbnail_url?: string | null
+  publisher?: string | null
 }
 
 const configuredApiUrl =
@@ -1110,7 +1114,8 @@ export async function restoreRankingGame(
 
 
 const PLAYS_PAGE_SIZE = 200
-const SAVED_PLAYS = 400
+// The copy kept on the device for offline use holds only the newest plays.
+export const SAVED_PLAYS = 400
 
 // Every play on the shelf, newest first, fetched a page at a time.
 export function getPlays(onFirstPage?: (plays: ListedPlay[]) => void): Promise<ListedPlay[]> {

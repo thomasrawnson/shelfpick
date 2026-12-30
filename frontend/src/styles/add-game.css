@@ -88,9 +88,50 @@
 }
 
 
-.add-game-result > div {
+/* A BoardGameGeek result, in Add game, Log play and onboarding. */
+.search-result-info {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.search-result-cover {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-sm);
+}
+
+.search-result-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.search-result-cover .game-artwork-placeholder {
+  padding: 0;
+}
+
+.search-result-cover .game-artwork-placeholder-copy {
+  display: none;
+}
+
+.search-result-text {
   display: grid;
   gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.search-result-text > span {
+  color: var(--color-text-support);
+  font-size: var(--text-support);
 }
 
 .add-game-result-actions {
@@ -106,12 +147,6 @@
   min-height: 44px;
 }
 
-
-.add-game-result span {
-  color: var(--text-muted);
-
-  font-size: var(--text-support);
-}
 
 
 @media (

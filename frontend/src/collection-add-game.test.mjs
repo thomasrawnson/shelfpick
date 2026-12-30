@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { MemoryRouter } from "react-router-dom"
 import { createServer } from "vite"
 
-import { mergeGameIntoCollection } from "./collection-state.ts"
+import { mergeGameIntoCollection, shelfCount } from "./collection-state.ts"
 import {
   IDLE_SEARCH,
   beginAddGameAction as beginAction,
@@ -56,6 +56,21 @@ test("empty and filtered collections keep distinct recovery actions", () => {
   assert.match(filtered, /No games match these filters/)
   assert.match(filtered, />Clear filters<\/button>/)
   assert.doesNotMatch(filtered, /Import from BGG/)
+})
+
+test("expansions are labelled and counted apart from games", () => {
+  const expansion = { ...game, bgg_id: 2, name: "Cascadia: Landmarks", is_expansion: true }
+  assert.equal(shelfCount([game]), "1 game")
+  assert.equal(shelfCount([game, expansion]), "1 game · 1 expansion")
+  assert.equal(shelfCount([expansion, { ...expansion, bgg_id: 3 }]), "0 games · 2 expansions")
+
+  const statsByGame = new Map([[1, { play_count: 0 }], [2, { play_count: 0 }]])
+  const props = { games: [game, expansion], totalGames: 2, statsByGame, onOpenGame: () => {}, onAddGame: () => {}, onClearFilters: () => {} }
+  for (const layout of ["list", "grid"]) {
+    const markup = render(CollectionGameList, { ...props, layout })
+    assert.equal(markup.match(/>Unplayed</g)?.length, 1)
+    assert.equal(markup.match(/>Expansion</g)?.length, 1)
+  }
 })
 
 test("existing add flow exposes labelled search, cancel and BGG import routes", () => {
@@ -156,6 +171,17 @@ test("identically named editions get distinct accessible names", () => {
   assert.match(second, /aria-label="Add to Owned: Skull King, 2023"/)
   assert.equal(describeEdition({ name: "Heat: Heavy Rain", year_published: 2023, item_type: "boardgameexpansion" }), "Heat: Heavy Rain, 2023, expansion")
   assert.equal(describeEdition({ name: "Mystery Box" }), "Mystery Box")
+})
+
+test("a search result shows its cover, year and publisher, and still works without them", () => {
+  const full = renderResult({
+    bgg_id: 193065, name: "Branch & Claw", year_published: 2017, item_type: "boardgameexpansion",
+    publisher: "Greater Than Games", thumbnail_url: "https://example.com/cover.jpg",
+  })
+  assert.match(full, /src="https:\/\/example.com\/cover.jpg"/)
+  assert.match(full, /2017 · Greater Than Games · Expansion/)
+  assert.match(full, /Add to Owned: Branch &amp; Claw, 2017, Greater Than Games, expansion/)
+  assert.match(renderResult({ bgg_id: 2, name: "Mystery Box", year_published: null }), /Year unknown/)
 })
 
 test("editing the title withdraws results that belong to another title", () => {

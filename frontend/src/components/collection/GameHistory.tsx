@@ -31,7 +31,8 @@ type Props = {
   loading: boolean;
   onPlayDeleted: () => Promise<void>;
   onPlayEdited: () => Promise<void>;
-  onRematch: (play: GamePlay) => void;
+  // Left out for expansions, which are not logged on their own.
+  onRematch?: (play: GamePlay) => void;
 };
 
 const OUTCOME_TYPE_LABELS = {
@@ -60,7 +61,7 @@ type EntryProps = {
   shareRef: (element: HTMLButtonElement | null) => void;
   onShare: () => void;
   onEdit: () => void;
-  onRematch: () => void;
+  onRematch?: () => void;
   onDelete: () => void;
 };
 
@@ -77,7 +78,7 @@ function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRemat
     play.duration_minutes ? `${play.duration_minutes} min` : null,
   ].filter(Boolean).join(" · ");
   const typeLabel = OUTCOME_TYPE_LABELS[play.outcome_type];
-  const coopWon = play.outcome_type === "cooperative" && play.coop_result === "won";
+  const won = play.coop_result === "won";
 
   return (
     <div className="recent-play-detail">
@@ -109,7 +110,7 @@ function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRemat
             {play.coop_result && (
               <>
                 {" · "}
-                <span className={coopWon ? "won" : undefined}>{coopWon && <CheckMark />}{coopWon ? "Won" : "Lost"}</span>
+                <span className={won ? "won" : undefined}>{won && <CheckMark />}{won ? "Won" : "Lost"}</span>
               </>
             )}
           </p>
@@ -140,11 +141,17 @@ function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRemat
                 </li>
               );
             })}
+            {play.solo_opponent_score != null && (
+              <li className="history-player automa">
+                <span className="history-player-name">Automa</span>
+                <strong>{play.solo_opponent_score}</strong>
+              </li>
+            )}
           </ul>
         )}
 
         <div className="recent-play-actions">
-          <button type="button" className="rematch-action" onClick={onRematch}>Rematch</button>
+          {onRematch && <button type="button" className="rematch-action" onClick={onRematch}>Rematch</button>}
           {!play.pending && (
             <button type="button" ref={shareRef} className="text-action" onClick={onShare}>Share play</button>
           )}
@@ -311,7 +318,7 @@ function GameHistory({
                   }}
                   onShare={() => openShare(play)}
                   onEdit={() => setEditingPlayId(play.id)}
-                  onRematch={() => onRematch(play)}
+                  onRematch={onRematch && (() => onRematch(play))}
                   onDelete={() => requestDeletePlay(play.id)}
                 />
               ))}

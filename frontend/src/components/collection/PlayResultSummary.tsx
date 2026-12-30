@@ -87,6 +87,14 @@ function PlayResultSummary({ summary, offline, avatarFor }: Props) {
           </li>
           )
         })}
+        {summary.automaScore !== null && (
+          <li className="play-result-row">
+            <span className="play-result-place" />
+            <PlayerAvatar name="Automa" variant="dice" className="play-result-avatar" />
+            <span className="play-result-who"><span className="play-result-name">Automa</span></span>
+            <span className="play-result-score"><span className="sr-only">Score </span>{score(summary.automaScore)}</span>
+          </li>
+        )}
       </ol>
 
       {group && (

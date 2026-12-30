@@ -5,7 +5,6 @@ import { createServer } from "vite"
 let server
 let buildShareCardContent
 let renderPlayShareCard
-let isShareCancellation
 let containImageRect
 let redactEmailAddresses
 let defaults
@@ -15,7 +14,6 @@ before(async () => {
   const module = await server.ssrLoadModule("/src/share-card.ts")
   buildShareCardContent = module.buildShareCardContent
   renderPlayShareCard = module.renderPlayShareCard
-  isShareCancellation = module.isShareCancellation
   containImageRect = module.containImageRect
   redactEmailAddresses = module.redactEmailAddresses
   defaults = module.DEFAULT_SHARE_PRIVACY
@@ -367,11 +365,6 @@ test("PNG generation failure is surfaced to the caller", async () => {
   } finally {
     globalThis.document = originalDocument
   }
-})
-
-test("closing the native share sheet is treated as cancellation", () => {
-  assert.equal(isShareCancellation(new DOMException("cancelled", "AbortError")), true)
-  assert.equal(isShareCancellation(new Error("share failed")), false)
 })
 
 test("exported play card carries the unmodified Powered by BGG logo and no cover text", async () => {

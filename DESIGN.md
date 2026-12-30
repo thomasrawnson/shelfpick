@@ -121,6 +121,17 @@ components:
     rounded: "{rounded.lg}"
 ---
 
+## SHELF-PLAYS-001 compact Plays history — 28 December 2026
+
+Plays is grouped by month, then by calendar day. A month has a serif heading and one
+plain summary line (plays, games, recorded time); a day has its weekday and date with
+the play count at the right edge. Each play is a 62px cover and three lines: title,
+players and time, then the result and the people. The trophy and winner are gold and come first;
+a tie names only the players who tied; everyone who doesn't fit is counted in "+N".
+Rows have no date column, no separate "Won by" line and no visible repeat icon. Log
+again is behind a left swipe (native scroll snap) and in the play's edit sheet. This
+replaces the SP-UI-02 trailing action on Plays rows; other screens keep theirs.
+
 ## SP-UI-02 compact logging and sharper type — 17 November 2026
 
 Log play is a full-screen sheet in every entry point: Cancel, a small game cover
@@ -290,7 +301,12 @@ panel fills, card shadows, nested outlines, decorative icons or pill tracks.
   are Forest text with no underline (owner decisions 2026-12-23).
 - **Game detail.** Your history first, then About the game (rating, weight,
   categories, mechanics); typical time lives in the meta line.
-- **Stats.** Plays per month leads Overview; streak and H-index are flat
+- **BoardGameGeek results** (Add game, Log play, onboarding) show the cover, title,
+  year, publisher and "Expansion"; a missing cover keeps its space.
+- **Solo plays** have an optional Automa score row under the player. The automa is
+  not a player and never counts in stats.
+- **Stats.** The H-index name has an info button that opens a plain explanation under
+  the numbers. Plays per month leads Overview; streak and H-index are flat
   figures; milestone rows show "plays / target" without progress bars.
 - **Discover.** Two-column, borderless cover-led entries; a saved game shows a
   filled Forest bookmark, without a tinted square.
@@ -361,6 +377,8 @@ section below (for example "Filter tabs use a Forest label and short underline" 
   name), sort and layout are one 40pt row (`.select-field` is the shared compact menu, also used for the Plays filters);
   thumbnails are one square cover-fit crop with the `ResilientGameArtwork` fallback. This supersedes "covers stay contained"
   for Shelf thumbnails only; game detail, Discover and shared cards still contain the box art.
+  Expansions show "Expansion" where a game shows its play count, stay out of Unplayed, and are counted separately
+  ("48 games · 3 expansions"). Their detail page has no Log play button.
 - **Plays.** Game and Player menus share one row, date chips sit beneath, and every row ends with its result (a winner, a
   co-op result or "No result logged").
 - **One title row.** The five tab screens (`.tab-screen`) share the same top, a 56px title row that centres the 1.5rem heading
@@ -592,7 +610,12 @@ switcher (44px targets, next disabled at the current month), then the year
 recap below. Each recap is a compact preview card: the real share card scaled
 down beside a short summary and a Share action, so what you see is what you
 share. The year card shows hero numbers (plays, games, recorded hours), the top
-game and busiest month, using only fields the year-recap response already has. Player names, scores and location
+game and busiest month, using only fields the year-recap response already has.
+The 1080x1920 year image is dark forest with Warm Gold emphasis: one giant play
+count, the top three games as whole (never cropped) covers on a podium, the month
+chart and up to three facts, above a cream footer that carries the ShelfPick
+wordmark and the unmodified Powered by BGG logo. It follows the same server cover
+policy as the monthly card, with initials tiles as the fallback. Player names, scores and location
 never enter the monthly response, preview or image.
 
 SP-BETA-08 keeps these cover-led compositions while making exported artwork a

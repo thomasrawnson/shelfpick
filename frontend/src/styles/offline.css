@@ -51,7 +51,7 @@
 .needs-connection-actions { display: grid; gap: 8px; width: 100%; max-width: 360px; }
 
 /* A pending play keeps the usual row and adds a row for its badge and actions. */
-.plays-card.has-pending .pending-play { grid-column: 1 / -1; margin: 0 0 8px; }
+.plays-card.has-pending .pending-play { margin: 0 0 8px; }
 
 .pending-link {
   min-height: var(--target-min);

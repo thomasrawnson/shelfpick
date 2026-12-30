@@ -426,10 +426,29 @@
   .trends-panel > .stats-filters,
   .trends-panel > .stats-locked,
   .trends-panel > .insights-stat-grid,
+  .trends-panel > .stat-explanation,
   .trends-panel > section[aria-labelledby="stats-heatmap-title"] {
     grid-column: 1 / -1;
   }
 }
+
+/* The H-index name opens its explanation; the tap area grows without moving the text. */
+.stat-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--target-min);
+  margin-block: -10px -12px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.stat-info span { margin-top: 0; }
+.stat-info svg { width: 18px; height: 18px; fill: none; stroke: var(--color-brand-primary); stroke-width: 2; stroke-linecap: round; }
+.stat-explanation { margin: 0; }
+.stat-explanation:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Overview uses gold for the peak activity bar only. */
 .stat-card-number {

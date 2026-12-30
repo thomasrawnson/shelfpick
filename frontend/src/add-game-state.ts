@@ -31,13 +31,20 @@ export function markSearchResultMembership(
   )
 }
 
-// The words assistive technology uses to tell editions apart: title, year and expansion type where known.
-export function describeEdition(result: Pick<BGGSearchResult, "name" | "year_published" | "item_type">): string {
+type Edition = Pick<BGGSearchResult, "name" | "year_published" | "item_type" | "publisher">
+
+// What tells one edition from another: year, publisher and expansion, where known.
+export function editionFacts(result: Edition): string[] {
   return [
-    result.name,
-    result.year_published,
-    result.item_type === "boardgameexpansion" ? "expansion" : null,
-  ].filter(Boolean).join(", ")
+    result.year_published ? String(result.year_published) : null,
+    result.publisher,
+    result.item_type === "boardgameexpansion" ? "Expansion" : null,
+  ].filter((fact): fact is string => Boolean(fact))
+}
+
+// The words assistive technology uses to tell editions apart.
+export function describeEdition(result: Edition): string {
+  return [result.name, ...editionFacts(result)].join(", ").replace(/Expansion$/, "expansion")
 }
 
 export type SearchPhase = "idle" | "loading" | "done" | "error"

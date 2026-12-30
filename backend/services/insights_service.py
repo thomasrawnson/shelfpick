@@ -2,7 +2,6 @@ from models.collection_insights import (
     CollectionInsights,
     MonthlyRecap,
     YearRecap,
-    YearRecapGame,
 )
 from datetime import datetime, timezone
 import re
@@ -153,6 +152,9 @@ class InsightsService:
         end = datetime(year + 1, 1, 1, tzinfo=local_timezone).astimezone(timezone.utc)
         result = self.repository.get_year_recap(start, end, timezone_name)
 
+        for game in result["games"]:
+            game.image_url = self._safe_artwork_url(game.image_url)
+
         def first_peak(counts: list[int], offset: int) -> int | None:
             peak = max(counts)
             return counts.index(peak) + offset if peak > 0 else None
@@ -163,14 +165,7 @@ class InsightsService:
             unique_games=result["unique_games"],
             total_duration_minutes=result["total_duration_minutes"],
             duration_plays=result["duration_plays"],
-            top_games=[
-                YearRecapGame(
-                    bgg_id=game.bgg_id,
-                    name=game.name,
-                    play_count=game.play_count,
-                )
-                for game in result["games"]
-            ],
+            top_games=result["games"],
             new_games_count=result["new_games_count"],
             new_games=result["new_games"],
             plays_by_month=result["plays_by_month"],

@@ -10,7 +10,7 @@ Keep changing roadmap priorities outside this file.
 - Scope personal data to the authenticated user; never trust a client-supplied user ID for authorization.
 - Wishlist membership and collection ownership are separate. Saving a wishlist item must not mark it owned.
 - Preserve historical plays when ownership changes and keep imports idempotent.
-- Exclude expansions from Collection and Picker candidates, including legacy records that require metadata refresh.
+- Expansions can be owned and wishlisted. Exclude them from Picker candidates, group votes, rankings and game counts, including legacy records that require metadata refresh. BoardGameGeek sync does not import them.
 - Keep Picker eligibility deterministic. Exact-count poll evidence with at least 10 votes excludes games at 30% or more Not Recommended. Missing or low-sample evidence must not be described as strong community approval.
 - Keep explanations consistent with scoring and retain deterministic fallback when optional AI is unavailable. Do not enable production AI as an incidental change.
 - Validate API inputs and preserve existing response contracts unless the task explicitly requires a coordinated change.

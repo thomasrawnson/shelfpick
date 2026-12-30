@@ -1,4 +1,5 @@
-import type { Game, GamePlay, ListedPlay } from "./api/client"
+import type { Game, GamePlay, GamePlayParticipant, ListedPlay } from "./api/client"
+import { formatHours, plural } from "./year-recap.ts"
 
 // onShelf is false for plays on games the account doesn't own (a friend's copy,
 // or one since removed): they count, show and can be edited or rematched like any other.
@@ -48,24 +49,97 @@ export function feedGames(entries: FeedEntry[]): Game[] {
   return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
 
-export function groupFeedByMonth(
-  entries: FeedEntry[],
-  locale?: string,
-): Array<{ key: string; label: string; entries: FeedEntry[] }> {
-  const groups = new Map<string, { key: string; label: string; entries: FeedEntry[] }>()
+export type FeedDay = { key: string; label: string; entries: FeedEntry[] }
+export type FeedMonth = {
+  key: string
+  label: string
+  plays: number
+  games: number
+  // Recorded play time only; timedPlays says how many of the month's plays it covers.
+  minutes: number
+  timedPlays: number
+  days: FeedDay[]
+}
+
+// Months, then calendar days, in the feed's own order. Dates are the device's local dates.
+export function groupFeed(entries: FeedEntry[], locale?: string): FeedMonth[] {
+  const monthName = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" })
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "long" })
+  const months = new Map<string, FeedMonth>()
+  const days = new Map<string, FeedDay>()
+  const games = new Set<string>()
   for (const entry of entries) {
     const date = new Date(entry.play.played_at)
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`
-    if (!groups.has(key)) {
-      groups.set(key, {
-        key,
-        label: new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(date),
-        entries: [],
-      })
+    let month = months.get(key)
+    if (!month) {
+      month = { key, label: monthName.format(date), plays: 0, games: 0, minutes: 0, timedPlays: 0, days: [] }
+      months.set(key, month)
     }
-    groups.get(key)!.entries.push(entry)
+    const dayKey = `${key}-${String(date.getDate()).padStart(2, "0")}`
+    let day = days.get(dayKey)
+    if (!day) {
+      day = { key: dayKey, label: `${weekday.format(date)} ${date.getDate()}`, entries: [] }
+      days.set(dayKey, day)
+      month.days.push(day)
+    }
+    day.entries.push(entry)
+    month.plays += 1
+    const gameKey = `${key}:${entry.game.bgg_id}`
+    if (!games.has(gameKey)) month.games += 1
+    games.add(gameKey)
+    if (entry.play.duration_minutes) {
+      month.minutes += entry.play.duration_minutes
+      month.timedPlays += 1
+    }
   }
-  return [...groups.values()]
+  return [...months.values()]
+}
+
+// "24 plays · 12 games · 16h 42m". The time says "recorded" when some plays were not timed, and is left out when none were.
+export function monthSummary(month: FeedMonth): string {
+  const time = month.timedPlays === 0
+    ? null
+    : `${formatHours(month.minutes)}${month.timedPlays < month.plays ? " recorded" : ""}`
+  return [plural(month.plays, "play"), plural(month.games, "game"), time].filter(Boolean).join(" · ")
+}
+
+export type PlayLine = {
+  // Tied, Won together or Lost together. A plain win needs no words: the trophy and gold names say it.
+  label: string | null
+  trophy: boolean
+  // The players the result is about, then everyone else in the order they were saved.
+  leaders: GamePlayParticipant[]
+  others: GamePlayParticipant[]
+  // Players left out of a tie's line, so its names are only the ones who tied.
+  unlisted: GamePlayParticipant[]
+}
+
+// The third line of a Plays row: the result and the people, each named once.
+export function playLine(play: GamePlay): PlayLine {
+  const people = play.participants.filter(player => player.name.trim())
+  if (play.outcome_type === "cooperative") {
+    return { label: winnersLabel(play), trophy: play.coop_result === "won", leaders: [], others: people, unlisted: [] }
+  }
+  const winners = people.filter(player => player.outcome === "win")
+  if (winners.length > 0) {
+    return { label: null, trophy: true, leaders: winners, others: people.filter(player => player.outcome !== "win"), unlisted: [] }
+  }
+  const tied = people.filter(player => player.outcome === "draw")
+  if (tied.length > 0) {
+    return { label: "Tied", trophy: true, leaders: tied, others: [], unlisted: people.filter(player => player.outcome !== "draw") }
+  }
+  return { label: null, trophy: false, leaders: [], others: people, unlisted: [] }
+}
+
+// How many names fit on the line, keeping room for "+N" whenever any are left out. The first name always shows.
+export function namesThatFit(widths: number[], available: number, moreWidth: number, alwaysMore: boolean): number {
+  const total = widths.reduce((sum, width) => sum + width, 0)
+  if (total <= available - (alwaysMore ? moreWidth : 0)) return widths.length
+  let used = 0
+  let count = 0
+  while (count < widths.length && used + widths[count] <= available - moreWidth) used += widths[count++]
+  return Math.max(1, count)
 }
 
 export function winnersLabel(play: GamePlay): string | null {
@@ -77,11 +151,6 @@ export function winnersLabel(play: GamePlay): string | null {
   if (winners.length > 0) return `Won by ${winners.join(", ")}`
   const drew = play.participants.filter(p => p.outcome === "draw").map(p => p.name)
   return drew.length > 0 ? `Tied: ${drew.join(", ")}` : null
-}
-
-// The second line of a Plays row: date, players, time and the result. A play with no winner or result says so.
-export function playRowMeta(play: GamePlay, date: string): string {
-  return [date, playSummary(play), winnersLabel(play) ?? "No result logged"].join(" · ")
 }
 
 export function playSummary(play: GamePlay): string {
@@ -120,9 +189,10 @@ export type LoggableGame = { game: Game; owned: boolean; lastPlayedAt: string | 
 
 export function loggableGames(shelf: Game[], entries: FeedEntry[]): LoggableGame[] {
   const byId = new Map<number, LoggableGame>()
-  for (const game of shelf) byId.set(game.bgg_id, { game, owned: true, lastPlayedAt: null })
+  // Owned expansions are left out: plays are logged on the base game.
+  for (const game of shelf) if (!game.is_expansion) byId.set(game.bgg_id, { game, owned: true, lastPlayedAt: null })
   for (const { game, play } of entries) {
-    const known = byId.get(game.bgg_id) ?? { game, owned: false, lastPlayedAt: null }
+    const known = byId.get(game.bgg_id) ?? { game, owned: game.owned, lastPlayedAt: null }
     if (known.lastPlayedAt === null || Date.parse(play.played_at) > Date.parse(known.lastPlayedAt)) {
       known.lastPlayedAt = play.played_at
     }

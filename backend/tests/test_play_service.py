@@ -27,6 +27,7 @@ class FakePlayRepository:
         scoresheet_version: int | None = None,
         result_overridden: bool = False,
         client_id: str | None = None,
+        solo_opponent_score: float | None = None,
     ) -> Play:
         self.created = {
             "bgg_id": bgg_id,
@@ -40,6 +41,7 @@ class FakePlayRepository:
             "outcome_type": outcome_type,
             "coop_result": coop_result,
             "client_id": client_id,
+            "solo_opponent_score": solo_opponent_score,
         }
 
         return Play(
@@ -97,6 +99,7 @@ def test_record_play_uses_repository():
         "outcome_type": "competitive",
         "coop_result": None,
         "client_id": None,
+        "solo_opponent_score": None,
     }
 
     assert play.bgg_id == 167791

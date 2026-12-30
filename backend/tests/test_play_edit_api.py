@@ -470,3 +470,37 @@ def test_a_legacy_impossible_play_still_opens_and_can_be_corrected(api):
         {"name": "Alex", "rank": 2}, {"name": "Sam", "rank": 1},
     ]})
     assert fixed.status_code == 200, fixed.text
+
+
+def test_automa_score_is_kept_for_solo_plays_only(api):
+    client, _, Session = api
+    solo = {
+        "outcome_type": "solo",
+        "coop_result": "won",
+        "participants": [{"name": "Alex", "score": 62}],
+    }
+    play_id = log(client, **solo, solo_opponent_score=48)
+
+    # An app that doesn't know the field leaves the score alone.
+    body = client.patch(f"/plays/{play_id}", json={**solo, "location": "Cafe"}).json()
+    assert body["solo_opponent_score"] == 48
+    # The automa is not a player.
+    assert body["player_count"] == 1
+    assert [p["name"] for p in body["participants"]] == ["Alex"]
+
+    body = client.patch(
+        f"/plays/{play_id}", json={**solo, "solo_opponent_score": -3.5}
+    ).json()
+    assert body["solo_opponent_score"] == -3.5
+
+    # Changing the play to another type drops it.
+    body = client.patch(f"/plays/{play_id}", json={
+        "outcome_type": "competitive",
+        "coop_result": None,
+        "participants": [{"name": "Alex", "score": 62}, {"name": "Sam", "score": 5}],
+    }).json()
+    assert body["solo_opponent_score"] is None
+
+    other = log(client, solo_opponent_score=48)
+    with Session() as db:
+        assert db.get(Play, other).solo_opponent_score is None

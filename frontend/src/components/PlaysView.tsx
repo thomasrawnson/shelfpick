@@ -1,19 +1,19 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
-import { Link } from "react-router-dom"
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent } from "react"
 
 import {
   getGames,
   getPlays,
+  SAVED_PLAYS,
   type Game,
 } from "../api/client"
 import {
   feedGames,
   feedPlayers,
   filterFeed,
-  groupFeedByMonth,
+  groupFeed,
+  monthSummary,
   NO_FILTERS,
   playSummary,
-  playRowMeta,
   winnersLabel,
   feedEntries,
   loggableGames,
@@ -21,15 +21,17 @@ import {
   type DateRange,
   type FeedEntry,
   type FeedFilters,
+  type FeedMonth,
 } from "../plays-feed"
 import { rematchPrefill, type PlayPrefill } from "../play-results"
-import { playerStatsLabel, savedPlayerId } from "../insights-format"
-import { FROM_APP, playerPath } from "../routes"
+import { plural } from "../year-recap"
+import { useStaleSince } from "../offline/cache"
 import { useOnline } from "../offline/connectivity"
 import { usePlaySync } from "../offline/play-sync-context"
 import { queuedGamePlay } from "../offline/queued-plays"
 import PlayLogForm from "./collection/PlayLogForm"
 import LogPlayChooser from "./LogPlayChooser"
+import PlayPeopleLine from "./PlayPeopleLine"
 import PendingPlayControls from "./offline/PendingPlayControls"
 import SavedCopyNotice from "./offline/SavedCopyNotice"
 import ResilientGameArtwork from "./ResilientGameArtwork"
@@ -50,7 +52,6 @@ type Screen =
   | { kind: "edit"; entry: FeedEntry }
 
 const fullDateFormat = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
-const weekday = new Intl.DateTimeFormat(undefined, { weekday: "short" })
 
 const RANGES: Array<{ value: DateRange; label: string }> = [
   { value: "all", label: "All time" },
@@ -60,6 +61,24 @@ const RANGES: Array<{ value: DateRange; label: string }> = [
 
 // Keep filtering and counts over the whole history, but mount rows only as they approach the viewport.
 const ROW_BATCH = 40
+const PLAYS_COPY = ["plays"]
+
+// The first rows of the grouped feed. Totals stay those of the whole month, whatever is mounted.
+function firstRows(months: FeedMonth[], limit: number): FeedMonth[] {
+  const shown: FeedMonth[] = []
+  let left = limit
+  for (const month of months) {
+    if (left <= 0) break
+    const days: FeedMonth["days"] = []
+    for (const day of month.days) {
+      if (left <= 0) break
+      days.push(left >= day.entries.length ? day : { ...day, entries: day.entries.slice(0, left) })
+      left -= day.entries.length
+    }
+    shown.push({ ...month, days })
+  }
+  return shown
+}
 
 function PlaysView({ onOpenGame }: Props) {
   const online = useOnline()
@@ -124,7 +143,9 @@ function PlaysView({ onOpenGame }: Props) {
 
   const visible = useMemo(() => filterFeed(entries, filters), [entries, filters])
   const [rowLimit, setRowLimit] = useState(ROW_BATCH)
-  const groups = useMemo(() => groupFeedByMonth(visible.slice(0, rowLimit)), [visible, rowLimit])
+  const months = useMemo(() => groupFeed(visible), [visible])
+  const groups = useMemo(() => firstRows(months, rowLimit), [months, rowLimit])
+  const dayCounts = useMemo(() => new Map(months.flatMap(month => month.days.map(day => [day.key, day.entries.length]))), [months])
   const more = useRef<HTMLButtonElement>(null)
   const hasMore = visible.length > rowLimit && screen.kind !== "choose"
   useEffect(() => {
@@ -137,6 +158,25 @@ function PlaysView({ onOpenGame }: Props) {
   }, [hasMore, rowLimit])
 
   const preview = loading && serverEntries.length > 0
+
+  // Totals only show once they are known to be whole: not while the first page or a failed load is on screen,
+  // and not for the month where the offline copy stops.
+  const stale = useStaleSince(PLAYS_COPY) !== null
+  const oldest = serverEntries.at(-1)
+  const cutMonth = stale && serverEntries.length >= SAVED_PLAYS && oldest ? groupFeed([oldest])[0].key : null
+  const historyComplete = !loading && !error
+
+  // Touching anywhere else in the list closes a swiped row, so one shows Log again at a time.
+  const touched = useRef<Element | null>(null)
+  function onTouchRow(event: PointerEvent<HTMLElement>) {
+    const row = (event.target as Element).closest(".plays-swipe")
+    if (row !== touched.current) touched.current?.scrollTo({ left: 0, behavior: "smooth" })
+    touched.current = row
+  }
+
+  function logAgain({ game, play }: FeedEntry) {
+    setScreen({ kind: "log", game, prefill: rematchPrefill(play), key: Date.now() })
+  }
 
   async function afterSave() {
     setScreen({ kind: "list" })
@@ -165,6 +205,7 @@ function PlaysView({ onOpenGame }: Props) {
     ? null
     : entries.find(entry => entry.game.bgg_id === filters.bggId)?.game.name ?? "Selected game"
   const activeFilters = [activeGame, filters.player].filter(Boolean).join(" · ")
+  const shownCount = visible.length === entries.length ? `${entries.length}` : `${visible.length} of ${entries.length}`
   const hasFilters = Boolean(activeFilters) || filters.range !== "all"
 
   return (
@@ -190,6 +231,7 @@ function PlaysView({ onOpenGame }: Props) {
           editingPlay={screen.entry.play}
           onClose={() => setScreen({ kind: "list" })}
           onSaved={afterSave}
+          onLogAgain={() => logAgain(screen.entry)}
         />
       )}
       <header className="tab-action-header">
@@ -197,9 +239,10 @@ function PlaysView({ onOpenGame }: Props) {
           <h1>Plays</h1>
           {preview && <p className="plays-count" role="status">Loading history…</p>}
           {!loading && !error && entries.length > 0 && (
-            <p className="plays-count" aria-live="polite">
-              {visible.length}{visible.length !== entries.length && ` of ${entries.length}`} {entries.length === 1 ? "play" : "plays"}
-            </p>
+            <>
+              <p className="plays-count" aria-hidden="true">{shownCount}</p>
+              <p className="sr-only" aria-live="polite">{shownCount} {entries.length === 1 ? "play" : "plays"}</p>
+            </>
           )}
         </div>
         <button type="button" className="text-action tab-header-action" onClick={() => setScreen({ kind: "choose" })}>
@@ -281,64 +324,65 @@ function PlaysView({ onOpenGame }: Props) {
             </div>
           )}
 
-          {groups.map(group => (
-            <section key={group.key} className="plays-month" aria-label={group.label}>
-              <h2>{group.label}</h2>
-              <ul>
-                {group.entries.map(entry => {
-                  const { game, play } = entry
-                  const playedAt = new Date(play.played_at)
-                  const fullDate = fullDateFormat.format(playedAt)
-                  const outcome = winnersLabel(play)
-                  const won = outcome?.startsWith("Won")
-                  const result = (
-                    <span className={won ? "plays-result is-win" : "plays-result"}>
-                      {won && <SettingsIcon name="trophy" />}
-                      {outcome ?? "No result logged"}
-                    </span>
-                  )
-                  return (
-                    <li key={play.id} className={`plays-card${play.pending ? " has-pending" : ""}`}>
-                      {/* Read the date once, including the month and year. */}
-                      <time className="plays-day" dateTime={play.played_at}>
-                        <span aria-hidden="true">{playedAt.getDate()}</span>
-                        <span className="plays-weekday" aria-hidden="true">{weekday.format(playedAt)}</span>
-                        <span className="sr-only">{fullDate}</span>
-                      </time>
-                      <button type="button" className="plays-cover" onClick={() => onOpenGame(game.bgg_id)} aria-label={`Open ${game.name}`}>
-                        <ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} />
-                      </button>
-                      <button type="button" className="plays-card-main" onClick={() => setScreen({ kind: "edit", entry })} aria-label={`${game.name}${entry.onShelf ? "" : ", not owned"}. ${playRowMeta(play, fullDate)}. Edit play`}>
-                        <strong>{game.name}</strong>
-                        <span className="plays-facts">{playSummary(play)}</span>
-                        {result}
-                        {!entry.onShelf && <span className="plays-not-owned" aria-hidden="true">Not owned</span>}
-                      </button>
-                      <button type="button" className="plays-rematch" onClick={() => setScreen({ kind: "log", game, prefill: rematchPrefill(play), key: Date.now() })} aria-label={`Rematch ${game.name}`}>
-                        <SettingsIcon name="sync" />
-                      </button>
-                      {play.participants.some(participant => savedPlayerId(participant) !== null) && (
-                        <ul className="plays-card-players" aria-label={`Players in this ${game.name} play`}>
-                          {play.participants.map(participant => {
-                            const playerId = savedPlayerId(participant)
-                            if (playerId === null) return null
-                            return (
-                              <li key={participant.id}>
-                                <Link className="plays-player-link" to={playerPath(playerId)} state={FROM_APP} aria-label={playerStatsLabel(participant.name)}>
-                                  {participant.name}
-                                </Link>
-                              </li>
-                            )
-                          })}
-                        </ul>
-                      )}
-                      <PendingPlayControls play={play} withDelete onChanged={() => setReloadKey(current => current + 1)} />
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
-          ))}
+          <div onPointerDown={onTouchRow}>
+            {groups.map(month => {
+              const whole = historyComplete && month.key !== cutMonth
+              return (
+                <section key={month.key} className="plays-month" aria-label={month.label}>
+                  <h2>{month.label}</h2>
+                  {/* The line keeps its height while the history loads, so rows don't move when it fills in. */}
+                  <p className="plays-month-summary">{whole ? monthSummary(month) : "\u00a0"}</p>
+                  {month.days.map(day => (
+                    <div key={day.key} className="plays-day">
+                      <div className="plays-day-head">
+                        <h3 id={`plays-day-${day.key}`}>{day.label}</h3>
+                        {whole && <span>{plural(dayCounts.get(day.key) ?? day.entries.length, "play")}</span>}
+                      </div>
+                      <ul aria-labelledby={`plays-day-${day.key}`}>
+                        {day.entries.map(entry => {
+                          const { game, play } = entry
+                          return (
+                            <li key={play.id} className={`plays-card${play.pending ? " has-pending" : ""}`}>
+                              {/* Swiping left scrolls the row to its action; the keyboard and VoiceOver reach the same button. */}
+                              <div className="plays-swipe">
+                                <div className="plays-row">
+                                  <button type="button" className="plays-cover" onClick={() => onOpenGame(game.bgg_id)} aria-label={`Open ${game.name}`}>
+                                    <ResilientGameArtwork src={game.thumbnail_url ?? game.image_url} alt="" gameName={game.name} />
+                                  </button>
+                                  <div className="plays-text">
+                                    <button type="button" className="plays-card-main" onClick={() => setScreen({ kind: "edit", entry })}>
+                                      <strong>{game.name}</strong>
+                                      <span className="sr-only">. {fullDateFormat.format(new Date(play.played_at))}. </span>
+                                      <span className="plays-facts">
+                                        {playSummary(play)}
+                                        {!entry.onShelf && <> · <span className="plays-not-owned">Not owned</span></>}
+                                      </span>
+                                      <span className="sr-only">. {winnersLabel(play) ?? "No result logged"}. Edit play</span>
+                                    </button>
+                                    <PlayPeopleLine play={play} gameName={game.name} />
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="plays-log-again"
+                                  onClick={() => logAgain(entry)}
+                                  onBlur={event => event.currentTarget.parentElement?.scrollTo({ left: 0 })}
+                                  aria-label={`Log again: ${game.name}`}
+                                >
+                                  Log again
+                                </button>
+                              </div>
+                              <PendingPlayControls play={play} withDelete onChanged={() => setReloadKey(current => current + 1)} />
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </section>
+              )
+            })}
+          </div>
           {hasMore && (
             <button type="button" className="text-action" ref={more} onClick={() => setRowLimit(limit => limit + ROW_BATCH)}>
               Show more plays
