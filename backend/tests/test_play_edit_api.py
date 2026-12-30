@@ -504,3 +504,72 @@ def test_automa_score_is_kept_for_solo_plays_only(api):
     other = log(client, solo_opponent_score=48)
     with Session() as db:
         assert db.get(Play, other).solo_opponent_score is None
+
+
+def test_solo_difficulty_is_kept_for_solo_plays_only(api):
+    client, _, Session = api
+    solo = {
+        "outcome_type": "solo",
+        "coop_result": "lost",
+        "participants": [{"name": "Alex", "score": 62}],
+    }
+    play_id = log(client, **solo, solo_difficulty="  Automa   Eagle ")
+
+    # An app that doesn't know the field leaves the level alone.
+    body = client.patch(f"/plays/{play_id}", json={**solo, "location": "Cafe"}).json()
+    assert body["solo_difficulty"] == "Automa Eagle"
+
+    body = client.patch(f"/plays/{play_id}", json={"solo_difficulty": " "}).json()
+    assert body["solo_difficulty"] is None
+
+    client.patch(f"/plays/{play_id}", json={"solo_difficulty": "Hard"})
+    body = client.patch(f"/plays/{play_id}", json={
+        "outcome_type": "competitive",
+        "coop_result": None,
+        "participants": [{"name": "Alex", "score": 62}, {"name": "Sam", "score": 5}],
+    }).json()
+    assert body["solo_difficulty"] is None
+
+    other = log(client, solo_difficulty="Hard")
+    with Session() as db:
+        assert db.get(Play, other).solo_difficulty is None
+    too_long = client.patch(f"/plays/{play_id}", json={"solo_difficulty": "x" * 41})
+    assert too_long.status_code == 422
+
+
+def test_game_history_counts_solo_results_by_difficulty(api):
+    client, current, _ = api
+
+    def solo(level, result, day):
+        log(
+            client,
+            outcome_type="solo",
+            coop_result=result,
+            solo_difficulty=level,
+            played_at=f"2026-11-{day:02d}T12:00:00Z",
+            participants=[{"name": "Alex", "score": 50}],
+        )
+
+    assert client.get("/games/100/plays").json()["solo_levels"] == []
+    solo(None, "won", 1)
+    solo("Hard", "lost", 2)
+    solo("hard", "won", 3)
+    solo("Hard", None, 4)
+    solo("Automa Eagle", "lost", 5)
+    solo("Easy", "won", 6)
+    log(client)
+
+    # Every play counts, not only the ones listed.
+    levels = client.get("/games/100/plays?limit=1").json()["solo_levels"]
+    assert [
+        (row["difficulty"], row["plays"], row["wins"], row["losses"])
+        for row in levels
+    ] == [
+        ("Easy", 1, 1, 0),
+        ("Hard", 3, 1, 1),
+        ("Automa Eagle", 1, 0, 1),
+        (None, 1, 1, 0),
+    ]
+
+    current["value"] = SimpleNamespace(id=2, tier="FREE")
+    assert client.get("/games/100/plays").json()["solo_levels"] == []

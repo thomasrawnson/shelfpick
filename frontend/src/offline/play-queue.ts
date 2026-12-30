@@ -23,6 +23,7 @@ export interface PlayPayload {
   outcome_type: OutcomeType
   coop_result: CoopResult | null
   solo_opponent_score?: number | null
+  solo_difficulty?: string | null
   scoresheet_id?: number | null
   scoresheet_version?: number | null
   result_override?: boolean
@@ -80,7 +81,7 @@ export function cleanPayload(payload: PlayPayload): PlayPayload {
     outcome_type: payload.outcome_type,
     coop_result: payload.coop_result,
   }
-  for (const key of ["location", "timer_session_id", "picker_session_id", "scoresheet_id", "scoresheet_version", "result_override", "solo_opponent_score"] as const) {
+  for (const key of ["location", "timer_session_id", "picker_session_id", "scoresheet_id", "scoresheet_version", "result_override", "solo_opponent_score", "solo_difficulty"] as const) {
     if (payload[key] !== undefined) (clean as unknown as Record<string, unknown>)[key] = payload[key]
   }
   return clean

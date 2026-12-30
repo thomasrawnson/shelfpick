@@ -71,6 +71,9 @@ class PlayCreate(BaseModel):
     # The automa's score; kept for solo plays only.
     solo_opponent_score: float | None = Field(default=None, allow_inf_nan=False)
 
+    # The level played on, in the player's own words; kept for solo plays only.
+    solo_difficulty: str | None = Field(default=None, max_length=40)
+
     scoresheet_id: int | None = Field(default=None, gt=0)
 
     scoresheet_version: int | None = Field(default=None, ge=1)
@@ -119,6 +122,9 @@ class PlayUpdate(BaseModel):
 
     # The automa's score; kept for solo plays only.
     solo_opponent_score: float | None = Field(default=None, allow_inf_nan=False)
+
+    # The level played on, in the player's own words; kept for solo plays only.
+    solo_difficulty: str | None = Field(default=None, max_length=40)
 
     scoresheet_id: int | None = Field(default=None, gt=0)
 

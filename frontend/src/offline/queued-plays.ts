@@ -3,7 +3,7 @@ import type {
   GamePlay,
   GamePlayParticipant,
 } from "../api/client"
-import { playOutcomes } from "../play-results"
+import { addSoloLevels, playOutcomes } from "../play-results"
 import type { QueuedPlay } from "./play-queue"
 
 // A queued play shown beside the plays the server has. It carries pending: true and its client_id.
@@ -36,6 +36,7 @@ export function queuedGamePlay(item: QueuedPlay): GamePlay {
     outcome_type: payload.outcome_type,
     coop_result: payload.coop_result,
     solo_opponent_score: payload.solo_opponent_score ?? null,
+    solo_difficulty: payload.solo_difficulty ?? null,
     scoresheet_id: payload.scoresheet_id ?? null,
     scoresheet_version: payload.scoresheet_version ?? null,
     result_overridden: payload.result_override ?? false,
@@ -66,5 +67,11 @@ export function historyWithQueued(history: GameHistory | null, items: QueuedPlay
     (best, play) => (best === null || Date.parse(play.played_at) > Date.parse(best) ? play.played_at : best),
     base.last_played_at,
   )
-  return { ...base, play_count: base.play_count + pending.length, last_played_at: latest, recent_plays: recent }
+  return {
+    ...base,
+    play_count: base.play_count + pending.length,
+    last_played_at: latest,
+    recent_plays: recent,
+    solo_levels: addSoloLevels(base.solo_levels ?? [], pending),
+  }
 }

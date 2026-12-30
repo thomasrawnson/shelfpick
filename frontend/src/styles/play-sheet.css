@@ -717,6 +717,41 @@
   cursor: pointer;
 }
 
+/* Solo difficulty: free text, with the usual levels a tap away. */
+.play-difficulty {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.play-difficulty > label {
+  font-size: var(--text-support);
+  font-weight: 700;
+}
+
+.play-difficulty > label span {
+  margin-left: var(--space-1);
+  color: var(--color-text-support);
+  font-weight: 400;
+}
+
+.play-difficulty-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.play-difficulty-levels .play-choice-option {
+  max-width: 100%;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.play-difficulty-levels .play-choice-option.selected {
+  color: var(--color-brand-primary);
+}
+
 .play-inline-select {
   display: flex;
   align-items: center;

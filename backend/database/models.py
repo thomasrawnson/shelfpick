@@ -858,6 +858,13 @@ class Play(Base):
         nullable=True,
     )
 
+    # The level a solo play was played on, in the player's own words ("Hard",
+    # "Automa Eagle"); null when none was given.
+    solo_difficulty: Mapped[str | None] = mapped_column(
+        String(40),
+        nullable=True,
+    )
+
     # The scoresheet and exact sheet version the breakdowns were entered on.
     # Null for plays logged with plain scores.
     scoresheet_id: Mapped[int | None] = mapped_column(
