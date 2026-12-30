@@ -1,0 +1,8 @@
+feature-graphic: Five invented board game boxes and a gold wooden player piece on a shelf, under the words “What shall we play tonight?”
+01-pick: Tonight’s pick screen suggesting the invented game Harbour Council, with its players, time and weight.
+02-group-vote: A phone voting page with three invented games to choose from, and the winning game below it.
+03-scores: A saved play showing Ann won with 126 points, ahead of Bob and Cleo.
+04-collection: The Shelf screen with covers of invented board games and how often each has been played.
+05-scoresheet: A scoresheet with categories for three players and the totals added up.
+06-stats: A bar chart of plays per month, with 87 plays in the last 12 months.
+07-year: A year in games picture showing 87 plays across 19 games and the three most played.

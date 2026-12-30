@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -8,9 +8,9 @@ import { expect, test, type Browser, type Locator, type Page } from "@playwright
 import { ANALYTICS_ANSWERED, API_ORIGIN, BACKEND_DIR, WEB_ORIGIN, backendEnv, backendPython, logIn } from "./support"
 import { GAMES, NAMES, mockDiscover, mockShelf, mockStatsFeed } from "./ui-fixtures"
 
-// Store screenshots with captions, for the App Store (iPhone 6.3" slot, 1206x2622) and Google Play
-// (1080x1920): the default product page and the
-// custom product pages in docs/marketing/custom-product-pages.md. Run on demand, with the scoresheets
+// Store screenshots for the App Store (iPhone 6.3" slot, 1206x2622) and Google Play (1080x1920). The custom product
+// pages in docs/marketing/custom-product-pages.md come out captioned; the default page comes out as plain screens, which
+// docs/marketing/sp-store-02/compose.mjs lays out. Run on demand, with the scoresheets
 // seeded (backend: python -m scripts.seed_scoresheets):
 //   APP_STORE_SHOTS=1 npx playwright test e2e/app-store-screenshots.spec.ts --project="iPhone 15"
 // Browser captures of the web build with mocked data. They are NOT Simulator or device captures.
@@ -21,6 +21,7 @@ import { GAMES, NAMES, mockDiscover, mockShelf, mockStatsFeed } from "./ui-fixtu
 const REAL = process.env.STORE_COVERS === "real"
 const SUFFIX = REAL ? "covers" : "next"
 const OUT = process.env.APP_STORE_SHOTS_DIR ?? `../docs/screenshots/app-store-${SUFFIX}`
+const SCREENS_OUT = process.env.STORE_SCREENS_DIR ?? "../docs/marketing/sp-store-02/screens"
 const PLAY_OUT = process.env.PLAY_SHOTS_DIR ?? `../docs/screenshots/play-store-${SUFFIX}`
 const catalog: typeof GAMES = REAL ? JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), ".store-games.json"), "utf8")) : GAMES
 const PRO = "local-pro@shelfpick.app"
@@ -299,20 +300,25 @@ const storeMatches = [
   { game: storeGames[0], score: 76, reasons: ["Supports 3 players", "Recommended at 3 players (85.1% positive)", "Fits within 60 minutes", "Due another play"] },
 ]
 
+// One year of plays, shared by the shelf, the year card and Stats so their numbers agree: 87 plays of 19 games.
+const YEAR_COUNTS = [14, 9, 11, 7, 6, 8, 5, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1]
+const YEAR_MONTHS = [4, 5, 6, 7, 9, 8, 6, 5, 12, 11, 8, 6]
+const playsOf = (game: (typeof GAMES)[number]) => YEAR_COUNTS[storeShelf.indexOf(game)] ?? 0
+
 const storePage = (browser: Browser, screen: Screen) => mocked(browser, screen, FREE, storeShelf)
 
 async function storePick(browser: Browser, screen: Screen) {
   const page = await storePage(browser, screen)
   await page.route(/\/picker\?/, (route) => route.fulfill({ json: { matches: storeMatches, guidance: null, session_id: null } }))
+  await page.route(/\/picker\/preview/, (route) => route.fulfill({ json: { count: 11, covers: [2, 5, 0, 3, 1].map((n) => ({ name: storeGames[n].name, url: storeGames[n].image_url })) } }))
   await page.goto("/tonight")
   await page.getByRole("button", { name: "3 players" }).click()
   await page.getByRole("group", { name: "Maximum playing time in minutes" }).getByText(/60$/).click()
+  const tonight = await snap(page)
   await page.getByRole("button", { name: "Find a game" }).click()
   await expect(page.getByRole("heading", { name: harbour.name })).toBeVisible()
-  // The full list of reasons, where the screen is tall enough to keep the game above it.
-  if (screen.viewport.height > 700) await page.getByText("More reasons", { exact: true }).click()
   await page.getByText("Tonight's pick", { exact: true }).evaluate((element) => { element.style.scrollMarginTop = "24px"; element.scrollIntoView({ block: "start" }) })
-  return snap(page)
+  return { tonight, pick: await snap(page) }
 }
 
 const storeVote = {
@@ -334,14 +340,20 @@ async function storeInvite(browser: Browser, screen: Screen) {
   return strip(page, page.getByText("Phone voting", { exact: true }), page.getByText("Join link"), 14)
 }
 
-async function storeBallot(browser: Browser, screen: Screen) {
+// A friend's page in a phone browser: the ballot, or the result once the host closes the vote.
+async function storeGuest(browser: Browser, screen: Screen, closed: boolean) {
   const context = await browser.newContext({ ...screen, storageState: ANALYTICS_ANSWERED, colorScheme: "light", reducedMotion: "reduce" })
   const page = await context.newPage()
+  const results = { outcome: "winner", winner_bgg_ids: [harbour.bgg_id], counts: storeMatches.map(({ game }, n) => ({ bgg_id: game.bgg_id, votes: [2, 1, 0][n] })), abstain_count: 0, total_ballots: 3 }
   await page.route(`${API_ORIGIN}/game-night/voting/**`, (route) => route.fulfill({
-    json: { ...storeVote, guest: { display_name: "Cleo", current_vote: null, has_submitted: false } },
+    json: { ...storeVote, ...(closed ? { status: "closed", ballots_submitted: 3, results } : {}), guest: { display_name: "Cleo", current_vote: closed ? harbour.bgg_id : null, has_submitted: closed } },
   }))
   await page.addInitScript(() => sessionStorage.setItem("shelfpick.game-night.guest.store-shot", "store-shot"))
   await page.goto(`${WEB_ORIGIN}/game-night/join/store-shot`)
+  if (closed) {
+    await expect(page.getByRole("heading", { name: "The votes are in" })).toBeVisible()
+    return snap(page)
+  }
   await page.getByRole("radio").first().check()
   return strip(page, page.getByText("ShelfPick Game Night", { exact: true }), page.getByRole("button", { name: "Submit vote" }), 14)
 }
@@ -356,10 +368,8 @@ async function storeImport(browser: Browser, screen: Screen) {
   await expect(page.getByText("Collection synced")).toBeVisible()
   await snap(page)
   const imported = await page.locator(".setup-success").screenshot()
-  // Play counts that agree with the monthly recap; the other games are unplayed.
-  const counts = new Map([[storeGames[0], 14], [storeGames[1], 6], [harbour, 9], [storeGames[3], 1], [storeGames[5], 5]])
   await page.route("**/collection/stats**", (route) => route.fulfill({
-    json: storeShelf.map((game) => ({ bgg_id: game.bgg_id, play_count: counts.get(game) ?? 0, last_played_at: counts.has(game) ? "2026-11-21T19:00:00Z" : null })),
+    json: storeShelf.map((game) => ({ bgg_id: game.bgg_id, play_count: playsOf(game), last_played_at: playsOf(game) ? "2026-11-21T19:00:00Z" : null })),
   }))
   await page.goto("/shelf")
   await page.getByRole("button", { name: "Show as grid" }).click()
@@ -436,30 +446,60 @@ async function storeScoring(browser: Browser, screen: Screen, sheetHeight: numbe
   return { scoresheet, result: await strip(page, page.locator("body"), sheet.locator(".play-result-group"), 6) }
 }
 
-async function storeMonth(browser: Browser, screen: Screen) {
+// The year image exactly as the app draws it for sharing.
+async function storeYear(browser: Browser, screen: Screen) {
   const page = await storePage(browser, screen)
-  const played = [harbour, storeGames[0], storeGames[1], storeGames[5]].map((game, n) => ({ bgg_id: game.bgg_id, name: game.name, play_count: [5, 3, 2, 2][n], image_url: REAL ? game.image_url : `https://covers.example/${game.bgg_id}` }))
-  await page.route("**/insights/monthly-recap**", (route) => route.fulfill({ json: {
-    month: "2026-11", month_label: "November 2026", total_plays: 18, unique_games: 9, total_duration_minutes: 1125, duration_plays: 18,
-    most_played: played[0], collage_games: played,
+  const recapGame = (n: number) => ({ bgg_id: storeShelf[n].bgg_id, name: storeShelf[n].name, play_count: YEAR_COUNTS[n], image_url: `https://covers.example/${storeShelf[n].bgg_id}` })
+  await page.route("**/insights/year-recap**", (route) => route.fulfill({ json: {
+    year: 2026, total_plays: 87, unique_games: 19, total_duration_minutes: 4310, duration_plays: 87,
+    top_games: [0, 2, 1, 5, 3].map(recapGame), new_games_count: 6, new_games: [recapGame(3)],
+    plays_by_month: YEAR_MONTHS, busiest_month: 9, plays_by_weekday: [3, 4, 5, 6, 12, 40, 17], busiest_weekday: 6,
+    longest_play: { bgg_id: storeShelf[6].bgg_id, name: storeShelf[6].name, duration_minutes: 195, played_on: "2026-03-14" }, co_players: [],
   } }))
-  // Real covers come through the backend; the painted ones are answered here.
-  if (!REAL) await page.route(/\/export-cover\?/, (route) => {
+  await page.route(/\/export-cover\?/, (route) => {
     const id = Number(new URL(route.request().url()).searchParams.get("url")!.split("/").pop())
     return route.fulfill({ contentType: "image/jpeg", body: coverFile(storeShelf.find((game) => game.bgg_id === id)!.name) })
   })
+  await page.route(/export-config/, (route) => route.fulfill({ json: { cover_artwork_enabled: true } }))
   await page.goto("/stats")
   await page.locator(".stats-sections").getByText("Recaps", { exact: true }).click()
-  const panel = page.locator(".recap-preview", { hasText: "Share this month" })
-  await expect(panel.locator("img")).toBeVisible()
-  await snap(page)
-  const summary = await panel.screenshot()
-  await page.getByRole("button", { name: "Share this month" }).click()
-  const preview = page.getByRole("dialog", { name: "Share November 2026" }).getByRole("img")
+  await page.getByRole("button", { name: "View my year" }).click()
+  const story = page.getByRole("dialog", { name: "2026 Year in Review" })
+  const next = story.getByRole("button", { name: "Next", exact: true })
+  while (!(await page.getByRole("button", { name: "Share my year" }).isVisible())) await next.click()
+  await page.getByRole("button", { name: "Share my year" }).click()
+  const preview = page.getByRole("dialog", { name: "Share 2026" }).getByRole("img")
   await expect(preview).toBeVisible()
-  // The shared image itself, as the app draws it, at its own resolution.
+  await snap(page)
   const bytes = await preview.evaluate(async (image: HTMLImageElement) => Array.from(new Uint8Array(await (await fetch(image.src)).arrayBuffer())))
-  return { summary, recap: Buffer.from(bytes) }
+  return Buffer.from(bytes)
+}
+
+async function storeStats(browser: Browser, screen: Screen) {
+  const page = await storePage(browser, screen)
+  await page.route(`${API_ORIGIN}/stats/plays-per-month**`, (route) => route.fulfill({ json: {
+    months: YEAR_MONTHS.map((plays, n) => ({ month: `2026-${String(n + 1).padStart(2, "0")}`, plays })), total_plays: 87,
+  } }))
+  await page.route(`${API_ORIGIN}/stats/h-index**`, (route) => route.fulfill({ json: {
+    h_index: 6, next_target: 7, games_played: 19, total_plays: 87, qualifying_games: [], games_needed: 2, reachable: true, plays_needed_total: 3,
+    raise_list: [{ bgg_id: storeShelf[4].bgg_id, name: storeShelf[4].name, plays: 6, plays_needed: 1 }, { bgg_id: storeShelf[6].bgg_id, name: storeShelf[6].name, plays: 5, plays_needed: 2 }],
+  } }))
+  await page.goto("/stats")
+  await expect(page.getByRole("heading", { name: "Plays per month" })).toBeVisible()
+  return snap(page)
+}
+
+async function storePlays(browser: Browser, screen: Screen) {
+  const page = await storePage(browser, screen)
+  const rows: Array<[number, string, number, number]> = [[2, "2026-12-27", 0, 55], [5, "2026-12-27", 2, 40], [0, "2026-12-20", 1, 30], [3, "2026-12-20", 2, 45], [1, "2026-12-13", 0, 35], [6, "2026-12-06", 1, 90]]
+  const plays = rows.map(([game, day, winner, minutes], n) => ({
+    id: 900 - n, bgg_id: storeShelf[game].bgg_id, played_at: `${day}T${20 - (n % 2)}:00:00Z`, player_count: 3, duration_minutes: minutes, location: null, source: "app", outcome_type: "competitive", coop_result: null,
+    participants: GROUP.map((name, p) => ({ id: n * 10 + p + 1, name, score: null, is_winner: p === winner, outcome: p === winner ? "win" : "loss", team: null, rank: null, role: null })),
+  }))
+  await page.route(/\/plays(\?.*)?$/, (route) => new URL(route.request().url()).origin === API_ORIGIN ? route.fulfill({ json: { total: plays.length, plays } }) : route.fallback())
+  await page.goto("/plays")
+  await expect(page.getByText(storeShelf[2].name).filter({ visible: true }).first()).toBeVisible()
+  return snap(page)
 }
 
 // ---- Captions ----
@@ -472,19 +512,11 @@ const STORES = [
     dir: OUT, width: 402, height: 874, headlineTop: 38, size: 38,
     single: "left:32px;top:138px;width:338px",
     pair: ["left:6px;top:148px;width:252px;transform:rotate(-3deg)", "right:6px;top:392px;width:244px;transform:rotate(2deg)"],
-    screen: screenOf(366, 728), sheetHeight: 725, card: "left:22px;top:140px;width:358px",
-    invite: "left:22px;top:140px;width:262px", ballot: "left:22px;bottom:22px;width:358px", note: "left:298px;top:210px;width:90px;font-size:21px",
-    imported: "left:22px;top:140px;width:358px;border-radius:13px", shelf: "left:22px;top:232px;width:358px",
-    recap: "left:32px;top:140px;width:338px", summary: "left:22px;bottom:22px;width:358px",
   },
   {
     dir: PLAY_OUT, width: 360, height: 640, headlineTop: 24, size: 32,
     single: "left:58px;top:106px;width:244px",
     pair: ["left:6px;top:104px;width:222px;transform:rotate(-3deg)", "right:6px;top:330px;width:214px;transform:rotate(2deg)"],
-    screen: screenOf(366, 594), sheetHeight: 516, card: "left:20px;top:104px;width:320px",
-    invite: "left:20px;top:104px;width:210px", ballot: "left:20px;bottom:16px;width:320px", note: "left:244px;top:130px;width:96px;font-size:19px",
-    imported: "left:20px;top:104px;width:320px;border-radius:12px", shelf: "left:20px;top:184px;width:320px",
-    recap: "left:58px;top:104px;width:244px", summary: "left:20px;bottom:16px;width:320px",
   },
 ]
 
@@ -522,30 +554,30 @@ async function caption(browser: Browser, file: string, headline: string, screens
   }
 }
 
-// Default page. Each screen is laid out by the app at the size it is shown, so its text stays close to full size in the
-// store. It sits on a plain card: Google asks for no device imagery.
-const card = (image: Buffer, style: string) => `<img src="${dataUrl(image)}" style="position:absolute;border-radius:22px;box-shadow:0 16px 40px rgba(0,0,0,.42);${style}">`
-const note = (text: string, style: string) => `<p style="position:absolute;margin:0;color:#fff;font-family:Lora,serif;font-weight:700;line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.3);${style}">${text}</p>`
-
 // ---- Page sets ----
 
-test("default product page", async ({ browser }) => {
-  test.setTimeout(300_000)
-  for (const store of STORES) {
-    const { screen } = store
-    const page = (file: string, headline: string, ...body: string[]) => render(browser, store, `default/${file}`, headline, body.join(""))
-    const tall = screenOf(screen.viewport.width, 900)
-    await page("01-pick", "3 players. 1 hour.<br>What fits?", card(await storePick(browser, screen), store.card))
-    await page("02-group-vote", "Friends vote without the app",
-      card(await storeInvite(browser, tall), store.invite), note("You share a code", store.note), card(await storeBallot(browser, tall), store.ballot))
-    const { scoresheet, result } = await storeScoring(browser, screen, store.sheetHeight)
-    await page("03-result", "See who won, and by how much", card(result, store.card))
-    const { imported, shelf } = await storeImport(browser, screen)
-    await page("04-shelf", "Bring your collection over", card(imported, store.imported), card(shelf, store.shelf))
-    await page("05-scoresheet", "Keep score as you play", card(scoresheet, store.card))
-    const { recap, summary } = await storeMonth(browser, screen)
-    await page("06-month", "18 plays in one month", card(recap, store.recap), card(summary, store.summary))
-  }
+// The default page's screens without captions; docs/marketing/sp-store-02/compose.mjs turns them into the store images.
+test("default page screens", async ({ browser }) => {
+  test.setTimeout(400_000)
+  mkdirSync(SCREENS_OUT, { recursive: true })
+  const save = (name: string, image: Buffer) => writeFileSync(path.join(SCREENS_OUT, `${name}.png`), image)
+  const screen = screenOf(390, 780)
+  const tall = screenOf(390, 900)
+  const { tonight, pick } = await storePick(browser, screen)
+  save("tonight", tonight)
+  save("pick", pick)
+  save("invite", await storeInvite(browser, tall))
+  save("ballot", await storeGuest(browser, tall, false))
+  save("votes", await storeGuest(browser, tall, true))
+  const { scoresheet, result } = await storeScoring(browser, screen, 725)
+  save("scoresheet", scoresheet)
+  save("result", result)
+  const { imported, shelf } = await storeImport(browser, screen)
+  save("imported", imported)
+  save("shelf", shelf)
+  save("year", await storeYear(browser, screen))
+  save("stats", await storeStats(browser, screen))
+  save("plays", await storePlays(browser, screen))
 })
 
 test("group vote page", async ({ browser }) => {
