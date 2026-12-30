@@ -6,10 +6,10 @@ New screenshots, a new Google banner and new text for both stores.
 
 - Apple promotional text changed. The new text shows on the public UK page.
 - The three Apple custom pages with real covers were hidden. Their links now open the normal page.
-- Google title, short description, full description, seven screenshots and banner sent for review. The six draft images with real covers were removed from the listing. They are still in the Play Console asset library.
+- Google title, short description, full description, seven screenshots and banner approved by Google and published the same day, together with Android 1.3.10 (11). The six draft images with real covers were removed from the listing. They are still in the Play Console asset library.
 - All eight new Google images carry Google's AI label, because the painted covers were made with AI. The app icon already had it.
 
-Not done: nothing was published on Google Play, and Apple's main images, subtitle, keywords and description still wait for the next app version.
+Not done: Apple's main images, subtitle, keywords and description still wait for the next app version.
 
 Look at `previews/` first. Research and sources are in [research.md](research.md).
 
