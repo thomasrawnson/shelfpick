@@ -13,7 +13,7 @@ export const RELEASES: readonly Release[] = [
     items: [
       "Record the difficulty level of a solo play, then see how often you win at each level on the game's page.",
       "See occasional news and service messages on Tonight, and dismiss them with a tap.",
-      "Your year in games image now shows your top five, marks games that were new to you and adds your longest play.",
+      "Share your year in games with a new image: your top five covers, the games that were new to you and your longest play.",
     ],
   },
   {

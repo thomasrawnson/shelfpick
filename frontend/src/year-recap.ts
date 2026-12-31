@@ -101,21 +101,27 @@ export function isNewGame(recap: YearRecap, game: { bgg_id: number }): boolean {
   return recap.new_games.some(newGame => newGame.bgg_id === game.bgg_id)
 }
 
-// The row of facts on the share image. Each one is left out when the year has no data for it.
+// The headline numbers on the share image.
+export function yearCardTotals(recap: YearRecap): YearHeroStat[] {
+  const totals: YearHeroStat[] = [
+    { value: String(recap.total_plays), label: recap.total_plays === 1 ? "play" : "plays" },
+    { value: String(recap.unique_games), label: recap.unique_games === 1 ? "game" : "games" },
+  ]
+  if (recap.new_games_count > 0) totals.push({ value: String(recap.new_games_count), label: "new to me" })
+  return totals
+}
+
+// The smaller facts below the chart. Each one is left out when the year has no data for it.
 export function yearCardFacts(recap: YearRecap): YearHeroStat[] {
   const facts: YearHeroStat[] = []
-  if (recap.new_games_count > 0) facts.push({ value: String(recap.new_games_count), label: "new to me" })
-  if (recap.busiest_weekday) facts.push({ value: `${weekdayName(recap.busiest_weekday)}s`, label: "my game day" })
+  if (recap.busiest_weekday) facts.push({ value: `${weekdayName(recap.busiest_weekday)}s`, label: "Favourite day" })
   if (recap.total_duration_minutes !== null) {
-    // Partly timed years say so, so the hours never read as the full total.
-    const label = recap.duration_plays < recap.total_plays
-      ? plural(recap.duration_plays, "timed play")
-      : "at the table"
-    facts.push({ value: yearHeroStats(recap)[2].value, label })
+    // Partly timed years say "recorded", so the hours never read as the full total.
+    facts.push({ value: yearHeroStats(recap)[2].value, label: recap.duration_plays < recap.total_plays ? "Time recorded" : "Time played" })
   }
   // One timed play is its own total, so a longest play only adds something from the second.
   if (recap.longest_play && recap.duration_plays > 1) {
-    facts.push({ value: formatHours(recap.longest_play.duration_minutes), label: "longest play" })
+    facts.push({ value: formatHours(recap.longest_play.duration_minutes), label: "Longest play" })
   }
   return facts
 }

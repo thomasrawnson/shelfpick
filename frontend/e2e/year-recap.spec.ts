@@ -225,7 +225,7 @@ test("share PNG is 1080x1920, keeps the BGG logo unmodified, draws covers only w
     })
     const image = await load(URL.createObjectURL(withoutNames))
     const logo = await load("/branding/powered-by-bgg-rgb.svg")
-    const width = 230, height = width / (342 / 76), right = 1008, top = 1764
+    const width = 300, height = width / (342 / 76), right = 1020, top = 1796
     const x = right - width
     const actual = document.createElement("canvas"); actual.width = 1080; actual.height = 1920
     const actualCtx = actual.getContext("2d")!; actualCtx.drawImage(image, 0, 0)
@@ -256,7 +256,7 @@ test("share PNG is 1080x1920, keeps the BGG logo unmodified, draws covers only w
   expect(coverRequests).toEqual(COVERS)
   expect(result.coverTexts).not.toContain("CM")
   expect(result.hiddenTexts).toContain("NEW")
-  expect(result.hiddenTexts.join("|")).toMatch(/4\. Tiny.*5\. Night/)
+  expect(result.hiddenTexts).toEqual(expect.arrayContaining(["14 plays", "11", "9", "7", "5", "Clockwork Market"]))
   expect(result.coverTexts).toContain("LG") // the failed cover falls back to initials
   fs.writeFileSync(`${SHOTS}/export-year-recap.png`, Buffer.from(result.png.split(",")[1], "base64"))
   fs.writeFileSync(`${SHOTS}/export-year-recap-with-covers.png`, Buffer.from(result.pngCovers.split(",")[1], "base64"))

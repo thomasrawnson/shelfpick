@@ -73,16 +73,21 @@ test("timed coverage is shown only when some plays were not timed", () => {
 
 test("the share image facts leave out anything the year has no data for", () => {
   assert.deepEqual(lib.yearCardFacts(base), [
-    { value: "3", label: "new to me" },
-    { value: "Saturdays", label: "my game day" },
-    { value: "15h", label: "30 timed plays" },
-    { value: "3h 15m", label: "longest play" },
+    { value: "Saturdays", label: "Favourite day" },
+    { value: "15h", label: "Time recorded" },
+    { value: "3h 15m", label: "Longest play" },
   ])
-  assert.equal(lib.yearCardFacts({ ...base, duration_plays: 40 })[2].label, "at the table")
+  assert.deepEqual(lib.yearCardTotals(base), [
+    { value: "40", label: "plays" }, { value: "12", label: "games" }, { value: "3", label: "new to me" },
+  ])
+  assert.deepEqual(lib.yearCardTotals({ ...base, total_plays: 1, unique_games: 1, new_games_count: 0 }), [
+    { value: "1", label: "play" }, { value: "1", label: "game" },
+  ])
+  assert.equal(lib.yearCardFacts({ ...base, duration_plays: 40 })[1].label, "Time played")
   // A single timed play is already the total.
-  assert.equal(lib.yearCardFacts({ ...base, duration_plays: 1 }).length, 3)
+  assert.equal(lib.yearCardFacts({ ...base, duration_plays: 1 }).length, 2)
   assert.deepEqual(lib.yearCardFacts({
-    ...base, new_games_count: 0, busiest_weekday: null, total_duration_minutes: null, duration_plays: 0, longest_play: null,
+    ...base, busiest_weekday: null, total_duration_minutes: null, duration_plays: 0, longest_play: null,
   }), [])
 })
 
