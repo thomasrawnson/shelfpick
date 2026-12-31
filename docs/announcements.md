@@ -2,7 +2,7 @@
 
 A short message under the title on Tonight. The iPhone app, Android app and website all read
 `/announcement.json` from the live website, so a message changes with a website deploy and no app build.
-App versions without the card (1.3.9 and earlier) never show it.
+App versions without the card (1.3.10 and earlier) never show it.
 
 ## Send a message
 
