@@ -50,6 +50,8 @@ import {
   OUTCOME_TYPES,
   autoWinners,
   buildResult,
+  DIFFICULTY_MAX,
+  difficultyChoices,
   draftsFromPlay,
   emptyDraft,
   finishingOrder,
@@ -90,6 +92,7 @@ type Prefill = {
   initialPlayerNames?: string[]
   initialTeams?: string[]
   initialOutcomeType?: OutcomeType
+  initialDifficulty?: string
   initialLocation?: string
   initialDurationMinutes?: number | null
   pickerSessionId?: string | null
@@ -179,6 +182,7 @@ function PlayLogForm({
   initialPlayerNames = [],
   initialTeams = [],
   initialOutcomeType = "competitive",
+  initialDifficulty = "",
   initialLocation = "",
   initialDurationMinutes = null,
   pickerSessionId = null,
@@ -208,6 +212,7 @@ function PlayLogForm({
       coopResult: "" as CoopResult | "",
       winningTeam: "",
       automaScore: "",
+      difficulty: initialDifficulty,
       manualPlaces: false,
       winnersOverridden: false,
     }
@@ -226,6 +231,7 @@ function PlayLogForm({
   const [winningTeam, setWinningTeam] = useState(initial.winningTeam)
   // Solo only: the automa is not a player, so it has a score and nothing else.
   const [automaScore, setAutomaScore] = useState(initial.automaScore)
+  const [difficulty, setDifficulty] = useState(initial.difficulty)
   const [players, setPlayers] = useState<PlayerDraft[]>(initial.drafts)
   // Who goes first is only for the table: it is never saved with the play.
   const [startPlayer, setStartPlayer] = useState<StartPlayerMark | null>(null)
@@ -462,6 +468,7 @@ function PlayLogForm({
     setCoopResult("")
     setWinningTeam("")
     setAutomaScore("")
+    setDifficulty(previous.difficulty)
     setPlayers(draftsFor(previous.names, previous.teams))
     setStartPlayer(null)
     setBreakdowns(previous.names.map(() => ({})))
@@ -568,6 +575,7 @@ function PlayLogForm({
         outcome_type: effectiveOutcome,
         coop_result: shared ? sharedResult : null,
         solo_opponent_score: effectiveOutcome === "solo" ? parseScore(automaScore) : null,
+        solo_difficulty: effectiveOutcome === "solo" ? difficulty.trim() || null : null,
       },
       scoresheet: { scoresheet_id: sheet.id, scoresheet_version: sheet.version, result_override: override },
     }
@@ -623,7 +631,7 @@ function PlayLogForm({
       }
       built = sheetPlay
     } else {
-      const plain = buildResult(outcomeType, drafts, coopResult, winningTeam, automaScore)
+      const plain = buildResult(outcomeType, drafts, coopResult, winningTeam, automaScore, difficulty)
       if (!plain.ok) {
         setError(plain.error)
         if (plain.players && manualPlaces) setPlaceErrors(plain.players)
@@ -742,6 +750,7 @@ function PlayLogForm({
       location: location.trim(),
       names,
       teams: drafts.map((player) => player.team.trim()),
+      difficulty: difficulty.trim(),
     }
     setBGStatsUrl(url)
     setSavedOffline(queued)
@@ -1269,6 +1278,39 @@ function PlayLogForm({
               {plainScores && canBuildSheets && sheets.length > 0 && (
                 <button type="button" className="sheet-text-button" onClick={() => setBuilder({ editing: null })}>Build a scoresheet</button>
               )}
+            </div>
+          )}
+
+          {effectiveOutcome === "solo" && (
+            <div className="play-difficulty">
+              <label htmlFor={`${ids}-difficulty`}>Difficulty <span>Optional</span></label>
+              <input
+                id={`${ids}-difficulty`}
+                type="text"
+                maxLength={DIFFICULTY_MAX}
+                autoComplete="off"
+                enterKeyHint="done"
+                placeholder="Choose or type a level"
+                value={difficulty}
+                onChange={(event) => setDifficulty(event.target.value)}
+                onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur() } }}
+              />
+              <div className="play-difficulty-levels" role="group" aria-label="Difficulty levels">
+                {difficultyChoices(history).map((level) => {
+                  const selected = level.toLowerCase() === difficulty.trim().toLowerCase()
+                  return (
+                    <button
+                      type="button"
+                      key={level}
+                      className={selected ? "play-choice-option selected" : "play-choice-option"}
+                      aria-pressed={selected}
+                      onClick={() => setDifficulty(selected ? "" : level)}
+                    >
+                      {level}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           )}
 

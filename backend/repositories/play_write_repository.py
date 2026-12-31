@@ -49,6 +49,7 @@ class PlayWriteRepository:
         result_overridden: bool = False,
         client_id: str | None = None,
         solo_opponent_score: float | None = None,
+        solo_difficulty: str | None = None,
     ) -> DomainPlay | None:
         if self.user_id is None:
             raise ValueError(
@@ -123,6 +124,7 @@ class PlayWriteRepository:
             result_overridden=result_overridden,
             client_id=client_id,
             solo_opponent_score=solo_opponent_score,
+            solo_difficulty=solo_difficulty,
         )
 
         if played_at is not None:
@@ -245,6 +247,7 @@ class PlayWriteRepository:
             "outcome_type": play.outcome_type,
             "coop_result": play.coop_result,
             "solo_opponent_score": play.solo_opponent_score,
+            "solo_difficulty": play.solo_difficulty,
             "scoresheet_id": play.scoresheet_id,
             "scoresheet_version": play.scoresheet_version,
             "result_override": play.result_overridden,
@@ -301,6 +304,7 @@ class PlayWriteRepository:
         play.outcome_type = state["outcome_type"]
         play.coop_result = state["coop_result"]
         play.solo_opponent_score = state["solo_opponent_score"]
+        play.solo_difficulty = state["solo_difficulty"]
         play.scoresheet_id = state["scoresheet_id"]
         play.scoresheet_version = state["scoresheet_version"]
         play.result_overridden = state["result_override"]

@@ -19,7 +19,7 @@ test("co-op needs a result and sends no winners", () => {
   assert.equal(results.buildResult("cooperative", players, "", "").ok, false)
   const built = results.buildResult("cooperative", players, "won", "")
   assert.equal(built.ok, true)
-  assert.deepEqual(built.result, { outcome_type: "cooperative", coop_result: "won", solo_opponent_score: null })
+  assert.deepEqual(built.result, { outcome_type: "cooperative", coop_result: "won", solo_opponent_score: null, solo_difficulty: null })
   assert.ok(built.participants.every((participant) => participant.is_winner === false))
 })
 
@@ -68,6 +68,7 @@ test("rematch keeps players, teams, type and location but no results", () => {
     location: "Cafe",
     names: ["A", "B"],
     teams: ["Red", "Blue"],
+    difficulty: "",
   })
 })
 
@@ -334,4 +335,38 @@ test("negative scores tie for first the same way, whichever direction wins", () 
   assert.deepEqual(lowest, [true, true, false])
   assert.deepEqual(results.playOutcomes(competitive([-5, -5, -3], lowest)), ["draw", "draw", "loss"])
   assert.deepEqual(results.playOutcomes(competitive([-2, -4], results.autoWinners(["-2", "-4"], "highest"))), ["win", "loss"])
+})
+
+test("solo difficulty is saved, carried to a rematch and shown in the headline", () => {
+  const built = results.buildResult("solo", [draft("Ann")], "won", "", "", " Hard ")
+  assert.equal(built.result.solo_difficulty, "Hard")
+  assert.equal(results.buildResult("solo", [draft("Ann")], "won", "").result.solo_difficulty, null)
+  // A level chosen before switching away from Solo is not sent.
+  assert.equal(results.buildResult("cooperative", [draft("Ann")], "won", "", "", "Hard").result.solo_difficulty, null)
+  const play = played("solo", [["Ann", 62]], { coop_result: "lost", solo_difficulty: "Hard" })
+  assert.equal(results.playSummary(play, "highest", null).headline, "Ann lost on Hard")
+  assert.equal(results.draftsFromPlay(play).difficulty, "Hard")
+  assert.equal(results.rematchPrefill(play).difficulty, "Hard")
+})
+
+test("difficulty choices start with the levels used at this game", () => {
+  assert.deepEqual(results.difficultyChoices([]), ["Easy", "Normal", "Hard"])
+  assert.deepEqual(
+    results.difficultyChoices([{ solo_difficulty: "Automa Eagle" }, { solo_difficulty: null }, { solo_difficulty: "hard" }, {}]),
+    ["Automa Eagle", "hard", "Easy", "Normal"],
+  )
+})
+
+test("plays waiting on the device join the solo levels", () => {
+  const levels = [{ difficulty: "Hard", plays: 1, wins: 0, losses: 1 }, { difficulty: null, plays: 1, wins: 1, losses: 0 }]
+  const added = results.addSoloLevels(levels, [
+    { outcome_type: "solo", coop_result: "won", solo_difficulty: "hard" },
+    { outcome_type: "solo", coop_result: null, solo_difficulty: "Easy" },
+    { outcome_type: "competitive", coop_result: null },
+  ])
+  assert.deepEqual(added.map((level) => [level.difficulty, level.plays, level.wins, level.losses]), [
+    ["Hard", 2, 1, 1], ["Easy", 1, 0, 0], [null, 1, 1, 0],
+  ])
+  assert.equal(levels[0].plays, 1)
+  assert.deepEqual(added.map(results.levelWinRate), ["50%", "—", "100%"])
 })

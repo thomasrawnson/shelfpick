@@ -5,6 +5,7 @@ import type {
   ParticipantOutcome,
   PlayParticipant,
   PlayResult,
+  SoloLevel,
 } from "./api/client"
 import { savedPlayerId } from "./insights-format"
 
@@ -30,6 +31,7 @@ export type PlayPrefill = {
   location: string
   names: string[]
   teams: string[]
+  difficulty: string
 }
 
 export function emptyDraft(name = "", team = ""): PlayerDraft {
@@ -51,6 +53,7 @@ export function buildResult(
   coopResult: CoopResult | "",
   winningTeam: string,
   automaScore = "",
+  difficulty = "",
 ): BuiltResult {
   const shared = outcomeType === "cooperative" || outcomeType === "solo"
 
@@ -134,6 +137,7 @@ export function buildResult(
       outcome_type: outcomeType,
       coop_result: shared && coopResult !== "" ? coopResult : null,
       solo_opponent_score: outcomeType === "solo" ? parseScore(automaScore) : null,
+      solo_difficulty: outcomeType === "solo" ? difficulty.trim() || null : null,
     },
   }
 }
@@ -143,6 +147,7 @@ export function draftsFromPlay(play: GamePlay): {
   coopResult: CoopResult | ""
   winningTeam: string
   automaScore: string
+  difficulty: string
 } {
   const drafts = play.participants.map((participant) => ({
     name: participant.name,
@@ -160,6 +165,7 @@ export function draftsFromPlay(play: GamePlay): {
     coopResult: play.coop_result ?? "",
     winningTeam: winner?.team ?? "",
     automaScore: play.solo_opponent_score == null ? "" : String(play.solo_opponent_score),
+    difficulty: play.solo_difficulty ?? "",
   }
 }
 
@@ -169,7 +175,48 @@ export function rematchPrefill(play: GamePlay): PlayPrefill {
     location: play.location ?? "",
     names: play.participants.map((participant) => participant.name),
     teams: play.participants.map((participant) => participant.team ?? ""),
+    difficulty: play.solo_difficulty ?? "",
   }
+}
+
+// --- Solo difficulty ---
+
+export const DIFFICULTY_MAX = 40
+const COMMON_LEVELS = ["Easy", "Normal", "Hard"]
+
+// Levels to offer with a tap: the ones used at this game before, newest first, then the common ones.
+export function difficultyChoices(history: { solo_difficulty?: string | null }[]): string[] {
+  const seen = new Map<string, string>()
+  for (const level of [...history.map((play) => play.solo_difficulty?.trim() ?? ""), ...COMMON_LEVELS]) {
+    if (level && !seen.has(level.toLowerCase())) seen.set(level.toLowerCase(), level)
+  }
+  return Array.from(seen.values()).slice(0, 6)
+}
+
+// Adds plays waiting on this device to the levels the server counted.
+export function addSoloLevels(levels: SoloLevel[], plays: PlayResult[]): SoloLevel[] {
+  const result = levels.map((level) => ({ ...level }))
+  for (const play of plays) {
+    if (play.outcome_type !== "solo") continue
+    const difficulty = play.solo_difficulty?.trim() || null
+    let entry = result.find((level) => (level.difficulty?.toLowerCase() ?? null) === (difficulty?.toLowerCase() ?? null))
+    if (!entry) {
+      entry = { difficulty, plays: 0, wins: 0, losses: 0 }
+      const unset = result.findIndex((level) => level.difficulty === null)
+      if (difficulty !== null && unset !== -1) result.splice(unset, 0, entry)
+      else result.push(entry)
+    }
+    entry.plays += 1
+    if (play.coop_result === "won") entry.wins += 1
+    if (play.coop_result === "lost") entry.losses += 1
+  }
+  return result
+}
+
+// "50%" of the plays with a result, or a dash when none has one.
+export function levelWinRate(level: SoloLevel): string {
+  const decided = level.wins + level.losses
+  return decided === 0 ? "—" : `${Math.round((level.wins / decided) * 100)}%`
 }
 
 // --- Outcomes: win, loss, draw or unknown for each player ---
@@ -424,7 +471,8 @@ function headlineFor(play: SummaryPlay, outcomes: ParticipantOutcome[]): string 
       return play.coop_result === "won" ? "The group won" : play.coop_result === "lost" ? "The group lost" : "Co-op play"
     case "solo": {
       const name = play.participants[0]?.name ?? "Solo"
-      return play.coop_result === "won" ? `${name} won` : play.coop_result === "lost" ? `${name} lost` : `${name} played solo`
+      const level = play.solo_difficulty ? ` on ${play.solo_difficulty}` : ""
+      return `${name} ${play.coop_result === "won" ? "won" : play.coop_result === "lost" ? "lost" : "played solo"}${level}`
     }
     case "team": {
       const drew = teamNames(named("draw"))

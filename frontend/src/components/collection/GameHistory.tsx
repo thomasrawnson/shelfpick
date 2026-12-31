@@ -11,7 +11,7 @@ import {
 
 import { createBGStatsHistoryUrl } from "../../utils/bgstats";
 import { minutesOrDash, playsLabel, winnersFirst } from "../../game-detail-format";
-import { outcomeLabel } from "../../play-results";
+import { levelWinRate, outcomeLabel } from "../../play-results";
 import { playerStatsLabel, savedPlayerId } from "../../insights-format";
 import { FROM_APP, playerPath } from "../../routes";
 import { usePlaySync } from "../../offline/play-sync-context";
@@ -107,6 +107,7 @@ function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRemat
         {typeLabel && (
           <p className="recent-play-type">
             {typeLabel}
+            {play.solo_difficulty && ` · ${play.solo_difficulty}`}
             {play.coop_result && (
               <>
                 {" · "}
@@ -182,6 +183,7 @@ function GameHistory({
   onRematch,
 }: Props) {
   const { items, discardQueued } = usePlaySync();
+  const levelsId = useId();
   // Plays logged on this device that have not synced yet appear with the ones the server knows.
   const history = historyWithQueued(serverHistory, items, game.bgg_id);
   const [editingPlayId, setEditingPlayId] = useState<number | null>(null);
@@ -252,6 +254,10 @@ function GameHistory({
       setConfirmingPlayId(null);
     }
   }
+  const soloLevels = history?.solo_levels ?? [];
+  // Only once a level has been recorded: without one there is nothing to compare.
+  const showLevels = soloLevels.some((level) => level.difficulty !== null);
+
   return (
     <div className="detail-block game-history">
       <h2 className="detail-heading">Your history</h2>
@@ -290,6 +296,34 @@ function GameHistory({
               <span>Avg time played</span>
             </div>
           </div>
+
+          {showLevels && (
+            <section className="solo-levels" aria-labelledby={levelsId}>
+              <h3 id={levelsId} className="section-label">Solo by difficulty</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Level</th>
+                    <th scope="col">Plays</th>
+                    <th scope="col">Won</th>
+                    <th scope="col">Lost</th>
+                    <th scope="col">Win rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {soloLevels.map((level) => (
+                    <tr key={level.difficulty ?? ""}>
+                      <th scope="row">{level.difficulty ?? "Not set"}</th>
+                      <td>{level.plays}</td>
+                      <td>{level.wins}</td>
+                      <td>{level.losses}</td>
+                      <td>{levelWinRate(level)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
 
           {history.recent_plays.length > 0 ? (
             <div className="recent-plays">
