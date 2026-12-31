@@ -255,6 +255,8 @@ test("share PNG is 1080x1920, keeps the BGG logo unmodified, draws covers only w
   expect(imageRequests.filter(path => !path.startsWith("/branding/"))).toEqual([])
   expect(coverRequests).toEqual(COVERS)
   expect(result.coverTexts).not.toContain("CM")
+  expect(result.hiddenTexts).toContain("NEW")
+  expect(result.hiddenTexts.join("|")).toMatch(/4\. Tiny.*5\. Night/)
   expect(result.coverTexts).toContain("LG") // the failed cover falls back to initials
   fs.writeFileSync(`${SHOTS}/export-year-recap.png`, Buffer.from(result.png.split(",")[1], "base64"))
   fs.writeFileSync(`${SHOTS}/export-year-recap-with-covers.png`, Buffer.from(result.pngCovers.split(",")[1], "base64"))

@@ -96,6 +96,30 @@ export function yearHeroStats(recap: YearRecap): YearHeroStat[] {
   return stats
 }
 
+// The response lists the most played new games, so a game outside that list is simply not marked.
+export function isNewGame(recap: YearRecap, game: { bgg_id: number }): boolean {
+  return recap.new_games.some(newGame => newGame.bgg_id === game.bgg_id)
+}
+
+// The row of facts on the share image. Each one is left out when the year has no data for it.
+export function yearCardFacts(recap: YearRecap): YearHeroStat[] {
+  const facts: YearHeroStat[] = []
+  if (recap.new_games_count > 0) facts.push({ value: String(recap.new_games_count), label: "new to me" })
+  if (recap.busiest_weekday) facts.push({ value: `${weekdayName(recap.busiest_weekday)}s`, label: "my game day" })
+  if (recap.total_duration_minutes !== null) {
+    // Partly timed years say so, so the hours never read as the full total.
+    const label = recap.duration_plays < recap.total_plays
+      ? plural(recap.duration_plays, "timed play")
+      : "at the table"
+    facts.push({ value: yearHeroStats(recap)[2].value, label })
+  }
+  // One timed play is its own total, so a longest play only adds something from the second.
+  if (recap.longest_play && recap.duration_plays > 1) {
+    facts.push({ value: formatHours(recap.longest_play.duration_minutes), label: "longest play" })
+  }
+  return facts
+}
+
 export function yearEntryFacts(recap: YearRecap): string[] {
   const facts: string[] = []
   const top = recap.top_games[0]
@@ -171,8 +195,9 @@ export function yearRecapFileName(year: number): string {
 }
 
 export function yearRecapAltText(recap: YearRecap, includeNames: boolean): string {
-  const top = recap.top_games[0]
-  const topText = top ? ` Most played: ${top.name}, ${plural(top.play_count, "play")}.` : ""
+  const topText = recap.top_games.length
+    ? ` Most played: ${recap.top_games.map(game => `${game.name}, ${plural(game.play_count, "play")}${isNewGame(recap, game) ? ", new" : ""}`).join("; ")}.`
+    : ""
   const names = includeNames && recap.co_players.length
     ? ` Most played with: ${recap.co_players.map(player => player.name).join(", ")}.`
     : ""
