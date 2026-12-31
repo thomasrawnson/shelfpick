@@ -201,6 +201,7 @@ function GameDetail({
           initialPlayerNames={rematch?.prefill.names}
           initialTeams={rematch?.prefill.teams}
           initialOutcomeType={rematch?.prefill.outcomeType}
+          initialDifficulty={rematch?.prefill.difficulty}
           initialLocation={rematch?.prefill.location}
           onAddedToOwned={onAddedToOwned}
         />}

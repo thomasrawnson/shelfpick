@@ -218,6 +218,7 @@ function PlaysView({ onOpenGame }: Props) {
           initialPlayerNames={screen.prefill?.names}
           initialTeams={screen.prefill?.teams}
           initialOutcomeType={screen.prefill?.outcomeType}
+          initialDifficulty={screen.prefill?.difficulty}
           initialLocation={screen.prefill?.location}
           onClose={() => setScreen({ kind: "list" })}
           onSaved={async () => { setReloadKey(current => current + 1) }}

@@ -5,6 +5,7 @@ import type {
   PickerPlayStyle,
 } from "../../api/client"
 
+import AnnouncementCard from "../tonight/AnnouncementCard"
 import TonightPreview from "./TonightPreview"
 import ChoiceGroup from "../ui/ChoiceGroup"
 import { timeOptions } from "./time-options"
@@ -188,6 +189,7 @@ function PlayerStep({
       <header className="tonight-header">
         <h1>What should we play?</h1>
       </header>
+      <AnnouncementCard />
       <TonightPreview query={preview.toString()} hasPlayers={players !== null} />
 
       <div className="tonight-body">

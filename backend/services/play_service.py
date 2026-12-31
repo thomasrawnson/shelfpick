@@ -45,6 +45,7 @@ class PlayService:
         result_override: bool = False,
         client_id: str | None = None,
         solo_opponent_score: float | None = None,
+        solo_difficulty: str | None = None,
     ) -> Play | None:
         self._reject_duplicate_players(participants)
         state = self._score(
@@ -81,6 +82,11 @@ class PlayService:
             client_id=client_id,
             solo_opponent_score=(
                 solo_opponent_score
+                if state["outcome_type"] == "solo"
+                else None
+            ),
+            solo_difficulty=(
+                " ".join((solo_difficulty or "").split()) or None
                 if state["outcome_type"] == "solo"
                 else None
             ),
@@ -125,6 +131,11 @@ class PlayService:
         )
         if state["outcome_type"] != "solo":
             state["solo_opponent_score"] = None
+            state["solo_difficulty"] = None
+        elif state["solo_difficulty"] is not None:
+            state["solo_difficulty"] = (
+                " ".join(state["solo_difficulty"].split()) or None
+            )
 
         updated = self.repository.update(play_id, state)
         if updated is None:

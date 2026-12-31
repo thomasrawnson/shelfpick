@@ -88,6 +88,14 @@
 /* History */
 .game-history { justify-items: stretch; gap: var(--space-1); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .history-empty { margin: 0; color: var(--color-text-support); font-size: var(--text-support); }
+.solo-levels { margin-top: var(--space-3); }
+.solo-levels table { width: 100%; margin-top: var(--space-2); border-collapse: collapse; font-size: var(--text-support); font-variant-numeric: tabular-nums; }
+.solo-levels th,
+.solo-levels td { padding: var(--space-2) 0 var(--space-2) var(--space-2); border-top: 1px solid var(--color-border); text-align: right; }
+.solo-levels thead th { border-top: 0; color: var(--color-text-support); font-size: var(--text-meta); font-weight: 700; }
+.solo-levels th:first-child { padding-left: var(--space-3); text-align: left; overflow-wrap: anywhere; }
+.solo-levels th:last-child,
+.solo-levels td:last-child { padding-right: var(--space-3); }
 .recent-plays { display: grid; justify-items: stretch; gap: var(--space-2); margin-top: var(--space-3); }
 /* One ruled box per play: when, then a row per player in fixed columns, then the actions. */
 .recent-play-detail { border-top: 1px solid var(--color-border); }

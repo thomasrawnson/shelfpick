@@ -232,6 +232,8 @@ export interface PlayResult {
   coop_result: CoopResult | null
   // The automa's score in a solo play. It is not a player.
   solo_opponent_score?: number | null
+  // The level a solo play was played on, in the player's own words.
+  solo_difficulty?: string | null
 }
 
 
@@ -291,6 +293,15 @@ export interface ListedPlay extends GamePlay {
 }
 
 
+// Solo results at one difficulty; null is plays with no level recorded.
+export interface SoloLevel {
+  difficulty: string | null
+  plays: number
+  wins: number
+  losses: number
+}
+
+
 export interface GameHistory {
   bgg_id: number
   play_count: number
@@ -299,6 +310,8 @@ export interface GameHistory {
   average_duration_minutes:
     number | null
   recent_plays: GamePlay[]
+  // Missing from copies saved on the device before difficulty levels existed.
+  solo_levels?: SoloLevel[]
 }
 
 

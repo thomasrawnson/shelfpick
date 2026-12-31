@@ -50,6 +50,7 @@ def serialize_play(
         "outcome_type": play.outcome_type,
         "coop_result": play.coop_result,
         "solo_opponent_score": play.solo_opponent_score,
+        "solo_difficulty": play.solo_difficulty,
         "scoresheet_id": play.scoresheet_id,
         "scoresheet_version": play.scoresheet_version,
         "result_overridden": play.result_overridden,
@@ -69,6 +70,40 @@ def serialize_play(
             for participant in play.participants
         ],
     }
+
+
+# Common levels read from easiest to hardest; a game's own names follow.
+_LEVEL_ORDER = {"easy": 0, "normal": 1, "medium": 1, "hard": 2}
+
+
+def summarize_solo_levels(rows) -> list[dict]:
+    """Wins and losses per difficulty from (level, coop_result), newest first.
+
+    Levels match ignoring case and are shown as last written. Plays without a
+    level come last, under null. A play without a result counts as a play only.
+    """
+    levels: dict[str | None, dict] = {}
+    for level, result in rows:
+        entry = levels.setdefault(
+            level.casefold() if level else None,
+            {"difficulty": level or None, "plays": 0, "wins": 0, "losses": 0},
+        )
+        entry["plays"] += 1
+        if result == "won":
+            entry["wins"] += 1
+        elif result == "lost":
+            entry["losses"] += 1
+    return [
+        levels[key]
+        for key in sorted(
+            levels,
+            key=lambda key: (
+                key is None,
+                _LEVEL_ORDER.get(key, len(_LEVEL_ORDER)),
+                key or "",
+            ),
+        )
+    ]
 
 
 class PlayReadRepository:
@@ -360,8 +395,23 @@ class PlayReadRepository:
             .one()
         )
 
+        solo_rows = (
+            self.db.query(
+                DatabasePlay.solo_difficulty,
+                DatabasePlay.coop_result,
+            )
+            .filter(
+                DatabasePlay.user_id == self.user_id,
+                DatabasePlay.game_id == database_game.id,
+                DatabasePlay.outcome_type == "solo",
+            )
+            .order_by(DatabasePlay.played_at.desc(), DatabasePlay.id.desc())
+            .all()
+        )
+
         return {
             "bgg_id": bgg_id,
+            "solo_levels": summarize_solo_levels(solo_rows),
             "play_count": (
                 summary.play_count or 0
             ),
