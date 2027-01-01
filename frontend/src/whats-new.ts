@@ -9,11 +9,13 @@ export interface Release {
 // (whats-new.test.mjs checks it), so a new version cannot ship without its notes.
 export const RELEASES: readonly Release[] = [
   {
-    version: "1.3.11",
+    version: "1.3.12",
     items: [
+      "Add notes to a play, and keep a photo of it on your phone.",
+      "Log Take Time on a grid of chapters and clocks, and see where to start next time.",
       "Record the difficulty level of a solo play, then see how often you win at each level on the game's page.",
-      "See occasional news and service messages on Tonight, and dismiss them with a tap.",
       "Share your year in games with a new image: your top five covers, the games that were new to you and your longest play.",
+      "See occasional news and service messages on Tonight, and dismiss them with a tap.",
     ],
   },
   {
