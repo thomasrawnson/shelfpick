@@ -34,6 +34,7 @@ import { useEntitlement } from "../../entitlements"
 import {
   cellValue,
   completeBreakdown,
+  hasEntry,
   openRoundCount,
   scorePlay,
   sheetProblems,
@@ -46,6 +47,7 @@ import { formatNumber } from "../../scoresheets/math-input"
 import SignedNumberInput from "../ui/SignedNumberInput"
 import { canKeepPhotos, photoKey, preparePhoto, readPlayPhoto, removePlayPhoto, savePlayPhoto } from "../../play-photos"
 import ScoresheetGrid from "../scoresheets/ScoresheetGrid"
+import TickGrid from "../scoresheets/TickGrid"
 import ScoresheetBuilder from "../scoresheets/ScoresheetBuilder"
 import {
   OUTCOME_TYPES,
@@ -73,6 +75,7 @@ import {
 import { createBGStatsPlayUrl } from "../../utils/bgstats"
 import { useLiveTimer } from "../../live-timer"
 import { usePlaySync } from "../../offline/play-sync-context"
+import { queuedForGame, queuedGamePlay } from "../../offline/queued-plays"
 import { homePlace, initialPlace, withPlace } from "../../places"
 import { startPlayerAfterChange, type StartPlayerMark } from "../../start-player"
 import { elapsedSeconds, formatElapsed } from "../../live-timer-utils"
@@ -393,7 +396,14 @@ function PlayLogForm({
       .filter((category) => category.scope === "per_round")
       .map((category) => [category.id, Math.max(openRoundCount(columnBreakdowns, category.id), extraRounds[category.id] ?? 1)]))
     : {}
-  const anyEntry = columnBreakdowns.some((breakdown) => Object.keys(breakdown).length > 0)
+  const anyEntry = columnBreakdowns.some(hasEntry)
+  // A tick grid carries on from play to play, so it shows what earlier plays ticked.
+  const earlierGrids = schema?.tick_grid
+    ? [...history, ...queuedForGame(sync.items, game.bgg_id).map(queuedGamePlay)]
+        .filter((play) => play.scoresheet_id === sheet?.id && play.id !== editingPlay?.id
+          && (!editingPlay || Date.parse(play.played_at) <= Date.parse(editingPlay.played_at)))
+        .map((play) => play.participants[0]?.score_breakdown ?? {})
+    : []
   const fullScore = schema ? scorePlay(schema, columnBreakdowns) : null
   // No result until something has been entered: an empty sheet is not a tie.
   const scored = fullScore && !anyEntry ? { ...fullScore, ranks: null, winners: [] } : fullScore
@@ -414,7 +424,7 @@ function PlayLogForm({
         return problem ? `${cooperativeSheet ? "Team" : players[index]?.name.trim() || `Player ${index + 1}`}: ${problem}` : ""
       }).find(Boolean) ?? ""
     : ""
-  const sheetComplete = schema !== null && (cooperativeSheet || players.length > 0)
+  const sheetComplete = schema !== null && !schema.tick_grid && (cooperativeSheet || players.length > 0)
     && columnBreakdowns.every((breakdown) => sheetRows(schema, roundCounts)
       .every((row) => row.category.type === "boolean" || cellValue(breakdown, row) !== undefined))
 
@@ -1285,6 +1295,14 @@ function PlayLogForm({
               )}
               {players.length === 0 && !cooperativeSheet
                 ? <p className="scoresheet-meta">Add players to fill in the scoresheet.</p>
+                : schema.tick_grid
+                ? <TickGrid
+                    sheet={schema}
+                    breakdown={teamBreakdown}
+                    earlier={earlierGrids}
+                    caption={`${schema.name} scoresheet`}
+                    onChange={setTeamBreakdown}
+                  />
                 : <ScoresheetGrid
                     sheet={schema}
                     columns={cooperativeSheet ? ["Team"] : shown.map((player, index) => player.name.trim() || `Player ${index + 1}`)}

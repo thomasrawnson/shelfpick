@@ -43,6 +43,8 @@ export interface ScoresheetSchema {
   starting_score?: number
   floor?: number
   rounds: number | null
+  // A grid of rounds by categories, each box ticked (true), crossed (false) or not played (null).
+  tick_grid?: { row_label: string }
   categories: ScoresheetCategory[]
   tie_breakers: string[]
   contract?: ScoresheetContract
@@ -341,9 +343,9 @@ export function cellValue(scores: Breakdown, row: SheetRow): number | boolean | 
   return value[row.round] ?? undefined
 }
 
-// A blank round is null, never 0; an unticked box is false.
-function blankFor(category: ScoresheetCategory): RoundItem {
-  return category.type === "boolean" ? false : null
+// A blank round is null, never 0; an unticked box is false, except in a tick grid where false is a cross.
+function blankFor(sheet: ScoresheetSchema, category: ScoresheetCategory): RoundItem {
+  return category.type === "boolean" && !sheet.tick_grid ? false : null
 }
 
 export function withCell(
@@ -361,8 +363,8 @@ export function withCell(
   }
   const length = sheet.rounds ?? roundCount
   const current: RoundItem[] = Array.isArray(next[row.category.id]) ? [...(next[row.category.id] as RoundItem[])] : []
-  while (current.length < length) current.push(blankFor(row.category))
-  current[row.round] = value ?? blankFor(row.category)
+  while (current.length < length) current.push(blankFor(sheet, row.category))
+  current[row.round] = value ?? blankFor(sheet, row.category)
   next[row.category.id] = current
   return next
 }
@@ -376,13 +378,42 @@ export function completeBreakdown(sheet: ScoresheetSchema, scores: Breakdown, ro
     if (category.scope === "per_round") {
       const length = sheet.rounds ?? shared ?? roundCounts[category.id] ?? 1
       const rounds: RoundItem[] = Array.isArray(value) ? value.slice(0, length) : []
-      while (rounds.length < length) rounds.push(blankFor(category))
+      while (rounds.length < length) rounds.push(blankFor(sheet, category))
       complete[category.id] = rounds
     } else if (value !== undefined) {
       complete[category.id] = value
     }
   }
   return complete
+}
+
+// A sheet with nothing but blanks has not been filled in.
+export function hasEntry(scores: Breakdown): boolean {
+  return Object.values(scores).some((value) => !Array.isArray(value) || value.some((item) => item !== null))
+}
+
+export function gridKey(round: number, categoryId: string): string {
+  return `${round}:${categoryId}`
+}
+
+// The boxes of a tick grid that are ticked in any of these plays.
+export function tickedBoxes(sheet: ScoresheetSchema, plays: Breakdown[]): Set<string> {
+  const boxes = new Set<string>()
+  for (const scores of plays) {
+    for (const category of sheet.categories) {
+      const value = scores[category.id]
+      if (Array.isArray(value)) value.forEach((item, round) => { if (item === true) boxes.add(gridKey(round, category.id)) })
+    }
+  }
+  return boxes
+}
+
+// Where to carry on: the box after the last one ticked, reading row by row. null once the last box is ticked.
+export function nextBox(sheet: ScoresheetSchema, ticked: Set<string>): { round: number; category: ScoresheetCategory } | null {
+  const boxes = Array.from({ length: sheet.rounds ?? 0 }, (_, round) => sheet.categories.map((category) => ({ round, category }))).flat()
+  // Not findLastIndex: iOS before 15.4 lacks it.
+  const last = boxes.map((box) => ticked.has(gridKey(box.round, box.category.id))).lastIndexOf(true)
+  return boxes[last + 1] ?? null
 }
 
 export function cellProblem(category: ScoresheetCategory, value: number): string | null {

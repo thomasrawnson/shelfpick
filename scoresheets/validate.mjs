@@ -34,6 +34,7 @@ export function templateProblems(t) {
     }
     if ((c.multiplied_by === undefined) !== (c.factor === undefined)) problems.push(`${c.id}: multiplied_by and factor go together`);
   }
+  if (t.tick_grid && (t.win_condition !== 'cooperative' || t.rounds === null || !ids.every(roundTick))) problems.push('tick_grid needs a cooperative sheet with fixed rounds and only per_round tick boxes');
   if (t.contract) problems.push(...contractProblems(t, byId));
   if (t.floor !== undefined && t.floor > (t.starting_score ?? 0)) problems.push('floor is above starting_score');
   if (t.win_condition === 'cooperative' && (t.contract || t.starting_score !== undefined)) problems.push('cooperative games take no contract or starting_score');

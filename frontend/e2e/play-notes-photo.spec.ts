@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { BACKEND_DIR, LOCAL_PASSWORD, backendEnv, backendPython, logIn } from "./support"
 
-// Notes, the on-phone photo and the clock-by-clock Take Time sheet. Real local backend with the built-in sheets
+// Notes, the on-phone photo and the Take Time chapter grid. Real local backend with the built-in sheets
 // seeded. The photo part tells the page it is a phone app, so the browser's own file storage stands in for the phone's.
 const NAME = "[Local Dev] Take Time"
 
@@ -57,11 +57,12 @@ async function picture(page: Page, colour: string) {
   return { name: "table.png", mimeType: "image/png", buffer: Buffer.from(url.split(",")[1], "base64") }
 }
 
-async function fillCell(page: Page, label: string, digits: string) {
-  await sheet(page).getByRole("button", { name: `${label}, Team: empty` }).click()
-  const keypad = sheet(page).locator(".math-keyboard")
-  for (const digit of digits) await keypad.getByRole("button", { name: digit, exact: true }).click()
-  await keypad.getByRole("button", { name: "Done", exact: true }).click()
+// Once for a tick, twice for a cross.
+async function mark(page: Page, chapter: number, clock: number, state: "passed" | "not passed") {
+  const box = sheet(page).getByRole("button", { name: `Chapter ${chapter}, Clock ${clock}:` })
+  await box.click()
+  if (state === "not passed") await box.click()
+  await expect(box).toHaveAccessibleName(`Chapter ${chapter}, Clock ${clock}: ${state}`)
 }
 
 test("the website offers notes but no photo", async ({ page }) => {
@@ -70,7 +71,7 @@ test("the website offers notes but no photo", async ({ page }) => {
   await expect(sheet(page).getByRole("button", { name: "Add photo" })).toHaveCount(0)
 })
 
-test("log Take Time clock by clock with notes and a photo, then change and remove them", async ({ page }) => {
+test("log Take Time on its chapter grid with notes and a photo, then change and remove them", async ({ page }) => {
   await openGame(page, true)
   for (const name of ["Ana", "Ben"]) {
     await sheet(page).getByLabel("Add player").pressSequentially(name, { delay: 20 })
@@ -79,14 +80,14 @@ test("log Take Time clock by clock with notes and a photo, then change and remov
   }
 
   await sheet(page).getByRole("button", { name: "Use scoresheet" }).click()
-  await fillCell(page, "Round 1 · Clock", "7")
-  await sheet(page).getByRole("button", { name: "Round 1 · Passed, Team" }).click()
-  await fillCell(page, "Round 1 · Tries", "3")
-  // One tap adds the whole next clock.
-  await sheet(page).getByRole("button", { name: "Add round" }).click()
-  await fillCell(page, "Round 2 · Clock", "8")
-  await fillCell(page, "Round 2 · Tries", "2")
-  await expect(sheet(page).getByText("Team score 1", { exact: true })).toBeVisible()
+  for (const clock of [1, 2, 3, 4]) await mark(page, 1, clock, "passed")
+  await mark(page, 2, 1, "passed")
+  await mark(page, 2, 2, "passed")
+  await mark(page, 2, 3, "not passed")
+  await mark(page, 2, 4, "passed")
+  await expect(sheet(page).getByText("Next up: Chapter 3, Clock 1")).toBeVisible()
+  await expect(sheet(page).getByText("Team score 7", { exact: true })).toBeVisible()
+  await sheet(page).getByRole("region", { name: "Take Time scoresheet" }).scrollIntoViewIfNeeded()
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/clocks.png` })
   await sheet(page).getByRole("radio", { name: "Lost" }).check()
 
@@ -101,7 +102,10 @@ test("log Take Time clock by clock with notes and a photo, then change and remov
   await sheet(page).getByRole("button", { name: "Save play" }).click()
   const body = (await sent).postData() ?? ""
   expect(JSON.parse(body).notes).toBe(notes)
-  expect(JSON.parse(body).participants[0].score_breakdown).toEqual({ clock_number: [7, 8], passed: [true, false], tries: [3, 2] })
+  const blanks = Array(8).fill(null)
+  expect(JSON.parse(body).participants[0].score_breakdown).toEqual({
+    clock_1: [true, true, ...blanks], clock_2: [true, true, ...blanks], clock_3: [true, false, ...blanks], clock_4: [true, true, ...blanks],
+  })
   // The photo never leaves the phone.
   expect(body).not.toContain("data:image")
   await expect(sheet(page).getByText("Play saved")).toBeVisible()
@@ -125,4 +129,15 @@ test("log Take Time clock by clock with notes and a photo, then change and remov
   const edited = page.locator(".recent-play-detail", { hasText: changed })
   await expect(edited).toBeVisible()
   await expect(edited.getByAltText(/Your photo of/)).toHaveCount(0)
+
+  // The next play starts from where this one stopped.
+  await page.getByRole("button", { name: "Log a play" }).click()
+  await sheet(page).getByRole("button", { name: "Use scoresheet" }).click()
+  await expect(sheet(page).getByText("Next up: Chapter 3, Clock 1")).toBeVisible()
+  await expect(sheet(page).getByRole("button", { name: "Chapter 1, Clock 4: passed in an earlier play" })).toBeVisible()
+  await mark(page, 3, 1, "passed")
+  await expect(sheet(page).getByText("Next up: Chapter 3, Clock 2")).toBeVisible()
+  await expect(sheet(page).getByText("Team score 1", { exact: true })).toBeVisible()
+  await sheet(page).getByText("Next up").scrollIntoViewIfNeeded()
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/next.png` })
 })
