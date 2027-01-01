@@ -46,6 +46,7 @@ class PlayService:
         client_id: str | None = None,
         solo_opponent_score: float | None = None,
         solo_difficulty: str | None = None,
+        notes: str | None = None,
     ) -> Play | None:
         self._reject_duplicate_players(participants)
         state = self._score(
@@ -90,6 +91,8 @@ class PlayService:
                 if state["outcome_type"] == "solo"
                 else None
             ),
+            # Line breaks inside a note are the player's own, so they stay.
+            notes=(notes or "").strip() or None,
         )
 
     def update_play(
@@ -121,6 +124,8 @@ class PlayService:
             state["location"] = (
                 " ".join(state["location"].split()) or None
             )
+
+        state["notes"] = (state["notes"] or "").strip() or None
 
         self._reject_duplicate_players(state["participants"])
         state = self._score(state)

@@ -24,6 +24,7 @@ import { getMe, refreshSession, sendFeedback } from "./api/client";
 import { isUnreachableError } from "./offline/connectivity";
 import { clearAllSavedCopies } from "./offline/cache";
 import { clearPlayQueue } from "./offline/play-queue";
+import { clearPlayPhotos } from "./play-photos";
 import { PlaySyncProvider } from "./offline/PlaySyncProvider";
 import { clearSessionUser, saveSessionUser, savedSessionUser } from "./offline/session-user";
 import { clearTonightSkips } from "./picker-skips";
@@ -474,6 +475,7 @@ function App() {
   // Deleting the account deletes everything it left on the device, including unsynced plays.
   function finishAccountDeletion(deletedUserId: number) {
     void clearPlayQueue(createDeviceStore(), deletedUserId);
+    void clearPlayPhotos(deletedUserId);
     finishLogout();
   }
 

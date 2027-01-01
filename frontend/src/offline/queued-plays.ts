@@ -37,6 +37,7 @@ export function queuedGamePlay(item: QueuedPlay): GamePlay {
     coop_result: payload.coop_result,
     solo_opponent_score: payload.solo_opponent_score ?? null,
     solo_difficulty: payload.solo_difficulty ?? null,
+    notes: payload.notes ?? null,
     scoresheet_id: payload.scoresheet_id ?? null,
     scoresheet_version: payload.scoresheet_version ?? null,
     result_overridden: payload.result_override ?? false,

@@ -10,13 +10,33 @@
   "rounds": null,
   "categories": [
     {
-      "id": "clocks_passed",
-      "label": "Clocks passed",
-      "help": "Count the clocks your team passed this session. Count each clock once, however many tries it took.",
+      "id": "clock_number",
+      "label": "Clock",
+      "help": "The number of the clock you played, from 1 to 40. Use one round for each clock.",
       "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round"
+    },
+    {
+      "id": "passed",
+      "label": "Passed",
+      "help": "Tick if the team passed this clock.",
+      "type": "boolean",
       "points_per": 1,
       "allow_negative": false,
-      "scope": "once"
+      "scope": "per_round"
+    },
+    {
+      "id": "tries",
+      "label": "Tries",
+      "help": "How many tries this clock took, counting the one that passed.",
+      "type": "count",
+      "points_per": 0,
+      "allow_negative": false,
+      "scope": "per_round",
+      "multiplied_by": "passed",
+      "factor": 1
     }
   ],
   "tie_breakers": [],
@@ -26,5 +46,5 @@
     "url": "https://cdn.svc.asmodee.net/production-libelludv2/uploads/2026/07/TT_RULES_PRINT_MASTER_EN_compressed.pdf",
     "checked_against_rulebook": true
   },
-  "notes": "A cooperative game with no printed score: the team passes or fails each clock, and a session can cover any number of the 40 clocks. The team score is the number of clocks passed, which is our way of recording a session, not a rulebook score. Whether the group won is chosen separately. Failed tries and clocks put in the Sleeve of Regrets are not counted."
+  "notes": "A cooperative game with no printed score: the team passes or fails each clock, and a session can cover any number of the 40 clocks. Each round of the sheet is one clock: its number, whether it was passed and how many tries it took. The team score is the number of clocks passed, which is our way of recording a session, not a rulebook score. Whether the group won is chosen separately. Clock number and tries score nothing; the multiplier of 1 on tries changes no score and only keeps the sheet laid out clock by clock."
 }

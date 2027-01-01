@@ -700,6 +700,7 @@ def test_record_play_returns_404_for_unknown_game():
             client_id=None,
             solo_opponent_score=None,
             solo_difficulty=None,
+            notes=None,
         ):
             return None
 
@@ -763,6 +764,7 @@ def test_record_play_links_picker_conversion():
             client_id=None,
             solo_opponent_score=None,
             solo_difficulty=None,
+            notes=None,
         ):
             return Play(
                 id=7,

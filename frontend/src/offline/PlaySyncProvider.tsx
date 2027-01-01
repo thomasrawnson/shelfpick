@@ -22,6 +22,7 @@ import {
   type SendResult,
 } from "./play-queue"
 import { newClientId } from "./client-id"
+import { moveSyncedPhoto, removePlayPhoto } from "../play-photos"
 import { PlaySyncContext, type NewPlay, type PlaySync, type SubmitResult } from "./play-sync-context"
 import { createDeviceStore } from "./store"
 
@@ -45,7 +46,13 @@ export function PlaySyncProvider({ userId, children }: { userId: number; childre
   }, [userId])
 
   const queue: PlayQueue = useMemo(
-    () => createPlayQueue({ store: createDeviceStore(), key: queueKey(userId), send: sendToServer }),
+    () => createPlayQueue({
+      store: createDeviceStore(),
+      key: queueKey(userId),
+      send: sendToServer,
+      // A photo that can't be moved must not hold up the play itself.
+      onSynced: (item, playId) => moveSyncedPhoto(userId, item.clientId, playId).catch((err) => console.error(err)),
+    }),
     [userId],
   )
   const items = useSyncExternalStore(
@@ -123,6 +130,7 @@ export function PlaySyncProvider({ userId, children }: { userId: number; childre
   }, [queue, runSync])
 
   const value = useMemo<PlaySync>(() => ({
+    userId,
     items,
     waiting: items.filter((item) => item.status === "pending").length,
     failed: items.filter((item) => item.status === "failed"),
@@ -135,13 +143,17 @@ export function PlaySyncProvider({ userId, children }: { userId: number; childre
       if (!existing) return { ok: false, reason: "synced" }
       return queue.update(clientId, { ...existing.payload, ...changes, client_id: clientId })
     },
-    discardQueued: (clientId) => queue.remove(clientId),
+    discardQueued: async (clientId) => {
+      const result = await queue.remove(clientId)
+      if (result.ok) await removePlayPhoto(userId, clientId).catch((err) => console.error(err))
+      return result
+    },
     retryQueued: async (clientId) => {
       const result = await queue.retry(clientId)
       void runSync(true)
       return result
     },
-  }), [items, syncing, syncedVersion, syncNow, submitPlay, queue, runSync])
+  }), [userId, items, syncing, syncedVersion, syncNow, submitPlay, queue, runSync])
 
   return <PlaySyncContext.Provider value={value}>{children}</PlaySyncContext.Provider>
 }

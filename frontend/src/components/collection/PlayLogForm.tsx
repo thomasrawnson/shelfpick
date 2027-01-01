@@ -44,6 +44,7 @@ import {
 } from "../../scoresheets/engine"
 import { formatNumber } from "../../scoresheets/math-input"
 import SignedNumberInput from "../ui/SignedNumberInput"
+import { canKeepPhotos, photoKey, preparePhoto, readPlayPhoto, removePlayPhoto, savePlayPhoto } from "../../play-photos"
 import ScoresheetGrid from "../scoresheets/ScoresheetGrid"
 import ScoresheetBuilder from "../scoresheets/ScoresheetBuilder"
 import {
@@ -115,6 +116,7 @@ type Props = Prefill & {
 
 const HISTORY_LIMIT = 500
 const CHIP_LIMIT = 6
+const NOTES_MAX = 2000
 
 function dateValue(date: Date) {
   const month = String(date.getMonth() + 1).padStart(2, "0")
@@ -232,6 +234,14 @@ function PlayLogForm({
   // Solo only: the automa is not a player, so it has a score and nothing else.
   const [automaScore, setAutomaScore] = useState(initial.automaScore)
   const [difficulty, setDifficulty] = useState(initial.difficulty)
+  const [notes, setNotes] = useState(editingPlay?.notes ?? "")
+  // The photo shown in the form. Nothing is written to the phone until the play itself is saved.
+  const [photo, setPhoto] = useState<string | null>(null)
+  const photoChanged = useRef(false)
+  const photoInput = useRef<HTMLInputElement>(null)
+  const [photoBusy, setPhotoBusy] = useState(false)
+  const [photoError, setPhotoError] = useState("")
+  const [photoNotKept, setPhotoNotKept] = useState(false)
   const [players, setPlayers] = useState<PlayerDraft[]>(initial.drafts)
   // Who goes first is only for the table: it is never saved with the play.
   const [startPlayer, setStartPlayer] = useState<StartPlayerMark | null>(null)
@@ -458,6 +468,52 @@ function PlayLogForm({
     setWinnersOverridden(true)
   }
 
+  const editingPhotoKey = editingPlay ? photoKey(editingPlay) : null
+  useEffect(() => {
+    if (editingPhotoKey === null) return
+    let current = true
+    readPlayPhoto(sync.userId, editingPhotoKey)
+      .then((kept) => { if (current && !photoChanged.current) setPhoto(kept) })
+      .catch((err) => console.error(err))
+    return () => { current = false }
+  }, [editingPhotoKey, sync.userId])
+
+  async function choosePhoto(file: File | undefined) {
+    if (!file) return
+    setPhotoBusy(true)
+    setPhotoError("")
+    try {
+      const prepared = await preparePhoto(file)
+      photoChanged.current = true
+      setPhoto(prepared)
+    } catch (err) {
+      console.error(err)
+      setPhotoError("Couldn't open that picture. Try another one.")
+    } finally {
+      setPhotoBusy(false)
+    }
+  }
+
+  function removePhoto() {
+    photoChanged.current = true
+    setPhoto(null)
+    setPhotoError("")
+  }
+
+  // The play is already saved by now, so a photo that can't be kept is reported, not treated as a failed save.
+  async function keepPhoto(key: string): Promise<boolean> {
+    if (!photoChanged.current) return true
+    try {
+      if (photo === null) await removePlayPhoto(sync.userId, key)
+      else await savePlayPhoto(sync.userId, key, photo)
+      photoChanged.current = false
+      return true
+    } catch (err) {
+      console.error(err)
+      return false
+    }
+  }
+
   function startRematch() {
     const previous = lastSaved.current
     if (previous === null) return
@@ -469,6 +525,11 @@ function PlayLogForm({
     setWinningTeam("")
     setAutomaScore("")
     setDifficulty(previous.difficulty)
+    setNotes("")
+    setPhoto(null)
+    photoChanged.current = false
+    setPhotoError("")
+    setPhotoNotKept(false)
     setPlayers(draftsFor(previous.names, previous.teams))
     setStartPlayer(null)
     setBreakdowns(previous.names.map(() => ({})))
@@ -601,7 +662,7 @@ function PlayLogForm({
 
   async function savePlay() {
     if (savePending.current) return
-    if (saveBlocked) return
+    if (saveBlocked || photoBusy) return
     setPlaceErrors([])
     setFinishFailed(false)
     const drafts = competitive || schema ? shown : players
@@ -683,6 +744,7 @@ function PlayLogForm({
     let succeeded = false
     let queued = false
     let savedId: number | null = null
+    let photoKept = true
     try {
       const playedAt = editingPlay && playDate === dateValue(new Date(editingPlay.played_at))
         ? editingPlay.played_at
@@ -691,6 +753,7 @@ function PlayLogForm({
         played_at: playedAt,
         duration_minutes: durationMinutes,
         location: location.trim() === "" ? null : location.trim(),
+        notes: notes.trim() || null,
         participants,
         ...result,
         ...scoresheet,
@@ -709,17 +772,20 @@ function PlayLogForm({
           participants,
           picker_session_id: pickerSessionId,
           location,
+          notes: notes.trim() || null,
           timer_session_id: timerId,
           ...result,
           ...scoresheet,
         })
         queued = submitted.status === "queued"
+        photoKept = await keepPhoto(submitted.status === "synced" ? String(submitted.play.id) : submitted.clientId)
         // The BG Stats link needs the server's play id, so a queued play gets none.
         if (submitted.status === "synced") {
           savedId = submitted.play.id
           url = createBGStatsPlayUrl(game, submitted.play, participants, durationMinutes, result)
         }
       }
+      if (editingPlay) photoKept = await keepPhoto(photoKey(editingPlay))
       succeeded = true
     } catch (err) {
       console.error(err)
@@ -741,6 +807,10 @@ function PlayLogForm({
       } catch (err) {
         console.error(err)
       }
+      if (!photoKept) {
+        setPhotoError("Your changes are saved, but the photo couldn't be kept. Tap Save to try the photo again.")
+        return
+      }
       onClose()
       return
     }
@@ -754,6 +824,7 @@ function PlayLogForm({
     }
     setBGStatsUrl(url)
     setSavedOffline(queued)
+    setPhotoNotKept(!photoKept)
     showSummary({ id: savedId ?? undefined, participants, ...result }, schema
       ? schema.win_condition === "lowest" ? "lowest" : "highest"
       : direction)
@@ -873,6 +944,7 @@ function PlayLogForm({
         <div className="play-saved" role="status">
           <strong>{savedOffline ? "Saved on this device" : "Play saved"}</strong>
           {savedOffline && <p className="play-saved-note">You're offline. It will sync when you're back online.</p>}
+          {photoNotKept && <p className="error-message" role="alert">The play is saved, but its photo couldn't be kept. Edit the play to add it again.</p>}
           {savedSummary && <PlayResultSummary summary={savedSummary} offline={savedOffline} avatarFor={avatarFor} />}
           <div className="play-saved-actions">
             <button type="button" className="secondary-button" onClick={() => { void lightImpact(); startRematch() }}>Rematch</button>
@@ -1335,6 +1407,39 @@ function PlayLogForm({
               </select>
             </label>
           )}
+
+          <div className="play-memory">
+            <label htmlFor={`${ids}-notes`}>Notes <span>Optional</span></label>
+            <textarea
+              id={`${ids}-notes`}
+              rows={3}
+              maxLength={NOTES_MAX}
+              placeholder="Anything worth remembering"
+              value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+            />
+            {canKeepPhotos() && (
+              <>
+                <input
+                  ref={photoInput}
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  aria-label="Photo of this play"
+                  onChange={(event) => { void choosePhoto(event.target.files?.[0]); event.target.value = "" }}
+                />
+                {photo && <img src={photo} alt="Your photo of this play" />}
+                <div className="play-memory-actions">
+                  <button type="button" className="secondary-button" disabled={photoBusy || saving} onClick={() => photoInput.current?.click()}>
+                    {photoBusy ? "Adding photo…" : photo ? "Change photo" : "Add photo"}
+                  </button>
+                  {photo && <button type="button" className="sheet-text-button" disabled={photoBusy || saving} onClick={removePhoto}>Remove photo</button>}
+                </div>
+                <p className="scoresheet-meta">Photos stay on this phone. Deleting the app deletes them.</p>
+                {photoError && <p className="error-message" role="alert">{photoError}</p>}
+              </>
+            )}
+          </div>
 
           {footer.length > 0 && (
             <section className="play-record-section">

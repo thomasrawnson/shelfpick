@@ -121,6 +121,9 @@
 .recent-play-location,
 .recent-play-type { margin: 0; padding: 0 var(--space-3) var(--space-2); color: var(--color-text-support); font-size: var(--text-support); }
 
+.recent-play-notes { margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-body); white-space: pre-wrap; overflow-wrap: anywhere; border-top: 1px solid var(--color-border); }
+.recent-play-photo { display: block; box-sizing: border-box; max-width: 100%; max-height: 320px; margin: 0 auto; padding: var(--space-2) var(--space-3); }
+
 .play-participants { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border); }
 .history-player {
   display: grid;

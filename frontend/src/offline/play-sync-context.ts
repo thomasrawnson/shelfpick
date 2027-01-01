@@ -10,6 +10,8 @@ export type SubmitResult =
   | { status: "queued"; clientId: string }
 
 export type PlaySync = {
+  // The signed-in account, which photos kept on this phone are filed under.
+  userId: number
   items: QueuedPlay[]
   waiting: number
   failed: QueuedPlay[]
