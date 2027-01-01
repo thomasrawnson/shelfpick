@@ -323,3 +323,18 @@ test("subscribers hear about every change", async () => {
   assert.ok(after >= 2)
   assert.equal(heard, after)
 })
+
+test("notes stay with a queued play, and a synced play's photo moves before the play leaves the queue", async () => {
+  const store = createMemoryStore()
+  const server = fakeServer()
+  const seen: Array<{ clientId: string; playId: number; waiting: number }> = []
+  const q = createPlayQueue({
+    store, key: KEY, send: server.send,
+    onSynced: async (item, playId) => { seen.push({ clientId: item.clientId, playId, waiting: q.items().length }) },
+  })
+  await q.enqueue(play("noted", { notes: "Close one.\nSam saved us." }))
+  await q.sync()
+  assert.equal(server.saved.get("noted")?.notes, "Close one.\nSam saved us.")
+  assert.deepEqual(seen, [{ clientId: "noted", playId: 1, waiting: 1 }])
+  assert.equal(q.items().length, 0)
+})

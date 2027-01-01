@@ -1,4 +1,4 @@
-"""E2E helper (SP-SCORE-01): shelve three games that have built-in
+"""E2E helper (SP-SCORE-01): shelve four games that have built-in
 scoresheets for the local Free and Pro test accounts.
 
 Run from backend/ with the backend Python. Same safety rules as
@@ -19,6 +19,7 @@ GAMES = (
     (266192, "[Local Dev] Wingspan", 1, 5),
     (204135, "[Local Dev] Skyjo", 2, 8),
     (98778, "[Local Dev] Hanabi", 2, 5),
+    (440540, "[Local Dev] Take Time", 2, 4),
 )
 EMAILS = ("local-free@shelfpick.app", "local-pro@shelfpick.app")
 

@@ -51,6 +51,7 @@ def serialize_play(
         "coop_result": play.coop_result,
         "solo_opponent_score": play.solo_opponent_score,
         "solo_difficulty": play.solo_difficulty,
+        "notes": play.notes,
         "scoresheet_id": play.scoresheet_id,
         "scoresheet_version": play.scoresheet_version,
         "result_overridden": play.result_overridden,

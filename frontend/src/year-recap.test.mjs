@@ -71,6 +71,33 @@ test("timed coverage is shown only when some plays were not timed", () => {
   assert.doesNotMatch(lib.slideSummary("totals", fullyTimed), /Timed on/)
 })
 
+test("the share image facts leave out anything the year has no data for", () => {
+  assert.deepEqual(lib.yearCardFacts(base), [
+    { value: "Saturdays", label: "Favourite day" },
+    { value: "15h", label: "Time recorded" },
+    { value: "3h 15m", label: "Longest play" },
+  ])
+  assert.deepEqual(lib.yearCardTotals(base), [
+    { value: "40", label: "plays" }, { value: "12", label: "games" }, { value: "3", label: "new to me" },
+  ])
+  assert.deepEqual(lib.yearCardTotals({ ...base, total_plays: 1, unique_games: 1, new_games_count: 0 }), [
+    { value: "1", label: "play" }, { value: "1", label: "game" },
+  ])
+  assert.equal(lib.yearCardFacts({ ...base, duration_plays: 40 })[1].label, "Time played")
+  // A single timed play is already the total.
+  assert.equal(lib.yearCardFacts({ ...base, duration_plays: 1 }).length, 2)
+  assert.deepEqual(lib.yearCardFacts({
+    ...base, busiest_weekday: null, total_duration_minutes: null, duration_plays: 0, longest_play: null,
+  }), [])
+})
+
+test("only games first played this year are marked new, in the image and its alt text", () => {
+  assert.equal(lib.isNewGame(base, { bgg_id: 2 }), true)
+  assert.equal(lib.isNewGame(base, { bgg_id: 1 }), false)
+  const recap = { ...base, top_games: [...base.top_games, { bgg_id: 2, name: "Lantern Grove", play_count: 2 }] }
+  assert.match(lib.yearRecapAltText(recap, false), /Clockwork Market, 9 plays; Lantern Grove, 2 plays, new\./)
+})
+
 test("alt text leaves player names out unless asked", () => {
   assert.doesNotMatch(lib.yearRecapAltText(base, false), /Ann/)
   assert.match(lib.yearRecapAltText(base, true), /Ann/)

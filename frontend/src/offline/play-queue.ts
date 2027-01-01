@@ -24,6 +24,7 @@ export interface PlayPayload {
   coop_result: CoopResult | null
   solo_opponent_score?: number | null
   solo_difficulty?: string | null
+  notes?: string | null
   scoresheet_id?: number | null
   scoresheet_version?: number | null
   result_override?: boolean
@@ -81,7 +82,7 @@ export function cleanPayload(payload: PlayPayload): PlayPayload {
     outcome_type: payload.outcome_type,
     coop_result: payload.coop_result,
   }
-  for (const key of ["location", "timer_session_id", "picker_session_id", "scoresheet_id", "scoresheet_version", "result_override", "solo_opponent_score", "solo_difficulty"] as const) {
+  for (const key of ["location", "timer_session_id", "picker_session_id", "scoresheet_id", "scoresheet_version", "result_override", "solo_opponent_score", "solo_difficulty", "notes"] as const) {
     if (payload[key] !== undefined) (clean as unknown as Record<string, unknown>)[key] = payload[key]
   }
   return clean
@@ -93,7 +94,8 @@ type Options = {
   send: (payload: PlayPayload) => Promise<SendResult>
   now?: () => number
   random?: () => number
-  onSynced?: (item: QueuedPlay, playId: number) => void
+  // Runs before the play leaves the queue, so a run cut short here happens again next time.
+  onSynced?: (item: QueuedPlay, playId: number) => Promise<void>
 }
 
 type PersistedQueue = { v: 1; nextSeq: number; items: QueuedPlay[] }
@@ -149,8 +151,8 @@ export function createPlayQueue({ store, key, send, now = Date.now, random = Mat
   async function afterSend(clientId: string, result: SendResult): Promise<"continue" | "stop"> {
     if (result.kind === "ok") {
       const item = find(clientId)
+      if (item) await onSynced?.(item, result.playId)
       await mutate(() => { items = items.filter((queued) => queued.clientId !== clientId) })
-      if (item) onSynced?.(item, result.playId)
       return "continue"
     }
     if (result.kind === "rejected") {

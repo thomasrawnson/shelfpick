@@ -537,6 +537,27 @@ def test_solo_difficulty_is_kept_for_solo_plays_only(api):
     assert too_long.status_code == 422
 
 
+def test_notes_are_kept_edited_and_cleared(api):
+    client, _, _ = api
+    play_id = log(client, notes="  First clock was tense.\nSam saved us.  ")
+
+    def recent():
+        return client.get("/games/100/plays").json()["recent_plays"][0]
+
+    assert recent()["notes"] == "First clock was tense.\nSam saved us."
+
+    # An app that doesn't know the field leaves the notes alone.
+    body = client.patch(f"/plays/{play_id}", json={"location": "Cafe"}).json()
+    assert body["notes"] == "First clock was tense.\nSam saved us."
+
+    body = client.patch(f"/plays/{play_id}", json={"notes": "Rematch soon"}).json()
+    assert body["notes"] == "Rematch soon"
+    body = client.patch(f"/plays/{play_id}", json={"notes": " \n "}).json()
+    assert body["notes"] is None
+    too_long = client.patch(f"/plays/{play_id}", json={"notes": "x" * 2001})
+    assert too_long.status_code == 422
+
+
 def test_game_history_counts_solo_results_by_difficulty(api):
     client, current, _ = api
 

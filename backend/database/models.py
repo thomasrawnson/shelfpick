@@ -865,6 +865,10 @@ class Play(Base):
         nullable=True,
     )
 
+    notes: Mapped[str | None] = mapped_column(
+        String(2000), nullable=True,
+    )
+
     # The scoresheet and exact sheet version the breakdowns were entered on.
     # Null for plays logged with plain scores.
     scoresheet_id: Mapped[int | None] = mapped_column(

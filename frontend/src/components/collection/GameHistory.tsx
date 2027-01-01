@@ -14,6 +14,7 @@ import { minutesOrDash, playsLabel, winnersFirst } from "../../game-detail-forma
 import { levelWinRate, outcomeLabel } from "../../play-results";
 import { playerStatsLabel, savedPlayerId } from "../../insights-format";
 import { FROM_APP, playerPath } from "../../routes";
+import { removePlayPhoto } from "../../play-photos";
 import { usePlaySync } from "../../offline/play-sync-context";
 import { historyWithQueued } from "../../offline/queued-plays";
 import PendingPlayControls from "../offline/PendingPlayControls";
@@ -23,6 +24,7 @@ import ConfirmSheet from "../ui/ConfirmSheet";
 import LoadingMessage from "../ui/LoadingMessage";
 import OverflowMenu from "../ui/OverflowMenu";
 import PlayLogForm from "./PlayLogForm";
+import PlayPhoto from "./PlayPhoto";
 import PlayShareDialog from "./PlayShareDialog";
 
 type Props = {
@@ -151,6 +153,9 @@ function PlayEntry({ game, play, deleteError, shareRef, onShare, onEdit, onRemat
           </ul>
         )}
 
+        {play.notes && <p className="recent-play-notes">{play.notes}</p>}
+        <PlayPhoto play={play} alt={`Your photo of ${game.name}, ${date}`} />
+
         <div className="recent-play-actions">
           {onRematch && <button type="button" className="rematch-action" onClick={onRematch}>Rematch</button>}
           {!play.pending && (
@@ -182,7 +187,7 @@ function GameHistory({
   onPlayEdited,
   onRematch,
 }: Props) {
-  const { items, discardQueued } = usePlaySync();
+  const { userId, items, discardQueued } = usePlaySync();
   const levelsId = useId();
   // Plays logged on this device that have not synced yet appear with the ones the server knows.
   const history = historyWithQueued(serverHistory, items, game.bgg_id);
@@ -241,6 +246,7 @@ function GameHistory({
         if (!removed.ok) throw new Error("This play just synced. Delete it again.");
       } else {
         await deletePlay(playId);
+        await removePlayPhoto(userId, String(playId)).catch((err) => console.error(err));
       }
 
       await onPlayDeleted();

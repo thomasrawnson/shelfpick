@@ -74,6 +74,9 @@ class PlayCreate(BaseModel):
     # The level played on, in the player's own words; kept for solo plays only.
     solo_difficulty: str | None = Field(default=None, max_length=40)
 
+    # Free text about the play, in the player's own words.
+    notes: str | None = Field(default=None, max_length=2000)
+
     scoresheet_id: int | None = Field(default=None, gt=0)
 
     scoresheet_version: int | None = Field(default=None, ge=1)
@@ -125,6 +128,9 @@ class PlayUpdate(BaseModel):
 
     # The level played on, in the player's own words; kept for solo plays only.
     solo_difficulty: str | None = Field(default=None, max_length=40)
+
+    # Free text about the play, in the player's own words.
+    notes: str | None = Field(default=None, max_length=2000)
 
     scoresheet_id: int | None = Field(default=None, gt=0)
 

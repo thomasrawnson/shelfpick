@@ -752,6 +752,54 @@
   color: var(--color-brand-primary);
 }
 
+/* Notes and the photo kept on the phone. */
+.play-memory {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.play-memory > label {
+  font-size: var(--text-support);
+  font-weight: 700;
+}
+
+.play-memory > label span {
+  margin-left: var(--space-1);
+  color: var(--color-text-support);
+  font-weight: 400;
+}
+
+.play-memory textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--text-body);
+  resize: vertical;
+}
+
+.play-memory img {
+  justify-self: start;
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 6px;
+}
+
+.play-memory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.play-memory-actions .secondary-button {
+  width: auto;
+}
+
 .play-inline-select {
   display: flex;
   align-items: center;

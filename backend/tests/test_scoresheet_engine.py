@@ -364,3 +364,25 @@ def test_skull_king_tied_lead_needs_a_deciding_round():
     result = engine.score_play(SKULL_KING, [tied, dict(tied), skull_round(1, 0, 1)])
     assert result["tied_lead"] is True
     assert result["winners"] == []
+
+
+def test_tick_grid_needs_a_cooperative_sheet_of_round_tick_boxes():
+    grid = TEMPLATES[440540]
+    message = (
+        "tick_grid needs a cooperative sheet with fixed rounds and only "
+        "per_round tick boxes"
+    )
+    assert template_problems(grid) == []
+    assert message in template_problems({**grid, "rounds": None})
+    assert message in template_problems({**grid, "win_condition": "highest"})
+    counted = json.loads(json.dumps(grid))
+    counted["categories"][0]["type"] = "count"
+    assert message in template_problems(counted)
+
+
+def test_tick_grid_scores_ticks_only():
+    grid = TEMPLATES[440540]
+    blank = [None] * 10
+    scores = {"clock_1": [True, False, *blank[2:]], "clock_2": blank}
+    assert engine.check_inputs(grid, scores) == []
+    assert engine.player_total(grid, scores) == 1

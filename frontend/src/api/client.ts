@@ -244,6 +244,8 @@ export interface GamePlay extends PlayResult {
   duration_minutes: number | null
   location: string | null
   source: string
+  // Missing from copies saved on the device before notes existed.
+  notes?: string | null
   scoresheet_id?: number | null
   scoresheet_version?: number | null
   result_overridden?: boolean

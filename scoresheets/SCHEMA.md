@@ -17,6 +17,7 @@ The reference scoring engine is [`score.mjs`](score.mjs); SP-SCORE-01 should rep
 | `starting_score` | number, optional | Added to every player's total (Hot Streak's $10). Not allowed for `cooperative`. |
 | `floor` | number, optional | A running total may not go below it after any round: an input problem, not a clamp. At most `starting_score`. |
 | `rounds` | integer \| null | Fixed round count, or `null` for open-ended games. |
+| `tick_grid` | object, optional | `{row_label}`. Shows a cooperative sheet as a grid: one row per round (named by `row_label`, such as Chapter) and one column per category. Needs fixed `rounds` and only per-round tick boxes. See "Tick grids". |
 | `categories` | array | Ordered scoring lines. See below. |
 | `tie_breakers` | array of strings | Ordered category ids; may end with `"shared"` or `"play_on"`. |
 | `contract` | object, optional | Bid-and-take scoring. See "Contract rounds". |
@@ -48,6 +49,10 @@ The reference scoring engine is [`score.mjs`](score.mjs); SP-SCORE-01 should rep
 - Penalties are entered as positive amounts with a negative `points_per` (for example, Dominion curses use a count with `points_per: -1`).
 - A missing entry counts as 0.
 - A player's total is `starting_score` (default 0) plus the sum of all categories plus any contract points.
+
+## Tick grids
+
+In a `tick_grid` sheet each box has three states: `true` is a tick, `false` is a cross, and `null` is not played. Only ticks score. The app also shows the boxes ticked in earlier plays and where to carry on.
 
 ## Contract rounds
 

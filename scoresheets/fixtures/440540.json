@@ -5,13 +5,60 @@
     {
       "name": "Team",
       "scores": {
-        "clocks_passed": 3
+        "clock_1": [
+          true,
+          true,
+          true,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "clock_2": [
+          true,
+          true,
+          true,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "clock_3": [
+          true,
+          false,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "clock_4": [
+          true,
+          true,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       }
     }
   ],
   "expected": {
     "totals": {
-      "Team": 3
+      "Team": 9
     },
     "winner": []
   }

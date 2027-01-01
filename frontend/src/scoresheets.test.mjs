@@ -201,3 +201,24 @@ test("Next goes across the players in a round, and down the categories for end-o
     assert.deepEqual([...visited].sort(), expected.sort(), sheet.name)
   }
 })
+
+test("a tick grid keeps ticks, crosses and blanks apart and knows where to carry on", () => {
+  const sheet = templates.get(440540)
+  const row = (round, index) => ({ key: "", category: sheet.categories[index], round, label: "" })
+  let scores = engine.withCell(sheet, {}, row(1, 2), false, 10)
+  assert.equal(scores.clock_3[0], null)
+  assert.equal(engine.cellValue(scores, row(1, 2)), false)
+  scores = engine.withCell(sheet, scores, row(1, 3), true, 10)
+  assert.deepEqual(engine.completeBreakdown(sheet, scores, {}).clock_1, Array(10).fill(null))
+  assert.equal(engine.scorePlay(sheet, [scores]).totals[0], 1)
+
+  const next = (plays) => engine.nextBox(sheet, engine.tickedBoxes(sheet, plays))
+  assert.deepEqual([next([]).round, next([]).category.id], [0, "clock_1"])
+  // A cross in the middle does not hold up the next chapter.
+  assert.deepEqual([next([scores]).round, next([scores]).category.id], [2, "clock_1"])
+  const last = engine.withCell(sheet, {}, row(9, 3), true, 10)
+  assert.equal(next([scores, last]), null)
+
+  assert.equal(engine.hasEntry(engine.withCell(sheet, {}, row(0, 0), null, 10)), false)
+  assert.equal(engine.hasEntry(scores), true)
+})

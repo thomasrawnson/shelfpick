@@ -187,6 +187,15 @@ def template_problems(sheet) -> list[str]:
                 )
         if ("multiplied_by" in category) != ("factor" in category):
             problems.append(f"{cid}: multiplied_by and factor go together")
+    if "tick_grid" in sheet and (
+        condition != "cooperative"
+        or sheet["rounds"] is None
+        or not all(round_tick(cid) for cid in ids)
+    ):
+        problems.append(
+            "tick_grid needs a cooperative sheet with fixed rounds and only "
+            "per_round tick boxes"
+        )
     if "contract" in sheet:
         problems.extend(_contract_problems(sheet, by_id))
     if "floor" in sheet and sheet["floor"] > sheet.get("starting_score", 0):

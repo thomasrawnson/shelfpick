@@ -149,6 +149,28 @@
   color: var(--color-text-inverse);
 }
 
+/* Tick grid: a cross differs from a tick by shape as well as colour. */
+.tick-grid .scoresheet-grid .scoresheet-corner,
+.tick-grid .scoresheet-grid .scoresheet-category {
+  min-width: 0;
+}
+
+.tick-grid-box.passed .scoresheet-tick-box {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+}
+
+.tick-grid-box.failed .scoresheet-tick-box {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.tick-grid-box.before .scoresheet-tick-box {
+  border-style: dashed;
+  color: var(--color-text-support);
+}
+
 .scoresheet-computed th,
 .scoresheet-computed td {
   color: var(--color-text-support);
